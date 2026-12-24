@@ -36,6 +36,7 @@ struct Demo: View {
     var body: some View {
         switch step {
         case "plus": PlusScreen()
+        case "plusOnce": PlusScreen(plan: .once)
         case "failed": PlusScreen(showsNotCharged: true)
         case "faces": faces
         case "glows": glows

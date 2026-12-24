@@ -75,6 +75,7 @@ final class WalkthroughTests: XCTestCase {
         sees("$14.99 charged today")
         tap("once")
         sees("$24.99 charged today, once.")
+        sees("This buys a license")
         keep("shop")
         tap("yearly")
         tap("Get Plus")

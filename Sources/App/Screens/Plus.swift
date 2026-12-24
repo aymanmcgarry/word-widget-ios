@@ -11,7 +11,10 @@ struct PlusScreen: View {
     @State private var showsNotCharged: Bool
     @State private var showsPrivacy = false
 
-    init(showsNotCharged: Bool = false) { _showsNotCharged = State(initialValue: showsNotCharged) }
+    init(showsNotCharged: Bool = false, plan: PlusStatus.Plan = .yearly) {
+        _showsNotCharged = State(initialValue: showsNotCharged)
+        _plan = State(initialValue: plan)
+    }
 
     private var shop: Purchases { model.purchases }
 
@@ -108,7 +111,7 @@ struct PlusScreen: View {
     private var terms: String {
         if shop.shelf != .ready { return "Your free word a day carries on either way." }
         return plan == .yearly ? "\(shop.yearlyPrice) charged today, then yearly until you cancel."
-            : "\(shop.oncePrice) charged today, once. Nothing renews."
+            : "\(shop.oncePrice) charged today, once. Nothing renews.\nThis buys a license to use the Plus words, under the Terms below."
     }
 
     private var notCharged: some View {
@@ -235,6 +238,11 @@ struct PlusStatusScreen: View {
             }
             if status.plan == .yearly, !model.purchases.oncePrice.isEmpty {
                 Button("Pay \(model.purchases.oncePrice) once instead") { buyOnce() }.buttonStyle(PillButton(kind: .outline)).padding(.top, 8).disabled(isBusy)
+                HStack(spacing: 6) {
+                    Text("Buys a license to use the Plus words.")
+                    Link("Terms", destination: AppInfo.terms).underline()
+                }
+                .font(.sora(12.5)).frame(minHeight: 36)
             }
         }
         .task { await model.purchases.loadPrices() }

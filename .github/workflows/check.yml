@@ -41,7 +41,7 @@ jobs:
           xcrun simctl bootstatus "$SIM" -b > /dev/null
           xcrun simctl install "$SIM" build/Build/Products/Debug-iphonesimulator/Aptword.app
           xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
-          for s in welcome level first lock home settings topics topic plus failed topicsOn pastPlus settingsPlus help about ended plusStatus twice privacy licenses faces glows today past; do
+          for s in welcome level first lock home settings topics topic plus plusOnce failed topicsOn pastPlus settingsPlus help about ended plusStatus twice privacy licenses faces glows today past; do
             xcrun simctl launch --terminate-running-process "$SIM" app.aptword.daily -demo $s > /dev/null
             sleep 2.5
             xcrun simctl io "$SIM" screenshot --type=png pictures/$s.png 2> /dev/null
@@ -57,10 +57,21 @@ jobs:
             xcrun simctl launch --terminate-running-process "$SMALL" app.aptword.daily -demo $1 > /dev/null; sleep 3
             xcrun simctl io "$SMALL" screenshot --type=png pictures/$2.png 2> /dev/null
           }
-          for s in welcome level first lock home plus failed topicsOn topic ended; do shoot $s small-$s; done
+          for s in welcome level first lock home plus plusOnce failed topicsOn topic ended plusStatus; do shoot $s small-$s; done
           xcrun simctl ui "$SMALL" content_size accessibility-large
-          for s in first level today plus settings topics; do shoot $s large-$s; done
+          for s in first level today plus plusOnce settings topics; do shoot $s large-$s; done
           xcrun simctl shutdown "$SMALL"
+      - name: Pictures on an iPad
+        if: env.WHAT == 'pictures' || env.WHAT == 'all'
+        run: |
+          PAD=$(xcrun simctl create pad "iPad (A16)" com.apple.CoreSimulator.SimRuntime.iOS-26-2)
+          xcrun simctl boot "$PAD" && xcrun simctl bootstatus "$PAD" -b > /dev/null
+          xcrun simctl install "$PAD" build/Build/Products/Debug-iphonesimulator/Aptword.app
+          for s in welcome today plus plusOnce topics; do
+            xcrun simctl launch --terminate-running-process "$PAD" app.aptword.daily -demo $s > /dev/null; sleep 4
+            xcrun simctl io "$PAD" screenshot --type=png pictures/pad-$s.png 2> /dev/null
+          done
+          xcrun simctl shutdown "$PAD"
       - name: Test
         if: env.WHAT == 'test' || env.WHAT == 'all'
         run: |
@@ -71,12 +82,19 @@ jobs:
       - name: Take out the test pictures
         if: always() && (env.WHAT == 'test' || env.WHAT == 'all')
         run: xcrun xcresulttool export attachments --path out.xcresult --output-path test-pictures || true
+      - name: Build it the way the App Store gets it, unsigned
+        if: always() && env.WHAT == 'all'
+        run: |
+          set -o pipefail
+          xcodebuild build -project Aptword.xcodeproj -scheme Aptword -configuration Release -destination "generic/platform=iOS" -derivedDataPath release \
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO 2>&1 | tee release.log | grep -E "error:|\*\*"
       - name: Save logs and pictures on the check-results branch
         if: always()
         run: |
           mkdir -p "$RUNNER_TEMP/r"
           for d in pictures test-pictures; do [ -d $d ] && cp -r $d "$RUNNER_TEMP/r/"; done
           tail -c 3000000 build.log > "$RUNNER_TEMP/r/build.log" || true
+          cp release.log "$RUNNER_TEMP/r/" 2>/dev/null || true
           cp test.log "$RUNNER_TEMP/r/" 2>/dev/null || true
           cd "$RUNNER_TEMP/r" && git init -q -b check-results && git add -A
           git -c user.name=check -c user.email=check@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
