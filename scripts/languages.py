@@ -17,8 +17,8 @@ LANGUAGES = ["es-MX", "pt-BR", "ja"]
 # The ones that go live first. Japanese is written too, and joins by adding it here.
 READY = ["es-MX", "pt-BR"]
 LONGEST = {"es-MX": 50, "pt-BR": 50, "ja": 23}
-# In the code but not for translating: sample words, a file ending and a picture name.
-NOT_TEXT = {"nascent", "incisive", "languid", "halcyon", "candid", "luminous", "susurrus", "txt", "chevron.right", "heart", "heart.fill", "square.and.arrow.up", "\n", " AM", " PM", "u{A0}AM", "u{A0}PM", "Duskword.csv"}
+# In the code but not for translating: sample words, a file ending, picture names and the test flag "night".
+NOT_TEXT = {"nascent", "incisive", "languid", "halcyon", "candid", "luminous", "susurrus", "txt", "chevron.right", "heart", "heart.fill", "square.and.arrow.up", "\n", " AM", " PM", "u{A0}AM", "u{A0}PM", "Duskword.csv", "night"}
 ALLOWED_SAME = {"OK", "Plus", "Widgets", "Debate", "Romance"}
 HOLE = re.compile(r"%(?:(\d)\$)?(@|lld)")
 
