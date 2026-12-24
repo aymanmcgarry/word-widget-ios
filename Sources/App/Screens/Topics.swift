@@ -18,6 +18,7 @@ extension Topic {
 struct TopicsScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var phase
     @State private var picked: Set<Topic>?
 
     private var on: Set<Topic> { picked ?? model.topics }
@@ -46,6 +47,7 @@ struct TopicsScreen: View {
             }
         }
         .onDisappear(perform: save)
+        .onChange(of: phase) { _, new in if new == .background { save() } }
     }
 
     private func save() {

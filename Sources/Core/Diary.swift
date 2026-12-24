@@ -27,6 +27,21 @@ struct Diary: Codable, Equatable, Sendable {
 
     init(level: Level) { self.level = level }
 
+    /// Reads whatever is still readable: a damaged or missing part costs that part, not the whole diary.
+    init(from decoder: Decoder) throws {
+        let saved = try decoder.container(keyedBy: CodingKeys.self)
+        let entries = ((try? saved.decode([Readable<Entry>].self, forKey: .past)) ?? []).compactMap(\.value)
+        level = (try? saved.decode(Level.self, forKey: .level)) ?? .sharp
+        if let names = try? saved.decode([Readable<Topic>].self, forKey: .topics) { topics = Set(names.compactMap(\.value)) }
+        plusEnds = try? saved.decode(Date.self, forKey: .plusEnds)
+        past = entries.sorted { ($0.at, $0.slot) < ($1.at, $1.slot) }
+    }
+
+    private struct Readable<Value: Decodable>: Decodable {
+        let value: Value?
+        init(from decoder: Decoder) throws { value = try? Value(from: decoder) }
+    }
+
     // MARK: Reading
 
     func isPlus(at date: Date) -> Bool { plusEnds.map { date < $0 } ?? false }

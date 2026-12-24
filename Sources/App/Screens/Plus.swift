@@ -59,8 +59,10 @@ struct PlusScreen: View {
         .foregroundStyle(.white)
         .background { GlowView(glow: .mood("A"), shaded: true).ignoresSafeArea() }
         .overlay { if showsNotCharged { notCharged } }
-        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .task { await shop.loadPrices() }
+        // A purchase that had to wait, for a parent or for the bank, went through while this was open.
+        .onChange(of: shop.status.plan) { old, new in if old == nil, new != nil, !isBusy { finish() } }
         .message($message)
         .sheet(isPresented: $showsPrivacy) { NavigationStack { PrivacyScreen(isSheet: true) } }
         .interactiveDismissDisabled(isBusy)
@@ -131,6 +133,7 @@ struct PlusScreen: View {
     }
 
     private func buy() {
+        guard !isBusy else { return }
         isBusy = true
         Task {
             switch await shop.buy(plan) {
@@ -145,6 +148,7 @@ struct PlusScreen: View {
     }
 
     private func restore() {
+        guard !isBusy else { return }
         isBusy = true
         Task {
             if await shop.restore() { finish() } else { message = "No purchase was found for this Apple Account." }
@@ -252,6 +256,7 @@ struct PlusStatusScreen: View {
     }
 
     private func buyOnce() {
+        guard !isBusy else { return }
         isBusy = true
         Task {
             switch await model.purchases.buy(.once) {

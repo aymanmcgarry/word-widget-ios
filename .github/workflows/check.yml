@@ -1,4 +1,4 @@
-# Started by hand from the Actions tab, or by pushing a change to ci/mac-run.txt (its first line says what to run).
+# Started by hand from the Actions tab, or by pushing a change to ci/mac-run.txt, which says what to run.
 name: Check
 on:
   workflow_dispatch:
@@ -6,96 +6,37 @@ on:
     branches: [main]
     paths: [ci/mac-run.txt]
 concurrency: { group: check, cancel-in-progress: true }
-permissions: { contents: write } # only to save the results on their own branch
+permissions: { contents: write } # only to save the results on their own branches
 jobs:
-  check:
-    runs-on: macos-15
-    timeout-minutes: 25
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { macs: "${{ steps.read.outputs.macs }}" }
     steps:
       - uses: actions/checkout@v4
-      - name: Read what to run
+      - id: read
         run: |
-          # build, or test, or pictures, or all; then optional test names
-          read -r WHAT ONLY < ci/mac-run.txt
-          { echo "WHAT=$WHAT"; echo "ONLY=$ONLY"; } >> "$GITHUB_ENV"
-          sudo xcode-select -s /Applications/Xcode_26.2.app
-          xcodebuild -version
-      - name: Make the project
-        run: brew install xcodegen --quiet && xcodegen generate
-      - name: Pick an iPhone
-        run: |
-          # Test purchases work on the iOS 26.2 simulator and are broken in 26.3 to 26.5.
-          SIM=$(xcrun simctl create test "iPhone 17" com.apple.CoreSimulator.SimRuntime.iOS-26-2)
-          echo "SIM=$SIM" >> "$GITHUB_ENV"
-          xcrun simctl list devices | grep "$SIM"
-          xcrun simctl boot "$SIM" || true
-      - name: Build
-        run: |
-          set -o pipefail
-          xcodebuild build-for-testing -project Aptword.xcodeproj -scheme Aptword -destination "id=$SIM" -derivedDataPath build \
-            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO 2>&1 | tee build.log | grep -E "error:|warning: .*Sources|\*\*" || (grep -E "error" build.log | head -60; exit 1)
-      - name: Pictures of every screen
-        if: env.WHAT == 'pictures' || env.WHAT == 'all'
-        run: |
-          mkdir -p pictures
-          xcrun simctl bootstatus "$SIM" -b > /dev/null
-          xcrun simctl install "$SIM" build/Build/Products/Debug-iphonesimulator/Aptword.app
-          xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
-          for s in welcome level first lock home settings topics topic plus plusOnce failed topicsOn pastPlus settingsPlus help about ended plusStatus twice privacy licenses faces glows today past; do
-            xcrun simctl launch --terminate-running-process "$SIM" app.aptword.daily -demo $s > /dev/null
-            sleep 2.5
-            xcrun simctl io "$SIM" screenshot --type=png pictures/$s.png 2> /dev/null
-          done
-          xcrun simctl terminate "$SIM" app.aptword.daily || true
-      - name: Pictures on a small iPhone and with large text
-        if: env.WHAT == 'pictures' || env.WHAT == 'all'
-        run: |
-          SMALL=$(xcrun simctl create small "iPhone SE (3rd generation)" com.apple.CoreSimulator.SimRuntime.iOS-26-2)
-          xcrun simctl boot "$SMALL" && xcrun simctl bootstatus "$SMALL" -b > /dev/null
-          xcrun simctl install "$SMALL" build/Build/Products/Debug-iphonesimulator/Aptword.app
-          shoot() {
-            xcrun simctl launch --terminate-running-process "$SMALL" app.aptword.daily -demo $1 > /dev/null; sleep 3
-            xcrun simctl io "$SMALL" screenshot --type=png pictures/$2.png 2> /dev/null
-          }
-          for s in welcome level first lock home plus plusOnce failed topicsOn topic ended plusStatus; do shoot $s small-$s; done
-          xcrun simctl ui "$SMALL" content_size accessibility-large
-          for s in first level today plus plusOnce settings topics; do shoot $s large-$s; done
-          xcrun simctl shutdown "$SMALL"
-      - name: Pictures on an iPad
-        if: env.WHAT == 'pictures' || env.WHAT == 'all'
-        run: |
-          PAD=$(xcrun simctl create pad "iPad (A16)" com.apple.CoreSimulator.SimRuntime.iOS-26-2)
-          xcrun simctl boot "$PAD" && xcrun simctl bootstatus "$PAD" -b > /dev/null
-          xcrun simctl install "$PAD" build/Build/Products/Debug-iphonesimulator/Aptword.app
-          for s in welcome today plus plusOnce topics; do
-            xcrun simctl launch --terminate-running-process "$PAD" app.aptword.daily -demo $s > /dev/null; sleep 4
-            xcrun simctl io "$PAD" screenshot --type=png pictures/pad-$s.png 2> /dev/null
-          done
-          xcrun simctl shutdown "$PAD"
-      - name: Test
-        if: env.WHAT == 'test' || env.WHAT == 'all'
-        run: |
-          set -o pipefail
-          TESTS=(); for t in $ONLY; do TESTS+=("-only-testing:$t"); done
-          xcodebuild test-without-building -project Aptword.xcodeproj -scheme Aptword -destination "id=$SIM" -derivedDataPath build \
-            -parallel-testing-enabled NO ${TESTS[@]+"${TESTS[@]}"} -resultBundlePath out.xcresult 2>&1 | tee test.log | grep -E "error:|Test Case|\*\*|measured|skipped"
-      - name: Take out the test pictures
-        if: always() && (env.WHAT == 'test' || env.WHAT == 'all')
-        run: xcrun xcresulttool export attachments --path out.xcresult --output-path test-pictures || true
-      - name: Build it the way the App Store gets it, unsigned
-        if: always() && env.WHAT == 'all'
-        run: |
-          set -o pipefail
-          xcodebuild build -project Aptword.xcodeproj -scheme Aptword -configuration Release -destination "generic/platform=iOS" -derivedDataPath release \
-            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO 2>&1 | tee release.log | grep -E "error:|\*\*"
-      - name: Save logs and pictures on the check-results branch
+          # First line: the Macs. 26 has the iOS 26.2 and 18.6 simulators, 27 has the newest ones.
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          known = {"26": {"name": "26", "image": "macos-15", "xcode": "Xcode_26.2"}, "27": {"name": "27", "image": "xcode-27", "xcode": "Xcode_27.2"}}
+          print("macs=" + json.dumps([known[name] for name in open("ci/mac-run.txt").readline().split()]))
+          PY
+  check:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix: { mac: "${{ fromJSON(needs.plan.outputs.macs) }}" }
+    name: Xcode ${{ matrix.mac.name }}
+    runs-on: ${{ matrix.mac.image }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo xcode-select -s /Applications/${{ matrix.mac.xcode }}.app && xcodebuild -version
+      - run: brew install xcodegen --quiet && xcodegen generate
+      - run: bash ci/mac.sh ${{ matrix.mac.name }}
+      - name: Save logs and pictures on a branch of their own
         if: always()
         run: |
-          mkdir -p "$RUNNER_TEMP/r"
-          for d in pictures test-pictures; do [ -d $d ] && cp -r $d "$RUNNER_TEMP/r/"; done
-          tail -c 3000000 build.log > "$RUNNER_TEMP/r/build.log" || true
-          cp release.log "$RUNNER_TEMP/r/" 2>/dev/null || true
-          cp test.log "$RUNNER_TEMP/r/" 2>/dev/null || true
-          cd "$RUNNER_TEMP/r" && git init -q -b check-results && git add -A
+          cd results && git init -q -b check-results-${{ matrix.mac.name }} && git add -A
           git -c user.name=check -c user.email=check@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" check-results
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" check-results-${{ matrix.mac.name }}

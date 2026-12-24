@@ -1,39 +1,49 @@
 import StoreKitTest
 import XCTest
 
-/// Uses the app the way a new person would, from first open to the widget and to Plus.
-final class WalkthroughTests: XCTestCase {
-    private var app: XCUIApplication!
-    private var store: SKTestSession!
+/// What every walk through the app needs: a fresh install, and short ways to tap and look.
+class AppCase: XCTestCase {
+    var app: XCUIApplication!
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        store = try SKTestSession(configurationFileNamed: "Aptword")
-        store.resetToDefaultState()
-        store.clearTransactions()
-        store.disableDialogs = true
         app = XCUIApplication()
         app.launchArguments = ["-reset", "YES"]
     }
 
-    private func keep(_ name: String) {
+    func keep(_ name: String) {
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         shot.name = name
         shot.lifetime = .keepAlways
         add(shot)
     }
 
-    private func tap(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
+    func tap(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons[name].firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 10), "no button \(name)", file: file, line: line)
         button.tap()
     }
 
-    private func sees(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.waitForExistence(timeout: 10), "no text \(text)", file: file, line: line)
+    func finds(_ text: String, within seconds: TimeInterval = 10) -> Bool {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.waitForExistence(timeout: seconds)
     }
 
-    private func setUpApp() {
+    func sees(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(finds(text), "no text \(text)", file: file, line: line)
+    }
+
+    func back() { app.navigationBars.buttons.firstMatch.tap() }
+
+    /// Closes the app for good and opens it again with everything it had saved.
+    func reopen() {
+        XCUIDevice.shared.press(.home)
+        sleep(1)
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+    }
+
+    func setUpApp() {
         app.launch()
         tap("Choose a level")
         tap("Show my first word")
@@ -45,13 +55,16 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 10))
         sees("luminous")
     }
+}
 
+/// Uses the app the way a new person would, from first open to the widget.
+final class WalkthroughTests: AppCase {
     func testFreeFromFirstOpen() {
         setUpApp()
         tap("Hear luminous")
         tap("Past words")
         sees("Your last 7 days stay free.")
-        app.navigationBars.buttons.firstMatch.tap()
+        back()
         tap("Settings")
         tap("Level")
         tap("level-rare")
@@ -59,35 +72,67 @@ final class WalkthroughTests: XCTestCase {
         tap("Topics")
         tap("Food, comes with Plus")
         sees("120 food words come with Plus.")
-        app.navigationBars.buttons.firstMatch.tap()
+        back()
         // The far edge of a tile still belongs to that tile.
         app.buttons["Food, comes with Plus"].coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.9)).tap()
         sees("120 food words come with Plus.")
-        for _ in 0..<3 { app.navigationBars.buttons.firstMatch.tap() }
+        for _ in 0..<3 { back() }
         sees("susurrus")
     }
 
-    func testBuyingPlusLandsOnTopics() {
+    /// Every row in Settings leads somewhere, and there is a way back from it.
+    func testEveryButtonLeadsSomewhere() {
         setUpApp()
         tap("Settings")
-        tap("Topics")
-        tap("See Plus")
-        sees("$14.99 charged today")
-        tap("once")
-        sees("$24.99 charged today, once.")
-        sees("This buys a license")
-        keep("shop")
-        tap("yearly")
-        tap("Get Plus")
-        sees("Pick your topics")
-        tap("Arts")
+        for (row, text) in [("Level", "Pick a level"), ("Topics", "Choose what your"), ("Add to Lock Screen", "Touch and hold your Lock Screen"),
+                            ("Add to Home Screen", "Search for Aptword"), ("Widget not showing?", "Three quick fixes"),
+                            ("About the words", "2,058 real words"), ("Privacy", "Nothing is collected")] {
+            tap(row)
+            sees(text)
+            back()
+        }
+        tap("Widget not showing?")
+        tap("Refresh my widgets")
+        tap("OK")
+        tap("Show me how to add one")
+        sees("Touch and hold your Lock Screen")
         tap("Done")
-        sees("4 on")
-        sees("On, renews")
-        keep("bought")
-        tap("Plus")
-        sees("Your yearly plan renews on")
-        store.clearTransactions()
+        back()
+        tap("About the words")
+        tap("Read the licenses")
+        sees("WordNet")
+        back()
+        back()
+        for row in ["Plus", "Words a day"] {
+            tap(row)
+            sees("New words from")
+            tap("Privacy")
+            sees("Nothing is collected")
+            tap("Done")
+            tap("Close")
+            XCTAssertTrue(app.buttons["Restore purchase"].waitForExistence(timeout: 5), "closing the paid screen goes back to where it was opened")
+        }
+        back()
+        tap("Past words")
+        tap("luminous, Today")
+        sees("Hear luminous")
+    }
+
+    /// The level is asked once, also when setup is left halfway.
+    func testSetupCarriesOnWhereItStopped() {
+        app.launch()
+        tap("Choose a level")
+        tap("level-rare")
+        tap("Show my first word")
+        sees("susurrus")
+        reopen()
+        sees("Your first word")
+        sees("susurrus")
+        tap("Not now")
+        XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 10))
+        reopen()
+        XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 10))
+        sees("susurrus")
     }
 
     /// The Home Screen belongs to iOS and its menus move between versions, so this one is for pictures.

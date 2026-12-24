@@ -1,6 +1,6 @@
 # Aptword (working name)
 
-An iPhone app and widgets that show one new word a day. SwiftUI and WidgetKit, iOS 17 and later.
+An iPhone app and widgets that show one new word a day. SwiftUI and WidgetKit, iOS 18 and later.
 No server, no account, no ads, no tracking, no outside packages.
 
 **State:** look 2 (Afterglow), logo 2 (Glowing quote), the 25-step workflow, the plan and the price are approved.
@@ -30,9 +30,11 @@ simulated Home Screen. Sending it to the App Store needs its own go-ahead.
 ## Building
 
 `xcodegen generate`, then open `Aptword.xcodeproj`. There is no Mac here, so checks run on GitHub's Mac:
-put `build`, `pictures`, `test` or `all` in `ci/mac-run.txt` and push to main. `test` can be followed by test names,
-such as `AptwordTests/DiaryTests`. Add a space or a comment line below to run the same thing again.
-Results land on the `check-results` branch, which is public like the rest of this repo.
+change `ci/mac-run.txt` and push to main. Its first line picks the Macs (`26`, `27` or both), the second the steps
+(`all`, or any of `tests old small big duo pad taps release`), and the third, if there is one, single tests.
+`ci/mac.sh` says what each step does.
+
+Results land on the `check-results-26` and `check-results-27` branches, which are public like the rest of this repo.
 
 To open one screen with sample history, launch a debug build with `-demo past` (names are in `Sources/App/Demo.swift`).
 

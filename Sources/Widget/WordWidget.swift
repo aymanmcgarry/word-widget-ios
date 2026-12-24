@@ -50,7 +50,7 @@ struct WordWidgetView: View {
     var body: some View {
         content
             .containerBackground(for: .widget) { GlowView(glow: Glow.mood(entry.word?.mood ?? "")) }
-            .widgetURL(AppInfo.home)
+            .widgetURL(AppInfo.link(to: entry.entry))
     }
 
     @ViewBuilder private var content: some View {

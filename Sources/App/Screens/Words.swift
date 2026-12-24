@@ -28,7 +28,7 @@ struct TodayScreen: View {
 
     private var ended: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Your Plus year has ended").font(.sora(19, .bold))
+            Text("Plus has ended").font(.sora(19, .bold))
             Text("You are back to one free word a day. Your topics and past words are saved if you return.")
                 .font(.sora(15.5)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 10) {
@@ -69,9 +69,11 @@ struct PastScreen: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
+        let history = model.history
+        let busyDays = Set(Dictionary(grouping: history, by: \.at.day).filter { $0.value.count > 1 }.keys)
         Page(title: "Past words") {
             LazyVStack(spacing: 0) {
-                ForEach(model.history, id: \.self) { row($0) }
+                ForEach(history, id: \.self) { row($0, isBusyDay: busyDays.contains($0.at.day)) }
             }
             .padding(.top, 8)
         } bottom: {
@@ -86,13 +88,13 @@ struct PastScreen: View {
         }
     }
 
-    private func row(_ entry: Diary.Entry) -> some View {
+    private func row(_ entry: Diary.Entry, isBusyDay: Bool) -> some View {
         let word = model.word(entry), glow = Glow.mood(word?.mood ?? "")
         return Button { model.path.append(.word(entry)) } label: {
             HStack(spacing: 12) {
                 BigWord(text: word?.text ?? "", size: 31, weight: .light)
                 Spacer(minLength: 0)
-                Text(when(entry)).font(.sora(14.5, .semibold)).fixedSize()
+                Text(when(entry, isBusyDay: isBusyDay)).font(.sora(14.5, .semibold)).fixedSize()
             }
             .padding(.horizontal, 28).frame(minHeight: 68)
             .background {
@@ -106,12 +108,11 @@ struct PastScreen: View {
     }
 
     /// "Today", "Thu 24", and the hour when a day has more than one word.
-    private func when(_ entry: Diary.Entry) -> String {
+    private func when(_ entry: Diary.Entry, isBusyDay: Bool) -> String {
         let date = entry.at.date(), today = Moment(Clock.now).day
         let day = entry.at.day == today ? "Today"
             : entry.at.day > today - 7 ? "\(date.formatted(.dateTime.weekday(.abbreviated))) \(date.formatted(.dateTime.day()))"
             : date.formatted(.dateTime.month(.abbreviated).day())
-        let hasOthers = model.history.contains { $0.at.day == entry.at.day && $0 != entry }
-        return hasOthers && entry.at.minute > 0 ? "\(day), \(date.formatted(.dateTime.hour()))" : day
+        return isBusyDay && entry.at.minute > 0 ? "\(day), \(date.formatted(.dateTime.hour()))" : day
     }
 }

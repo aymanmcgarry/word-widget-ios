@@ -27,7 +27,9 @@ final class AppModel {
         self.store = store
         let saved = store.load()
         diary = saved
-        isSettingUp = saved == nil
+        isSettingUp = saved == nil || store.defaults.bool(forKey: "setupUnfinished")
+        // Closed halfway: carry on from the first word, without asking for the level again.
+        if saved != nil && isSettingUp { path = [.firstWord] }
         showsPlusEnded = store.defaults.bool(forKey: "plusEndedNotice")
         purchases.onChange = { [weak self] in self?.apply($0) }
         catchUp()
@@ -44,7 +46,10 @@ final class AppModel {
     // MARK: Changing
 
     func choose(level: Level) {
-        if diary == nil { diary = Diary(level: level) }
+        if diary == nil {
+            diary = Diary(level: level)
+            if !isPretending { store.defaults.set(true, forKey: "setupUnfinished") }
+        }
         change { $0.setLevel(level, at: Clock.now, words: words) }
         // Somebody who already owns Plus on another phone gets it here too.
         if purchases.status.end != nil { apply(purchases.status) }
@@ -55,6 +60,7 @@ final class AppModel {
     func finishSetup() {
         isSettingUp = false
         path = []
+        store.defaults.removeObject(forKey: "setupUnfinished")
     }
 
     func dismissPlusEnded() {
@@ -83,11 +89,13 @@ final class AppModel {
         }
     }
 
+    /// A tap on a widget. It opens the word the widget was showing, and it also means the widget has been added, so setup is over.
     func open(_ url: URL) {
-        guard url.scheme == AppInfo.home.scheme, !isSettingUp else { return }
+        guard url.scheme == AppInfo.scheme, let diary else { return }
         showsPaywall = false
-        path = []
+        finishSetup()
         catchUp()
+        if let entry = AppInfo.entry(for: url, in: diary.past), entry != current { path = [.word(entry)] }
     }
 
     func refreshWidgets() {
