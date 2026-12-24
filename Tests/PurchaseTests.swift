@@ -296,6 +296,41 @@ final class ModelTests: XCTestCase {
         XCTAssertNil(model.newTopic, "with no topic picked, the new one is on already")
     }
 
+    func testWhenThePricesMayComeUpByThemselves() {
+        defer { Clock.pinned = nil }
+        Clock.pinned = Moment(day: 9500, minute: 600).date()
+        let model = AppModel(store: DiaryStore(defaults: defaults))
+        model.choose(level: .sharp)
+        XCTAssertFalse(model.mayOfferPlus, "not in setup")
+        model.finishSetup()
+        XCTAssertFalse(model.mayOfferPlus, "not on the first day")
+        Clock.pinned = Moment(day: 9501, minute: 600).date()
+        model.catchUp()
+        XCTAssertTrue(model.mayOfferPlus)
+        model.path = [.settings]
+        XCTAssertFalse(model.mayOfferPlus, "not over another screen")
+        model.path = []
+        model.showsPaywall = true
+        model.showsPaywall = false
+        XCTAssertFalse(model.mayOfferPlus, "once only")
+        XCTAssertFalse(AppModel(store: DiaryStore(defaults: defaults)).mayOfferPlus, "once ever")
+    }
+
+    func testPricesNeverComeUpForPeopleWhoHaveOrHadPlus() {
+        defer { Clock.pinned = nil }
+        Clock.pinned = Moment(day: 9500, minute: 600).date()
+        let model = AppModel(store: DiaryStore(defaults: defaults))
+        model.choose(level: .sharp)
+        model.finishSetup()
+        model.purchases.onChange(PlusStatus(plan: .monthly, start: Clock.now, end: Clock.now.addingTimeInterval(5 * 86_400), renews: true))
+        Clock.pinned = Moment(day: 9502, minute: 600).date()
+        model.catchUp()
+        XCTAssertFalse(model.mayOfferPlus)
+        model.purchases.onChange(PlusStatus(start: Clock.now.addingTimeInterval(-86_400), end: Clock.now.addingTimeInterval(-60)))
+        model.dismissPlusEnded()
+        XCTAssertFalse(model.mayOfferPlus)
+    }
+
     func testPlusEndedNoticeShowsOnceAndStaysUntilDismissed() {
         let model = AppModel(store: DiaryStore(defaults: defaults))
         model.choose(level: .sharp)

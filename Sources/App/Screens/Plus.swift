@@ -37,7 +37,7 @@ struct PlusScreen: View {
                     Sky(height: isShort ? 130 : 200)
                     Spacer(minLength: 0)
                     VStack(spacing: 8) {
-                        Text("Plus is 4 words a day, 8 topics,\nand every past word").font(.sora(16.5)).lineSpacing(4)
+                        Text("Meet 4 words a day, 3 of them from\ntopics you pick, and keep every one").font(.sora(16.5)).lineSpacing(4)
                         if let monthly { Text(monthly).font(.sora(16.5, .bold)).lineSpacing(4) }
                     }
                     .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 28)

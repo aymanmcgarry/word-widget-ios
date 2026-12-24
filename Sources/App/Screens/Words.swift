@@ -2,6 +2,9 @@ import SwiftUI
 
 struct TodayScreen: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var phase
+    /// Long enough to read the word, what it means and the example.
+    private static let readingTime = Duration.seconds(8)
 
     var body: some View {
         if let entry = model.current, let word = model.word(entry) {
@@ -11,6 +14,8 @@ struct TodayScreen: View {
                 if model.showsPlusEnded { ended } else if let topic = model.newTopic { new(topic) }
             }
             .animation(.easeInOut(duration: 0.4), value: word)
+            // Leaving this screen or the app starts the reading time again.
+            .task(id: model.mayOfferPlus && phase == .active) { await offerPlus() }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Text(entry.at.longDay).font(.sora(15, .semibold)).fixedSize()
@@ -24,6 +29,15 @@ struct TodayScreen: View {
                 }
             }
         }
+    }
+
+    private func offerPlus() async {
+        guard model.mayOfferPlus, phase == .active else { return }
+        await model.purchases.loadPrices()
+        try? await Task.sleep(for: Self.readingTime)
+        while Speaker.shared.isSpeaking, !Task.isCancelled { try? await Task.sleep(for: .seconds(1)) }
+        guard !Task.isCancelled, model.mayOfferPlus, model.purchases.shelf == .ready else { return }
+        model.showsPaywall = true
     }
 
     /// Once a month, for people with Plus, until they answer it.

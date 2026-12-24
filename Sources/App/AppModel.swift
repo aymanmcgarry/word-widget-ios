@@ -17,7 +17,11 @@ final class AppModel {
     /// True from the first open until the guides are done, so the screens behind don't change under the reader.
     var isSettingUp: Bool
     var path: [Route] = []
-    var showsPaywall = false
+    var showsPaywall = false {
+        didSet { if showsPaywall { sawPrices() } }
+    }
+    /// The prices have been on screen, so they never come up by themselves again.
+    private var hasSeenPrices = false
     private(set) var showsPlusEnded = false
     /// The last monthly topic this person has been told about.
     private var seenTopic: String?
@@ -33,6 +37,7 @@ final class AppModel {
         // Closed halfway: carry on from the first word, without asking for the level again.
         if saved != nil && isSettingUp { path = [.firstWord] }
         showsPlusEnded = store.defaults.bool(forKey: "plusEndedNotice")
+        hasSeenPrices = store.defaults.bool(forKey: "seenPrices")
         seenTopic = store.defaults.string(forKey: "seenTopic")
         purchases.onChange = { [weak self] in self?.apply($0) }
         catchUp()
@@ -49,6 +54,13 @@ final class AppModel {
         guard isPlus, !topics.isEmpty, let topic = Topic.new(at: Moment(Clock.now)), topic.rawValue != seenTopic, !topics.contains(topic) else { return nil }
         return topic
     }
+    /// Once ever, the prices come up by themselves: on somebody's second day or later, over the word they came to read.
+    /// Never in setup, on another screen, beside a notice, or for people who have or had Plus.
+    var mayOfferPlus: Bool {
+        guard !isPretending, !hasSeenPrices, !isSettingUp, !showsPaywall, !showsPlusEnded, path.isEmpty, let diary, diary.plusEnds == nil,
+              let first = diary.past.first, let current else { return false }
+        return current.at.day > first.at.day
+    }
     func word(_ entry: Diary.Entry) -> Word? { words.word(entry.word) }
 
     // MARK: Changing
@@ -64,6 +76,11 @@ final class AppModel {
     }
 
     func choose(topics: Set<Topic>) { change { $0.setTopics(topics, at: Clock.now, words: words) } }
+
+    private func sawPrices() {
+        hasSeenPrices = true
+        if !isPretending { store.defaults.set(true, forKey: "seenPrices") }
+    }
 
     func sawNewTopic() {
         guard let topic = Topic.new(at: Moment(Clock.now)), topic.rawValue != seenTopic else { return }

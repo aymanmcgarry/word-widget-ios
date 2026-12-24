@@ -15,6 +15,9 @@ The app is built and in testing. Sending it to the App Store needs its own go-ah
 | Past words | Last 7 days | All |
 | Widgets, sound | All sizes | All sizes |
 
+The prices come up by themselves once ever, on somebody's second day or later, after the word has been on show for 8
+seconds (`mayOfferPlus` in `AppModel`). Otherwise they open only when a Plus item is tapped.
+
 ## Where things are
 
 - `Sources/Core`: the rules, with no screens. `Diary` decides which word shows when. The app and the widgets both use it,

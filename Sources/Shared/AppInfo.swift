@@ -27,7 +27,8 @@ enum AppInfo {
 enum Clock {
     #if DEBUG
     nonisolated(unsafe) static var pinned: Date?
-    static var now: Date { pinned ?? .now }
+    /// `-daysAhead 1` opens the app as if it were tomorrow.
+    static var now: Date { pinned ?? .now.addingTimeInterval(UserDefaults.standard.double(forKey: "daysAhead") * 86_400) }
     #else
     static var now: Date { .now }
     #endif

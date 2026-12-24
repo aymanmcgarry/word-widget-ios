@@ -35,11 +35,11 @@ class AppCase: XCTestCase {
     func back() { app.navigationBars.buttons.firstMatch.tap() }
 
     /// Closes the app for good and opens it again with everything it had saved.
-    func reopen() {
+    func reopen(daysAhead: Int = 0) {
         XCUIDevice.shared.press(.home)
         sleep(1)
         app.terminate()
-        app.launchArguments = []
+        app.launchArguments = ["-daysAhead", "\(daysAhead)"]
         app.launch()
     }
 

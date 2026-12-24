@@ -6,6 +6,8 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
     static let shared = Speaker()
     private let voice = AVSpeechSynthesizer()
 
+    var isSpeaking: Bool { voice.isSpeaking }
+
     override private init() {
         super.init()
         voice.delegate = self

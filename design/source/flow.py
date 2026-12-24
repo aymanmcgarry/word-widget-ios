@@ -120,7 +120,7 @@ S_=[
  ('Topics',topics,'All 8 topics are visible, and the monthly ones are listed below them. Locked ones can still be opened.'),
  ('Look inside a topic',topicpeek,'Three real words from the topic, before any talk of paying.')]),
 ('Buying Plus',[
- ('Plus',paid,'Four lights cross the sky, one for each word of the day. Both prices are in plain sight.'),
+ ('Plus',paid,'Four lights cross the sky, one for each word of the day. Both prices are in plain sight. It comes up by itself once ever, on day two, after the word has been read.'),
  ('Pay with Apple',pay,'Apple’s own payment sheet. We never see a card.'),
  ('If the payment fails',nocharge,'Says plainly that nothing was charged.'),
  ('Pick topics',lambda:topics(True),'After paying, they land back on Topics, now unlocked.'),

@@ -63,6 +63,34 @@ final class BuyingTests: AppCase {
         XCTAssertEqual(store.allTransactions().count, 1)
     }
 
+    /// The prices come up by themselves once ever: on the second day, after the word has been on show.
+    func testPricesComeUpByThemselvesOnce() {
+        setUpApp()
+        XCTAssertFalse(finds("New words from", within: 15), "not on the first day")
+        reopen(daysAhead: 1)
+        sees("ebullient")
+        XCTAssertFalse(finds("New words from", within: 4), "there is time to read first")
+        XCTAssertTrue(finds("New words from", within: 20))
+        keep("offer")
+        tap("Close")
+        sees("ebullient")
+        XCTAssertFalse(finds("New words from", within: 15), "once only")
+        reopen(daysAhead: 2)
+        sees("lofty")
+        XCTAssertFalse(finds("New words from", within: 15), "once ever")
+    }
+
+    func testPricesStayAwayFromPeopleWhoHaveSeenThem() {
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        sees("$4.99 charged today")
+        tap("Close")
+        reopen(daysAhead: 1)
+        sees("ebullient")
+        XCTAssertFalse(finds("New words from", within: 15))
+    }
+
     func testAskingAParentThenGettingAYes() throws {
         store.askToBuyEnabled = true
         setUpApp()
