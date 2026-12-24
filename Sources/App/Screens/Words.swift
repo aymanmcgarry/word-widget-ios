@@ -8,7 +8,7 @@ struct TodayScreen: View {
             Page(glow: .mood(word.mood)) {
                 WordBody(word: word)
             } bottom: {
-                if model.showsPlusEnded { ended }
+                if model.showsPlusEnded { ended } else if let topic = model.newTopic { new(topic) }
             }
             .animation(.easeInOut(duration: 0.4), value: word)
             .toolbar {
@@ -24,6 +24,24 @@ struct TodayScreen: View {
                 }
             }
         }
+    }
+
+    /// Once a month, for people with Plus, until they answer it.
+    private func new(_ topic: Topic) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("New this month: \(topic.name)").font(.sora(19, .bold))
+            Text("\(model.words.topics[topic]?.count ?? 0) new words. Add it to your topics?")
+                .font(.sora(15.5)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 10) {
+                Button("Add it") { withAnimation { model.choose(topics: model.topics.union([topic])); model.sawNewTopic() } }
+                    .buttonStyle(PillButton(kind: .violet, height: 50))
+                Button("Not now") { withAnimation { model.sawNewTopic() } }.buttonStyle(PillButton(kind: .lilac, height: 50))
+            }
+            .padding(.top, 8)
+        }
+        .foregroundStyle(Color.ink)
+        .padding(22).background(.white, in: .rect(cornerRadius: 30))
+        .padding(.horizontal, -12)
     }
 
     private var ended: some View {

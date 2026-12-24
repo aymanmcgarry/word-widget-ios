@@ -7,7 +7,7 @@ STEPS=$(sed -n 2p ci/mac-run.txt)
 ONLY=$(sed -n 3p ci/mac-run.txt)
 FAILED=()
 APP=build/Build/Products/Debug-iphonesimulator/Aptword.app
-SCREENS="welcome level first lock home today ended past pastPlus settings settingsPlus topics topicsOn topic plus plusOnce failed plusStatus twice help about privacy licenses faces"
+SCREENS="welcome level first lock home today ended past pastPlus settings settingsPlus topics topicsOn topic plus plusYearly failed plusStatus switching newTopic help about privacy licenses faces"
 WALKS="WalkthroughTests/testFreeFromFirstOpen WalkthroughTests/testEveryButtonLeadsSomewhere WalkthroughTests/testSetupCarriesOnWhereItStopped"
 mkdir -p results/pictures
 
@@ -97,7 +97,7 @@ else
     xcodebuild build -project Aptword.xcodeproj -scheme Aptword -configuration Release -destination "generic/platform=iOS" -derivedDataPath release \
       CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > results/release.log 2>&1 || FAILED+=("release build")
     MADE=release/Build/Products/Release-iphoneos/Aptword.app
-    for leftover in topicsOn settingsPlus plusOnce; do
+    for leftover in topicsOn settingsPlus plusYearly; do
       if strings -a "$MADE/Aptword" | grep -q "$leftover"; then FAILED+=("test leftovers in the release: $leftover"); fi
     done
     find "$MADE" -type f | sed "s#$MADE/##" | sort > results/release-files.txt

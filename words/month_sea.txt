@@ -1,0 +1,36 @@
+maritime|a|Connected with the sea or shipping.|The town has a maritime museum.|I
+nautical|a|Relating to ships and sailors.|The cafe has a nautical theme.|I
+mariner|n|A sailor.|Every mariner knew that light.|H
+buccaneer|n|A pirate of the Caribbean.|The buccaneer buried nothing at all.|R
+armada|n|A large fleet of warships.|Storms broke up the armada.|C
+buoy|n|A floating marker tied to the bottom.|A red buoy marks the channel.|B
+anchorage|n|A place where ships can stop safely.|We reached the anchorage before dark.|G
+helm|n|The wheel or lever that steers a ship.|She took the helm in rough water.|U
+rudder|n|The hinged blade that turns a boat.|A rock cracked the rudder.|V
+keel|n|The long spine along the bottom of a ship.|The keel scraped over the sand.|V
+hull|n|The body of a ship.|They painted the hull dark green.|O
+starboard|n|The right side of a ship, facing forward.|Whales appeared to starboard.|S
+leeward|a|On the side sheltered from the wind.|We camped on the leeward side.|G
+harbor|n|A sheltered place for ships.|Fishing boats filled the harbor.|G
+jetty|n|A wall or platform built out into water.|Children were diving off the jetty.|H
+wharf|n|A platform where ships load and unload.|Crates were stacked along the wharf.|V
+breakwater|n|A wall that protects a coast from waves.|The storm damaged the breakwater.|I
+undertow|n|A current pulling away from the shore.|The undertow is strong at this beach.|J
+whitecap|n|A wave with a foaming top.|I counted every whitecap from the ferry.|H
+billow|v|To swell out in the wind.|The sails began to billow.|H
+barnacle|n|A tiny shellfish that sticks to rocks and ships.|He scraped off one stubborn barnacle.|O
+kelp|n|Large brown seaweed.|Otters wrap themselves in kelp.|S
+plankton|n|Tiny living things that drift in water.|Some whales eat only plankton.|S
+crustacean|n|An animal such as a crab or lobster.|The shrimp is a small crustacean.|D
+mollusk|n|A soft animal, often with a shell.|The octopus is a mollusk without a shell.|T
+abyss|n|A hole so deep it seems bottomless.|The camera sank into the abyss.|J
+trawler|n|A boat that drags a wide fishing net.|The trawler came in at five.|N
+schooner|n|A sailing ship with two or more masts.|They restored a wooden schooner.|W
+regatta|n|A series of boat races.|The regatta fills every hotel in town.|B
+seafaring|a|Traveling or working on ships.|He came from a seafaring family.|I
+castaway|n|A person stranded after a shipwreck.|The castaway lived on coconuts.|O
+maroon|v|To leave someone stranded.|Rising water could maroon the hikers.|R
+capsize|v|To turn over in the water.|Stand up and the canoe will capsize.|Q
+submerge|v|To go or put under water.|Submerge the pan and let it soak.|I
+landlubber|n|A person not used to ships.|This landlubber was sick by noon.|S
+adrift|a|Floating without control.|The raft was adrift for two days.|K

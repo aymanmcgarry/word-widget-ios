@@ -86,7 +86,7 @@ final class WalkthroughTests: AppCase {
         tap("Settings")
         for (row, text) in [("Level", "Pick a level"), ("Topics", "Choose what your"), ("Add to Lock Screen", "Touch and hold your Lock Screen"),
                             ("Add to Home Screen", "Search for Aptword"), ("Widget not showing?", "Three quick fixes"),
-                            ("About the words", "2,058 real words"), ("Privacy", "Nothing is collected")] {
+                            ("About the words", "real words"), ("Privacy", "Nothing is collected")] {
             tap(row)
             sees(text)
             back()

@@ -50,6 +50,27 @@ enum Level: String, Codable, CaseIterable, Identifiable, Sendable {
 
 enum Topic: String, Codable, CaseIterable, Identifiable, Sendable {
     case work, people, feelings, debate, food, nature, arts, exams
+    case money, romance, weather, travel, law, sea
+
+    /// The ones that are there from the start.
+    static let lasting: [Topic] = [.work, .people, .feelings, .debate, .food, .nature, .arts, .exams]
+
+    /// One new topic for Plus on the first of every month. They ship ahead of time, so never let the list run
+    /// out: add the next ones here and in words/ at least two months before the last one opens.
+    static let months: [(topic: Topic, opens: Moment)] = [
+        (.money, Moment(year: 2027, month: 1)), (.romance, Moment(year: 2027, month: 2)), (.weather, Moment(year: 2027, month: 3)),
+        (.travel, Moment(year: 2027, month: 4)), (.law, Moment(year: 2027, month: 5)), (.sea, Moment(year: 2027, month: 6)),
+    ]
+
+    /// Everything that can be picked on a day.
+    static func open(on day: Int) -> [Topic] { lasting + months.filter { $0.opens.day <= day }.map(\.topic) }
+
+    /// The topic that opened this month, if there is one.
+    static func new(at moment: Moment) -> Topic? {
+        months.last { $0.opens <= moment }.flatMap { $0.opens.isSameMonth(as: moment) ? $0.topic : nil }
+    }
+
+    static func coming(after moment: Moment) -> [(topic: Topic, opens: Moment)] { months.filter { $0.opens > moment } }
 
     var id: String { rawValue }
     var name: String { rawValue.capitalized }
@@ -73,6 +94,8 @@ struct WordList: Sendable {
     }
 
     var count: Int { byID.count }
+    /// Without the topics that open later.
+    func count(on day: Int) -> Int { count - Topic.coming(after: Moment(day: day)).reduce(0) { $0 + (topics[$1.topic]?.count ?? 0) } }
     var all: [Word] { Array(byID.values) }
     func word(_ id: String) -> Word? { byID[id] }
 

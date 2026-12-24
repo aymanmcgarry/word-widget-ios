@@ -1,0 +1,34 @@
+blizzard|n|A severe snowstorm with strong wind.|The blizzard closed every road.|N
+gust|n|A sudden strong rush of wind.|A gust took his hat into the river.|Q
+sleet|n|Half-frozen rain.|Sleet stung our faces at the bus stop.|N
+blustery|a|With strong, noisy wind.|It was a blustery day on the pier.|G
+breezy|a|Pleasantly windy, or cheerful and relaxed.|The porch is cool and breezy.|H
+muggy|a|Unpleasantly warm and damp.|August nights here are muggy.|O
+humid|a|Having a lot of water in the air.|The greenhouse was hot and humid.|S
+sweltering|a|Uncomfortably hot.|We queued in the sweltering heat.|D
+scorching|a|Hot enough to burn.|The sand was scorching by noon.|C
+frigid|a|Extremely cold.|A frigid wind came off the lake.|I
+nippy|a|Rather cold.|It gets nippy after sunset.|H
+thaw|v|To melt after being frozen.|The pond will thaw by April.|G
+mist|n|A thin fog of tiny water drops.|Mist hung over the fields at dawn.|G
+haze|n|Dust, smoke or damp that blurs the air.|The city lay under a brown haze.|O
+cyclone|n|A violent storm with circling winds.|The cyclone missed the coast.|J
+typhoon|n|A violent storm in the western Pacific.|A typhoon delayed all flights to Tokyo.|J
+whirlwind|n|A tall column of spinning air.|A whirlwind picked up the dry leaves.|T
+thunderclap|n|A single loud crash in a storm.|The thunderclap woke the whole street.|U
+cloudburst|n|A sudden, very heavy rain.|A cloudburst ended the picnic.|I
+torrent|n|A strong, fast rush of water.|The stream became a torrent.|Q
+frostbite|n|Injury to skin from extreme cold.|Two climbers had frostbite.|N
+icicle|n|A hanging spike of frozen water.|An icicle hung from the gutter.|H
+slush|n|Partly melted snow.|We waded through gray slush.|N
+barometer|n|A tool that measures air pressure.|The barometer fell before the storm.|V
+forecast|n|A statement of what is likely to come.|The forecast says it will clear up.|H
+cirrus|n|High, thin, wispy cloud.|A little cirrus streaked the blue sky.|H
+cumulus|n|Puffy white cloud with a flat base.|Fat cumulus drifted over the hills.|G
+drench|v|To wet completely.|One wave can drench the whole deck.|Q
+sodden|a|Soaked through.|He peeled off his sodden socks.|O
+soggy|a|Unpleasantly wet and soft.|The lawn was too soggy to mow.|O
+snowdrift|n|A bank of white heaped up by the wind.|The car was stuck in a snowdrift.|N
+updraft|n|A rising current of air.|The hawk circled on an updraft.|H
+temperate|a|Mild, never very hot or cold.|Apples grow well in a temperate climate.|F
+heat wave|n|A stretch of unusually hot days.|The heat wave broke on Sunday.|D

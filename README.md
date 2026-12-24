@@ -4,15 +4,14 @@ An iPhone app and widgets that show one new word a day. SwiftUI and WidgetKit, i
 No server, no account, no ads, no tracking, no outside packages.
 
 **State:** look 2 (Afterglow), logo 2 (Glowing quote), the 25-step workflow, the plan and the price are approved.
-The app is built. All 25 schedule and purchase tests pass on the iOS 26.2 simulator, and the widget was added to a
-simulated Home Screen. Sending it to the App Store needs its own go-ahead.
+The app is built and in testing. Sending it to the App Store needs its own go-ahead.
 
 ## What it does
 
-| | Free | Plus ($14.99 a year, or $24.99 once) |
+| | Free | Plus ($4.99 a month, or $14.99 a year) |
 |---|---|---|
 | New words | 1 a day, at midnight | 4 a day: 7 AM, 11 AM, 3 PM, 7 PM |
-| Chosen from | 3 levels | 3 levels and 8 topics |
+| Chosen from | 3 levels | 3 levels, 8 topics, and a new topic of 30 words every month |
 | Past words | Last 7 days | All |
 | Widgets, sound | All sizes | All sizes |
 
@@ -25,6 +24,9 @@ simulated Home Screen. Sending it to the App Store needs its own go-ahead.
 - `words/`: the word lists by hand. `scripts/build_words.py` checks every word and writes `Resources/words.json`.
 - `Sources/Core/Glow.swift`: the 24 colors. Run `python3 scripts/check_glows.py` after changing one. It measures
   whether white text is still readable.
+- `words/month_*.txt`: the monthly topics, one for each month from January to June 2027. `Topic.months` in
+  `Sources/Core/Word.swift` says when each one opens, and the Topics screen lists the ones still to come. Add the next
+  ones at least two months before the last one opens. The promise on the paid screen disappears if they run out.
 - `design/`: the approved screens and the code that draws them.
 
 ## Building
@@ -42,7 +44,8 @@ To open one screen with sample history, launch a debug build with `-demo past` (
 ## Before launch
 
 - The privacy, help and terms pages in `AppInfo` are live. If the app starts to keep, ask for or send anything new, they change too.
-- The products `aptword.plus.yearly` and `aptword.plus.once` have to be made in App Store Connect.
+- The products `aptword.plus.monthly` and `aptword.plus.yearly` have to be made in App Store Connect, in one subscription group
+  with yearly ranked first, so that going to yearly happens at once and going to monthly waits for the renewal.
 - The name has had no trademark check.
 
 ## Credits

@@ -1,45 +1,64 @@
 {
-  "identifier" : "APTSTORE",
-  "nonRenewingSubscriptions" : [],
-  "products" : [
+  "identifier": "APTSTORE",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
     {
-      "displayPrice" : "24.99",
-      "familyShareable" : false,
-      "internalID" : "6710000001",
-      "localizations" : [
-        { "description" : "4 words a day, 8 topics and every past word, for good", "displayName" : "Aptword Plus, paid once", "locale" : "en_US" }
-      ],
-      "productID" : "aptword.plus.once",
-      "referenceName" : "Aptword Plus, once",
-      "type" : "NonConsumable"
-    }
-  ],
-  "settings" : { "_locale" : "en_US", "_storefront" : "USA" },
-  "subscriptionGroups" : [
-    {
-      "id" : "21100001",
-      "localizations" : [],
-      "name" : "Aptword Plus",
-      "subscriptions" : [
+      "id": "21100001",
+      "localizations": [],
+      "name": "Aptword Plus",
+      "subscriptions": [
         {
-          "adHocOffers" : [],
-          "codeOffers" : [],
-          "displayPrice" : "14.99",
-          "familyShareable" : false,
-          "groupNumber" : 1,
-          "internalID" : "6710000002",
-          "introductoryOffer" : null,
-          "localizations" : [
-            { "description" : "4 words a day, 8 topics and every past word", "displayName" : "Aptword Plus, yearly", "locale" : "en_US" }
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "14.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6710000002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "4 words a day, 8 topics, a new one every month",
+              "displayName": "Aptword Plus, yearly",
+              "locale": "en_US"
+            }
           ],
-          "productID" : "aptword.plus.yearly",
-          "recurringSubscriptionPeriod" : "P1Y",
-          "referenceName" : "Aptword Plus, yearly",
-          "subscriptionGroupID" : "21100001",
-          "type" : "RecurringSubscription"
+          "productID": "aptword.plus.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Aptword Plus, yearly",
+          "subscriptionGroupID": "21100001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "6710000003",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "4 words a day, 8 topics, a new one every month",
+              "displayName": "Aptword Plus, monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "aptword.plus.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Aptword Plus, monthly",
+          "subscriptionGroupID": "21100001",
+          "type": "RecurringSubscription"
         }
       ]
     }
   ],
-  "version" : { "major" : 3, "minor" : 0 }
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
 }

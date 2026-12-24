@@ -9,6 +9,17 @@ struct Moment: Codable, Comparable, Hashable, Sendable {
 
     init(day: Int, minute: Int = 0) { self.day = day; self.minute = minute }
 
+    /// The start of a month.
+    init(year: Int, month: Int) {
+        let first = Self.calendar(.gmt).date(from: DateComponents(year: year, month: month, day: 1))!
+        self.init(day: Int((first.timeIntervalSinceReferenceDate / 86_400).rounded()))
+    }
+
+    func isSameMonth(as other: Moment) -> Bool {
+        let calendar = Self.calendar(.gmt)
+        return calendar.isDate(date(in: .gmt), equalTo: other.date(in: .gmt), toGranularity: .month)
+    }
+
     init(_ date: Date, in zone: TimeZone = .current) {
         let calendar = Self.calendar(zone)
         let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: date)

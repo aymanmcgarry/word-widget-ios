@@ -19,6 +19,8 @@ final class AppModel {
     var path: [Route] = []
     var showsPaywall = false
     private(set) var showsPlusEnded = false
+    /// The last monthly topic this person has been told about.
+    private var seenTopic: String?
 
     @ObservationIgnored private let store: DiaryStore
     @ObservationIgnored private var isPretending = false
@@ -31,6 +33,7 @@ final class AppModel {
         // Closed halfway: carry on from the first word, without asking for the level again.
         if saved != nil && isSettingUp { path = [.firstWord] }
         showsPlusEnded = store.defaults.bool(forKey: "plusEndedNotice")
+        seenTopic = store.defaults.string(forKey: "seenTopic")
         purchases.onChange = { [weak self] in self?.apply($0) }
         catchUp()
     }
@@ -41,6 +44,11 @@ final class AppModel {
     var level: Level { diary?.level ?? .sharp }
     var topics: Set<Topic> { diary?.topics ?? [] }
     var history: [Diary.Entry] { diary?.history(at: Clock.now) ?? [] }
+    /// This month's new topic, until a person with Plus has seen it. With no topic picked, all of them are on already.
+    var newTopic: Topic? {
+        guard isPlus, !topics.isEmpty, let topic = Topic.new(at: Moment(Clock.now)), topic.rawValue != seenTopic, !topics.contains(topic) else { return nil }
+        return topic
+    }
     func word(_ entry: Diary.Entry) -> Word? { words.word(entry.word) }
 
     // MARK: Changing
@@ -56,6 +64,12 @@ final class AppModel {
     }
 
     func choose(topics: Set<Topic>) { change { $0.setTopics(topics, at: Clock.now, words: words) } }
+
+    func sawNewTopic() {
+        guard let topic = Topic.new(at: Moment(Clock.now)), topic.rawValue != seenTopic else { return }
+        seenTopic = topic.rawValue
+        if !isPretending { store.defaults.set(seenTopic, forKey: "seenTopic") }
+    }
 
     func finishSetup() {
         isSettingUp = false

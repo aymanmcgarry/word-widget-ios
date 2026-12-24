@@ -11,7 +11,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LEVELS = ["familiar", "sharp", "rare"]
 TOPICS = ["work", "people", "feelings", "debate", "food", "nature", "arts", "exams"]
-PER_LEVEL, PER_TOPIC = 366, 120
+# One new topic a month for Plus, in order. `Topic.months` in Sources/Core/Word.swift says when each one opens.
+MONTHS = ["money", "romance", "weather", "travel", "law", "sea"]
+PER_LEVEL, PER_TOPIC, PER_MONTH = 366, 120, 30
+SIZE = {**dict.fromkeys(LEVELS, PER_LEVEL), **dict.fromkeys(TOPICS, PER_TOPIC), **dict.fromkeys(MONTHS, PER_MONTH)}
 WN_POS = {"a": {"a", "s"}, "n": {"n"}, "v": {"v"}, "d": {"r"}}
 VOWELS = {"AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY", "OW", "OY", "UH", "UW"}
 ONSETS = {tuple(x.split()) for x in (
@@ -22,6 +25,8 @@ FIRST = {
     "familiar": ["candid"], "rare": ["susurrus"],
     "sharp": ["luminous", "ebullient", "lofty", "terse", "ephemeral", "meander", "quell"],
     "work": ["nexus"], "food": ["piquant", "succulent", "al dente"], "nature": ["verdant"],
+    "money": ["windfall", "largesse", "tycoon"], "romance": ["besotted", "tryst", "swoon"], "weather": ["blustery", "cloudburst", "cirrus"],
+    "travel": ["odyssey", "saunter", "wayfarer"], "law": ["alibi", "loophole", "acquit"], "sea": ["maritime", "undertow", "adrift"],
 }
 CONS = {"HH": "h", "JH": "j", "DH": "th", "TH": "th", "NG": "ng", "SH": "sh", "ZH": "zh", "CH": "ch"}
 
@@ -115,12 +120,12 @@ def main():
         w, s = line.split()
         say[w.replace("_", " ")] = s
     to_sharp = set((ROOT / "words/to_sharp.txt").read_text().split())
-    lists = {k: [] for k in LEVELS + TOPICS}
+    lists = {k: [] for k in SIZE}
     problems, seen = [], {}
     for f in sorted((ROOT / "words").glob("*.txt")):
         if f.name in ("say.txt", "to_sharp.txt"):
             continue
-        name = re.sub(r"\d|topic_|\.txt", "", f.name)
+        name = re.sub(r"\d|topic_|month_|\.txt", "", f.name)
         for line in f.read_text(encoding="utf-8").splitlines():
             bits = line.split("|")
             if len(bits) != 5:
@@ -159,9 +164,8 @@ def main():
                 problems.append(f"{w}: {', '.join(bad)}")
             lists[key].append(dict(w=w, p=part, s=pron, m=meaning, e=example.replace("'", "’"), g=glow))
     for k, v in lists.items():
-        need = PER_LEVEL if k in LEVELS else PER_TOPIC
-        if len(v) < need:
-            problems.append(f"{k}: only {len(v)} of {need}")
+        if len(v) < SIZE[k]:
+            problems.append(f"{k}: only {len(v)} of {SIZE[k]}")
     print("\n".join(problems))
     print({k: len(v) for k, v in lists.items()})
     if problems:
@@ -172,7 +176,7 @@ def main():
         rng.shuffle(v)
         first = FIRST.get(k, [])
         v.sort(key=lambda d: first.index(d["w"]) if d["w"] in first else len(first))
-        v = v[:PER_LEVEL if k in LEVELS else PER_TOPIC]
+        v = v[:SIZE[k]]
         for d in v:
             d["m"] = d["m"].replace("'", "’")
         out[k] = v

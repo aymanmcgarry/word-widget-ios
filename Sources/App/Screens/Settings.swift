@@ -9,7 +9,7 @@ struct SettingsScreen: View {
     private var plusValue: String {
         let status = model.purchases.status
         guard model.isPlus else { return "See what it adds" }
-        guard status.plan == .yearly, let end = status.end else { return status.paysTwice ? "On, see note" : "On, for good" }
+        guard let end = status.end else { return "On" }
         return "On, \(status.renews ? "renews" : "ends") \(end.formatted(.dateTime.month(.abbreviated).day()))"
     }
 
@@ -137,7 +137,7 @@ struct AboutScreen: View {
     var body: some View {
         Page(title: "About the words") {
             VStack(alignment: .leading, spacing: 22) {
-                Heading("\(model.words.count.formatted()) real words,\neach one checked", size: 31).padding(.horizontal, 8)
+                Heading("\(model.words.count(on: Moment(Clock.now).day).formatted()) real words,\neach one checked", size: 31).padding(.horizontal, 8)
                 FactCard(facts: facts)
             }
             .padding(.horizontal, 20).padding(.vertical, 12)

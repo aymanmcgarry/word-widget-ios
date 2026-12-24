@@ -3,7 +3,7 @@ import XCTest
 /// Apple's automatic accessibility check on every screen: contrast, button size, cut-off text, unnamed buttons, text size.
 final class AuditTests: AppCase {
     static let screens = ["welcome", "level", "first", "lock", "home", "today", "ended", "past", "pastPlus", "settings", "settingsPlus", "topics", "topicsOn",
-                          "topic", "plus", "plusOnce", "failed", "plusStatus", "twice", "help", "about", "privacy", "licenses"]
+                          "topic", "plus", "plusYearly", "failed", "plusStatus", "switching", "newTopic", "help", "about", "privacy", "licenses"]
 
     func testEveryScreen() throws {
         continueAfterFailure = true

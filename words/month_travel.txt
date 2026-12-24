@@ -1,0 +1,35 @@
+excursion|n|A short trip for pleasure.|We took an excursion to the caves.|A
+expedition|n|A long, organized journey with a purpose.|The expedition reached the pole in May.|I
+voyage|n|A long journey by sea or in space.|The voyage to Lisbon took nine days.|I
+jaunt|n|A short, fun trip.|Our jaunt to the coast lasted a day.|Q
+odyssey|n|A long journey full of adventures.|His odyssey began with a missed train.|U
+pilgrimage|n|A journey to a holy or special place.|Fans make a pilgrimage to the studio.|I
+trek|n|A long, hard walk.|The trek to base camp takes a week.|O
+wayfarer|n|A person traveling on foot.|The inn fed every tired wayfarer.|O
+globetrotter|n|Someone who visits many countries.|A globetrotter needs a good bag.|Q
+stowaway|n|A person who hides aboard to travel free.|The crew found a stowaway in the hold.|T
+layover|n|A wait between flights.|We had a six-hour layover in Denver.|K
+disembark|v|To get off a ship or plane.|Passengers may now disembark.|N
+souvenir|n|An object kept as a reminder of a place.|The shell is my only souvenir.|V
+memento|n|A thing kept to remember someone or something.|She kept the ticket as a memento.|K
+hostel|n|A cheap place to sleep, often in shared rooms.|The hostel had bunks and hot soup.|O
+landmark|n|A building or feature that is easy to spot.|The water tower is a local landmark.|W
+detour|n|A longer way around.|Flooding forced us into a detour.|X
+roam|v|To wander without a fixed route.|Goats roam freely on the island.|O
+rove|v|To travel widely with no set plan.|Bands of actors would rove the country.|O
+saunter|v|To walk in a slow, relaxed way.|We watched them saunter past the cafe.|K
+traverse|v|To cross an area.|It took a day to traverse the ridge.|H
+trudge|v|To walk slowly with heavy steps.|I had to trudge home in the rain.|M
+cosmopolitan|a|At home with people of many countries.|Trieste is a small but cosmopolitan city.|W
+outpost|n|A small settlement far from others.|Mail reached the outpost once a month.|N
+frontier|n|The edge of settled or known land.|They crossed the frontier at night.|R
+far-flung|a|Distant, or spread over a wide area.|She writes to her far-flung cousins.|H
+hinterland|n|Land far from the coast or cities.|Few tourists see the hinterland.|O
+jet lag|n|Tiredness after crossing time zones.|I was up at three with jet lag.|J
+concierge|n|A hotel worker who helps guests.|The concierge found us a table.|W
+gangway|n|A movable bridge for boarding a ship.|We ran up the gangway just in time.|V
+caravan|n|A group traveling together, often by camel.|A caravan crossed the salt flats.|D
+cartography|n|The making of maps.|The phone app changed cartography.|V
+amble|v|To walk at an easy pace.|Let’s amble down to the harbor.|G
+outskirts|n|The outer parts of a town.|We parked on the outskirts of Siena.|N
+thoroughfare|n|A main road.|The market fills the thoroughfare.|B

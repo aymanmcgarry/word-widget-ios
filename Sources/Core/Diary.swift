@@ -21,7 +21,7 @@ struct Diary: Codable, Equatable, Sendable {
 
     private(set) var level: Level
     private(set) var topics: Set<Topic> = [.work, .food, .nature]
-    /// Plus words stop at this time. Nil means never had Plus, `distantFuture` means paid once.
+    /// Plus words stop at this time. Nil means never had Plus.
     private(set) var plusEnds: Date?
     private(set) var past: [Entry] = []
 
@@ -128,40 +128,43 @@ struct Diary: Codable, Equatable, Sendable {
 
 /// Hands out words so that none comes back before every other word has been used.
 private struct Picker {
-    let level: Level, topics: [Topic], words: WordList
+    let level: Level, topics: Set<Topic>, words: WordList
     private var uses: [String: Int] = [:]
-    private var usedUp = 0
-    private var fewest = 0
+    /// How often the least used word has been used, for each set of lists. It only ever goes up.
+    private var least: [Int: Int] = [:]
 
     init(diary: Diary, words: WordList) {
-        level = diary.level
-        topics = Topic.allCases.filter { diary.topics.isEmpty || diary.topics.contains($0) }
+        (level, topics) = (diary.level, diary.topics)
         self.words = words
         for entry in diary.past where words.word(entry.word) != nil { uses[entry.word, default: 0] += 1 }
-        fewest = uses.count < words.count ? 0 : (uses.values.min() ?? 0)
-        usedUp = uses.values.filter { $0 > fewest }.count
     }
 
     mutating func pick(at: Moment, slot: Int) -> Diary.Entry? {
-        let words = words
+        let words = words, open = Topic.open(on: at.day)
         let levelLists = ([level] + level.next).map { (nil as Topic?, words.levels[$0] ?? []) }
         func topicLists(_ topics: [Topic]) -> [(Topic?, [Word])] { topics.map { ($0, words.topics[$0] ?? []) } }
         var lists: [(Topic?, [Word])]
         if slot == 0 {
-            lists = levelLists + topicLists(Topic.allCases)
+            // The free word. Monthly topics are for Plus, so it leaves them alone.
+            lists = levelLists + topicLists(Topic.lasting)
         } else {
             // Three words a day, taking turns through the chosen topics.
-            let first = (at.day * 3 + slot - 1) % topics.count
-            lists = topicLists(Array(topics[first...] + topics[..<first]))
-            lists += topicLists(Topic.allCases.filter { !topics.contains($0) }) + levelLists
+            let picked = open.filter(topics.contains), chosen = picked.isEmpty ? open : picked
+            let first = (at.day * 3 + slot - 1) % chosen.count
+            lists = topicLists(Array(chosen[first...] + chosen[..<first]))
+            lists += topicLists(open.filter { !chosen.contains($0) }) + levelLists
         }
-        for (topic, list) in lists {
-            guard let word = list.first(where: { uses[$0.id, default: 0] == fewest }) else { continue }
-            uses[word.id, default: 0] += 1
-            usedUp += 1
-            if usedUp == words.count { fewest += 1; usedUp = 0 }
-            return Diary.Entry(at: at, slot: slot, word: word.id, topic: topic)
+        guard lists.contains(where: { !$0.1.isEmpty }) else { return nil }
+        let kind = slot == 0 ? 0 : open.count
+        var times = least[kind, default: 0]
+        while true {
+            for (topic, list) in lists {
+                guard let word = list.first(where: { uses[$0.id, default: 0] == times }) else { continue }
+                least[kind] = times
+                uses[word.id, default: 0] += 1
+                return Diary.Entry(at: at, slot: slot, word: word.id, topic: topic)
+            }
+            times += 1
         }
-        return nil
     }
 }

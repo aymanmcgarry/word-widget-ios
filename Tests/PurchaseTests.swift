@@ -26,8 +26,7 @@ final class PurchaseTests: XCTestCase {
         let shop = Purchases()
         await shop.loadPrices()
         XCTAssertEqual(shop.shelf, .ready)
-        XCTAssertEqual(shop.yearly?.price, Decimal(string: "14.99"))
-        XCTAssertEqual(shop.once?.price, Decimal(string: "24.99"))
+        XCTAssertEqual(shop.prices, [.monthly: "$4.99", .yearly: "$14.99"])
         await shop.refresh()
         XCTAssertNil(shop.status.plan)
     }
@@ -40,36 +39,72 @@ final class PurchaseTests: XCTestCase {
         XCTAssertEqual(shop.status.plan, .yearly)
         XCTAssertGreaterThan(try XCTUnwrap(shop.status.end), .now)
         XCTAssertTrue(shop.status.renews)
-        try store.expireSubscription(productIdentifier: PlusStatus.yearlyID)
+        try store.expireSubscription(productIdentifier: PlusStatus.Plan.yearly.id)
         await wait(shop) { shop.status.plan == nil }
         XCTAssertNil(shop.status.plan)
         XCTAssertLessThanOrEqual(try XCTUnwrap(shop.status.end), .now, "the end date is kept, so past words stay right")
     }
 
-    func testPayingOnceLastsUntilRefunded() async throws {
+    func testMonthlyTurnsOnRenewsAndEndsWhenRefunded() async throws {
         let store = try session(), shop = Purchases()
         await shop.loadPrices()
-        let result = await shop.buy(.once)
+        let result = await shop.buy(.monthly)
         XCTAssertEqual(result, .bought)
-        XCTAssertEqual(shop.status.plan, .once)
-        XCTAssertEqual(shop.status.end, .distantFuture)
-        let bought = try XCTUnwrap(store.allTransactions().first)
-        try store.refundTransaction(identifier: bought.identifier)
+        XCTAssertEqual(shop.status.plan, .monthly)
+        XCTAssertTrue(shop.status.renews)
+        let end = try XCTUnwrap(shop.status.end)
+        try store.forceRenewalOfSubscription(productIdentifier: PlusStatus.Plan.monthly.id)
+        await wait(shop) { shop.status.end.map { $0 > end } ?? false }
+        XCTAssertGreaterThan(try XCTUnwrap(shop.status.end), end)
+        let latest = try XCTUnwrap(store.allTransactions().max { $0.purchaseDate < $1.purchaseDate })
+        try store.refundTransaction(identifier: latest.identifier)
         await wait(shop) { shop.status.plan == nil }
         XCTAssertNil(shop.status.plan)
+        XCTAssertLessThanOrEqual(try XCTUnwrap(shop.status.end), .now)
     }
 
-    func testPayingOnceOnTopOfYearlySaysToCancel() async throws {
+    func testMonthlyThatRunsOutEnds() async throws {
+        let store = try session(), shop = Purchases()
+        await shop.loadPrices()
+        _ = await shop.buy(.monthly)
+        try store.expireSubscription(productIdentifier: PlusStatus.Plan.monthly.id)
+        await wait(shop) { shop.status.plan == nil }
+        XCTAssertNil(shop.status.plan)
+        XCTAssertLessThanOrEqual(try XCTUnwrap(shop.status.end), .now)
+    }
+
+    /// Going up to yearly happens at once, and only one of the two is ever on.
+    func testMonthlyToYearlySwitchesRightAway() async throws {
+        let store = try session(), shop = Purchases()
+        await shop.loadPrices()
+        _ = await shop.buy(.monthly)
+        _ = await shop.buy(.yearly)
+        await wait(shop) { shop.status.plan == .yearly }
+        XCTAssertEqual(shop.status.plan, .yearly)
+        XCTAssertNil(shop.status.next)
+        // Refunding the yearly one ends Plus. The old monthly one does not come back to life.
+        let yearly = try XCTUnwrap(store.allTransactions().first { $0.productIdentifier == PlusStatus.Plan.yearly.id })
+        try store.refundTransaction(identifier: yearly.identifier)
+        await wait(shop) { shop.status.plan == nil }
+        XCTAssertNil(shop.status.plan)
+        let end = shop.status.end
+        await shop.refresh()
+        XCTAssertEqual(shop.status.end, end, "the end date stays put")
+    }
+
+    /// Going down to monthly waits for the end of the paid year.
+    func testYearlyToMonthlyWaitsForTheRenewal() async throws {
         let store = try session(), shop = Purchases()
         await shop.loadPrices()
         _ = await shop.buy(.yearly)
-        _ = await shop.buy(.once)
-        XCTAssertEqual(shop.status.plan, .once)
-        XCTAssertTrue(shop.status.paysTwice)
-        let yearly = try XCTUnwrap(store.allTransactions().first { $0.productIdentifier == PlusStatus.yearlyID })
-        try store.disableAutoRenewForTransaction(identifier: yearly.identifier)
-        await wait(shop) { !shop.status.paysTwice }
-        XCTAssertFalse(shop.status.paysTwice)
+        _ = await shop.buy(.monthly)
+        await wait(shop) { shop.status.next == .monthly }
+        XCTAssertEqual(shop.status.plan, .yearly)
+        XCTAssertEqual(shop.status.next, .monthly)
+        try store.forceRenewalOfSubscription(productIdentifier: PlusStatus.Plan.yearly.id)
+        await wait(shop) { shop.status.plan == .monthly }
+        XCTAssertEqual(shop.status.plan, .monthly)
+        XCTAssertNil(shop.status.next)
     }
 
     func testFailedPaymentSaysSo() async throws {
@@ -85,13 +120,13 @@ final class PurchaseTests: XCTestCase {
         let store = try session(), shop = Purchases()
         store.askToBuyEnabled = true
         await shop.loadPrices()
-        let result = await shop.buy(.once)
+        let result = await shop.buy(.monthly)
         XCTAssertEqual(result, .waiting)
         await shop.refresh()
         XCTAssertNil(shop.status.plan, "nothing unlocks before a parent says yes")
         try store.approveAskToBuyTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
-        await wait(shop) { shop.status.plan == .once }
-        XCTAssertEqual(shop.status.plan, .once)
+        await wait(shop) { shop.status.plan == .monthly }
+        XCTAssertEqual(shop.status.plan, .monthly)
     }
 
     func testAskToBuyRefusedStaysFree() async throws {
@@ -112,13 +147,13 @@ final class PurchaseTests: XCTestCase {
         shop.start()
         store.interruptedPurchasesEnabled = true
         await shop.loadPrices()
-        let result = await shop.buy(.once)
+        let result = await shop.buy(.monthly)
         XCTAssertNotEqual(result, .bought)
         XCTAssertNil(shop.status.plan)
         store.interruptedPurchasesEnabled = false
         try store.resolveIssueForTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
-        await wait(shop) { shop.status.plan == .once }
-        XCTAssertEqual(shop.status.plan, .once)
+        await wait(shop) { shop.status.plan == .monthly }
+        XCTAssertEqual(shop.status.plan, .monthly)
         XCTAssertEqual(store.allTransactions().filter { $0.state == .purchased }.count, 1)
     }
 
@@ -127,7 +162,7 @@ final class PurchaseTests: XCTestCase {
         await shop.loadPrices()
         _ = await shop.buy(.yearly)
         let end = try XCTUnwrap(shop.status.end)
-        try store.forceRenewalOfSubscription(productIdentifier: PlusStatus.yearlyID)
+        try store.forceRenewalOfSubscription(productIdentifier: PlusStatus.Plan.yearly.id)
         await wait(shop) { shop.status.end.map { $0 > end } ?? false }
         XCTAssertEqual(shop.status.plan, .yearly)
         XCTAssertGreaterThan(try XCTUnwrap(shop.status.end), end)
@@ -145,15 +180,17 @@ final class PurchaseTests: XCTestCase {
 
     /// The card fails at renewal. With Apple's days of grace Plus stays on, and without them it ends.
     func testFailedCardAtRenewal() async throws {
-        for grace in [true, false] {
-            let store = try session(), shop = Purchases()
-            store.billingGracePeriodIsEnabled = grace
-            store.shouldEnterBillingRetryOnRenewal = true
-            await shop.loadPrices()
-            _ = await shop.buy(.yearly)
-            try store.forceRenewalOfSubscription(productIdentifier: PlusStatus.yearlyID)
-            if !grace { await wait(shop) { shop.status.plan == nil } } else { try await Task.sleep(for: .seconds(1)); await shop.refresh() }
-            XCTAssertEqual(shop.status.plan, grace ? .yearly : nil, "grace: \(grace)")
+        for plan in PlusStatus.Plan.allCases {
+            for grace in [true, false] {
+                let store = try session(), shop = Purchases()
+                store.billingGracePeriodIsEnabled = grace
+                store.shouldEnterBillingRetryOnRenewal = true
+                await shop.loadPrices()
+                _ = await shop.buy(plan)
+                try store.forceRenewalOfSubscription(productIdentifier: plan.id)
+                if !grace { await wait(shop) { shop.status.plan == nil } } else { try await Task.sleep(for: .seconds(1)); await shop.refresh() }
+                XCTAssertEqual(shop.status.plan, grace ? plan : nil, "\(plan), grace: \(grace)")
+            }
         }
     }
 
@@ -163,7 +200,7 @@ final class PurchaseTests: XCTestCase {
         await before.loadPrices()
         let nothing = await before.restore()
         XCTAssertFalse(nothing)
-        _ = await before.buy(.once)
+        _ = await before.buy(.monthly)
         let defaults = UserDefaults(suiteName: "reinstalled")!
         defaults.removePersistentDomain(forName: "reinstalled")
         let model = AppModel(store: DiaryStore(defaults: defaults))
@@ -177,13 +214,13 @@ final class PurchaseTests: XCTestCase {
     func testStoreOutOfReach() async throws {
         let store = try session(), paid = Purchases()
         await paid.loadPrices()
-        _ = await paid.buy(.once)
+        _ = await paid.buy(.monthly)
         try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
         let shop = Purchases()
         await shop.loadPrices()
         XCTAssertEqual(shop.shelf, .failed)
         await shop.refresh()
-        XCTAssertEqual(shop.status.plan, .once)
+        XCTAssertEqual(shop.status.plan, .monthly)
         try await store.setSimulatedError(nil, forAPI: .loadProducts)
         await shop.loadPrices()
         XCTAssertEqual(shop.shelf, .ready)
@@ -238,6 +275,25 @@ final class ModelTests: XCTestCase {
         XCTAssertEqual(model.path, [])
         model.open(URL(string: "aptword://word/12/9")!)
         XCTAssertEqual(model.path, [], "a link to nothing opens today's word")
+    }
+
+    func testTheNewTopicIsAnnouncedOnceAMonthToPeopleWithPlus() {
+        defer { Clock.pinned = nil }
+        Clock.pinned = Moment(day: 9500, minute: 600).date()
+        let model = AppModel(store: DiaryStore(defaults: defaults))
+        model.choose(level: .sharp)
+        XCTAssertNil(model.newTopic, "nothing is said to somebody on free")
+        model.purchases.onChange(PlusStatus(plan: .monthly, start: Clock.now, end: Clock.now.addingTimeInterval(90 * 86_400), renews: true))
+        XCTAssertEqual(model.newTopic, .money)
+        model.sawNewTopic()
+        XCTAssertNil(model.newTopic)
+        XCTAssertNil(AppModel(store: DiaryStore(defaults: defaults)).newTopic, "it stays answered")
+        Clock.pinned = Moment(day: 9530, minute: 600).date()
+        XCTAssertEqual(model.newTopic, .romance)
+        model.choose(topics: model.topics.union([.romance]))
+        XCTAssertNil(model.newTopic)
+        model.choose(topics: [])
+        XCTAssertNil(model.newTopic, "with no topic picked, the new one is on already")
     }
 
     func testPlusEndedNoticeShowsOnceAndStaysUntilDismissed() {

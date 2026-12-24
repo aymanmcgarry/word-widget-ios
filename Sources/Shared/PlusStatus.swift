@@ -1,40 +1,47 @@
 import Foundation
 import StoreKit
 
-/// What Apple says this person has paid for. The widgets ask too, so a yearly plan that renews
+/// What Apple says this person has paid for. The widgets ask too, so a plan that renews
 /// keeps its four words even if the app is not opened.
 struct PlusStatus: Equatable, Sendable {
-    enum Plan: Sendable { case yearly, once }
-
-    static let yearlyID = "aptword.plus.yearly"
-    static let onceID = "aptword.plus.once"
+    enum Plan: String, CaseIterable, Sendable {
+        case monthly, yearly
+        var id: String { "aptword.plus.\(rawValue)" }
+    }
 
     var plan: Plan?
     var start: Date?
     /// For a plan that is over, the time it ended.
     var end: Date?
     var renews = false
-    /// The yearly plan is still going although Plus was also paid for once.
-    var paysTwice = false
+    /// The other plan, when that one takes over at the next renewal.
+    var next: Plan?
 
+    /// Both plans are in one group at Apple, so only one of them can be on at a time.
     static func current(now: Date = Clock.now) async -> PlusStatus {
-        let yearly = await yearlyPlan(now: now)
-        if case .verified(let once)? = await Transaction.latest(for: onceID), once.revocationDate == nil {
-            return PlusStatus(plan: .once, start: once.purchaseDate, end: .distantFuture, paysTwice: yearly.plan != nil && yearly.renews)
+        var over = PlusStatus()
+        for plan in Plan.allCases {
+            guard case .verified(let latest)? = await Transaction.latest(for: plan.id) else { continue }
+            if case .verified? = await Transaction.currentEntitlement(for: plan.id), latest.revocationDate == nil, !latest.isUpgraded {
+                return await status(of: latest, plan: plan, now: now)
+            }
+            // Swapped for the other plan, which has the real dates.
+            if latest.isUpgraded { continue }
+            let end = latest.revocationDate ?? latest.expirationDate
+            if (end ?? .distantPast) > (over.end ?? .distantPast) { over = PlusStatus(start: latest.purchaseDate, end: end) }
         }
-        return yearly
+        return over
     }
 
-    private static func yearlyPlan(now: Date) async -> PlusStatus {
-        guard case .verified(let latest)? = await Transaction.latest(for: yearlyID) else { return PlusStatus() }
-        let over = latest.revocationDate ?? latest.expirationDate
-        guard case .verified? = await Transaction.currentEntitlement(for: yearlyID), latest.revocationDate == nil else {
-            return PlusStatus(start: latest.purchaseDate, end: over)
-        }
+    private static func status(of latest: Transaction, plan: Plan, now: Date) async -> PlusStatus {
+        var status = PlusStatus(plan: plan, start: latest.purchaseDate, renews: true)
         // Apple keeps a plan alive for some days when a card fails, past its end date.
-        let end = max(over ?? now, now.addingTimeInterval(86_400))
-        var renews = true
-        if case .verified(let info)? = await latest.subscriptionStatus?.renewalInfo { renews = info.willAutoRenew }
-        return PlusStatus(plan: .yearly, start: latest.purchaseDate, end: over.map { $0 > now ? $0 : end } ?? end, renews: renews)
+        let end = latest.expirationDate ?? now
+        status.end = end > now ? end : now.addingTimeInterval(86_400)
+        if case .verified(let info)? = await latest.subscriptionStatus?.renewalInfo {
+            status.renews = info.willAutoRenew
+            if info.willAutoRenew, let id = info.autoRenewPreference, id != plan.id { status.next = Plan.allCases.first { $0.id == id } }
+        }
+        return status
     }
 }

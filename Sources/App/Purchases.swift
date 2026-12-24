@@ -1,17 +1,16 @@
 import Observation
 import StoreKit
 
-/// Buying Plus: yearly or once. Apple takes the payment.
+/// Buying Plus, by the month or by the year. Apple takes the payment.
 @MainActor
 @Observable
 final class Purchases {
     enum Shelf { case loading, ready, failed }
     enum Outcome: Equatable { case bought, cancelled, waiting, notCharged, unconfirmed }
 
-    private(set) var yearly: Product?
-    private(set) var once: Product?
-    private(set) var yearlyPrice = ""
-    private(set) var oncePrice = ""
+    private var products: [PlusStatus.Plan: Product] = [:]
+    /// As Apple writes them, such as "$4.99".
+    private(set) var prices: [PlusStatus.Plan: String] = [:]
     private(set) var shelf: Shelf = .loading
     private(set) var status = PlusStatus()
 
@@ -32,12 +31,12 @@ final class Purchases {
     func loadPrices() async {
         guard shelf != .ready else { return }
         shelf = .loading
-        let products = (try? await Product.products(for: [PlusStatus.yearlyID, PlusStatus.onceID])) ?? []
-        yearly = products.first { $0.id == PlusStatus.yearlyID }
-        once = products.first { $0.id == PlusStatus.onceID }
-        yearlyPrice = yearly?.displayPrice ?? ""
-        oncePrice = once?.displayPrice ?? ""
-        shelf = yearly != nil && once != nil ? .ready : .failed
+        let found = (try? await Product.products(for: PlusStatus.Plan.allCases.map(\.id))) ?? []
+        for plan in PlusStatus.Plan.allCases {
+            products[plan] = found.first { $0.id == plan.id }
+            prices[plan] = products[plan]?.displayPrice
+        }
+        shelf = prices.count == PlusStatus.Plan.allCases.count ? .ready : .failed
     }
 
     func refresh() async {
@@ -46,7 +45,7 @@ final class Purchases {
     }
 
     func buy(_ plan: PlusStatus.Plan) async -> Outcome {
-        guard let product = plan == .yearly ? yearly : once else { return .notCharged }
+        guard let product = products[plan] else { return .notCharged }
         do {
             switch try await product.purchase() {
             case .success(.verified(let transaction)):
@@ -75,7 +74,7 @@ final class Purchases {
     #if DEBUG
     func pretend(_ status: PlusStatus) {
         self.status = status
-        (yearlyPrice, oncePrice, shelf) = ("$14.99", "$24.99", .ready)
+        (prices, shelf) = ([.monthly: "$4.99", .yearly: "$14.99"], .ready)
     }
     #endif
 }

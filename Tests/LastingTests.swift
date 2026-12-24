@@ -95,7 +95,7 @@ final class LastingTests: XCTestCase {
     }
 
     #if canImport(AVFoundation)
-    /// The voice makes real sound for all 2,058 words.
+    /// The voice makes real sound for every word.
     @MainActor
     func testEveryWordCanBeHeard() async throws {
         guard let voice = AVSpeechSynthesisVoice(language: "en-US") else { throw XCTSkip("this simulator has no English voice") }

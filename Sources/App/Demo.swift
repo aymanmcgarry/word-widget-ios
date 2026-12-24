@@ -10,8 +10,8 @@ struct Demo: View {
 
     static func prepare(_ model: AppModel) {
         guard let step else { return }
-        let plus = ["topicsOn", "pastPlus", "settingsPlus", "plusStatus", "twice", "four"].contains(step)
-        let start = Moment(day: 9489, minute: 420).date() // Friday, December 25, 2026
+        let plus = ["topicsOn", "pastPlus", "settingsPlus", "plusStatus", "switching", "newTopic"].contains(step)
+        let start = Moment(day: 9538, minute: 420).date() // Friday, February 12, 2027
         Clock.pinned = start.addingTimeInterval(plus ? 12.1 * 3600 : 180)
         if step == "welcome" { return model.pretend(nil) }
         if step == "first" { Clock.pinned = start.addingTimeInterval(-6 * 86_400) }
@@ -22,13 +22,14 @@ struct Demo: View {
             diary.catchUp(to: day, words: model.words)
         }
         var status = PlusStatus()
-        if plus { status = PlusStatus(plan: step == "twice" ? .once : .yearly, start: start, end: start.addingTimeInterval(364 * 86_400), renews: true, paysTwice: step == "twice") }
+        if plus { status = PlusStatus(plan: .monthly, start: start, end: start.addingTimeInterval(26 * 86_400), renews: true, next: step == "switching" ? .yearly : nil) }
         model.pretend(diary, status: status, ended: step == "ended")
+        if plus && step != "newTopic" { model.sawNewTopic() }
         if ["first", "level", "lock", "home"].contains(step) { model.isSettingUp = true }
         let routes: [String: Route] = [
             "level": .level, "first": .firstWord, "lock": .lockGuide, "home": .homeGuide, "past": .past, "pastPlus": .past,
             "settings": .settings, "settingsPlus": .settings, "topics": .topics, "topicsOn": .topics, "topic": .topic(.food),
-            "help": .help, "about": .about, "licenses": .licenses, "privacy": .privacy, "plusStatus": .plusStatus, "twice": .plusStatus,
+            "help": .help, "about": .about, "licenses": .licenses, "privacy": .privacy, "plusStatus": .plusStatus, "switching": .plusStatus,
         ]
         if let route = routes[step] { model.path = [route] }
     }
@@ -36,7 +37,7 @@ struct Demo: View {
     var body: some View {
         switch step {
         case "plus": PlusScreen()
-        case "plusOnce": PlusScreen(plan: .once)
+        case "plusYearly": PlusScreen(plan: .yearly)
         case "failed": PlusScreen(showsNotCharged: true)
         case "faces": faces
         case "glows": glows

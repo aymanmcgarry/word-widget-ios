@@ -1,0 +1,35 @@
+alibi|n|Proof of being elsewhere during a crime.|His alibi was a parking ticket.|T
+plaintiff|n|The person who brings a case to court.|The plaintiff wanted an apology.|N
+defendant|n|The person accused in court.|The defendant said nothing.|N
+acquit|v|To declare not guilty.|It took the jury an hour to acquit her.|H
+culprit|n|The one who did something wrong.|The culprit was a raccoon.|T
+accomplice|n|A person who helps with a crime.|His accomplice drove the van.|J
+perjury|n|Lying after promising to tell the truth.|The witness was charged with perjury.|R
+testify|v|To give evidence in court.|Three neighbors will testify today.|I
+subpoena|n|A written order to come to court.|The subpoena arrived by hand.|N
+indict|v|To charge formally with a serious crime.|The jury voted to indict the mayor.|C
+arraign|v|To bring someone to court to hear a charge.|They will arraign him on Friday.|N
+bail|n|Money paid so an accused person can go free.|Her brother put up the bail.|E
+parole|n|Early release from prison with conditions.|He was granted parole after six years.|H
+probation|n|A trial period under supervision.|New staff have three months’ probation.|N
+felony|n|A serious crime.|Arson is a felony.|C
+misdemeanor|n|A less serious crime.|It was a misdemeanor, with a small fine.|N
+statute|n|A written law.|The statute dates from 1911.|N
+injunction|n|A court order to do or stop something.|An injunction halted the building work.|R
+precedent|n|An earlier case that guides later ones.|The ruling set a precedent.|I
+jurisdiction|n|The area where an authority has power.|The island is outside their jurisdiction.|N
+prosecute|v|To take legal action against someone.|The store chose not to prosecute.|C
+larceny|n|The crime of taking another’s property.|She was cleared of larceny.|T
+forgery|n|A false copy, or the crime of making one.|The signature was a clever forgery.|T
+abet|v|To help someone do wrong.|It is a crime to abet a thief.|J
+affidavit|n|A written statement sworn to be true.|He signed the affidavit in blue ink.|N
+deposition|n|Sworn evidence given before a trial.|Her deposition filled forty pages.|N
+loophole|n|A gap that lets people avoid a rule.|A tax loophole saved them millions.|T
+hearsay|n|Things heard from others, not known firsthand.|Hearsay is rarely allowed as evidence.|G
+amnesty|n|An official pardon for a group.|The library declared an amnesty on fines.|H
+slander|n|A false spoken statement that harms.|He sued the radio host for slander.|C
+libel|n|A false printed statement that harms.|The paper lost the libel case.|C
+magistrate|n|A judge who handles smaller cases.|The magistrate gave him a warning.|I
+tribunal|n|A group chosen to judge a dispute.|The tribunal ruled for the tenants.|I
+incriminate|v|To make someone look guilty.|One email could incriminate them all.|J
+exculpatory|a|Tending to clear someone of blame.|The lawyers found exculpatory evidence.|H

@@ -11,6 +11,12 @@ extension Topic {
         case .nature: .mood("F")
         case .arts: .mood("K")
         case .exams: .mood("H")
+        case .money: .mood("E")
+        case .romance: .mood("L")
+        case .weather: .mood("G")
+        case .travel: .mood("O")
+        case .law: .mood("N")
+        case .sea: .mood("I")
         }
     }
 }
@@ -32,9 +38,8 @@ struct TopicsScreen: View {
         Page(title: "Topics") {
             VStack(alignment: .leading, spacing: 20) {
                 Heading(model.isPlus ? "Pick your topics" : "Choose what your\nwords are about", size: 31)
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible())], spacing: 14) {
-                    ForEach(Topic.allCases) { tile($0) }
-                }
+                grid(Topic.lasting)
+                if !opened.isEmpty || !coming.isEmpty { monthly }
             }
             .padding(.horizontal, 28).padding(.vertical, 12)
         } bottom: {
@@ -46,8 +51,43 @@ struct TopicsScreen: View {
                 Button("See Plus") { model.showsPaywall = true }.buttonStyle(PillButton())
             }
         }
+        .onAppear { model.sawNewTopic() }
         .onDisappear(perform: save)
         .onChange(of: phase) { _, new in if new == .background { save() } }
+    }
+
+    private var now: Moment { Moment(Clock.now) }
+    private var opened: [Topic] { Topic.months.filter { $0.opens <= now }.map(\.topic).reversed() }
+    private var coming: [(topic: Topic, opens: Moment)] { Topic.coming(after: now) }
+
+    /// One new topic a month: what has opened, newest first, and what is on its way.
+    private var monthly: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("A new topic every month").font(.sora(20, .bold)).accessibilityAddTraits(.isHeader).padding(.top, 8)
+            grid(opened)
+            if !coming.isEmpty {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Coming").font(.sora(14.5, .semibold)).padding(.vertical, 12)
+                    ForEach(coming, id: \.topic) { item in
+                        Rectangle().fill(.white.opacity(0.28)).frame(height: 1)
+                        HStack {
+                            Text(item.topic.name).font(.sora(17, .semibold))
+                            Spacer()
+                            Text(item.opens.month).font(.sora(15.5))
+                        }
+                        .padding(.vertical, 13)
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                .padding(.horizontal, 20).glass(24)
+            }
+        }
+    }
+
+    private func grid(_ topics: [Topic]) -> some View {
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible())], spacing: 14) {
+            ForEach(topics) { tile($0) }
+        }
     }
 
     private func save() {
@@ -56,11 +96,14 @@ struct TopicsScreen: View {
     }
 
     private func tile(_ topic: Topic) -> some View {
-        let isOn = model.isPlus && on.contains(topic)
+        let isOn = model.isPlus && on.contains(topic), isNew = topic == Topic.new(at: now)
         return Button {
             if model.isPlus { picked = on.symmetricDifference([topic]) } else { model.path.append(.topic(topic)) }
         } label: {
-            Text(topic.name).font(.sora(23, .medium)).tracking(-0.8).lineLimit(1).minimumScaleFactor(0.6)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(topic.name).font(.sora(23, .medium)).tracking(-0.8).lineLimit(1).minimumScaleFactor(0.6)
+                if isNew { Text("New this month").font(.sora(13, .semibold)) }
+            }
                 .padding(.horizontal, 18).frame(maxWidth: .infinity, minHeight: 94, alignment: .leading)
                 .background { GlowView(glow: topic.glow) }
                 .overlay(alignment: .topTrailing) {
@@ -73,7 +116,7 @@ struct TopicsScreen: View {
                 .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(.white.opacity(isOn ? 1 : 0.28), lineWidth: isOn ? 3 : 1) }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(model.isPlus ? topic.name : "\(topic.name), comes with Plus")
+        .accessibilityLabel(topic.name + (isNew ? ", new this month" : "") + (model.isPlus ? "" : ", comes with Plus"))
         .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
     }
 }

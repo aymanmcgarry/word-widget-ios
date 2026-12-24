@@ -5,13 +5,13 @@ import SwiftUI
 struct PlusScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    @State private var plan = PlusStatus.Plan.yearly
+    @State private var plan = PlusStatus.Plan.monthly
     @State private var isBusy = false
     @State private var message: String?
     @State private var showsNotCharged: Bool
     @State private var showsPrivacy = false
 
-    init(showsNotCharged: Bool = false, plan: PlusStatus.Plan = .yearly) {
+    init(showsNotCharged: Bool = false, plan: PlusStatus.Plan = .monthly) {
         _showsNotCharged = State(initialValue: showsNotCharged)
         _plan = State(initialValue: plan)
     }
@@ -36,7 +36,11 @@ struct PlusScreen: View {
                     Spacer(minLength: 0)
                     Sky(height: isShort ? 130 : 200)
                     Spacer(minLength: 0)
-                    Text("4 words a day, 8 topics,\nand every past word").font(.sora(16.5)).lineSpacing(4).multilineTextAlignment(.center)
+                    VStack(spacing: 8) {
+                        Text("Plus is 4 words a day, 8 topics,\nand every past word").font(.sora(16.5)).lineSpacing(4)
+                        if let monthly { Text(monthly).font(.sora(16.5, .bold)).lineSpacing(4) }
+                    }
+                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 28)
                     Spacer(minLength: isShort ? 10 : 18)
                     prices.padding(.horizontal, 20)
                     Spacer(minLength: isShort ? 12 : 22)
@@ -70,22 +74,25 @@ struct PlusScreen: View {
 
     private var prices: some View {
         VStack(spacing: 0) {
-            price("Yearly", shop.yearlyPrice, .yearly)
-            price("One time", shop.oncePrice, .once)
+            price("Monthly", "a month", .monthly)
+            price("Yearly", "a year", .yearly)
         }
         .padding(8).glass()
     }
 
-    private func price(_ name: String, _ amount: String, _ item: PlusStatus.Plan) -> some View {
+    private func price(_ name: String, _ period: String, _ item: PlusStatus.Plan) -> some View {
         let isOn = plan == item
         return Button { plan = item } label: {
             HStack {
                 Text(name)
                 Spacer()
-                Text(amount.isEmpty ? "…" : amount)
+                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    Text(shop.prices[item] ?? "…").font(.sora(25, .bold)).tracking(-0.6)
+                    Text(period).font(.sora(14.5))
+                }
             }
             .font(.sora(17, isOn ? .bold : .semibold))
-            .padding(.horizontal, 20).frame(minHeight: 54)
+            .padding(.horizontal, 20).frame(minHeight: 58)
             .foregroundStyle(isOn ? Color.ink : .white)
             .background { if isOn { RoundedRectangle(cornerRadius: 23).fill(.white) } }
             .contentShape(.rect)
@@ -94,7 +101,7 @@ struct PlusScreen: View {
         .disabled(isBusy)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isOn ? .isSelected : [])
-        .accessibilityIdentifier(item == .yearly ? "yearly" : "once")
+        .accessibilityIdentifier(item.rawValue)
     }
 
     @ViewBuilder private var buyButton: some View {
@@ -112,8 +119,15 @@ struct PlusScreen: View {
 
     private var terms: String {
         if shop.shelf != .ready { return "Your free word a day carries on either way." }
-        return plan == .yearly ? "\(shop.yearlyPrice) charged today, then yearly until you cancel."
-            : "\(shop.oncePrice) charged today, once. Nothing renews.\nThis buys a license to use the Plus words, under the Terms below."
+        let price = shop.prices[plan] ?? ""
+        return "\(price) charged today. Renews every \(plan == .monthly ? "month" : "year") at \(price) until you cancel, any time, in Settings."
+    }
+
+    /// What each month adds. Said only while there is a next topic inside the app.
+    private var monthly: String? {
+        let now = Moment(Clock.now), next = Topic.coming(after: now).first
+        if let new = Topic.new(at: now) { return "And a new topic of 30 words\nevery month. This month: \(new.name)" }
+        return next.map { "And a new topic of 30 words\nevery month. Next: \($0.topic.name), in \($0.opens.month)" }
     }
 
     private var notCharged: some View {
@@ -208,16 +222,19 @@ private struct Sky: View {
 struct PlusStatusScreen: View {
     @Environment(AppModel.self) private var model
     @State private var managesPlan = false
-    @State private var isBusy = false
-    @State private var message: String?
 
     private var status: PlusStatus { model.purchases.status }
-    private var until: String { status.end?.formatted(.dateTime.month(.wide).day().year()) ?? "" }
 
     private var about: String {
-        if status.paysTwice { return "You paid once, so Plus is yours for good. Your yearly plan is still on, though. Cancel it so you don’t pay again." }
-        if status.plan == .once { return "You paid once, so Plus is yours for good. Nothing renews." }
-        return status.renews ? "Your yearly plan renews on \(until)." : "Your yearly plan is canceled. Plus stays on until \(until)."
+        let until = status.end?.formatted(.dateTime.month(.wide).day().year()) ?? "", name = status.plan?.rawValue ?? ""
+        if let next = status.next { return "Your \(name) plan changes to \(next.rawValue) on \(until)." }
+        return status.renews ? "Your \(name) plan renews on \(until)." : "Your \(name) plan is canceled. Plus stays on until \(until)."
+    }
+
+    private var parts: [String] {
+        ["New words at 7 AM, 11 AM, 3 PM and 7 PM", "8 topics to pick from"]
+            + (Topic.new(at: Moment(Clock.now)).map { ["A new topic every month. This month: \($0.name)"] } ?? [])
+            + ["Every past word, kept"]
     }
 
     var body: some View {
@@ -226,7 +243,7 @@ struct PlusStatusScreen: View {
                 Heading("Plus is on")
                 Text(about).font(.sora(17)).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                 VStack(alignment: .leading, spacing: 14) {
-                    ForEach(["New words at 7 AM, 11 AM, 3 PM and 7 PM", "8 topics to pick from", "Every past word, kept"], id: \.self) { line in
+                    ForEach(parts, id: \.self) { line in
                         HStack(alignment: .firstTextBaseline, spacing: 12) {
                             Image(systemName: "checkmark").font(.system(size: 15, weight: .bold)).accessibilityHidden(true)
                             Text(line).font(.sora(17)).fixedSize(horizontal: false, vertical: true)
@@ -237,35 +254,10 @@ struct PlusStatusScreen: View {
             }
             .padding(.horizontal, 28).padding(.vertical, 12)
         } bottom: {
-            if status.plan == .yearly || status.paysTwice {
-                Button(status.paysTwice ? "Cancel the yearly plan" : "Change or cancel") { managesPlan = true }.buttonStyle(PillButton())
-            }
-            if status.plan == .yearly, !model.purchases.oncePrice.isEmpty {
-                Button("Pay \(model.purchases.oncePrice) once instead") { buyOnce() }.buttonStyle(PillButton(kind: .outline)).padding(.top, 8).disabled(isBusy)
-                HStack(spacing: 6) {
-                    Text("Buys a license to use the Plus words.")
-                    Link("Terms", destination: AppInfo.terms).underline()
-                }
-                .font(.sora(12.5)).frame(minHeight: 36)
-            }
+            Button("Change or cancel") { managesPlan = true }.buttonStyle(PillButton())
         }
-        .task { await model.purchases.loadPrices() }
+        // Apple's own page: it switches between monthly and yearly, and cancels.
         .manageSubscriptionsSheet(isPresented: $managesPlan)
         .onChange(of: managesPlan) { _, isOpen in if !isOpen { Task { await model.purchases.refresh() } } }
-        .message($message)
-    }
-
-    private func buyOnce() {
-        guard !isBusy else { return }
-        isBusy = true
-        Task {
-            switch await model.purchases.buy(.once) {
-            case .bought, .cancelled: break // The text above now says to cancel the yearly plan.
-            case .waiting: message = "This is waiting for approval. Keep your yearly plan until it’s approved."
-            case .notCharged: message = "Nothing was charged. Your yearly plan carries on."
-            case .unconfirmed: message = "Apple couldn’t confirm this purchase yet. Tap Restore purchase in Settings in a minute."
-            }
-            isBusy = false
-        }
     }
 }

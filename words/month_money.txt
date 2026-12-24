@@ -1,0 +1,36 @@
+affluent|a|Having plenty of money.|They live in an affluent part of town.|E
+solvency|n|The state of being able to pay what you owe.|The loan kept the club in solvency.|N
+thrift|n|Careful use of money.|Her thrift paid for the whole trip.|O
+windfall|n|A large sum you did not expect.|He spent his windfall on a piano.|B
+nest egg|n|Savings kept for later in life.|They have a small nest egg for retirement.|P
+breadwinner|n|The person whose pay supports a family.|She was the breadwinner for years.|V
+pittance|n|A very small amount of money.|Interns there work for a pittance.|N
+bankrupt|a|Unable to pay your debts.|The airline went bankrupt in May.|M
+lucre|n|Profit, seen as slightly shameful.|He wrote for love, not lucre.|E
+bullion|n|Gold or silver in solid bars.|The ship was carrying bullion.|E
+heirloom|n|A treasured object handed down in a family.|The clock is a family heirloom.|V
+bequeath|v|To leave something to someone in a will.|I bequeath my records to my niece.|P
+pauper|n|A very poor person.|Mozart did not die a pauper.|M
+destitute|a|Without money, food or a home.|The fire left two families destitute.|M
+penury|n|Extreme poverty.|The painter ended his days in penury.|M
+mogul|n|A rich and powerful business leader.|The media mogul bought a third paper.|U
+tycoon|n|A person who made a fortune in business.|A shipping tycoon owns the island.|U
+austerity|n|A time of strict spending cuts.|After years of austerity, wages rose.|N
+splurge|v|To spend freely on a treat.|Let’s splurge on the good seats.|B
+extort|v|To get money by using threats.|The gang tried to extort shopkeepers.|C
+embezzle|v|To steal money you were trusted with.|He used a fake firm to embezzle funds.|T
+pilfer|v|To steal small things.|Someone may pilfer the good pens.|T
+jackpot|n|The biggest prize in a game.|Nobody won the jackpot this week.|A
+tariff|n|A tax on goods from another country.|The new tariff made steel cost more.|N
+levy|v|To demand and collect, as a tax.|The city may levy a tax on hotels.|N
+surcharge|n|An extra amount added to a price.|There is a surcharge for large bags.|C
+creditor|n|Someone who is owed money.|Each creditor got half of the debt back.|N
+deficit|n|The amount by which money falls short.|The theater cut its deficit in half.|M
+surplus|n|An amount left over after needs are met.|The town had a budget surplus.|F
+inflation|n|A general rise in prices.|Wages have not kept up with inflation.|D
+hoard|v|To collect and hide away a large supply.|People began to hoard coins.|O
+largesse|n|Generous giving, usually of money.|The museum lives on private largesse.|W
+skinflint|n|Someone who hates to spend.|The old skinflint reused his tea bags.|R
+tightwad|n|A stingy person.|Don’t be a tightwad, buy the round.|R
+spendthrift|n|A person who wastes money.|The spendthrift was broke by June.|B
+patronage|n|Money or support given to artists or causes.|The choir relies on local patronage.|W
