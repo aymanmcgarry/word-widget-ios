@@ -11,9 +11,10 @@ joviality joh-vee-AL-ih-tee
 self-esteem self-ih-STEEM
 lambent LAM-bunt
 lassitude LAS-ih-tood
-libation ly-BAY-shun
 limpid LIM-pid
 lissome LIS-um
+opalescent oh-puh-LES-unt
+sempiternal sem-pih-TUR-nul
 logorrhea law-guh-REE-uh
 lollygag LOL-ee-gag
 mellifluous muh-LIF-loo-us
@@ -107,7 +108,6 @@ badinage bad-uh-NAHZH
 bathos BAY-thos
 beatific bee-uh-TIF-ik
 besmirch bih-SMURCH
-bibulous BIB-yuh-lus
 bloviate BLOH-vee-ayt
 bumptious BUMP-shus
 captious KAP-shus
@@ -166,7 +166,6 @@ deglaze dee-GLAYZ
 julienne joo-lee-EN
 victuals VIT-ulz
 provender PROV-un-der
-sommelier sum-ul-YAY
 patisserie puh-TIS-uh-ree
 shallot SHAL-ut
 persimmon per-SIM-un
@@ -304,7 +303,6 @@ cacophony kuh-KOF-uh-nee
 nest_egg NEST-eg
 lucre LOO-ker
 betrothed bih-TROHTHD
-paramour PAIR-uh-mor
 coquettish koh-KET-ish
 soul_mate SOHL-mayt
 trousseau TROO-soh

@@ -3,7 +3,7 @@ import SwiftUI
 import WidgetKit
 
 enum Route: Hashable {
-    case level, firstWord, lockGuide, homeGuide, past, word(Diary.Entry), settings, evening, topics, topic(Topic), help, about, licenses, privacy, plusStatus
+    case level, firstWord, lockGuide, homeGuide, past, word(Diary.Entry), settings, evening, favorites, favorite(Word), topics, topic(Topic), help, about, licenses, privacy, plusStatus
 }
 
 @MainActor
@@ -87,6 +87,9 @@ final class AppModel {
         return today - first.at.day >= 7 && today - (ratingDay ?? -1000) >= 120
     }
     func word(_ entry: Diary.Entry) -> Word? { words.word(entry.word) }
+    /// The last one saved comes first.
+    var favorites: [Word] { (diary?.favorites ?? []).reversed().compactMap(words.word) }
+    func isFavorite(_ word: Word) -> Bool { diary?.favorites.contains(word.id) ?? false }
 
     // MARK: Changing
 
@@ -101,6 +104,8 @@ final class AppModel {
     }
 
     func choose(topics: Set<Topic>) { change { $0.setTopics(topics, at: Clock.now, words: words) } }
+
+    func toggleFavorite(_ word: Word) { change { $0.toggleFavorite(word.id) } }
 
     /// Everything this app has written down about somebody, apart from their choices.
     func deleteWords() {

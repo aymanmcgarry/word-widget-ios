@@ -1,2 +1,2 @@
 26
-all
+tests old small big pad taps release

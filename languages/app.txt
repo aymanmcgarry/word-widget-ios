@@ -612,10 +612,10 @@ Lo que se queda en tu iPhone
 O que fica no seu iPhone
 iPhoneに保存されるもの
 
-Your level, your topics and the words you have met. You can export or delete them in Settings, and deleting the app deletes them too.
-Tu nivel, tus temas y las palabras que has conocido. Puedes exportarlas o eliminarlas en Configuración; si eliminas la app, también se borran.
-Seu nível, seus temas e as palavras que você já conheceu. Você pode exportar ou apagar em Ajustes; ao apagar o app, tudo também é apagado.
-レベル、テーマ、これまでに出会った単語。「設定」から書き出しや削除ができます。アプリを削除した場合も消えます。
+Your level, your topics, your favorites and the words you have met. You can export or delete them in Settings, and deleting the app deletes them too.
+Tu nivel, tus temas, tus favoritos y las palabras que has conocido. Puedes exportarlos o eliminarlos en Configuración; si eliminas la app, también se borran.
+Seu nível, seus temas, seus favoritos e as palavras que você já conheceu. Você pode exportar ou apagar em Ajustes; ao apagar o app, tudo também é apagado.
+レベル、テーマ、お気に入り、これまでに出会った単語。「設定」から書き出しや削除ができます。アプリを削除した場合も消えます。
 
 Payments
 Pagos
@@ -847,15 +847,15 @@ Exportar mis palabras
 Exportar minhas palavras
 単語を書き出す
 
-Delete past words
-Eliminar palabras anteriores
-Apagar palavras anteriores
-これまでの単語を削除
+Delete my words
+Eliminar mis palabras
+Apagar minhas palavras
+単語の記録を削除
 
-Delete past words?
-¿Eliminar las palabras anteriores?
-Apagar as palavras anteriores?
-これまでの単語を削除しますか?
+Delete my words?
+¿Eliminar tus palabras?
+Apagar suas palavras?
+単語の記録を削除しますか?
 
 Delete
 Eliminar
@@ -867,10 +867,10 @@ Cancelar
 Cancelar
 キャンセル
 
-They can’t be brought back, and your words start again from the first one. Your level, topics and Plus stay as they are.
-No se pueden recuperar, y tus palabras empiezan otra vez desde la primera. Tu nivel, tus temas y Plus quedan igual.
-Não dá para recuperar, e suas palavras recomeçam da primeira. Seu nível, seus temas e o Plus continuam como estão.
-削除すると元に戻せません。単語は最初の1語からやり直しになります。レベル、テーマ、Plusはそのままです。
+Your past words and favorites can’t be brought back, and your words start again from the first one. Your level, topics and Plus stay as they are.
+Tus palabras anteriores y tus favoritos no se pueden recuperar, y tus palabras empiezan otra vez desde la primera. Tu nivel, tus temas y Plus quedan igual.
+Não dá para recuperar suas palavras anteriores e seus favoritos, e suas palavras recomeçam da primeira. Seu nível, seus temas e o Plus continuam como estão.
+これまでの単語とお気に入りは元に戻せません。単語は最初の1語からやり直しになります。レベル、テーマ、Plusはそのままです。
 
 Send feedback
 Enviar comentarios
@@ -906,3 +906,33 @@ Example
 Ejemplo
 Exemplo
 例文
+
+Favorites
+Favoritos
+Favoritos
+お気に入り
+
+Favorite
+Favorito
+Favorito
+お気に入り登録
+
+No favorites yet
+Aún no hay favoritos
+Nenhum favorito ainda
+お気に入りはまだありません
+
+Tap the heart on a word to keep it here.
+Toca el corazón de una palabra para guardarla aquí.
+Toque no coração de uma palavra para guardá-la aqui.
+単語のハートをタップすると、ここに保存されます。
+
+Add %@ to favorites
+Agregar %@ a favoritos
+Adicionar %@ aos favoritos
+%@をお気に入りに追加
+
+Remove %@ from favorites
+Quitar %@ de favoritos
+Remover %@ dos favoritos
+%@をお気に入りから削除

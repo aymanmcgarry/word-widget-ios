@@ -28,11 +28,11 @@ bellicose|a|Ready and eager to fight.|His bellicose letter alarmed the council.|
 bellwether|n|A leader or early sign of a trend.|The town is a bellwether for elections.|E
 benighted|a|Lacking knowledge or culture.|He called us benighted for liking the film.|J
 besmirch|v|To damage someone's good name.|I won't let them besmirch her memory.|O
-bibulous|a|Fond of drinking alcohol.|A bibulous uncle guarded the punch.|W
+sempiternal|a|Lasting forever.|He told us of his sempiternal love of jazz.|I
 bifurcate|v|To split into two branches.|The path will bifurcate at the oak.|X
 bilious|a|Bad-tempered, or sickly in color.|He painted the hall a bilious green.|O
 blandishment|n|Flattery used to persuade.|No blandishment could change her mind.|L
-bloviate|v|To talk at length in a pompous way.|He can bloviate about wine for hours.|W
+bloviate|v|To talk at length in a pompous way.|He can bloviate about golf for hours.|W
 boondoggle|n|A wasteful, pointless project.|The bridge to nowhere was a boondoggle.|O
 braggadocio|n|Empty boasting.|His braggadocio fooled nobody.|W
 brio|n|Lively energy and style.|The band played with brio.|B
@@ -76,7 +76,7 @@ diaphanous|a|So thin you can see through it.|A diaphanous scarf hid nothing.|K
 dilatory|a|Slow, or causing delay.|He was dilatory in paying his rent.|K
 dilettante|n|One who dabbles without real knowledge.|He was a dilettante in politics.|V
 discombobulate|v|To confuse and upset.|Clock changes discombobulate the dog.|T
-dissolute|a|Living without moral restraint.|He wasted a dissolute youth in casinos.|W
+dissolute|a|Living without moral restraint.|His dissolute habits shocked the village.|W
 doldrums|n|A state of low spirits or no progress.|February always brings the doldrums.|M
 doppelganger|n|A person's exact double.|I met my doppelganger on a train.|J
 dotage|n|Old age with weakness of mind.|In his dotage he hoarded string.|K
@@ -121,7 +121,7 @@ flibbertigibbet|n|A silly person who talks too much.|He called me a flibbertigib
 flotsam|n|Floating wreckage or odds and ends.|Flotsam lined the beach after the gale.|G
 flummox|v|To confuse completely.|Parking signs flummox me.|T
 foppish|a|Overly concerned with fine clothes.|He wore a foppish velvet coat.|W
-fracas|n|A noisy quarrel or fight.|There was a fracas outside the bar.|C
+fracas|n|A noisy quarrel or fight.|There was a fracas over a parking spot.|C
 frippery|n|Cheap, showy decoration.|The cake was free of frippery.|P
 fulminate|v|To protest loudly and angrily.|Letters fulminate against the new road.|C
 fulsome|a|Praising too much to seem sincere.|He got fulsome thanks and no money.|W
@@ -148,7 +148,7 @@ homily|n|A dull talk on how to behave.|We got a homily on saving money.|N
 humdinger|n|Something remarkably good.|That last goal was a humdinger.|B
 idyll|n|A perfectly happy, simple time or place.|Their farm was an idyll in spring.|F
 ignoble|a|Not honorable.|It was an ignoble end to a fine career.|R
-imbibe|v|To drink or absorb.|They came to imbibe the local cider.|G
+imbibe|v|To drink or absorb.|Children imbibe the habits of their parents.|G
 imbroglio|n|A complicated, embarrassing situation.|The seating plan caused an imbroglio.|T
 impecunious|a|Having little or no money.|He was an impecunious student.|O
 imprecation|n|A spoken curse.|He muttered an imprecation at the printer.|C
@@ -161,12 +161,12 @@ ineffable|a|Too great to put into words.|He felt an ineffable joy.|K
 ineluctable|a|Impossible to avoid.|Death and laundry are ineluctable.|I
 ingrate|n|An ungrateful person.|Only an ingrate would complain.|R
 inimical|a|Hostile or harmful.|Noise is inimical to sleep.|C
-iniquity|n|Great wickedness.|He called the casino a den of iniquity.|C
+iniquity|n|Great wickedness.|The sermon was about iniquity.|C
 insouciant|a|Cheerfully free from worry.|She gave an insouciant wave.|H
 interloper|n|One who enters where unwanted.|I felt like an interloper at the feast.|N
 internecine|a|Harmful to both sides of a group.|Internecine rows split the party.|C
 intransigent|a|Refusing to compromise.|Both sides were intransigent.|R
 inure|v|To make used to something unpleasant.|Years there inure you to the cold.|N
 inveigle|v|To persuade by trickery.|She managed to inveigle a free ticket.|L
-inveterate|a|Fixed in a habit.|He is an inveterate gambler.|R
+inveterate|a|Fixed in a habit.|She is an inveterate collector of maps.|R
 invidious|a|Likely to cause resentment.|I was put in an invidious position.|J

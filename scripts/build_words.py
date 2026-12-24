@@ -123,7 +123,7 @@ def main():
     lists = {k: [] for k in SIZE}
     problems, seen = [], {}
     for f in sorted((ROOT / "words").glob("*.txt")):
-        if f.name in ("say.txt", "to_sharp.txt"):
+        if f.name in ("say.txt", "to_sharp.txt", "age_checked.txt"):
             continue
         name = re.sub(r"\d|topic_|month_|\.txt", "", f.name)
         for line in f.read_text(encoding="utf-8").splitlines():

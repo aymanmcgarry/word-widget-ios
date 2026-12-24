@@ -40,6 +40,8 @@ struct Diary: Codable, Equatable, Sendable {
     /// Plus words stop at this time. Nil means never had Plus.
     private(set) var plusEnds: Date?
     private(set) var past: [Entry] = []
+    /// Words somebody has put a heart on, oldest first. They stay when the word leaves the last 7 days, also on free.
+    private(set) var favorites: [String] = []
 
     init(level: Level) { self.level = level }
 
@@ -51,6 +53,7 @@ struct Diary: Codable, Equatable, Sendable {
         if let names = try? saved.decode([Readable<Topic>].self, forKey: .topics) { topics = Set(names.compactMap(\.value)) }
         plusEnds = try? saved.decode(Date.self, forKey: .plusEnds)
         past = entries.sorted { ($0.at, $0.slot) < ($1.at, $1.slot) }
+        favorites = ((try? saved.decode([Readable<String>].self, forKey: .favorites)) ?? []).compactMap(\.value)
     }
 
     private struct Readable<Value: Decodable>: Decodable {
@@ -80,25 +83,34 @@ struct Diary: Codable, Equatable, Sendable {
         return copy.past
     }
 
-    /// Every word shown so far, oldest first, as a table for Numbers or Excel. Also for people on free: it is their own list.
+    /// Every word shown so far, oldest first, and then favorites from a level tried for a moment, as a table for Numbers or Excel. Also for people on free: it is their own list.
     func table(columns: [String], at date: Date, in zone: TimeZone = .current, words: WordList) -> String {
         let now = Moment(date, in: zone)
+        func cells(_ word: Word) -> [String] { [word.text, word.meaning, word.example, favorites.contains(word.id) ? "♥" : ""] }
         let rows = past.filter { $0.at <= now }.compactMap { entry -> [String]? in
             guard let word = words.word(entry.word) else { return nil }
             let day = ISO8601DateFormatter.string(from: Moment(day: entry.at.day).date(in: .gmt), timeZone: .gmt, formatOptions: [.withFullDate])
-            return [day, String(format: "%02d:%02d", entry.at.minute / 60, entry.at.minute % 60), word.text, word.meaning, word.example]
+            return [day, String(format: "%02d:%02d", entry.at.minute / 60, entry.at.minute % 60)] + cells(word)
         }
+        let shown = Set(past.filter { $0.at <= now }.map(\.word))
+        let others = favorites.filter { !shown.contains($0) }.compactMap(words.word).map { ["", ""] + cells($0) }
         // The first sign tells Excel that the file has accents in it.
-        return "\u{FEFF}" + ([columns] + rows).map { row in
+        return "\u{FEFF}" + ([columns] + rows + others).map { row in
             row.map { "\"" + $0.replacingOccurrences(of: "\"", with: "\"\"") + "\"" }.joined(separator: ",") + "\r\n"
         }.joined()
     }
 
     // MARK: Changing
 
-    /// Deletes every word shown so far. Words start again from the first one; the level, topics and Plus stay.
+    /// Puts a heart on a word, or takes it off.
+    mutating func toggleFavorite(_ word: String) {
+        if favorites.contains(word) { favorites.removeAll { $0 == word } } else { favorites.append(word) }
+    }
+
+    /// Deletes every word shown so far and every favorite. Words start again from the first one; the level, topics and Plus stay.
     mutating func forgetWords(at date: Date, in zone: TimeZone = .current, words: WordList) {
         past = []
+        favorites = []
         catchUp(to: date, in: zone, words: words)
     }
 

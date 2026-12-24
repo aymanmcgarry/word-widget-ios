@@ -88,7 +88,7 @@ havoc|n|Great damage or disorder.|The storm caused havoc on the roads.|C
 hectic|a|Very busy and rushed.|It has been a hectic week.|B
 heed|v|To pay attention to advice.|He did not heed the warning.|N
 hinder|v|To slow or make difficult.|Long skirts hinder a cyclist.|R
-hoax|n|A trick that makes people believe a lie.|The bomb threat was a hoax.|T
+hoax|n|A trick that makes people believe a lie.|The photo of the yeti was a hoax.|T
 hostile|a|Unfriendly and ready to fight.|He met a hostile crowd at the gate.|C
 humane|a|Kind and merciful.|We want a more humane system.|P
 hypocrite|n|One who says one thing and does another.|I'd be a hypocrite to scold you.|T

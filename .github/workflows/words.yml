@@ -12,6 +12,7 @@ jobs:
           mkdir ../out; set -o pipefail
           swift --version && swift test 2>&1 | tee ../out/linux.log
       - run: python3 scripts/check_glows.py | tee ../out/glows.log
+      - run: set -o pipefail; python3 scripts/check_age.py | tee ../out/age.log
       - run: python3 scripts/languages.py | tee ../out/languages.log
       # Next month's update, tried on this copy: the first topic in next/ goes in, and everything has to pass again.
       - run: |

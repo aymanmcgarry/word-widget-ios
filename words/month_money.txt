@@ -20,7 +20,7 @@ splurge|v|To spend freely on a treat.|Let’s splurge on the good seats.|B
 extort|v|To get money by using threats.|The gang tried to extort shopkeepers.|C
 embezzle|v|To steal money you were trusted with.|He used a fake firm to embezzle funds.|T
 pilfer|v|To steal small things.|Someone may pilfer the good pens.|T
-jackpot|n|The biggest prize in a game.|Nobody won the jackpot this week.|A
+jackpot|n|A large prize or a great success.|Her second recipe book was the jackpot.|A
 tariff|n|A tax on goods from another country.|The new tariff made steel cost more.|N
 levy|v|To demand and collect, as a tax.|The city may levy a tax on hotels.|N
 surcharge|n|An extra amount added to a price.|There is a surcharge for large bags.|C

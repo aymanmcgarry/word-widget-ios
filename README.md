@@ -14,6 +14,7 @@ The app is built and in testing. Sending it to the App Store needs its own go-ah
 | New words | 1 a day, at midnight | 4 a day: 7 AM, 11 AM, 3 PM, 7 PM |
 | Chosen from | 3 levels | 3 levels, 8 topics, and a new topic of 30 words in every monthly update |
 | Past words | Last 7 days | All |
+| Favorites | A heart on every word, and a list that keeps them for good | The same |
 | Widgets, sound | All sizes | All sizes |
 | Evening question | From 8 PM the widgets hide the meaning and ask for it | The same |
 
@@ -61,7 +62,13 @@ One save, `Diary`, in the space the app and its widgets share. It carries a vers
 - An update must open every older save: `testSavesFromEveryVersionOpen` has one from each version.
 - A part that can't be read costs only that part. A save that can't be read at all is put aside, not overwritten.
 - A word that has been handed out never leaves `Resources/words.json`, because saves point to it by name.
-- Past words can be exported and deleted in Settings, also on free and after Plus has ended.
+- Past words and favorites can be exported and deleted in Settings, also on free and after Plus has ended.
+
+## Age rating
+
+The app is meant for the lowest rating. `scripts/check_age.py` runs on every push and stops on words, meanings and examples about
+the things Apple asks about, such as alcohol, weapons and gambling, also in the topics that still wait. The harmless ones it finds
+("a violent storm") were read by hand and are listed in `words/age_checked.txt`.
 
 ## Why people come back
 
@@ -78,7 +85,7 @@ to hear it said or to find one they liked last week.
 | The app is closed halfway through paying | Apple finishes the payment, and Plus turns on by itself, once | `testInterruptedPurchaseFinishesLaterAndOnce` |
 | A permission is taken away later | It never asks for one | Nothing to test |
 | The iPhone is full | Saves can fail, but the words are worked out from the last save, so the app and the widget go on alike | `testAFullPhoneLosesNothingThatShows` |
-| Plus ends | Back to one word a day, with a notice. Topics and all past words stay saved | `testPlusEndingGoesBackToOneWordAndKeepsEverything` |
+| Plus ends | Back to one word a day, with a notice. Topics, favorites and all past words stay saved | `testPlusEndingGoesBackToOneWordAndKeepsEverything`, `testFavoritesStayWhenTheWordIsOldOrThePlanEnds` |
 | Low Power Mode, an old iPhone | The widget has 14 days of words ready, and the app keeps time by the clock. No camera, location or background work | Simulators don't show speed or heat: needs a real iPhone |
 
 ## Building

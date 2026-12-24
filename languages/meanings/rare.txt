@@ -209,7 +209,7 @@ juggernaut|fuerza que arrasa con todo|força que arrasa tudo|すべてを押し�
 doppelganger|doble exacto de una persona|sósia, duplo exato de uma pessoa|瓜二つの人、分身
 coruscate|centellear, destellar|cintilar, faiscar|きらきら光る
 apocryphal|apócrifo, conocido pero dudoso|apócrifo, conhecido mas duvidoso|有名だが真偽の疑わしい
-libation|bebida, u ofrenda a un dios|bebida, ou oferenda a um deus|酒、神に注ぐ酒
+opalescent|con brillo suave de colores cambiantes|com brilho suave de cores que mudam|虹色にやわらかく光る
 dulcet|dulce y suave al oído|doce e suave ao ouvido|耳に甘く心地よい
 munificent|muy generoso|muito generoso|気前のよい、大盤振る舞いの
 absquatulate|irse de golpe y en secreto|sumir de repente e em segredo|こっそり逃げ出す
@@ -228,7 +228,7 @@ recondite|recóndito, difícil de comprender|recôndito, difícil de compreender
 subterfuge|subterfugio, truco para ocultar algo|subterfúgio, truque para esconder algo|ごまかし、口実
 amanuensis|quien escribe lo que otro dicta|quem escreve o que outro dita|口述筆記者
 cabal|grupo pequeño que conspira|grupo pequeno que conspira|陰謀団
-bibulous|aficionado al alcohol|chegado a uma bebida alcoólica|酒好きの
+sempiternal|eterno, que dura para siempre|eterno, que dura para sempre|永遠の、果てしない
 sinecure|sinecura, sueldo por poco trabajo|sinecura, salário por pouco trabalho|楽で給料のもらえる職
 succor|socorro, auxilio|socorro, auxílio|窮地での救い、助け
 enervate|debilitar, quitar energía|debilitar, tirar a energia|気力を奪う、弱らせる

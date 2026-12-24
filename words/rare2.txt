@@ -11,7 +11,7 @@ lambaste|v|To attack or criticize harshly.|Fans lambaste the referee online.|C
 lambent|a|Glowing or flickering softly.|A lambent flame licked the log.|A
 lassitude|n|Weariness of body or mind.|A warm lassitude came over us.|K
 legerdemain|n|Skillful trickery with the hands.|By some legerdemain the coin was gone.|V
-libation|n|A drink, or drink poured for a god.|Let me pour you a libation.|W
+opalescent|a|Glowing with soft, shifting colors.|The shell was opalescent inside.|K
 limn|v|To draw or describe in detail.|Her stories limn small-town life.|V
 limpid|a|Perfectly clear.|We swam in a limpid pool.|G
 lissome|a|Slim and moving with grace.|A lissome dancer crossed the floor.|P
@@ -22,7 +22,7 @@ louche|a|Shady but somehow charming.|He ran a louche little nightclub.|J
 lugubrious|a|Exaggeratedly sad.|The bloodhound had a lugubrious face.|M
 machination|n|A secret, crafty plan.|He saw a machination in every email.|J
 mawkish|a|Sentimental in a sickly way.|The ending was mawkish.|L
-maudlin|a|Tearfully sentimental.|He got maudlin after two beers.|M
+maudlin|a|Tearfully sentimental.|He always gets maudlin at weddings.|M
 mellifluous|a|Sweet and smooth to hear.|The host had a mellifluous voice.|A
 mendacious|a|Not truthful.|It was a mendacious little ad.|J
 mendicant|n|A beggar.|A mendicant sat by the temple steps.|O
@@ -60,7 +60,7 @@ otiose|a|Serving no practical purpose.|The second handle seems otiose.|N
 overweening|a|Too proud or confident.|His overweening ambition ended badly.|W
 palaver|n|Long, fussy talk or bother.|What a palaver over a parking space!|O
 palimpsest|n|A page reused, with old writing showing.|The old city is a palimpsest.|V
-palliate|v|To ease without curing.|The pills palliate the cough.|G
+palliate|v|To ease without curing.|Warm tea may palliate the cough.|G
 panegyric|n|A speech of high praise.|He wrote a panegyric to his bicycle.|E
 panoply|n|A complete, impressive collection.|She faced a panoply of choices.|W
 paroxysm|n|A sudden, violent outburst.|He fell into a paroxysm of coughing.|D
@@ -140,13 +140,13 @@ slapdash|a|Done quickly and carelessly.|It was a slapdash paint job.|T
 slipshod|a|Careless and poorly done.|Slipshod wiring caused the fire.|O
 sobriquet|n|A nickname.|He earned the sobriquet "Lucky."|V
 sojourn|n|A short stay somewhere.|We enjoyed a brief sojourn in Porto.|H
-solecism|n|A mistake in grammar or manners.|Eating peas with a knife is a solecism.|N
+solecism|n|A mistake in grammar or manners.|Clapping between the movements is a solecism.|N
 solipsism|n|The belief that only oneself exists.|His diary is an exercise in solipsism.|J
 somnambulist|n|A person who walks while asleep.|The somnambulist raided the fridge.|K
 somnolent|a|Sleepy.|We drove through somnolent villages.|K
 sonorous|a|Deep and rich in sound.|A sonorous bell marked the hour.|I
 soporific|a|Causing sleep.|The lecture was soporific.|K
-specious|a|Seeming right but actually false.|It was a specious argument for war.|T
+specious|a|Seeming right but actually false.|It was a specious excuse for being late.|T
 splenetic|a|Bad-tempered and spiteful.|He wrote splenetic letters to the paper.|C
 spry|a|Active and lively for one's age.|A spry 90-year-old led the dance.|F
 squalid|a|Dirty and unpleasant.|They lived in a squalid flat.|O

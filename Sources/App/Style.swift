@@ -124,14 +124,30 @@ struct SayRow: View {
             .accessibilityLabel("Hear \(word.text)")
             word.sound(size: 17).minimumScaleFactor(0.8)
                 .accessibilityLabel(word.part.name)
-            Spacer(minLength: 0)
-            ShareLink(item: "\(word.text): \(word.meaning)\n\(word.example)") {
-                Image(systemName: "square.and.arrow.up").font(.system(size: 17, weight: .semibold))
-                    .frame(width: 44, height: 44).background(.white.opacity(0.2), in: .circle)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Share \(word.text)")
         }
+    }
+}
+
+/// Keep the word, or send it to somebody.
+struct KeepRow: View {
+    let word: Word
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let isKept = model.isFavorite(word)
+        HStack(spacing: 10) {
+            Button { model.toggleFavorite(word) } label: { circle(isKept ? "heart.fill" : "heart") }
+                .accessibilityLabel(isKept ? "Remove \(word.text) from favorites" : "Add \(word.text) to favorites")
+                .sensoryFeedback(.selection, trigger: isKept)
+            ShareLink(item: "\(word.text): \(word.meaning)\n\(word.example)") { circle("square.and.arrow.up") }
+                .accessibilityLabel("Share \(word.text)")
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func circle(_ picture: String) -> some View {
+        Image(systemName: picture).font(.system(size: 17, weight: .semibold))
+            .frame(width: 44, height: 44).background(.white.opacity(0.2), in: .circle)
     }
 }
 
@@ -146,6 +162,7 @@ struct WordBody: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text(word.meaning).font(.sora(24, .semibold)).tight(0.4)
                 Text(word.example).font(.sora(16.5, .medium)).lineSpacing(4)
+                KeepRow(word: word).padding(.top, 6)
             }
             .fixedSize(horizontal: false, vertical: true)
             .padding(24).frame(maxWidth: .infinity, alignment: .leading)

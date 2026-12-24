@@ -8,7 +8,7 @@ capricious|a|Changing mood without warning.|Our capricious cat bit the vet.|K
 diffident|a|Shy from lack of confidence.|The diffident boy sang beautifully.|P
 irascible|a|Easily made angry.|An irascible chef threw the pan.|C
 jocular|a|Fond of joking.|He was in a jocular mood at lunch.|B
-loquacious|a|Very talkative.|Wine makes her loquacious.|B
+loquacious|a|Very talkative.|Coffee makes her loquacious.|B
 reticent|a|Unwilling to share thoughts.|He is reticent about his past.|J
 sanguine|a|Hopeful and confident.|She is sanguine about her chances.|A
 stoic|a|Bearing pain without complaint.|He was stoic about the broken arm.|N
@@ -105,7 +105,7 @@ bohemian|a|Artistic and free of convention.|They led a bohemian life in one room
 charisma|n|A power to charm and inspire.|The mayor had charisma and no plan.|L
 temperament|n|A person's usual mood and nature.|The horse has a calm temperament.|G
 rectitude|n|Moral correctness.|He was a man of stern rectitude.|I
-bonhomie|n|Cheerful friendliness.|The pub was full of bonhomie.|A
+bonhomie|n|Cheerful friendliness.|The kitchen was full of bonhomie.|A
 gumption|n|Courage and common sense.|It took gumption to call the boss.|U
 moxie|n|Courage and determination.|The rookie has moxie.|U
 naivete|n|Innocence from lack of experience.|His naivete cost him the deposit.|P

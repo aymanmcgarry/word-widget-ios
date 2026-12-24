@@ -74,7 +74,7 @@ broil|v|To cook under direct heat.|Broil the fish for six minutes.|D
 baste|v|To pour juices over while cooking.|Baste the turkey every half hour.|E
 marinate|v|To soak in a flavored liquid.|Marinate the tofu overnight.|D
 caramelize|v|To brown sugar by heating.|Wait for the onions to caramelize.|E
-deglaze|v|To loosen browned bits with liquid.|Deglaze the pan with wine.|W
+deglaze|v|To loosen browned bits with liquid.|Deglaze the pan with stock.|W
 julienne|v|To cut into thin strips.|Julienne the carrots.|B
 mince|v|To cut into very small pieces.|Mince the garlic finely.|N
 dice|v|To cut into small cubes.|Dice two onions.|N
@@ -94,8 +94,8 @@ buffet|n|A meal where guests serve themselves.|The buffet closed at nine.|B
 banquet|n|A large formal meal.|The banquet had nine courses.|W
 feast|n|A large, special meal.|We had a feast on New Year's Day.|D
 potluck|n|A meal to which each guest brings a dish.|Bring a salad to the potluck.|X
-aperitif|n|A drink before a meal.|We had an aperitif on the terrace.|A
-sommelier|n|A wine expert in a restaurant.|The sommelier suggested a red.|W
+compote|n|Fruit cooked slowly with sugar.|We had plum compote with yogurt.|W
+fritter|n|A piece of food fried in batter.|She ate a corn fritter by the sea.|A
 patisserie|n|A shop that sells French pastries.|The patisserie opens at six.|P
 bistro|n|A small, simple restaurant.|We ate at a bistro by the canal.|R
 crumb|n|A tiny piece of bread or cake.|There wasn't a crumb left.|E
@@ -115,7 +115,7 @@ nectar|n|A sweet liquid in flowers.|Bees gather nectar.|A
 ambrosia|n|The food of the gods.|After the hike, toast was ambrosia.|A
 treacle|n|A thick, dark syrup.|She poured treacle on the sponge.|O
 molasses|n|A dark syrup from sugar making.|Molasses gives the cake its color.|O
-decant|v|To pour gently from one container to another.|Decant the wine an hour early.|W
+decant|v|To pour gently from one container to another.|Decant the olive oil into a jug.|W
 tureen|n|A deep dish with a lid for serving soup.|She lifted the lid of the tureen.|P
 ladle|n|A large, deep spoon for serving.|He filled each bowl with a ladle.|N
 skewer|n|A long pin that holds food over a fire.|Thread the shrimp on a skewer.|D

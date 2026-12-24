@@ -24,7 +24,7 @@ bullion|oro o plata en lingotes|ouro ou prata em barras|金や銀の延べ棒
 splurge|darse un lujo|dar-se um luxo|奮発する
 solvency|solvencia, capacidad de pagar|solvência, capacidade de pagar|支払い能力
 bankrupt|en bancarrota|falido|破産した
-jackpot|premio mayor|prêmio máximo|最高賞金、大当たり
+jackpot|premio gordo, gran éxito|bolada, grande sucesso|大当たり、大成功
 hoard|acaparar, acumular a escondidas|estocar, acumular às escondidas|ため込む
 austerity|austeridad, recortes de gasto|austeridade, corte de gastos|緊縮
 levy|imponer y cobrar, como un impuesto|impor e cobrar, como um imposto|税などを課す、徴収する
@@ -33,10 +33,10 @@ tryst|cita secreta de amantes|encontro secreto de amantes|恋人同士の密会
 swoon|desfallecer de amor o alegría|quase desmaiar de amor ou alegria|うっとりして気が遠くなる
 tantalize|tentar con algo inalcanzable|tentar com algo inalcançável|手の届かないものでじらす
 chivalry|caballerosidad|cavalheirismo|騎士道精神、礼節
-trousseau|ajuar de novia|enxoval da noiva|花嫁の衣装やリネン一式
+enchant|encantar, llenar de alegría|encantar, encher de alegria|うっとりさせる、魅了する
 suitor|pretendiente|pretendente|求婚者
 matrimony|matrimonio|matrimônio|結婚、婚姻
-paramour|amante secreto|amante secreto|愛人
+enamored|encantado, enamorado|encantado, apaixonado|魅了された、恋している
 soul mate|alma gemela|alma gêmea|心がぴったり合う人
 betrothed|comprometido en matrimonio|noivo, prometido em casamento|婚約した
 amorous|amoroso, lleno de deseo|amoroso, cheio de desejo|恋心を示す、色っぽい
@@ -53,7 +53,7 @@ coy|tímido, o que se hace el tímido|tímido, ou que se faz de tímido|恥ず�
 woo|cortejar, conquistar|cortejar, conquistar|求愛する、支持を求める
 jilt|dejar plantado a un amor|largar um amor de repente|恋人を突然捨てる
 nuptial|nupcial|nupcial|結婚の、婚礼の
-bewitch|hechizar, embrujar|enfeitiçar|魔法のように魅了する
+endearment|palabra o frase cariñosa|palavra ou frase carinhosa|愛情を込めた言葉
 beau|novio, en habla antigua|namorado, em fala antiga|古い言い方で恋人の男性
 heartbreak|corazón roto, pena de amor|coração partido, dor de amor|失恋などの深い悲しみ
 embrace|abrazar|abraçar|抱きしめる

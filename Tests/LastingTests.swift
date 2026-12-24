@@ -40,7 +40,7 @@ final class LastingTests: XCTestCase {
         let saves = [
             // Before saves had a number.
             #"{"level":"rare","topics":["food","arts"],"plusEnds":835000000,"past":[{"at":{"day":9500,"minute":0},"slot":0,"word":"susurrus"},{"at":{"day":9500,"minute":660},"slot":1,"word":"piquant","topic":"food"}]}"#,
-            #"{"version":1,"level":"rare","topics":["food","arts"],"plusEnds":835000000,"past":[{"at":{"day":9500,"minute":0},"slot":0,"word":"susurrus"},{"at":{"day":9500,"minute":660},"slot":1,"word":"piquant","topic":"food"}]}"#,
+            #"{"version":1,"level":"rare","topics":["food","arts"],"plusEnds":835000000,"past":[{"at":{"day":9500,"minute":0},"slot":0,"word":"susurrus"},{"at":{"day":9500,"minute":660},"slot":1,"word":"piquant","topic":"food"}],"favorites":["piquant","susurrus"]}"#,
         ]
         XCTAssertEqual(saves.count, Diary.version + 1, "add a save written by the newest version")
         for save in saves {
@@ -51,6 +51,7 @@ final class LastingTests: XCTestCase {
             XCTAssertEqual(diary.plusEnds, Date(timeIntervalSinceReferenceDate: 835_000_000))
             XCTAssertEqual(diary.past, [Diary.Entry(at: Moment(day: 9500), slot: 0, word: "susurrus"),
                                         Diary.Entry(at: Moment(day: 9500, minute: 660), slot: 1, word: "piquant", topic: .food)])
+            XCTAssertEqual(diary.favorites, save.contains("version") ? ["piquant", "susurrus"] : [])
             for entry in diary.past { XCTAssertNotNil(words.word(entry.word), "a word that has been handed out never leaves the list") }
             let written = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(diary)) as? [String: Any])
             XCTAssertEqual(written["version"] as? Int, Diary.version)
@@ -65,10 +66,30 @@ final class LastingTests: XCTestCase {
         for day in 100..<110 { diary.catchUp(to: Moment(day: day, minute: 540).date(in: zone), in: zone, words: words) }
         let now = Moment(day: 109, minute: 540).date(in: zone)
         XCTAssertEqual(diary.history(at: now, in: zone).count, 7)
-        let lines = diary.table(columns: ["Date", "Time", "Word", "Meaning", "Example"], at: now, in: zone, words: words).components(separatedBy: "\r\n")
+        let lines = diary.table(columns: ["Date", "Time", "Word", "Meaning", "Example", "Favorite"], at: now, in: zone, words: words).components(separatedBy: "\r\n")
         XCTAssertEqual(lines.count, 12, "the names, ten words, and nothing after the last line")
-        XCTAssertEqual(lines[0], "\u{FEFF}\"Date\",\"Time\",\"Word\",\"Meaning\",\"Example\"")
+        XCTAssertEqual(lines[0], "\u{FEFF}\"Date\",\"Time\",\"Word\",\"Meaning\",\"Example\",\"Favorite\"")
         XCTAssertTrue(lines[1].hasPrefix("\"2001-04-11\",\"00:00\",\"luminous\",\"Giving off soft, steady light.\","), lines[1])
+    }
+
+    func testFavoritesStayWhenTheWordIsOldOrThePlanEnds() throws {
+        func day(_ number: Int) -> Date { Moment(day: number, minute: 1200).date(in: zone) }
+        var diary = Diary(level: .sharp)
+        diary.setPlus(from: day(100), to: day(103), at: day(100), in: zone, words: words)
+        let extra = try XCTUnwrap(diary.past.last { $0.slot > 0 }?.word)
+        diary.toggleFavorite("luminous")
+        diary.toggleFavorite(extra)
+        diary.catchUp(to: day(130), in: zone, words: words)
+        XCTAssertFalse(diary.history(at: day(130), in: zone).contains { $0.word == "luminous" })
+        XCTAssertEqual(diary.favorites, ["luminous", extra])
+        XCTAssertEqual(try JSONDecoder().decode(Diary.self, from: JSONEncoder().encode(diary)), diary)
+        func lines() -> [String] { diary.table(columns: ["Date"], at: day(130), in: zone, words: words).components(separatedBy: "\r\n") }
+        XCTAssertEqual(lines().filter { $0.hasSuffix(",\"♥\"") }.count, 2)
+        diary.toggleFavorite(extra)
+        XCTAssertEqual(diary.favorites, ["luminous"])
+        // A word saved while trying another level isn't among the past words, and still gets exported.
+        diary.toggleFavorite("susurrus")
+        XCTAssertTrue(lines().dropLast().last?.hasPrefix("\"\",\"\",\"susurrus\"") ?? false)
     }
 
     func testDeletingWordsStartsThemAgainAndKeepsTheChoices() {
@@ -77,7 +98,9 @@ final class LastingTests: XCTestCase {
         diary.setPlus(from: now.addingTimeInterval(-9 * 86_400), to: .distantFuture, at: now.addingTimeInterval(-9 * 86_400), in: zone, words: words)
         diary.setTopics([.food], at: now, in: zone, words: words)
         XCTAssertGreaterThan(diary.past.count, 30)
+        diary.toggleFavorite("piquant")
         diary.forgetWords(at: now, in: zone, words: words)
+        XCTAssertEqual(diary.favorites, [])
         XCTAssertEqual(diary.past.map(\.word).first, "susurrus")
         XCTAssertEqual(Set(diary.past.map(\.at.day)), [109])
         XCTAssertEqual(diary.level, .rare)

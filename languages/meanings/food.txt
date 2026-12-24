@@ -62,7 +62,7 @@ bland|soso, sin sabor|sem graça, sem sabor|味の薄い、刺激のない
 brioche|brioche, pan suave con mantequilla|brioche, pão macio e amanteigado|ブリオッシュ
 flaky|hojaldrado|folhado, que se desfaz em camadas|薄くはがれやすい
 chewy|correoso, que hay que masticar mucho|borrachudo, que exige mastigar|かみごたえのある
-sommelier|sommelier, experto en vinos|sommelier, especialista em vinhos|ソムリエ
+fritter|buñuelo, trozo frito en masa|bolinho frito em massa|衣をつけた揚げ物、フリッター
 marinade|marinada, adobo|marinada|漬け汁
 cuisine|cocina, estilo de cocinar|culinária, estilo de cozinhar|料理、調理法
 bisque|sopa espesa y cremosa|sopa grossa e cremosa|濃厚なクリームスープ
@@ -95,7 +95,7 @@ savory|salado o condimentado, no dulce|salgado ou temperado, não doce|塩味の
 arugula|arúgula|rúcula|ルッコラ
 saffron|azafrán|açafrão|サフラン
 braise|dorar y luego cocer lento|dourar e depois cozinhar devagar|焼いてから蒸し煮にする
-aperitif|aperitivo, bebida antes de comer|aperitivo, bebida antes da refeição|食前酒
+compote|fruta cocida lentamente con azúcar|fruta cozida devagar com açúcar|果物の砂糖煮、コンポート
 glutton|glotón|glutão, comilão|大食い、食いしん坊
 seasoning|condimento, sazonador|tempero|調味料、味つけ
 baste|bañar con su jugo al cocinar|regar com o molho ao assar|肉汁をかけながら焼く

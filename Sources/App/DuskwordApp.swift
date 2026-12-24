@@ -65,6 +65,8 @@ extension Route {
         case .word(let entry): PastWordScreen(entry: entry)
         case .settings: SettingsScreen()
         case .evening: EveningScreen()
+        case .favorites: FavoritesScreen()
+        case .favorite(let word): Page(glow: .mood(word.mood)) { WordBody(word: word) }
         case .topics: TopicsScreen()
         case .topic(let topic): TopicScreen(topic: topic)
         case .help: HelpScreen()

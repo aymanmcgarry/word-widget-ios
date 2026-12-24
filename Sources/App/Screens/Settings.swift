@@ -28,6 +28,7 @@ struct SettingsScreen: View {
                     row("Level", "\(model.level.name)") { model.path.append(.level) }
                     row("Topics", topicsValue, isLocked: !model.isPlus) { model.path.append(.topics) }
                     row("Words a day", model.isPlus ? "4" : "1, or 4 with Plus", isLocked: !model.isPlus) { openPlus() }
+                    row("Favorites", model.favorites.isEmpty ? nil : "\(model.favorites.count.formatted())") { model.path.append(.favorites) }
                 }
                 section("Widgets") {
                     row("Evening question", model.asksInTheEvening ? "On" : "Off") { model.path.append(.evening) }
@@ -38,7 +39,7 @@ struct SettingsScreen: View {
                 section("My data") {
                     ShareLink(item: WordsFile(model: model), preview: SharePreview(Text("My words"))) { label("Export my words") }
                         .buttonStyle(.plain).accessibilityIdentifier("Export my words")
-                    row("Delete past words") { isDeleting = true }
+                    row("Delete my words") { isDeleting = true }
                 }
                 section("\(AppInfo.name)") {
                     row("Plus", plusValue) { openPlus() }
@@ -52,11 +53,11 @@ struct SettingsScreen: View {
             .padding(.horizontal, 20).padding(.vertical, 12)
         }
         .message($message)
-        .alert("Delete past words?", isPresented: $isDeleting) {
+        .alert("Delete my words?", isPresented: $isDeleting) {
             Button("Delete", role: .destructive) { model.deleteWords() }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("They can’t be brought back, and your words start again from the first one. Your level, topics and Plus stay as they are.")
+            Text("Your past words and favorites can’t be brought back, and your words start again from the first one. Your level, topics and Plus stay as they are.")
         }
     }
 
@@ -119,7 +120,7 @@ private struct WordsFile: Transferable {
 
     static var transferRepresentation: some TransferRepresentation {
         DataRepresentation(exportedContentType: .commaSeparatedText) { file in
-            let columns = [String(localized: "Date"), String(localized: "Time"), String(localized: "Word"), String(localized: "Meaning"), String(localized: "Example")]
+            let columns = [String(localized: "Date"), String(localized: "Time"), String(localized: "Word"), String(localized: "Meaning"), String(localized: "Example"), String(localized: "Favorite")]
             return Data((file.diary?.table(columns: columns, at: Clock.now, words: file.words) ?? "").utf8)
         }
         .suggestedFileName("Duskword.csv")
@@ -215,7 +216,7 @@ struct PrivacyScreen: View {
     @Environment(\.dismiss) private var dismiss
     private let facts: [(LocalizedStringResource, LocalizedStringResource)] = [
         ("Nothing is collected", "\(AppInfo.name) has no server, no account, no ads and no tracking."),
-        ("What stays on your iPhone", "Your level, your topics and the words you have met. You can export or delete them in Settings, and deleting the app deletes them too."),
+        ("What stays on your iPhone", "Your level, your topics, your favorites and the words you have met. You can export or delete them in Settings, and deleting the app deletes them too."),
         ("Payments", "Apple handles them. The app only learns whether Plus is on. It never sees your name or card."),
     ]
 

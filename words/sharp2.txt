@@ -51,7 +51,7 @@ onerous|a|Heavy and difficult, as a duty.|Caring for ten cats is onerous.|R
 ostensible|a|Seeming to be true, but perhaps not.|His ostensible reason was a headache.|T
 ostentatious|a|Showy in order to impress.|They built an ostentatious gate.|W
 ostracize|v|To shut someone out of a group.|Do not ostracize the new kid.|N
-palatable|a|Pleasant to taste, or acceptable.|Honey made the medicine palatable.|D
+palatable|a|Pleasant to taste, or acceptable.|A little lemon made the soup palatable.|D
 palpable|a|So strong it can almost be felt.|The relief in the room was palpable.|X
 panacea|n|A cure for every problem.|Money is not a panacea.|G
 paradox|n|A statement that seems to contradict itself.|It's a paradox that less can be more.|X

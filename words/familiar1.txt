@@ -48,7 +48,7 @@ bleak|a|Cold, empty and without hope.|The forecast for sales looks bleak.|M
 blemish|n|A small mark that spoils something.|There was one blemish on the apple.|R
 blunder|n|A careless or embarrassing mistake.|Sending it to everyone was a blunder.|C
 blunt|a|Honest in a way that may offend.|He gave a blunt answer and sat down.|R
-boisterous|a|Noisy, lively and full of energy.|A boisterous crowd filled the pub.|B
+boisterous|a|Noisy, lively and full of energy.|A boisterous crowd filled the hall.|B
 bolster|v|To support or make stronger.|Good reviews will bolster her case.|U
 brash|a|Confident in a loud, rude way.|The brash young chef ignored advice.|C
 brazen|a|Bold and without shame.|It was a brazen lie, told with a smile.|C
@@ -113,7 +113,7 @@ dejected|a|Sad and without hope.|The dejected players left the field.|M
 delve|v|To search or study deeply.|The book will delve into her childhood.|J
 demeanor|n|The way a person looks and behaves.|His calm demeanor put us at ease.|I
 demise|n|The end or death of something.|Few mourned the demise of the fax.|M
-denounce|v|To criticize strongly in public.|Leaders rushed to denounce the attack.|C
+denounce|v|To criticize strongly in public.|Leaders rushed to denounce the plan.|C
 depict|v|To show in a picture or in words.|The murals depict life on the docks.|V
 deplete|v|To use up most of something.|Long droughts deplete the reservoir.|O
 derelict|a|Abandoned and falling apart.|They restored a derelict mill.|O

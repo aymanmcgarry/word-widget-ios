@@ -40,7 +40,7 @@ dissemble|v|To hide your true feelings.|She was too honest to dissemble.|J
 disseminate|v|To spread widely.|They disseminate advice by radio.|X
 divest|v|To strip away or sell off.|The fund will divest its oil shares.|N
 efface|v|To rub out or make faint.|Rain will efface the chalk.|K
-efficacy|n|The power to get results.|Trials proved the drug's efficacy.|Q
+efficacy|n|The power to get results.|Tests proved the new filter's efficacy.|Q
 elucidate|v|To make clear.|A diagram may elucidate the point.|H
 emollient|a|Softening or soothing.|He read out an emollient reply.|P
 endemic|a|Common in one place or group.|Malaria is endemic in the region.|O

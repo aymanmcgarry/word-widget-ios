@@ -108,6 +108,51 @@ struct PastWordScreen: View {
     }
 }
 
+/// A word in a list, over its own colors.
+private struct GlowRow: View {
+    let word: Word?
+    var note: String?
+
+    var body: some View {
+        let glow = Glow.mood(word?.mood ?? "")
+        HStack(spacing: 12) {
+            BigWord(text: word?.text ?? "", size: 31, weight: .light)
+            Spacer(minLength: 0)
+            if let note { Text(note).font(.sora(14.5, .semibold)).fixedSize() }
+        }
+        .padding(.horizontal, 28).frame(minHeight: 68)
+        .background {
+            LinearGradient(stops: [.init(color: Color(hex: glow.top), location: 0), .init(color: Color(hex: glow.side), location: 0.52), .init(color: Color(hex: glow.base), location: 1)],
+                           startPoint: .leading, endPoint: .trailing)
+        }
+        .contentShape(.rect)
+    }
+}
+
+struct FavoritesScreen: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Page(title: "Favorites") {
+            if model.favorites.isEmpty {
+                VStack(alignment: .leading, spacing: 10) {
+                    Heading("No favorites yet", size: 33)
+                    Text("Tap the heart on a word to keep it here.").font(.sora(17)).lineSpacing(3)
+                }
+                .padding(.horizontal, 28).padding(.vertical, 12)
+            } else {
+                LazyVStack(spacing: 0) {
+                    ForEach(model.favorites) { word in
+                        Button { model.path.append(.favorite(word)) } label: { GlowRow(word: word) }
+                            .buttonStyle(.plain).accessibilityElement(children: .combine)
+                    }
+                }
+                .padding(.top, 8)
+            }
+        }
+    }
+}
+
 struct PastScreen: View {
     @Environment(AppModel.self) private var model
 
@@ -129,22 +174,16 @@ struct PastScreen: View {
                 .padding(.vertical, 8)
             }
         }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { model.path.append(.favorites) } label: { Image(systemName: "heart") }.accessibilityLabel("Favorites")
+            }
+        }
     }
 
     private func row(_ entry: Diary.Entry, isBusyDay: Bool) -> some View {
-        let word = model.word(entry), glow = Glow.mood(word?.mood ?? "")
-        return Button { model.path.append(.word(entry)) } label: {
-            HStack(spacing: 12) {
-                BigWord(text: word?.text ?? "", size: 31, weight: .light)
-                Spacer(minLength: 0)
-                Text(when(entry, isBusyDay: isBusyDay)).font(.sora(14.5, .semibold)).fixedSize()
-            }
-            .padding(.horizontal, 28).frame(minHeight: 68)
-            .background {
-                LinearGradient(stops: [.init(color: Color(hex: glow.top), location: 0), .init(color: Color(hex: glow.side), location: 0.52), .init(color: Color(hex: glow.base), location: 1)],
-                               startPoint: .leading, endPoint: .trailing)
-            }
-            .contentShape(.rect)
+        Button { model.path.append(.word(entry)) } label: {
+            GlowRow(word: model.word(entry), note: when(entry, isBusyDay: isBusyDay))
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
