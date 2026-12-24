@@ -16,16 +16,22 @@ final class Purchases {
 
     /// Called whenever Apple's answer may have changed.
     @ObservationIgnored var onChange: (PlusStatus) -> Void = { _ in }
-    @ObservationIgnored private var updates: Task<Void, Never>?
+    @ObservationIgnored private var updates: [Task<Void, Never>] = []
 
     func start() {
-        guard updates == nil else { return }
-        updates = Task { [weak self] in
-            for await result in Transaction.updates {
-                if case .verified(let transaction) = result { await transaction.finish() }
-                await self?.refresh()
-            }
-        }
+        guard updates.isEmpty else { return }
+        updates = [
+            Task { [weak self] in
+                for await result in Transaction.updates {
+                    if case .verified(let transaction) = result { await transaction.finish() }
+                    await self?.refresh()
+                }
+            },
+            // A purchase that a parent approves later doesn't always come through the list above in time.
+            Task { [weak self] in
+                for await _ in Product.SubscriptionInfo.Status.updates { await self?.refresh() }
+            },
+        ]
     }
 
     func loadPrices() async {
