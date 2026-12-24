@@ -40,6 +40,22 @@ final class BuyingTests: AppCase {
         XCTAssertFalse(finds("See Plus", within: 2), "nothing is sold to somebody who has paid")
     }
 
+    /// Leaving the app before tapping Done keeps the topics picked so far.
+    func testTopicsSurviveClosingTheApp() {
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        sees("$14.99 charged today")
+        tap("once")
+        tap("Get Plus")
+        sees("Pick your topics")
+        tap("Arts")
+        reopen()
+        tap("Settings")
+        sees("4 on")
+        sees("On, for good")
+    }
+
     func testTwoQuickTapsPayOnce() {
         setUpApp()
         tap("Settings")
