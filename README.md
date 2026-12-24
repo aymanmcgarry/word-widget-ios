@@ -2,7 +2,7 @@
 
 Working name: Aptword. One word on the Home Screen and Lock Screen, with its meaning, an example and how to say it.
 
-**Status: design only. There is no app code yet.** Nothing gets built until the look, the logo, the price and the plan are all approved.
+**Status: design only. There is no app code yet.** Nothing gets built until the look, the logo and the plan are approved. The price is approved.
 
 - [Looks, logos and the full workflow](https://claude.ai/artifact/WnwAUTUXnR6VQ5e64XPhar)
 - [A-to-Z plan](https://claude.ai/artifact/KGGwHcM4LT7MAeuDcFS7s2)
@@ -10,7 +10,7 @@ Working name: Aptword. One word on the Home Screen and Lock Screen, with its mea
 ## Rules
 
 - Free: 1 word a day, 3 levels, every widget size, sound and the last 7 days. No ads, account, notifications or permissions.
-- Plus: 4 words a day, 8 topics and all past words. The price is not approved yet.
+- Plus: 4 words a day, 8 topics and all past words. Approved price: $14.99 a year or $24.99 once.
 - SwiftUI, WidgetKit and StoreKit 2. No server and no third-party packages, so it costs $0 to run.
 - Mac builds are started by hand and use only GitHub's free minutes, which are shared with the other apps.
 
