@@ -1,25 +1,48 @@
-# Word a day widget for iPhone
+# Aptword (working name)
 
-Working name: Aptword. One word on the Home Screen and Lock Screen, with its meaning, an example and how to say it.
+An iPhone app and widgets that show one new word a day. SwiftUI and WidgetKit, iOS 17 and later.
+No server, no account, no ads, no tracking, no outside packages.
 
-**Status: design only. There is no app code yet.** Nothing gets built until the logo and the plan are approved. Look 2 (Afterglow) and the price are approved.
+**State:** look 2 (Afterglow), logo 2 (Glowing quote), the 25-step workflow, the plan and the price are approved.
+The app is being built. Sending it to the App Store needs its own go-ahead.
 
-- [Looks, logos and the full workflow](https://claude.ai/artifact/WnwAUTUXnR6VQ5e64XPhar)
-- [A-to-Z plan](https://claude.ai/artifact/KGGwHcM4LT7MAeuDcFS7s2)
+## What it does
 
-## Rules
+| | Free | Plus ($14.99 a year, or $24.99 once) |
+|---|---|---|
+| New words | 1 a day, at midnight | 4 a day: 7 AM, 11 AM, 3 PM, 7 PM |
+| Chosen from | 3 levels | 3 levels and 8 topics |
+| Past words | Last 7 days | All |
+| Widgets, sound | All sizes | All sizes |
 
-- Free: 1 word a day, 3 levels, every widget size, sound and the last 7 days. No ads, account, notifications or permissions.
-- Plus: 4 words a day, 8 topics and all past words. Approved price: $14.99 a year or $24.99 once.
-- SwiftUI, WidgetKit and StoreKit 2. No server and no third-party packages, so it costs $0 to run.
-- Mac builds are started by hand and use only GitHub's free minutes, which are shared with the other apps.
+## Where things are
 
-## Word sources
+- `Sources/Core`: the rules, with no screens. `Diary` decides which word shows when. The app and the widgets both use it,
+  so they always agree. Only the app writes to it.
+- `Sources/Shared`: what the app and the widgets both draw, and what Apple says was paid for.
+- `Sources/App`, `Sources/Widget`: the app and the widget.
+- `words/`: the word lists by hand. `scripts/build_words.py` checks every word and writes `Resources/words.json`.
+- `Sources/Core/Glow.swift`: the 24 colors. Run `python3 scripts/check_glows.py` after changing one. It measures
+  whether white text is still readable.
+- `design/`: the approved screens and the code that draws them.
 
-- [Open English WordNet](https://github.com/globalwordnet/english-wordnet), CC BY 4.0. The app must credit it and Princeton WordNet.
-- [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict). The app must include its license notice.
-- Definitions and examples are rewritten for the app. Each word is checked against WordNet. Words missing from the CMU dictionary need a pronunciation written by hand.
+## Building
 
-## Design files
+`xcodegen generate`, then open `Aptword.xcodeproj`. There is no Mac here, so checks run on GitHub's Mac:
+put `build`, `pictures`, `test` or `all` in `ci/mac-run.txt` and push to main. `test` can be followed by test names,
+such as `AptwordTests/DiaryTests`. Add a space or a comment line below to run the same thing again.
+Results land on the `check-results` branch. The free minutes are shared by several apps, so run it sparingly.
 
-`design/` holds the pictures, and `design/source/` the scripts that draw them (`build.py` makes the boards, `shot.js` photographs them). The scripts still use working paths under `/tmp/v`.
+To open one screen with sample history, launch a debug build with `-demo past` (names are in `Sources/App/Demo.swift`).
+
+## Before launch
+
+- `AppInfo.supportEmail` is empty, so "Report a mistake" is hidden.
+- The App Store needs a web page with the privacy text (`PrivacyScreen`).
+- The products `aptword.plus.yearly` and `aptword.plus.once` have to be made in App Store Connect.
+- The name has had no trademark check.
+
+## Credits
+
+Open English WordNet (CC BY 4.0), Princeton WordNet, CMU Pronouncing Dictionary, Sora typeface (OFL).
+Full texts are in `Resources/Licenses.txt`, which the app also shows.

@@ -13,7 +13,7 @@ struct WordWidget: Widget {
 
 struct WordProvider: TimelineProvider {
     /// Enough to keep going when the iPhone puts off refreshing for a while.
-    private static let daysAhead = 14
+    private static let daysAhead = 14.0
 
     func placeholder(in context: Context) -> WordTime { WordTime(date: .now, word: Self.sample) }
 
