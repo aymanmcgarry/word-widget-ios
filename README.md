@@ -2,7 +2,7 @@
 
 Working name: Aptword. One word on the Home Screen and Lock Screen, with its meaning, an example and how to say it.
 
-**Status: design only. There is no app code yet.** Nothing gets built until the look, the logo and the plan are approved. The price is approved.
+**Status: design only. There is no app code yet.** Nothing gets built until the logo and the plan are approved. Look 2 (Afterglow) and the price are approved.
 
 - [Looks, logos and the full workflow](https://claude.ai/artifact/WnwAUTUXnR6VQ5e64XPhar)
 - [A-to-Z plan](https://claude.ai/artifact/KGGwHcM4LT7MAeuDcFS7s2)

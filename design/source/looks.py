@@ -36,7 +36,7 @@ def l1_paid():
 # ===== 2 Afterglow
 SO="font-family:'Sora',sans-serif;"
 def glow(a,b,c,d): return f'radial-gradient(120% 70% at 15% 8%,{a} 0%,transparent 62%),radial-gradient(110% 60% at 95% 34%,{b} 0%,transparent 64%),radial-gradient(130% 60% at 20% 78%,{c} 0%,transparent 66%),{d}'
-G={'lum':glow('#FF7A3D','#E0218A','#5B2BFF','#4A1296'),'sea':glow('#00B8A9','#1565FF','#7A2BE0','#0D2F9A'),'ros':glow('#FF4F81','#F0742E','#A0207F','#7A1466'),'grn':glow('#7FD13B','#009E7F','#0B5C8A','#04263A')}
+G={'lum':glow('#F2662B','#E0218A','#5B2BFF','#4A1296'),'sea':glow('#00B8A9','#1565FF','#7A2BE0','#0D2F9A'),'ros':glow('#FF4F81','#F0742E','#A0207F','#7A1466'),'grn':glow('#7FD13B','#009E7F','#0B5C8A','#04263A')}
 def gw(W,H,g,w,df,sz): return wbox(W,H,G[g],D(f'position:absolute;left:18px;right:14px;bottom:16px;{SO}color:#fff',D(f'font-size:{sz}px;font-weight:300;letter-spacing:-.045em;line-height:1.1',w),D('font-size:14px;line-height:1.35;font-weight:500;margin-top:6px',df)))
 def l2():
     glass='background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);'
@@ -52,7 +52,7 @@ def l2():
         tt=(x+20)/430; X=x; Y=(1-tt)**2*170+2*tt*(1-tt)*-30+tt*tt*170
         dots+=at(X-9,232+Y+9,0,D('width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.25)'))
         dots+=at(X-50,232+Y+40,100,D(f'{SO}text-align:center;font-size:17px;font-weight:600',w),D(f'{SO}text-align:center;font-size:13px;margin-top:3px',t))
-    paid=phone(x_()+at(28,86,290,D(f'{SO}font-size:38px;line-height:1.1;font-weight:300;letter-spacing:-.045em','Light up the<br>whole day'))+arc.replace('top:250px','top:232px')+dots+at(28,470,334,D(f'{SO}font-size:16.500px;line-height:1.5;text-align:center','4 words a day, 8 topics,<br>and every past word'))+at(20,548,350,D(f'{glass}border-radius:30px;padding:8px;box-sizing:border-box;{SO}',D('display:flex;justify-content:space-between;align-items:center;background:#fff;color:#3A0A5A;border-radius:23px;padding:17px 20px;font-size:17px;font-weight:700','<span>Yearly</span>','<span>$14.99</span>'),D('display:flex;justify-content:space-between;padding:17px 20px;font-size:17px;font-weight:600','<span>One time</span>','<span>$24.99</span>')))+at(28,690,334,btn('Continue','#1A0B4A','#fff',font=SO,h=54))+at(28,756,334,D(f'{SO}font-size:12px;text-align:center','Yearly renews until you cancel.'),D('height:12px'),links('#fff',SO)),G['lum'])
+    paid=phone(x_()+at(28,86,290,D(f'{SO}font-size:38px;line-height:1.1;font-weight:300;letter-spacing:-.045em','New words from<br>dawn to dusk'))+arc.replace('top:250px','top:232px')+dots+at(28,470,334,D(f'{SO}font-size:16.500px;line-height:1.5;text-align:center','4 words a day, 8 topics,<br>and every past word'))+at(20,548,350,D(f'{glass}border-radius:30px;padding:8px;box-sizing:border-box;{SO}',D('display:flex;justify-content:space-between;align-items:center;background:#fff;color:#3A0A5A;border-radius:23px;padding:17px 20px;font-size:17px;font-weight:700','<span>Yearly</span>','<span>$14.99</span>'),D('display:flex;justify-content:space-between;padding:17px 20px;font-size:17px;font-weight:600','<span>One time</span>','<span>$24.99</span>')))+at(28,690,334,btn('Get Plus','#1A0B4A','#fff',font=SO,h=54))+at(28,756,334,D(f'{SO}font-size:12.500px;font-weight:500;text-align:center','$14.99 charged today, then yearly until you cancel.'),D('height:12px'),links('#fff',SO)),G['lum'])
     return [first,lock,hm,word,paid]
 # ===== 3 Departures
 BC="font-family:'Barlow Condensed',sans-serif;"
