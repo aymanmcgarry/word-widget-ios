@@ -22,7 +22,7 @@
           "introductoryOffer": null,
           "localizations": [
             {
-              "description": "4 words a day, 8 topics, a new one every month",
+              "description": "4 words a day and a new topic every month",
               "displayName": "Aptword Plus, yearly",
               "locale": "en_US"
             }
@@ -43,7 +43,7 @@
           "introductoryOffer": null,
           "localizations": [
             {
-              "description": "4 words a day, 8 topics, a new one every month",
+              "description": "4 words a day and a new topic every month",
               "displayName": "Aptword Plus, monthly",
               "locale": "en_US"
             }
