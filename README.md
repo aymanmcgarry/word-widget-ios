@@ -15,6 +15,7 @@ The app is built and in testing. Sending it to the App Store needs its own go-ah
 | Chosen from | 3 levels | 3 levels, 8 topics, and a new topic of 30 words in every monthly update |
 | Past words | Last 7 days | All |
 | Widgets, sound | All sizes | All sizes |
+| Evening question | From 8 PM the widgets hide the meaning and ask for it | The same |
 
 The prices come up by themselves once ever, on somebody's second day or later, after the word has been on show for 8
 seconds (`mayOfferPlus` in `AppModel`). Otherwise they open only when a Plus item is tapped.
@@ -33,6 +34,7 @@ for 120 days (`mayAskForRating`). Never in the same visit as the prices.
   whether white text is still readable.
 - `next/`: the topics for the coming monthly updates, written and checked, and not in the app. `scripts/add_topic.py` puts the
   next one in. Nothing in the app is locked by date. Plus promises one with every update, so keep at least two ready.
+- `store/`: the App Store pictures. `node store/make.js <folder>` makes them for every country.
 - `design/`: the approved screens and the code that draws them.
 
 ## Languages

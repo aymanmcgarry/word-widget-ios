@@ -94,10 +94,18 @@ final class WalkthroughTests: AppCase {
             sees(text)
             back()
         }
-        let question = app.switches["Evening question"].firstMatch
+        // The evening question can be tried at any hour, and turned off.
+        tap("Evening question")
+        sees("What does it mean?")
+        keep("evening")
+        tap("evening widget")
+        sees("Giving off soft, steady light.")
+        let question = app.switches["Ask me in the evening"].firstMatch
         XCTAssertEqual(question.value as? String, "1", "on from the start")
         question.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         XCTAssertEqual(question.value as? String, "0")
+        back()
+        sees("Off")
         tap("Widget not showing?")
         tap("Refresh my widgets")
         tap("OK")
@@ -165,7 +173,15 @@ final class WalkthroughTests: AppCase {
     }
 
     /// The Home Screen belongs to iOS and its menus move between versions, so this one is for pictures.
-    func testWidgetOnTheHomeScreen() throws {
+    func testWidgetOnTheHomeScreen() throws { try addWidget(expecting: "Giving off soft", pictures: "home") }
+
+    /// The same widget after 8 PM.
+    func testWidgetAsksInTheEvening() throws {
+        app.launchArguments += ["-pictureAtNight", "YES"]
+        try addWidget(expecting: "What does it mean?", pictures: "night")
+    }
+
+    private func addWidget(expecting text: String, pictures: String) throws {
         let began = Date()
         setUpApp()
         XCUIDevice.shared.press(.home)
@@ -173,7 +189,7 @@ final class WalkthroughTests: AppCase {
         sleep(2)
         home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72)).press(forDuration: 3)
         sleep(1)
-        keep("home-1")
+        keep("\(pictures)-1")
         guard home.buttons["Edit"].waitForExistence(timeout: 5) else { throw XCTSkip("no Edit button") }
         home.buttons["Edit"].tap()
         guard home.buttons["Add Widget"].waitForExistence(timeout: 5) else { throw XCTSkip("no Add Widget button") }
@@ -183,25 +199,26 @@ final class WalkthroughTests: AppCase {
         search.tap()
         search.typeText("Duskword")
         sleep(2)
-        keep("home-2")
+        keep("\(pictures)-2")
         let found = home.collectionViews.cells.matching(NSPredicate(format: "label CONTAINS 'Duskword'")).firstMatch
         let row = found.exists ? found : home.staticTexts["Duskword"].firstMatch
         guard row.waitForExistence(timeout: 5) else { throw XCTSkip("not in the list") }
         row.tap()
         sleep(3)
-        keep("home-3")
+        keep("\(pictures)-3")
         home.swipeLeft()
         sleep(2)
-        keep("home-4")
+        keep("\(pictures)-4")
         let add = home.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget'")).firstMatch
         guard add.waitForExistence(timeout: 5) else { throw XCTSkip("no Add Widget button in the gallery") }
         add.tap()
         sleep(2)
         XCUIDevice.shared.press(.home)
         sleep(4)
-        keep("home-5")
+        keep("\(pictures)-5")
         let widget = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'luminous'")).firstMatch
         XCTAssertTrue(widget.waitForExistence(timeout: 20), "the widget should show the app's word")
+        XCTAssertTrue(widget.label.contains(text), widget.label)
         let seconds = Int(Date().timeIntervalSince(began))
         print("TIMED \(seconds) seconds from first open to a widget with the word on it")
         XCTAssertLessThan(seconds, 120)

@@ -30,7 +30,7 @@ struct Demo: View {
         let routes: [String: Route] = [
             "level": .level, "first": .firstWord, "lock": .lockGuide, "home": .homeGuide, "past": .past, "pastPlus": .past,
             "settings": .settings, "settingsPlus": .settings, "topics": .topics, "topicsOn": .topics, "topic": .topic(.food),
-            "help": .help, "about": .about, "licenses": .licenses, "privacy": .privacy, "plusStatus": .plusStatus, "switching": .plusStatus,
+            "evening": .evening, "help": .help, "about": .about, "licenses": .licenses, "privacy": .privacy, "plusStatus": .plusStatus, "switching": .plusStatus,
         ]
         if let route = routes[step] { model.path = [route] }
     }
@@ -41,7 +41,7 @@ struct Demo: View {
         case "plusYearly": PlusScreen(plan: .yearly)
         case "failed": PlusScreen(showsNotCharged: true)
         case "faces": faces()
-        case "evening": faces(asks: true)
+        case "facesEvening": faces(asks: true)
         case "glows": glows
         default: RootView()
         }

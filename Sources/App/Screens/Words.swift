@@ -156,6 +156,9 @@ struct PastScreen: View {
         let day = entry.at.day == today ? String(localized: "Today")
             : entry.at.day > today - 7 ? "\(date.formatted(.dateTime.weekday(.abbreviated))) \(date.formatted(.dateTime.day()))"
             : date.formatted(.dateTime.month(.abbreviated).day())
-        return isBusyDay && entry.at.minute > 0 ? "\(day), \(date.formatted(.dateTime.hour()))" : day
+        guard isBusyDay, entry.at.minute > 0 else { return day }
+        // "7 PM", but "19:00": a bare 19 doesn't say it is a time.
+        let hasHalves = [.oneToTwelve, .zeroToEleven].contains(Locale.current.hourCycle)
+        return "\(day), \(date.formatted(hasHalves ? .dateTime.hour() : .dateTime.hour().minute()))"
     }
 }

@@ -41,6 +41,11 @@ struct WordProvider: TimelineProvider {
         guard var diary = DiaryStore.shared.load() else { return [WordTime(date: now, word: nil)] }
         let plus = await PlusStatus.current(now: now)
         diary.setPlus(from: plus.start, to: plus.end, at: now, words: .bundled)
+        #if DEBUG
+        if DiaryStore.shared.defaults.bool(forKey: "pictureAtNight") {
+            return WordTime.list(diary, from: now, days: 0, words: .bundled).map { WordTime(date: $0.date, word: $0.word, entry: $0.entry, asks: true) }
+        }
+        #endif
         return WordTime.list(diary, from: now, days: days, asks: DiaryStore.shared.asksInTheEvening, words: .bundled)
     }
 }

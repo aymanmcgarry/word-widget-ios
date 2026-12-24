@@ -9,6 +9,8 @@ struct DuskwordApp: App {
         if UserDefaults.standard.bool(forKey: "reset") {
             UserDefaults(suiteName: AppInfo.group)?.removePersistentDomain(forName: AppInfo.group)
         }
+        // For the picture of the widget in the evening. A simulator can't change its clock.
+        UserDefaults(suiteName: AppInfo.group)?.set(UserDefaults.standard.bool(forKey: "pictureAtNight"), forKey: "pictureAtNight")
         let model = AppModel()
         Demo.prepare(model)
         _model = State(initialValue: model)
@@ -62,6 +64,7 @@ extension Route {
         case .past: PastScreen()
         case .word(let entry): PastWordScreen(entry: entry)
         case .settings: SettingsScreen()
+        case .evening: EveningScreen()
         case .topics: TopicsScreen()
         case .topic(let topic): TopicScreen(topic: topic)
         case .help: HelpScreen()

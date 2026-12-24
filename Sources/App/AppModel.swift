@@ -3,7 +3,7 @@ import SwiftUI
 import WidgetKit
 
 enum Route: Hashable {
-    case level, firstWord, lockGuide, homeGuide, past, word(Diary.Entry), settings, topics, topic(Topic), help, about, licenses, privacy, plusStatus
+    case level, firstWord, lockGuide, homeGuide, past, word(Diary.Entry), settings, evening, topics, topic(Topic), help, about, licenses, privacy, plusStatus
 }
 
 @MainActor

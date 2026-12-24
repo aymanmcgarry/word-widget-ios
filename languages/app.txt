@@ -132,10 +132,35 @@ Pregunta de la noche
 Pergunta da noite
 夜の質問
 
-From %@ your widgets hide the meaning and ask if you remember it.
-Desde las %@, tus widgets ocultan el significado y te preguntan si lo recuerdas.
-A partir das %@, seus widgets escondem o significado e perguntam se você se lembra.
-%@からウィジェットが意味を隠し、覚えているかたずねます。
+From %@ your widgets hide the meaning and ask if you remember it. At midnight it is back.
+Desde las %@, tus widgets ocultan el significado y te preguntan si lo recuerdas. A medianoche vuelve.
+A partir das %@, seus widgets escondem o significado e perguntam se você se lembra. À meia-noite ele volta.
+%@からウィジェットが意味を隠し、覚えているかたずねます。午前0時に元に戻ります。
+
+Do you still\nknow it?
+¿Todavía la\nrecuerdas?
+Você ainda\nse lembra?
+まだ覚えて\nいますか？
+
+Try it: tap the widget for the answer.
+Pruébalo: toca el widget para ver la respuesta.
+Experimente: toque no widget para ver a resposta.
+お試しください。ウィジェットをタップすると答えが出ます。
+
+On your iPhone, a tap on the widget opens the word here.
+En tu iPhone, al tocar el widget se abre la palabra aquí.
+No seu iPhone, um toque no widget abre a palavra aqui.
+iPhoneでは、ウィジェットをタップするとこのアプリで単語が開きます。
+
+Ask me in the evening
+Preguntarme en la noche
+Perguntar à noite
+夜に質問する
+
+Off
+Desactivado
+Desativado
+無効
 
 Share %@
 Compartir %@
