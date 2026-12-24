@@ -1,0 +1,19 @@
+# The words, the schedule and the save file, on Linux. Runs on every push, because it is quick and needs no Mac.
+name: Words
+on: { push: { branches: [main] }, workflow_dispatch: }
+permissions: { contents: write } # only to save the log on its own branch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir ../out; set -o pipefail
+          swift --version && swift test 2>&1 | tee ../out/linux.log
+      - run: python3 scripts/check_glows.py | tee ../out/glows.log
+      - if: always()
+        run: |
+          cd ../out && git init -q -b check-results-linux && git add -A
+          git -c user.name=check -c user.email=check@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" check-results-linux

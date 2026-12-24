@@ -78,7 +78,12 @@ struct WordList: Sendable {
 
     /// Read once. The file ships inside both the app and the widget.
     static let bundled: WordList = {
-        guard let url = Bundle.main.url(forResource: "words", withExtension: "json"),
+        #if SWIFT_PACKAGE
+        let bundle = Bundle.module
+        #else
+        let bundle = Bundle.main
+        #endif
+        guard let url = bundle.url(forResource: "words", withExtension: "json"),
               let data = try? Data(contentsOf: url), let list = try? WordList(json: data) else {
             fatalError("words.json is missing or damaged")
         }

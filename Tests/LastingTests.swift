@@ -1,4 +1,6 @@
+#if canImport(AVFoundation)
 import AVFoundation
+#endif
 import XCTest
 @testable import Aptword
 
@@ -92,6 +94,7 @@ final class LastingTests: XCTestCase {
         }
     }
 
+    #if canImport(AVFoundation)
     /// The voice makes real sound for all 2,058 words.
     @MainActor
     func testEveryWordCanBeHeard() async throws {
@@ -112,6 +115,7 @@ final class LastingTests: XCTestCase {
         }
         XCTAssertEqual(silent, [])
     }
+    #endif
 }
 
 /// Adds up the sound of one word. The last piece is empty.

@@ -1,7 +1,12 @@
+import Foundation
+#if canImport(WidgetKit)
 import WidgetKit
 
+extension WordTime: TimelineEntry {}
+#endif
+
 /// One step of a widget's day: from this time on, show this word.
-struct WordTime: TimelineEntry, Equatable {
+struct WordTime: Equatable {
     let date: Date
     /// Nil until a level has been picked in the app.
     let word: Word?
