@@ -42,12 +42,7 @@ extension Topic {
         case .nature: String(localized: "Nature", comment: "A topic")
         case .arts: String(localized: "Arts", comment: "A topic")
         case .exams: String(localized: "Exams", comment: "A topic")
-        case .money: String(localized: "Money", comment: "A topic")
-        case .romance: String(localized: "Romance", comment: "A topic")
-        case .weather: String(localized: "Weather", comment: "A topic")
-        case .travel: String(localized: "Travel", comment: "A topic")
-        case .law: String(localized: "Law", comment: "A topic")
-        case .sea: String(localized: "Sea", comment: "A topic")
+        // The next monthly topic goes here.
         }
     }
 

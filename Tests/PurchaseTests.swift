@@ -277,20 +277,23 @@ final class ModelTests: XCTestCase {
         XCTAssertEqual(model.path, [], "a link to nothing opens today's word")
     }
 
-    func testTheNewTopicIsAnnouncedOnceAMonthToPeopleWithPlus() {
+    func testANewTopicIsAnnouncedOnceToPeopleWithPlus() {
         defer { Clock.pinned = nil }
         Clock.pinned = Moment(day: 9500, minute: 600).date()
         let model = AppModel(store: DiaryStore(defaults: defaults))
+        model.newestTopic = .arts
         model.choose(level: .sharp)
         XCTAssertNil(model.newTopic, "nothing is said to somebody on free")
         model.purchases.onChange(PlusStatus(plan: .monthly, start: Clock.now, end: Clock.now.addingTimeInterval(90 * 86_400), renews: true))
-        XCTAssertEqual(model.newTopic, .money)
+        XCTAssertEqual(model.newTopic, .arts)
         model.sawNewTopic()
         XCTAssertNil(model.newTopic)
-        XCTAssertNil(AppModel(store: DiaryStore(defaults: defaults)).newTopic, "it stays answered")
-        Clock.pinned = Moment(day: 9530, minute: 600).date()
-        XCTAssertEqual(model.newTopic, .romance)
-        model.choose(topics: model.topics.union([.romance]))
+        let later = AppModel(store: DiaryStore(defaults: defaults))
+        later.newestTopic = .arts
+        XCTAssertNil(later.newTopic, "it stays answered")
+        model.newestTopic = .exams
+        XCTAssertEqual(model.newTopic, .exams)
+        model.choose(topics: model.topics.union([.exams]))
         XCTAssertNil(model.newTopic)
         model.choose(topics: [])
         XCTAssertNil(model.newTopic, "with no topic picked, the new one is on already")

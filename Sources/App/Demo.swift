@@ -21,6 +21,7 @@ struct Demo: View {
             if plus && back == 2 { diary.setPlus(from: day, to: .distantFuture, at: day, words: model.words) }
             diary.catchUp(to: day, words: model.words)
         }
+        if step == "newTopic" { model.newestTopic = .arts }
         var status = PlusStatus()
         if plus { status = PlusStatus(plan: .monthly, start: start, end: start.addingTimeInterval(26 * 86_400), renews: true, next: step == "switching" ? .yearly : nil) }
         model.pretend(diary, status: status, ended: step == "ended")

@@ -1,8 +1,8 @@
-# The app with Spanish (Mexico), Portuguese (Brazil) and Japanese in it. Not for the first release.
+# The app with Spanish (Mexico) and Portuguese (Brazil) in it. Not for the first release.
 # `python3 scripts/languages.py --write`, then `xcodegen generate --spec project-languages.yml`
 include: [project.yml]
 targets:
   Aptword:
-    sources: [languages/built, languages/sounds.json]
+    sources: [languages/built]
   AptwordWidget:
-    sources: [languages/built, languages/sounds.json]
+    sources: [languages/built]

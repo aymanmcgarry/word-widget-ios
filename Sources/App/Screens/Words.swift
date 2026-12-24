@@ -40,10 +40,10 @@ struct TodayScreen: View {
         model.showsPaywall = true
     }
 
-    /// Once a month, for people with Plus, until they answer it.
+    /// Once for each new topic, for people with Plus, until they answer it.
     private func new(_ topic: Topic) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("New this month: \(topic.name)").font(.sora(19, .bold))
+            Text("New topic: \(topic.name)").font(.sora(19, .bold))
             Text("\(model.words.topics[topic]?.count ?? 0) new words. Add it to your topics?")
                 .font(.sora(15.5)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 10) {

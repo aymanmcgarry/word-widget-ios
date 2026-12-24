@@ -152,9 +152,6 @@ struct WordBody: View {
 }
 
 extension Moment {
-    /// "February"
-    var month: String { date().formatted(.dateTime.month(.wide)) }
-
     /// "Friday, December 25"
     var longDay: String { date().formatted(.dateTime.weekday(.wide).month(.wide).day()) }
 }

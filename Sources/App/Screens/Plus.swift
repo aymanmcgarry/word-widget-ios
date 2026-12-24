@@ -38,7 +38,7 @@ struct PlusScreen: View {
                     Spacer(minLength: 0)
                     VStack(spacing: 8) {
                         Text("Meet 4 words a day, 3 of them from\ntopics you pick, and keep every one").font(.sora(16.5)).lineSpacing(4)
-                        if let monthly { Text(monthly).font(.sora(16.5, .bold)).lineSpacing(4) }
+                        Text("And a new topic of 30 words\nin every monthly update").font(.sora(16.5, .bold)).lineSpacing(4)
                     }
                     .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 28)
                     Spacer(minLength: isShort ? 10 : 18)
@@ -109,12 +109,18 @@ struct PlusScreen: View {
             Button("Prices didn’t load. Try again") { Task { await shop.loadPrices() } }.buttonStyle(DarkButton())
         } else {
             Button(action: buy) {
-                if isBusy || shop.shelf == .loading { ProgressView().tint(.white) } else { Text("Get Plus") }
+                if isBusy || shop.shelf == .loading { ProgressView().tint(.white) } else { Text(subscribe) }
             }
             .buttonStyle(DarkButton())
             .disabled(isBusy || shop.shelf != .ready)
-            .accessibilityLabel("Get Plus")
+            .accessibilityLabel(Text(subscribe))
+            .accessibilityIdentifier("subscribe")
         }
+    }
+
+    private var subscribe: LocalizedStringResource {
+        guard let price = shop.prices[plan] else { return "Subscribe" }
+        return plan == .monthly ? "Subscribe for \(price) a month" : "Subscribe for \(price) a year"
     }
 
     private var terms: LocalizedStringResource {
@@ -122,13 +128,6 @@ struct PlusScreen: View {
         let price = shop.prices[plan] ?? ""
         return plan == .monthly ? "\(price) charged today. Renews every month at \(price) until you cancel, any time, in Settings."
             : "\(price) charged today. Renews every year at \(price) until you cancel, any time, in Settings."
-    }
-
-    /// What each month adds. Said only while there is a next topic inside the app.
-    private var monthly: LocalizedStringResource? {
-        let now = Moment(Clock.now), next = Topic.coming(after: now).first
-        if let new = Topic.new(at: now) { return "And a new topic of 30 words\nevery month. This month: \(new.name)" }
-        return next.map { "And a new topic of 30 words\nevery month. Next: \($0.topic.name), in \($0.opens.month)" }
     }
 
     private var notCharged: some View {
@@ -240,9 +239,8 @@ struct PlusStatusScreen: View {
     }
 
     private var parts: [String] {
-        [String(localized: "New words at 7 AM, 11 AM, 3 PM and 7 PM"), String(localized: "8 topics to pick from")]
-            + (Topic.new(at: Moment(Clock.now)).map { [String(localized: "A new topic every month. This month: \($0.name)")] } ?? [])
-            + [String(localized: "Every past word, kept")]
+        [String(localized: "New words at 7 AM, 11 AM, 3 PM and 7 PM"), String(localized: "\(Topic.allCases.count) topics to pick from"),
+         String(localized: "A new topic in every monthly update"), String(localized: "Every past word, kept")]
     }
 
     var body: some View {

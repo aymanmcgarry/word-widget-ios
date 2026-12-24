@@ -4,7 +4,8 @@
 usage: languages.py [--write]
   languages/app.txt          every text in the app
   languages/meanings/*.txt   word|Spanish (Mexico)|Portuguese (Brazil)|Japanese, without the full stop
-With --write it makes languages/built/Localizable.xcstrings and languages/built/meanings-<language>.json.
+Meanings are checked for the topics waiting in next/ too.
+With --write it makes languages/built/: Localizable.xcstrings, meanings-<language>.json and sounds.json, for the words in the app.
 """
 import json, re, sys, unicodedata
 from pathlib import Path
@@ -52,8 +53,12 @@ def app_texts(problems):
     return out
 
 
+def words_in(file):
+    return {d["w"] for l in json.loads((ROOT / file).read_text(encoding="utf-8")).values() for d in l}
+
+
 def meanings(problems):
-    words = {d["w"]: d for l in json.loads((ROOT / "Resources/words.json").read_text(encoding="utf-8")).values() for d in l}
+    words = words_in("Resources/words.json") | words_in("next/words.json")
     out = {language: {} for language in LANGUAGES}
     for file in sorted((ROOT / "languages/meanings").glob("*.txt")):
         for line in file.read_text(encoding="utf-8").splitlines():
@@ -88,8 +93,10 @@ def main():
                    for k, t in app.items()}
         catalog = {"sourceLanguage": "en", "strings": dict(sorted(strings.items())), "version": "1.0"}
         (built / "Localizable.xcstrings").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        for language in READY:
-            (built / f"meanings-{language}.json").write_text(json.dumps(words[language], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        now = words_in("Resources/words.json")
+        sounds = json.loads((ROOT / "languages/sounds.json").read_text(encoding="utf-8"))
+        for name, all_ in [("sounds", sounds)] + [(f"meanings-{l}", words[l]) for l in READY]:
+            (built / f"{name}.json").write_text(json.dumps({w: t for w, t in all_.items() if w in now}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 if __name__ == "__main__":

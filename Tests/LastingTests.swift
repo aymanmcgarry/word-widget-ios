@@ -39,15 +39,15 @@ final class LastingTests: XCTestCase {
     func testSavesFromEveryVersionOpen() throws {
         let saves = [
             // Before saves had a number.
-            #"{"level":"rare","topics":["food","money"],"plusEnds":835000000,"past":[{"at":{"day":9500,"minute":0},"slot":0,"word":"susurrus"},{"at":{"day":9500,"minute":660},"slot":1,"word":"piquant","topic":"food"}]}"#,
-            #"{"version":1,"level":"rare","topics":["food","money"],"plusEnds":835000000,"past":[{"at":{"day":9500,"minute":0},"slot":0,"word":"susurrus"},{"at":{"day":9500,"minute":660},"slot":1,"word":"piquant","topic":"food"}]}"#,
+            #"{"level":"rare","topics":["food","arts"],"plusEnds":835000000,"past":[{"at":{"day":9500,"minute":0},"slot":0,"word":"susurrus"},{"at":{"day":9500,"minute":660},"slot":1,"word":"piquant","topic":"food"}]}"#,
+            #"{"version":1,"level":"rare","topics":["food","arts"],"plusEnds":835000000,"past":[{"at":{"day":9500,"minute":0},"slot":0,"word":"susurrus"},{"at":{"day":9500,"minute":660},"slot":1,"word":"piquant","topic":"food"}]}"#,
         ]
         XCTAssertEqual(saves.count, Diary.version + 1, "add a save written by the newest version")
         for save in saves {
             let diary = try JSONDecoder().decode(Diary.self, from: Data(save.utf8))
             XCTAssertEqual(diary.version, Diary.version)
             XCTAssertEqual(diary.level, .rare)
-            XCTAssertEqual(diary.topics, [.food, .money])
+            XCTAssertEqual(diary.topics, [.food, .arts])
             XCTAssertEqual(diary.plusEnds, Date(timeIntervalSinceReferenceDate: 835_000_000))
             XCTAssertEqual(diary.past, [Diary.Entry(at: Moment(day: 9500), slot: 0, word: "susurrus"),
                                         Diary.Entry(at: Moment(day: 9500, minute: 660), slot: 1, word: "piquant", topic: .food)])

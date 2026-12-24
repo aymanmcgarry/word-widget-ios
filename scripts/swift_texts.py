@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FILES = ["Sources/App/Style.swift", "Sources/App/AppModel.swift", "Sources/Shared/Names.swift", "Sources/Shared/WidgetFaces.swift",
          "Sources/Widget/WordWidget.swift", *sorted(str(p.relative_to(ROOT)) for p in (ROOT / "Sources/App/Screens").glob("*.swift"))]
 # Whole numbers. Everything else that is filled in is text.
-NUMBERS = {"model.topics.count", "words.count", "model.words.topics[topic]?.count ?? 0"}
+NUMBERS = {"Topic.allCases.count", "model.topics.count", "words.count", "model.words.topics[topic]?.count ?? 0"}
 # Strings that nobody reads: names of pictures, settings, links and sample words.
 SKIP = re.compile(r"systemName:|forKey|identifier\(|Identifier\(|forResource|rawValue|\.word\(|BigWord\(text: \"|\.mood\(\"|URL\(string|samples: |kind: \"")
 

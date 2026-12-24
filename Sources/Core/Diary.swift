@@ -176,7 +176,7 @@ private struct Picker {
     }
 
     mutating func pick(at: Moment, slot: Int) -> Diary.Entry? {
-        let words = words, open = Topic.open(on: at.day)
+        let words = words, open = Topic.lasting + Topic.monthly
         let levelLists = ([level] + level.next).map { (nil as Topic?, words.levels[$0] ?? []) }
         func topicLists(_ topics: [Topic]) -> [(Topic?, [Word])] { topics.map { ($0, words.topics[$0] ?? []) } }
         var lists: [(Topic?, [Word])]
@@ -191,7 +191,7 @@ private struct Picker {
             lists += topicLists(open.filter { !chosen.contains($0) }) + levelLists
         }
         guard lists.contains(where: { !$0.1.isEmpty }) else { return nil }
-        let kind = slot == 0 ? 0 : open.count
+        let kind = min(slot, 1)
         var times = least[kind, default: 0]
         while true {
             for (topic, list) in lists {

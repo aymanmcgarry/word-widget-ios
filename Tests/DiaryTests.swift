@@ -3,6 +3,7 @@ import XCTest
 
 final class DiaryTests: XCTestCase {
     private let words = WordList.bundled
+    private var total: Int { 2058 + Topic.monthly.reduce(0) { $0 + (words.topics[$1]?.count ?? 0) } }
     private let zone = TimeZone(identifier: "America/Chicago")!
 
     private func at(_ day: Int, _ hour: Int = 9, _ minute: Int = 0) -> Date { Moment(day: day, minute: hour * 60 + minute).date(in: zone) }
@@ -16,12 +17,13 @@ final class DiaryTests: XCTestCase {
     }
 
     func testWordListIsWhole() {
-        XCTAssertEqual(words.count(on: 100), 2058)
+        XCTAssertEqual(words.count, total)
+        XCTAssertGreaterThanOrEqual(total, 2058)
         for level in Level.allCases { XCTAssertEqual(words.levels[level]?.count, 366) }
         for topic in Topic.lasting { XCTAssertEqual(words.topics[topic]?.count, 120) }
         // 30 words is what Plus promises for every month.
-        for month in Topic.months { XCTAssertGreaterThanOrEqual(words.topics[month.topic]?.count ?? 0, 30, month.topic.rawValue) }
-        XCTAssertEqual(Set(Topic.lasting + Topic.months.map(\.topic)), Set(Topic.allCases))
+        for topic in Topic.monthly { XCTAssertGreaterThanOrEqual(words.topics[topic]?.count ?? 0, 30, topic.rawValue) }
+        XCTAssertEqual(Topic.lasting + Topic.monthly, Topic.allCases)
         for word in words.all {
             XCTAssertFalse(word.say.isEmpty || word.meaning.isEmpty || word.example.isEmpty, word.text)
             XCTAssertNotNil(Glow.moods[word.mood], word.text)
@@ -90,43 +92,28 @@ final class DiaryTests: XCTestCase {
         XCTAssertEqual(Set(diary.past.prefix(2058).map(\.word)).count, 2058, "no repeats until all are used")
     }
 
-    func testATopicOpensOnTheFirstOfEachMonth() {
-        XCTAssertEqual(Topic.months.map(\.opens.day), [9496, 9527, 9555, 9586, 9616, 9647], "January to June 2027")
-        XCTAssertEqual(Topic.open(on: 9495), Topic.lasting)
-        XCTAssertEqual(Topic.open(on: 9496), Topic.lasting + [.money])
-        XCTAssertNil(Topic.new(at: Moment(day: 9495, minute: 1439)))
-        XCTAssertEqual(Topic.new(at: Moment(day: 9496)), .money)
-        XCTAssertEqual(Topic.new(at: Moment(day: 9526, minute: 1439)), .money)
-        XCTAssertEqual(Topic.new(at: Moment(day: 9527)), .romance)
-        XCTAssertNil(Topic.new(at: Moment(day: 9677)), "nothing is called new in a month without a new topic")
-        XCTAssertEqual(Topic.coming(after: Moment(day: 9527)).map(\.topic), [.weather, .travel, .law, .sea])
-        XCTAssertEqual(words.count(on: 9496) - words.count(on: 9495), words.topics[.money]!.count)
-    }
+    // In version 1 there is no monthly topic yet. Linux also runs these with the next one added.
 
-    func testMonthlyWordsComeOnlyWithPlusAndOnlyOnceOpen() {
-        var free = diary(day: 9480), plus = free
-        free.catchUp(to: at(9480 + 2100), in: zone, words: words)
-        let lasting = Set(Topic.lasting)
-        XCTAssertTrue(free.past.allSatisfy { $0.topic.map(lasting.contains) ?? true }, "the free word never comes from a monthly topic")
-        plus.setPlus(from: at(9480), to: .distantFuture, at: at(9480), in: zone, words: words)
-        plus.setTopics([], at: at(9480), in: zone, words: words)
-        plus.catchUp(to: at(9700, 23), in: zone, words: words)
-        for month in Topic.months {
-            let topic = month.topic, opens = month.opens
-            let days = plus.past.filter { $0.topic == topic }.map(\.at.day)
-            XCTAssertGreaterThanOrEqual(days.min() ?? 0, opens.day, topic.rawValue)
-            XCTAssertLessThan(days.min() ?? .max, opens.day + 7, "a new topic shows up in its first week")
-        }
+    func testMonthlyWordsComeOnlyWithPlus() {
+        var free = diary(), plus = free
+        free.catchUp(to: at(100 + 2100), in: zone, words: words)
+        XCTAssertTrue(free.past.allSatisfy { $0.topic.map(Topic.lasting.contains) ?? true }, "the free word never comes from a monthly topic")
+        plus.setPlus(from: at(100), to: .distantFuture, at: at(100), in: zone, words: words)
+        plus.setTopics([], at: at(100), in: zone, words: words)
+        plus.catchUp(to: at(107, 23), in: zone, words: words)
+        for topic in Topic.monthly { XCTAssertTrue(plus.past.contains { $0.topic == topic }, "a new topic shows up in its first week") }
     }
 
     func testAMonthlyTopicOnItsOwnLastsTenDaysThenOthersFillIn() {
-        var diary = diary(day: 9496)
-        diary.setPlus(from: at(9496), to: .distantFuture, at: at(9496), in: zone, words: words)
-        diary.setTopics([.money], at: at(9496), in: zone, words: words)
-        diary.catchUp(to: at(9496 + 60, 23), in: zone, words: words)
-        let extra = diary.past.filter { $0.slot > 0 }
-        XCTAssertTrue(extra.prefix(words.topics[.money]!.count).allSatisfy { $0.topic == .money })
-        XCTAssertEqual(Set(diary.past.map(\.word)).count, diary.past.count, "no repeats")
+        for topic in Topic.monthly {
+            var diary = diary()
+            diary.setPlus(from: at(100), to: .distantFuture, at: at(100), in: zone, words: words)
+            diary.setTopics([topic], at: at(100), in: zone, words: words)
+            diary.catchUp(to: at(160, 23), in: zone, words: words)
+            let extra = diary.past.filter { $0.slot > 0 }
+            XCTAssertTrue(extra.prefix(words.topics[topic]!.count).allSatisfy { $0.topic == topic })
+            XCTAssertEqual(Set(diary.past.map(\.word)).count, diary.past.count, "no repeats")
+        }
     }
 
     func testNoRepeatsWithMonthlyTopicsUntilAllAreUsed() {
@@ -134,7 +121,7 @@ final class DiaryTests: XCTestCase {
         diary.setPlus(from: at(9650), to: .distantFuture, at: at(9650), in: zone, words: words)
         diary.catchUp(to: at(9650 + 700, 23), in: zone, words: words)
         let extra = diary.past.filter { $0.slot > 0 }.map(\.word)
-        XCTAssertEqual(Set(extra.prefix(1600)).count, 1600)
+        XCTAssertEqual(Set(extra.prefix(1500)).count, 1500)
         XCTAssertEqual(diary.past.count, 701 * 4)
     }
 
@@ -149,7 +136,7 @@ final class DiaryTests: XCTestCase {
         }
         diary.setTopics([], at: at(100, 20), in: zone, words: words)
         diary.catchUp(to: at(108, 23), in: zone, words: words)
-        XCTAssertEqual(Set(diary.past.compactMap(\.topic)).count, 8, "no topic picked means all of them")
+        XCTAssertEqual(Set(diary.past.compactMap(\.topic)), Set(Topic.allCases), "no topic picked means all of them")
     }
 
     func testChangingLevelChangesTodayAndBack() {

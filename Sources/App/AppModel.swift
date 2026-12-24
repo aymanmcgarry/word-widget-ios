@@ -23,6 +23,8 @@ final class AppModel {
     /// The prices have been on screen, so they never come up by themselves again.
     private var hasSeenPrices = false
     private(set) var showsPlusEnded = false
+    /// The topic that came with the last monthly update.
+    @ObservationIgnored var newestTopic = Topic.monthly.last
     /// The last monthly topic this person has been told about.
     private var seenTopic: String?
 
@@ -50,9 +52,9 @@ final class AppModel {
     var level: Level { diary?.level ?? .sharp }
     var topics: Set<Topic> { diary?.topics ?? [] }
     var history: [Diary.Entry] { diary?.history(at: Clock.now) ?? [] }
-    /// This month's new topic, until a person with Plus has seen it. With no topic picked, all of them are on already.
+    /// The newest topic, until a person with Plus has seen it. With no topic picked, all of them are on already.
     var newTopic: Topic? {
-        guard isPlus, !topics.isEmpty, let topic = Topic.new(at: Moment(Clock.now)), topic.rawValue != seenTopic, !topics.contains(topic) else { return nil }
+        guard isPlus, !topics.isEmpty, let topic = newestTopic, topic.rawValue != seenTopic, !topics.contains(topic) else { return nil }
         return topic
     }
     /// Once ever, the prices come up by themselves: on somebody's second day or later, over the word they came to read.
@@ -90,7 +92,7 @@ final class AppModel {
     }
 
     func sawNewTopic() {
-        guard let topic = Topic.new(at: Moment(Clock.now)), topic.rawValue != seenTopic else { return }
+        guard let topic = newestTopic, topic.rawValue != seenTopic else { return }
         seenTopic = topic.rawValue
         if !isPretending { store.defaults.set(seenTopic, forKey: "seenTopic") }
     }

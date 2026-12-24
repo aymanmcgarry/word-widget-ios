@@ -102,36 +102,6 @@ Exámenes
 Provas
 試験
 
-Money
-Dinero
-Dinheiro
-お金
-
-Romance
-Romance
-Romance
-恋愛
-
-Weather
-Clima
-Clima
-天気
-
-Travel
-Viajes
-Viagem
-旅行
-
-Law
-Derecho
-Direito
-法律
-
-Sea
-Mar
-Mar
-海
-
 exam
 exámenes
 provas
@@ -207,10 +177,20 @@ No se cargaron los precios. Reintentar
 Os preços não carregaram. Tentar de novo
 価格を読み込めませんでした。再試行
 
-Get Plus
-Obtener Plus
-Assinar o Plus
-Plusに登録
+Subscribe
+Suscribirse
+Assinar
+登録する
+
+Subscribe for %@ a month
+Suscribirse por %@ al mes
+Assinar por %@ por mês
+月額%@で登録する
+
+Subscribe for %@ a year
+Suscribirse por %@ al año
+Assinar por %@ por ano
+年額%@で登録する
 
 Your free word a day carries on either way.
 Tu palabra gratis de cada día sigue de cualquier forma.
@@ -227,15 +207,10 @@ Se cobran %@ hoy. Se renueva cada año por %@ hasta que canceles, cuando quieras
 %@ cobrados hoje. Renova todo ano por %@ até você cancelar, quando quiser, em Ajustes.
 本日%@が請求されます。解約するまで毎年%@で自動更新されます。解約は「設定」からいつでもできます。
 
-And a new topic of 30 words\nevery month. This month: %@
-Y un tema nuevo de 30 palabras\ncada mes. Este mes: %@
-E um tema novo de 30 palavras\ntodo mês. Neste mês: %@
-さらに毎月、30語の新しいテーマを追加。\n今月は「%@」
-
-And a new topic of 30 words\nevery month. Next: %@, in %@
-Y un tema nuevo de 30 palabras\ncada mes. El próximo: %@, en %@
-E um tema novo de 30 palavras\ntodo mês. O próximo: %@, em %@
-さらに毎月、30語の新しいテーマを追加。\n次は「%@」(%@)
+And a new topic of 30 words\nin every monthly update
+Y un tema nuevo de 30 palabras\nen cada actualización mensual
+E um tema novo de 30 palavras\nem cada atualização mensal
+さらに毎月のアップデートで、\n30語の新しいテーマを追加
 
 Nothing was charged
 No se cobró nada
@@ -332,15 +307,15 @@ Palabras nuevas a las 7 a.m., 11 a.m., 3 p.m. y 7 p.m.
 Palavras novas às 7h, 11h, 15h e 19h
 7時、11時、15時、19時に新しい単語
 
-8 topics to pick from
-8 temas para elegir
-8 temas para escolher
-8つのテーマから選べる
+%lld topics to pick from
+%lld temas para elegir
+%lld temas para escolher
+%lldのテーマから選べる
 
-A new topic every month. This month: %@
-Un tema nuevo cada mes. Este mes: %@
-Um tema novo todo mês. Neste mês: %@
-毎月新しいテーマ。今月は「%@」
+A new topic in every monthly update
+Un tema nuevo en cada actualización mensual
+Um tema novo em cada atualização mensal
+毎月のアップデートで新しいテーマ
 
 Every past word, kept
 Todas tus palabras anteriores, guardadas
@@ -737,35 +712,25 @@ Ver Plus
 Ver o Plus
 Plusを見る
 
-A new topic every month
-Un tema nuevo cada mes
-Um tema novo todo mês
-毎月新しいテーマ
-
-Coming
-Próximamente
-Em breve
-近日追加
-
-%@, new this month
-%@, nuevo este mes
-%@, novo neste mês
-%@、今月の新テーマ
+%@, new
+%@, nuevo
+%@, novo
+%@、新しいテーマ
 
 %@, comes with Plus
 %@, incluido en Plus
 %@, incluído no Plus
 %@、Plusで利用可能
 
-%@, new this month, comes with Plus
-%@, nuevo este mes, incluido en Plus
-%@, novo neste mês, incluído no Plus
-%@、今月の新テーマ、Plusで利用可能
+%@, new, comes with Plus
+%@, nuevo, incluido en Plus
+%@, novo, incluído no Plus
+%@、新しいテーマ、Plusで利用可能
 
-New this month
-Nuevo este mes
-Novo neste mês
-今月の新テーマ
+New
+Nuevo
+Novo
+新しいテーマ
 
 %lld %@ words come with Plus.
 Plus incluye %lld palabras de %@.
@@ -777,10 +742,10 @@ Palabras anteriores
 Palavras anteriores
 これまでの単語
 
-New this month: %@
-Nuevo este mes: %@
-Novo neste mês: %@
-今月の新テーマ: %@
+New topic: %@
+Tema nuevo: %@
+Tema novo: %@
+新しいテーマ: %@
 
 %lld new words. Add it to your topics?
 %lld palabras nuevas. ¿Lo agregas a tus temas?

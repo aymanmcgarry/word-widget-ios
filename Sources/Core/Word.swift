@@ -32,32 +32,14 @@ enum Level: String, Codable, CaseIterable, Identifiable, Sendable {
 
 enum Topic: String, Codable, CaseIterable, Identifiable, Sendable {
     case work, people, feelings, debate, food, nature, arts, exams
-    case money, romance, weather, travel, law, sea
+    // The next monthly topic goes here.
 
     /// The ones that are there from the start.
     static let lasting: [Topic] = [.work, .people, .feelings, .debate, .food, .nature, .arts, .exams]
 
-    /// One new topic for Plus on the first of every month. They ship ahead of time, so never let the list run
-    /// out: add the next ones here and in words/ at least two months before the last one opens.
-    static let months: [Opening] = [
-        Opening(topic: .money, opens: Moment(year: 2027, month: 1)), Opening(topic: .romance, opens: Moment(year: 2027, month: 2)),
-        Opening(topic: .weather, opens: Moment(year: 2027, month: 3)), Opening(topic: .travel, opens: Moment(year: 2027, month: 4)),
-        Opening(topic: .law, opens: Moment(year: 2027, month: 5)), Opening(topic: .sea, opens: Moment(year: 2027, month: 6)),
-    ]
-
-    struct Opening: Hashable, Sendable {
-        let topic: Topic, opens: Moment
-    }
-
-    /// Everything that can be picked on a day.
-    static func open(on day: Int) -> [Topic] { lasting + months.filter { $0.opens.day <= day }.map(\.topic) }
-
-    /// The topic that opened this month, if there is one.
-    static func new(at moment: Moment) -> Topic? {
-        months.last { $0.opens <= moment }.flatMap { $0.opens.isSameMonth(as: moment) ? $0.topic : nil }
-    }
-
-    static func coming(after moment: Moment) -> [Opening] { months.filter { $0.opens > moment } }
+    /// For Plus: one more with every monthly update, newest last. The next ones wait in next/, outside the app,
+    /// and scripts/add_topic.py puts them in.
+    static let monthly: [Topic] = [/* next */]
 
     var id: String { rawValue }
 }
@@ -84,8 +66,6 @@ struct WordList: Sendable {
     }
 
     var count: Int { byID.count }
-    /// Without the topics that open later.
-    func count(on day: Int) -> Int { count - Topic.coming(after: Moment(day: day)).reduce(0) { $0 + (topics[$1.topic]?.count ?? 0) } }
     var all: [Word] { Array(byID.values) }
     func word(_ id: String) -> Word? { byID[id] }
 

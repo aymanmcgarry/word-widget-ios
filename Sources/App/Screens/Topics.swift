@@ -11,12 +11,7 @@ extension Topic {
         case .nature: .mood("F")
         case .arts: .mood("K")
         case .exams: .mood("H")
-        case .money: .mood("E")
-        case .romance: .mood("L")
-        case .weather: .mood("G")
-        case .travel: .mood("O")
-        case .law: .mood("N")
-        case .sea: .mood("I")
+        // The next monthly topic goes here.
         }
     }
 }
@@ -38,8 +33,7 @@ struct TopicsScreen: View {
         Page(title: "Topics") {
             VStack(alignment: .leading, spacing: 20) {
                 Heading(model.isPlus ? "Pick your topics" : "Choose what your\nwords are about", size: 31)
-                grid(Topic.lasting)
-                if !opened.isEmpty || !coming.isEmpty { monthly }
+                grid(Topic.monthly.reversed() + Topic.lasting)
             }
             .padding(.horizontal, 28).padding(.vertical, 12)
         } bottom: {
@@ -56,34 +50,6 @@ struct TopicsScreen: View {
         .onChange(of: phase) { _, new in if new == .background { save() } }
     }
 
-    private var now: Moment { Moment(Clock.now) }
-    private var opened: [Topic] { Topic.months.filter { $0.opens <= now }.map(\.topic).reversed() }
-    private var coming: [Topic.Opening] { Topic.coming(after: now) }
-
-    /// One new topic a month: what has opened, newest first, and what is on its way.
-    private var monthly: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("A new topic every month").font(.sora(20, .bold)).accessibilityAddTraits(.isHeader).padding(.top, 8)
-            grid(opened)
-            if !coming.isEmpty {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("Coming").font(.sora(14.5, .semibold)).padding(.vertical, 12)
-                    ForEach(coming, id: \.topic) { item in
-                        Rectangle().fill(.white.opacity(0.28)).frame(height: 1)
-                        HStack {
-                            Text(item.topic.name).font(.sora(17, .semibold))
-                            Spacer()
-                            Text(item.opens.month).font(.sora(15.5))
-                        }
-                        .padding(.vertical, 13)
-                        .accessibilityElement(children: .combine)
-                    }
-                }
-                .padding(.horizontal, 20).glass(24)
-            }
-        }
-    }
-
     private func grid(_ topics: [Topic]) -> some View {
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible())], spacing: 14) {
             ForEach(topics) { tile($0) }
@@ -98,20 +64,20 @@ struct TopicsScreen: View {
     private func label(_ topic: Topic, isNew: Bool) -> Text {
         switch (isNew, model.isPlus) {
         case (false, true): Text(topic.name)
-        case (true, true): Text("\(topic.name), new this month")
+        case (true, true): Text("\(topic.name), new")
         case (false, false): Text("\(topic.name), comes with Plus")
-        case (true, false): Text("\(topic.name), new this month, comes with Plus")
+        case (true, false): Text("\(topic.name), new, comes with Plus")
         }
     }
 
     private func tile(_ topic: Topic) -> some View {
-        let isOn = model.isPlus && on.contains(topic), isNew = topic == Topic.new(at: now)
+        let isOn = model.isPlus && on.contains(topic), isNew = topic == model.newestTopic
         return Button {
             if model.isPlus { picked = on.symmetricDifference([topic]) } else { model.path.append(.topic(topic)) }
         } label: {
             VStack(alignment: .leading, spacing: 2) {
                 Text(topic.name).font(.sora(23, .medium)).tight(0.8).lineLimit(1).minimumScaleFactor(0.6)
-                if isNew { Text("New this month").font(.sora(13, .semibold)) }
+                if isNew { Text("New").font(.sora(13, .semibold)) }
             }
                 .padding(.horizontal, 18).frame(maxWidth: .infinity, minHeight: 94, alignment: .leading)
                 .background { GlowView(glow: topic.glow) }

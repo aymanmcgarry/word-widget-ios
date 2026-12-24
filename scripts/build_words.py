@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the word lists and writes Resources/words.json.
+"""Checks the word lists and writes Resources/words.json, and next/words.json for the topics that wait in next/topics.txt.
 
 usage: build_words.py <cmudict.dict> <wordnet lookup json>
 The lookup json maps each word to {part of speech: [[definition, members], ...]},
@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LEVELS = ["familiar", "sharp", "rare"]
 TOPICS = ["work", "people", "feelings", "debate", "food", "nature", "arts", "exams"]
-# One new topic a month for Plus, in order. `Topic.months` in Sources/Core/Word.swift says when each one opens.
+# One new topic a month for Plus, in order.
 MONTHS = ["money", "romance", "weather", "travel", "law", "sea"]
 PER_LEVEL, PER_TOPIC, PER_MONTH = 366, 120, 30
 SIZE = {**dict.fromkeys(LEVELS, PER_LEVEL), **dict.fromkeys(TOPICS, PER_TOPIC), **dict.fromkeys(MONTHS, PER_MONTH)}
@@ -180,10 +180,11 @@ def main():
         for d in v:
             d["m"] = d["m"].replace("'", "’")
         out[k] = v
-    dest = ROOT / "Resources/words.json"
-    dest.parent.mkdir(exist_ok=True)
-    dest.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print("wrote", sum(map(len, out.values())), "words,", dest.stat().st_size, "bytes")
+    waiting = {l.split("|")[0] for l in (ROOT / "next/topics.txt").read_text(encoding="utf-8").splitlines()}
+    for file, ahead in (("Resources/words.json", False), ("next/words.json", True)):
+        part = {k: v for k, v in out.items() if (k in waiting) == ahead}
+        (ROOT / file).write_text(json.dumps(part, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print("wrote", sum(map(len, part.values())), "words to", file)
 
 
 if __name__ == "__main__":
