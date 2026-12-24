@@ -172,6 +172,7 @@ def main():
         sys.exit(f"{len(problems)} problems, nothing written")
     out = {}
     for k, v in lists.items():
+        # The app's first name. Another text here would hand out other words in another order.
         rng = random.Random("aptword " + k)
         rng.shuffle(v)
         first = FIRST.get(k, [])

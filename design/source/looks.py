@@ -1,7 +1,7 @@
 from lib import *
 from logos import logo
 import random
-APPN='Aptword'
+APPN='Duskword'
 DT='Thursday, December 24'
 def x_(l='Close',bg='rgba(255,255,255,.18)',fg='#fff'): return at(330,62,0,ib('close',l,bg,fg,42))
 # ===== 1 In character

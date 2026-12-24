@@ -99,17 +99,17 @@ def about():
     return phone(top('About the words')+at(28,122,334,big('2,058 real words,<br>each one checked',31))+at(20,212,350,D(f'{GL}border-radius:30px;padding:6px 22px;box-sizing:border-box',*[it(i,h,t) for i,(h,t) in enumerate(its)]))+at(28,744,334,B2('Report a mistake')),NIGHT)
 def helpw():
     it=lambda n,h,t:D('display:flex;gap:14px;margin-bottom:22px',D(f'{SO}width:32px;height:32px;border-radius:50%;background:#fff;color:{INK};font-size:16px;font-weight:700;line-height:32px;text-align:center;flex-shrink:0',str(n)),D('',tx(h,18,700,lh=1.35),tx(t,15.5,500,ex='margin-top:4px')))
-    return phone(top('Widget not showing?')+at(28,130,334,big('Three quick fixes',33))+at(28,204,334,it(1,'Open Aptword once','A new widget needs the app to have been opened first.')+it(2,'Not in the list of apps?','Restart your iPhone, then look for Aptword again.')+it(3,'Yesterday’s word still there?','Changes can run a few minutes late. Open the app to refresh it now.'))+at(28,672,334,B2('Refresh my widgets'),D('margin-top:12px',B2('Show me how to add one',False))),NIGHT)
+    return phone(top('Widget not showing?')+at(28,130,334,big('Three quick fixes',33))+at(28,204,334,it(1,'Open Duskword once','A new widget needs the app to have been opened first.')+it(2,'Not in the list of apps?','Restart your iPhone, then look for Duskword again.')+it(3,'Yesterday’s word still there?','Changes can run a few minutes late. Open the app to refresh it now.'))+at(28,672,334,B2('Refresh my widgets'),D('margin-top:12px',B2('Show me how to add one',False))),NIGHT)
 S_=[
 ('Getting started',[
  ('First open',first,'What it does and what it costs, on one screen. No sign-up.'),
  ('Pick a level',level,'Three levels, with a real word from each. Sharp is already picked.'),
  ('First word',firstword,'The word shows right away, before any setup. Tap the speaker to hear it.'),
- ('Lock Screen guide',lambda:guide('Put it on your Lock Screen',['Touch and hold your Lock Screen, then tap Customize','Tap Add Widgets, then Aptword','Tap the word, then Done'],mini_lock(),'I’ve added it','Skip to Home Screen'),'Apple does not let apps add their own widget, so we show the 3 steps.'),
+ ('Lock Screen guide',lambda:guide('Put it on your Lock Screen',['Touch and hold your Lock Screen, then tap Customize','Tap Add Widgets, then Duskword','Tap the word, then Done'],mini_lock(),'I’ve added it','Skip to Home Screen'),'Apple does not let apps add their own widget, so we show the 3 steps.'),
  ('Adding it',lockedit,'This screen belongs to the iPhone. The person taps the word to add it.')]),
 ('On the iPhone',[
  ('On the Lock Screen',lock,'Word and meaning. Apple shows Lock Screen widgets in one color.'),
- ('Home Screen guide',lambda:guide('Add it to your Home Screen',['Touch and hold an empty spot, tap Edit, then Add Widget','Search for Aptword','Pick a size, then tap Add Widget'],mini_home(),'I’ve added it','Not now'),'Optional. The Lock Screen one works alone.'),
+ ('Home Screen guide',lambda:guide('Add it to your Home Screen',['Touch and hold an empty spot, tap Edit, then Add Widget','Search for Duskword','Pick a size, then tap Add Widget'],mini_home(),'I’ve added it','Not now'),'Optional. The Lock Screen one works alone.'),
  ('Picking a size',homeadd,'The iPhone’s own widget screen. All three sizes are free.'),
  ('On the Home Screen',homes,'The word sits in its own colored light. Every size shows the same word.'),
  ('The next day',lambda:lock('ebullient','Friday, December 25','7:02'),'A new word arrives after midnight. No internet needed.')]),

@@ -1,5 +1,5 @@
 import XCTest
-@testable import Aptword
+@testable import Duskword
 
 final class DiaryTests: XCTestCase {
     private let words = WordList.bundled

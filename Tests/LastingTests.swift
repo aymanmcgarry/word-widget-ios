@@ -2,7 +2,7 @@
 import AVFoundation
 #endif
 import XCTest
-@testable import Aptword
+@testable import Duskword
 
 /// Years of use, odd dates, damaged files and every spoken word.
 final class LastingTests: XCTestCase {

@@ -52,7 +52,7 @@ class AppCase: XCTestCase {
         XCTAssertLessThan(Date().timeIntervalSince(opened), 30, "the first word should come quickly")
         tap("Put it on my iPhone")
         tap("I’ve added it")
-        sees("Search for Aptword")
+        sees("Search for Duskword")
         tap("I’ve added it")
         XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 10))
         sees("luminous")
@@ -87,7 +87,7 @@ final class WalkthroughTests: AppCase {
         setUpApp()
         tap("Settings")
         for (row, text) in [("Level", "Pick a level"), ("Topics", "Choose what your"), ("Add to Lock Screen", "Touch and hold your Lock Screen"),
-                            ("Add to Home Screen", "Search for Aptword"), ("Widget not showing?", "Three quick fixes"),
+                            ("Add to Home Screen", "Search for Duskword"), ("Widget not showing?", "Three quick fixes"),
                             ("About the words", "real words"), ("Privacy", "Nothing is collected")] {
             tap(row)
             sees(text)
@@ -129,7 +129,7 @@ final class WalkthroughTests: AppCase {
         sees("Write to")
         tap("OK")
         tap("Export my words")
-        sees("Aptword")
+        sees("Duskword")
         keep("export")
         let close = app.buttons["Close"].firstMatch
         if close.waitForExistence(timeout: 5) { close.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap() }
@@ -176,11 +176,11 @@ final class WalkthroughTests: AppCase {
         let search = home.searchFields.firstMatch
         guard search.waitForExistence(timeout: 10) else { throw XCTSkip("no search field") }
         search.tap()
-        search.typeText("Aptword")
+        search.typeText("Duskword")
         sleep(2)
         keep("home-2")
-        let found = home.collectionViews.cells.matching(NSPredicate(format: "label CONTAINS 'Aptword'")).firstMatch
-        let row = found.exists ? found : home.staticTexts["Aptword"].firstMatch
+        let found = home.collectionViews.cells.matching(NSPredicate(format: "label CONTAINS 'Duskword'")).firstMatch
+        let row = found.exists ? found : home.staticTexts["Duskword"].firstMatch
         guard row.waitForExistence(timeout: 5) else { throw XCTSkip("not in the list") }
         row.tap()
         sleep(3)
@@ -223,7 +223,7 @@ final class WalkthroughTests: AppCase {
         home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.33)).tap()
         sleep(3)
         keep("lock-3")
-        let row = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Aptword'")).firstMatch
+        let row = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Duskword'")).firstMatch
         for _ in 0..<3 where !row.isHittable { home.swipeUp(); sleep(1) }
         keep("lock-4")
         guard row.exists else { throw XCTSkip("not in the list") }

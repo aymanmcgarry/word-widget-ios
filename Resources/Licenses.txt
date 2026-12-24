@@ -3,7 +3,7 @@ The words come from public sources that let anyone use them as long as they are 
 OPEN ENGLISH WORDNET
 
 Copyright (c) 2019-present, The Open English WordNet Team. Used under the Creative Commons Attribution 4.0 International License: https://creativecommons.org/licenses/by/4.0/
-Changes: Aptword uses the list of words, their parts of speech and their senses. The meanings are rewritten and the examples are new.
+Changes: Duskword uses the list of words, their parts of speech and their senses. The meanings are rewritten and the examples are new.
 https://github.com/globalwordnet/english-wordnet
 
 PRINCETON WORDNET

@@ -2,7 +2,7 @@
 # `python3 scripts/languages.py --write`, then `xcodegen generate --spec project-languages.yml`
 include: [project.yml]
 targets:
-  Aptword:
+  Duskword:
     sources: [languages/built]
-  AptwordWidget:
+  DuskwordWidget:
     sources: [languages/built]

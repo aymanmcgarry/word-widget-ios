@@ -7,7 +7,7 @@ final class BuyingTests: AppCase {
 
     override func setUpWithError() throws {
         try super.setUpWithError()
-        store = try SKTestSession(configurationFileNamed: "Aptword")
+        store = try SKTestSession(configurationFileNamed: "Duskword")
         store.resetToDefaultState()
         store.clearTransactions()
         store.disableDialogs = true

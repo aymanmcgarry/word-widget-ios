@@ -18,7 +18,7 @@ LANGUAGES = ["es-MX", "pt-BR", "ja"]
 READY = ["es-MX", "pt-BR"]
 LONGEST = {"es-MX": 50, "pt-BR": 50, "ja": 23}
 # In the code but not for translating: sample words, a file ending and a picture name.
-NOT_TEXT = {"nascent", "incisive", "languid", "halcyon", "candid", "luminous", "susurrus", "txt", "chevron.right", "Aptword.csv"}
+NOT_TEXT = {"nascent", "incisive", "languid", "halcyon", "candid", "luminous", "susurrus", "txt", "chevron.right", "Duskword.csv"}
 ALLOWED_SAME = {"OK", "Plus", "Widgets", "Debate", "Romance"}
 HOLE = re.compile(r"%(?:(\d)\$)?(@|lld)")
 

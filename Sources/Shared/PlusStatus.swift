@@ -6,7 +6,7 @@ import StoreKit
 struct PlusStatus: Equatable, Sendable {
     enum Plan: String, CaseIterable, Sendable {
         case monthly, yearly
-        var id: String { "aptword.plus.\(rawValue)" }
+        var id: String { "duskword.plus.\(rawValue)" }
     }
 
     var plan: Plan?

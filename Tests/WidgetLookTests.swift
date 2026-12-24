@@ -1,6 +1,6 @@
 import SwiftUI
 import XCTest
-@testable import Aptword
+@testable import Duskword
 
 /// With a clear or tinted Home Screen, iOS paints everything inside a widget in one color, so a painted
 /// background would turn into a blank square. The glow is the widget's container background, which iOS

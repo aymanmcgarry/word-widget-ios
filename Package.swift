@@ -4,12 +4,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "Aptword",
+    name: "Duskword",
     defaultLocalization: "en",
     targets: [
-        .target(name: "Aptword", path: ".",
+        .target(name: "Duskword", path: ".",
                 sources: ["Sources/Core", "Sources/Shared/AppInfo.swift", "Sources/Shared/DiaryStore.swift", "Sources/Shared/WordTime.swift"],
                 resources: [.copy("Resources/words.json")]),
-        .testTarget(name: "AptwordTests", dependencies: ["Aptword"], path: "Tests", sources: ["DiaryTests.swift", "LastingTests.swift"]),
+        .testTarget(name: "DuskwordTests", dependencies: ["Duskword"], path: "Tests", sources: ["DiaryTests.swift", "LastingTests.swift"]),
     ]
 )

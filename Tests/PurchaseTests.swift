@@ -1,12 +1,12 @@
 import StoreKit
 import StoreKitTest
 import XCTest
-@testable import Aptword
+@testable import Duskword
 
 @MainActor
 final class PurchaseTests: XCTestCase {
     private func session() throws -> SKTestSession {
-        let store = try SKTestSession(configurationFileNamed: "Aptword")
+        let store = try SKTestSession(configurationFileNamed: "Duskword")
         store.resetToDefaultState()
         store.clearTransactions()
         store.disableDialogs = true
@@ -273,7 +273,7 @@ final class ModelTests: XCTestCase {
         XCTAssertEqual(model.path, [.word(first)], "a widget that is still on yesterday's word opens that word")
         model.open(AppInfo.link(to: model.current))
         XCTAssertEqual(model.path, [])
-        model.open(URL(string: "aptword://word/12/9")!)
+        model.open(URL(string: "duskword://word/12/9")!)
         XCTAssertEqual(model.path, [], "a link to nothing opens today's word")
     }
 

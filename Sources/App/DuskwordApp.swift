@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct AptwordApp: App {
+struct DuskwordApp: App {
     @State private var model: AppModel
 
     init() {

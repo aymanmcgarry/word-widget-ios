@@ -1,7 +1,7 @@
 # The Xcode project is made from this file: `xcodegen generate`
-name: Aptword
+name: Duskword
 options:
-  bundleIdPrefix: app.aptword
+  bundleIdPrefix: app.duskword
   deploymentTarget: { iOS: "18.0" }
   createIntermediateGroups: true
 settings:
@@ -15,22 +15,22 @@ settings:
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 targets:
-  Aptword:
+  Duskword:
     type: application
     platform: iOS
     sources: [Sources/App, Sources/Core, Sources/Shared, Resources]
-    dependencies: [{ target: AptwordWidget }]
+    dependencies: [{ target: DuskwordWidget }]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.aptword.daily
+        PRODUCT_BUNDLE_IDENTIFIER: app.duskword.daily
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     entitlements:
-      path: Support/Aptword.entitlements
-      properties: { com.apple.security.application-groups: [group.app.aptword] }
+      path: Support/Duskword.entitlements
+      properties: { com.apple.security.application-groups: [group.app.duskword] }
     info:
-      path: Support/Aptword-Info.plist
+      path: Support/Duskword-Info.plist
       properties:
-        CFBundleDisplayName: Aptword
+        CFBundleDisplayName: Duskword
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.education
@@ -39,9 +39,9 @@ targets:
         UILaunchScreen: { UIColorName: LaunchNight }
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiredDeviceCapabilities: [arm64]
-        CFBundleURLTypes: [{ CFBundleURLName: app.aptword.daily, CFBundleURLSchemes: [aptword] }]
+        CFBundleURLTypes: [{ CFBundleURLName: app.duskword.daily, CFBundleURLSchemes: [duskword] }]
         UIAppFonts: &fonts [Sora-ExtraLight.ttf, Sora-Light.ttf, Sora-Medium.ttf, Sora-SemiBold.ttf, Sora-Bold.ttf]
-  AptwordWidget:
+  DuskwordWidget:
     type: app-extension
     platform: iOS
     sources:
@@ -52,33 +52,33 @@ targets:
         excludes: [Licenses.txt]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.aptword.daily.widget
+        PRODUCT_BUNDLE_IDENTIFIER: app.duskword.daily.widget
         SKIP_INSTALL: YES
     entitlements:
-      path: Support/AptwordWidget.entitlements
-      properties: { com.apple.security.application-groups: [group.app.aptword] }
+      path: Support/DuskwordWidget.entitlements
+      properties: { com.apple.security.application-groups: [group.app.duskword] }
     info:
-      path: Support/AptwordWidget-Info.plist
+      path: Support/DuskwordWidget-Info.plist
       properties:
-        CFBundleDisplayName: Aptword
+        CFBundleDisplayName: Duskword
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
         UIAppFonts: *fonts
-  AptwordTests:
+  DuskwordTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [Tests, { path: Aptword.storekit, buildPhase: resources }]
-    dependencies: [{ target: Aptword }]
+    sources: [Tests, { path: Duskword.storekit, buildPhase: resources }]
+    dependencies: [{ target: Duskword }]
     settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
-  AptwordUITests:
+  DuskwordUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests, { path: Aptword.storekit, buildPhase: resources }]
-    dependencies: [{ target: Aptword }]
+    sources: [UITests, { path: Duskword.storekit, buildPhase: resources }]
+    dependencies: [{ target: Duskword }]
     settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
 schemes:
-  Aptword:
-    build: { targets: { Aptword: all, AptwordTests: [test], AptwordUITests: [test] } }
-    run: { storeKitConfiguration: Aptword.storekit }
-    test: { targets: [AptwordTests, AptwordUITests] }
+  Duskword:
+    build: { targets: { Duskword: all, DuskwordTests: [test], DuskwordUITests: [test] } }
+    run: { storeKitConfiguration: Duskword.storekit }
+    test: { targets: [DuskwordTests, DuskwordUITests] }

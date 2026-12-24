@@ -6,7 +6,7 @@ MAC=$1
 STEPS=$(sed -n 2p ci/mac-run.txt)
 ONLY=$(sed -n 3p ci/mac-run.txt)
 FAILED=()
-APP=build/Build/Products/Debug-iphonesimulator/Aptword.app
+APP=build/Build/Products/Debug-iphonesimulator/Duskword.app
 SCREENS="welcome level first lock home today ended past pastPlus settings settingsPlus topics topicsOn topic plus plusYearly failed plusStatus switching newTopic help about privacy licenses faces"
 WALKS="WalkthroughTests/testFreeFromFirstOpen WalkthroughTests/testEveryButtonLeadsSomewhere WalkthroughTests/testSetupCarriesOnWhereItStopped"
 mkdir -p results/pictures
@@ -26,17 +26,17 @@ shoot() {
   xcrun simctl install "$ID" "$APP"
   xcrun simctl status_bar "$ID" override --time 9:41 --batteryState charged --batteryLevel 100 > /dev/null 2>&1
   for screen in "$@"; do
-    xcrun simctl launch --terminate-running-process "$ID" app.aptword.daily -demo "$screen" ${LOCALE:-} > /dev/null; sleep 3
+    xcrun simctl launch --terminate-running-process "$ID" app.duskword.daily -demo "$screen" ${LOCALE:-} > /dev/null; sleep 3
     xcrun simctl io "$ID" screenshot --type=png "results/pictures/$front-$screen.png" 2> /dev/null || FAILED+=("picture $front-$screen")
   done
-  xcrun simctl terminate "$ID" app.aptword.daily 2> /dev/null
+  xcrun simctl terminate "$ID" app.duskword.daily 2> /dev/null
 }
 
 # tests <name of the log> <tests...>
 tests() {
   local name=$1; shift
   local args=(); for t in "$@"; do args+=("-only-testing:$t"); done
-  xcodebuild test-without-building -project Aptword.xcodeproj -scheme Aptword -destination "id=$ID" -derivedDataPath build -parallel-testing-enabled NO \
+  xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination "id=$ID" -derivedDataPath build -parallel-testing-enabled NO \
     "${args[@]}" -resultBundlePath "$name.xcresult" > "results/$name.log" 2>&1 || FAILED+=("tests $name")
   grep -E "error:|Test Case.*(passed|failed|skipped)|^AUDIT|^TIMED" "results/$name.log"
   xcrun xcresulttool export attachments --path "$name.xcresult" --output-path "results/$name-pictures" > /dev/null 2>&1
@@ -44,7 +44,7 @@ tests() {
 
 done_with() { xcrun simctl shutdown "$ID" > /dev/null 2>&1; }
 
-xcodebuild build-for-testing -project Aptword.xcodeproj -scheme Aptword -destination "generic/platform=iOS Simulator" -derivedDataPath build \
+xcodebuild build-for-testing -project Duskword.xcodeproj -scheme Duskword -destination "generic/platform=iOS Simulator" -derivedDataPath build \
   CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO > results/build.log 2>&1
 BUILT=$?
 grep -E "error:|warning: .*(Sources|Tests)|\*\*" results/build.log | sort -u | head -60
@@ -54,18 +54,18 @@ if [ "$MAC" = 26 ]; then NOW=26-2; else NOW=27-2; fi
 
 if wants tests && phone main "iPhone 17" $NOW; then
   if [ -n "$ONLY" ]; then tests main $ONLY
-  elif [ "$MAC" = 26 ]; then tests main AptwordTests AptwordUITests/WalkthroughTests AptwordUITests/BuyingTests AptwordUITests/AuditTests
+  elif [ "$MAC" = 26 ]; then tests main DuskwordTests DuskwordUITests/WalkthroughTests DuskwordUITests/BuyingTests DuskwordUITests/AuditTests
   else
-    tests main AptwordTests/DiaryTests AptwordTests/LastingTests AptwordTests/ModelTests AptwordTests/WidgetLookTests AptwordUITests/WalkthroughTests AptwordUITests/AuditTests
+    tests main DuskwordTests/DiaryTests DuskwordTests/LastingTests DuskwordTests/ModelTests DuskwordTests/WidgetLookTests DuskwordUITests/WalkthroughTests DuskwordUITests/AuditTests
     # Apple's pretend store broke after iOS 26.2. This finds out whether it works again.
-    tests store AptwordTests/PurchaseTests AptwordUITests/BuyingTests
+    tests store DuskwordTests/PurchaseTests DuskwordUITests/BuyingTests
   fi
   done_with
 fi
 
 if [ "$MAC" = 26 ]; then
   if wants old && phone old "iPhone 16" 18-6; then
-    tests old $(for w in $WALKS; do echo "AptwordUITests/$w"; done)
+    tests old $(for w in $WALKS; do echo "DuskwordUITests/$w"; done)
     shoot old today plus topics; done_with
   fi
   if wants small && phone small "iPhone SE (3rd generation)" 26-2; then
@@ -84,24 +84,24 @@ else
   if wants big && phone big "iPhone 18 Pro Max" $NOW; then shoot big $SCREENS; done_with; fi
   if wants duo && { phone duo "iPhone Duo" 27-2 || phone duo "iPhone Duo" 27-1; }; then shoot duo $SCREENS; done_with; fi
   if wants pad && phone pad "iPad (A16)" $NOW; then
-    tests pad $(for w in $WALKS; do echo "AptwordUITests/$w"; done)
+    tests pad $(for w in $WALKS; do echo "DuskwordUITests/$w"; done)
     shoot pad welcome today plus topics settings; done_with
   fi
   if wants taps && phone taps "iPhone 17" $NOW; then
-    ( while sleep 15; do echo "$(date +%T) $(ps -axo rss=,command= | grep '/Aptword.app/Aptword' | grep -v grep | awk '{print int($1/1024) " MB"}' | head -1)"; done > results/memory.log ) & WATCH=$!
-    tests taps AptwordUITests/RandomTaps
+    ( while sleep 15; do echo "$(date +%T) $(ps -axo rss=,command= | grep '/Duskword.app/Duskword' | grep -v grep | awk '{print int($1/1024) " MB"}' | head -1)"; done > results/memory.log ) & WATCH=$!
+    tests taps DuskwordUITests/RandomTaps
     kill $WATCH; done_with
   fi
   if wants release; then
     # What customers get, unsigned. The screens made for tests must not be in it.
-    xcodebuild build -project Aptword.xcodeproj -scheme Aptword -configuration Release -destination "generic/platform=iOS" -derivedDataPath release \
+    xcodebuild build -project Duskword.xcodeproj -scheme Duskword -configuration Release -destination "generic/platform=iOS" -derivedDataPath release \
       CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > results/release.log 2>&1 || FAILED+=("release build")
-    MADE=release/Build/Products/Release-iphoneos/Aptword.app
+    MADE=release/Build/Products/Release-iphoneos/Duskword.app
     for leftover in topicsOn settingsPlus plusYearly daysAhead; do
-      if strings -a "$MADE/Aptword" | grep -q "$leftover"; then FAILED+=("test leftovers in the release: $leftover"); fi
+      if strings -a "$MADE/Duskword" | grep -q "$leftover"; then FAILED+=("test leftovers in the release: $leftover"); fi
     done
     find "$MADE" -type f | sed "s#$MADE/##" | sort > results/release-files.txt
-    { strings -a "$MADE/Aptword"; strings -a "$MADE/PlugIns/AptwordWidget.appex/AptwordWidget"; } | grep -oE "(https?|mailto):[^ \"]+" | sort -u > results/release-links.txt
+    { strings -a "$MADE/Duskword"; strings -a "$MADE/PlugIns/DuskwordWidget.appex/DuskwordWidget"; } | grep -oE "(https?|mailto):[^ \"]+" | sort -u > results/release-links.txt
     while read -r link; do
       [[ $link == http* ]] && echo "$(curl -sL -o /dev/null -m 30 -w '%{http_code}' "$link") $link"
     done < results/release-links.txt | tee results/links-checked.txt

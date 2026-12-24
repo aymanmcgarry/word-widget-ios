@@ -1,7 +1,7 @@
-# Aptword (working name)
+# Duskword (working name)
 
 An iPhone app and widgets that show one new word a day. SwiftUI and WidgetKit, iOS 18 and later.
-Its name in the App Store is "Vocabulary Widget: Aptword". Under the icon it says "Aptword".
+Its name in the App Store is "Vocabulary Widget: Duskword". Under the icon it says "Duskword".
 No server, no account, no ads, no tracking, no outside packages.
 
 **State:** look 2 (Afterglow), logo 2 (Glowing quote), the 25-step workflow, the plan and the price are approved.
@@ -81,7 +81,7 @@ to hear it said or to find one they liked last week.
 
 ## Building
 
-`xcodegen generate`, then open `Aptword.xcodeproj`. There is no Mac here, so checks run on GitHub's Mac:
+`xcodegen generate`, then open `Duskword.xcodeproj`. There is no Mac here, so checks run on GitHub's Mac:
 change `ci/mac-run.txt` and push to main. Its first line picks the Macs (`26`, `27` or both), the second the steps
 (`all`, or any of `tests old small big duo pad taps release`), and the third, if there is one, single tests.
 `ci/mac.sh` says what each step does. Macs are scarce, so run only what a change needs. The words, the schedule and the
@@ -94,7 +94,7 @@ To open one screen with sample history, launch a debug build with `-demo past` (
 ## Before launch
 
 - The privacy, help and terms pages in `AppInfo` are live. If the app starts to keep, ask for or send anything new, they change too.
-- The products `aptword.plus.monthly` and `aptword.plus.yearly` have to be made in App Store Connect, in one subscription group
+- The products `duskword.plus.monthly` and `duskword.plus.yearly` have to be made in App Store Connect, in one subscription group
   with yearly ranked first, so that going to yearly happens at once and going to monthly waits for the renewal.
 - The name has had no trademark check.
 

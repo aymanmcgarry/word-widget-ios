@@ -121,7 +121,7 @@ private struct WordsFile: Transferable {
             let columns = [String(localized: "Date"), String(localized: "Time"), String(localized: "Word"), String(localized: "Meaning"), String(localized: "Example")]
             return Data((file.diary?.table(columns: columns, at: Clock.now, words: file.words) ?? "").utf8)
         }
-        .suggestedFileName("Aptword.csv")
+        .suggestedFileName("Duskword.csv")
     }
 }
 
