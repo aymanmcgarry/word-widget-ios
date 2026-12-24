@@ -46,12 +46,26 @@ jobs:
           xcrun simctl bootstatus "$SIM" -b > /dev/null
           xcrun simctl install "$SIM" build/Build/Products/Debug-iphonesimulator/Aptword.app
           xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
-          for s in welcome level first lock home today past settings topics topic plus failed topicsOn pastPlus settingsPlus help about ended plusStatus twice privacy licenses faces glows; do
+          for s in welcome level first lock home settings topics topic plus failed topicsOn pastPlus settingsPlus help about ended plusStatus twice privacy licenses faces glows today past; do
             xcrun simctl launch --terminate-running-process "$SIM" app.aptword.daily -demo $s > /dev/null
             sleep 2.5
             xcrun simctl io "$SIM" screenshot --type=png pictures/$s.png 2> /dev/null
           done
           xcrun simctl terminate "$SIM" app.aptword.daily || true
+      - name: Pictures on a small iPhone and with large text
+        if: env.WHAT == 'pictures' || env.WHAT == 'all'
+        run: |
+          SMALL=$(xcrun simctl create small "iPhone SE (3rd generation)")
+          xcrun simctl boot "$SMALL" && xcrun simctl bootstatus "$SMALL" -b > /dev/null
+          xcrun simctl install "$SMALL" build/Build/Products/Debug-iphonesimulator/Aptword.app
+          shoot() {
+            xcrun simctl launch --terminate-running-process "$SMALL" app.aptword.daily -demo $1 > /dev/null; sleep 3
+            xcrun simctl io "$SMALL" screenshot --type=png pictures/$2.png 2> /dev/null
+          }
+          for s in welcome level first lock home plus failed topicsOn topic ended; do shoot $s small-$s; done
+          xcrun simctl ui "$SMALL" content_size accessibility-large
+          for s in first level today plus settings topics; do shoot $s large-$s; done
+          xcrun simctl shutdown "$SMALL"
       - name: Test
         if: env.WHAT == 'test' || env.WHAT == 'all'
         run: |

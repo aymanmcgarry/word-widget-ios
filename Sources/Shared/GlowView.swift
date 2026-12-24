@@ -32,6 +32,8 @@ struct GlowView: View {
             .frame(width: size.width, height: size.height)
             .clipped()
         }
+        // The lights are drawn wider than the view. Without this, a tile would catch taps meant for the next one.
+        .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 

@@ -1,2 +1,2 @@
-all
-3
+all AptwordUITests
+4

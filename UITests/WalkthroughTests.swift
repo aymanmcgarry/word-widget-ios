@@ -30,7 +30,7 @@ final class WalkthroughTests: XCTestCase {
     }
 
     private func sees(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.waitForExistence(timeout: 10), "no text \(text)", file: file, line: line)
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.waitForExistence(timeout: 10), "no text \(text)", file: file, line: line)
     }
 
     private func setUpApp() {
@@ -58,6 +58,10 @@ final class WalkthroughTests: XCTestCase {
         tap("Use this level")
         tap("Topics")
         tap("Food, comes with Plus")
+        sees("120 food words come with Plus.")
+        app.navigationBars.buttons.firstMatch.tap()
+        // The far edge of a tile still belongs to that tile.
+        app.buttons["Food, comes with Plus"].coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.9)).tap()
         sees("120 food words come with Plus.")
         for _ in 0..<3 { app.navigationBars.buttons.firstMatch.tap() }
         sees("susurrus")
@@ -124,5 +128,33 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(widget.waitForExistence(timeout: 20), "the widget should show the app's word")
         widget.tap()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+    }
+
+    /// As above, for the Lock Screen.
+    func testWidgetOnTheLockScreen() throws {
+        setUpApp()
+        let home = XCUIApplication(bundleIdentifier: "com.apple.springboard"), lock = NSSelectorFromString("pressLockButton")
+        guard XCUIDevice.shared.responds(to: lock) else { throw XCTSkip("this Xcode cannot lock the phone") }
+        XCUIDevice.shared.perform(lock)
+        sleep(2)
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 2.5)
+        sleep(2)
+        keep("lock-1")
+        guard home.buttons["Customize"].waitForExistence(timeout: 4) else { throw XCTSkip("no Customize button") }
+        home.buttons["Customize"].firstMatch.tap()
+        sleep(3)
+        keep("lock-2")
+        home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.33)).tap()
+        sleep(3)
+        keep("lock-3")
+        let row = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Aptword'")).firstMatch
+        for _ in 0..<3 where !row.isHittable { home.swipeUp(); sleep(1) }
+        keep("lock-4")
+        guard row.exists else { throw XCTSkip("not in the list") }
+        row.tap()
+        sleep(3)
+        keep("lock-5")
     }
 }

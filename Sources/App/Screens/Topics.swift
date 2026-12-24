@@ -67,10 +67,10 @@ struct TopicsScreen: View {
                     }
                 }
                 .clipShape(.rect(cornerRadius: 24))
+                .contentShape([.interaction, .accessibility], .rect(cornerRadius: 24))
                 .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(.white.opacity(isOn ? 1 : 0.28), lineWidth: isOn ? 3 : 1) }
         }
         .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
         .accessibilityLabel(model.isPlus ? topic.name : "\(topic.name), comes with Plus")
         .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
     }

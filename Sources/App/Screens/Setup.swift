@@ -68,10 +68,10 @@ struct LevelScreen: View {
             .padding(18).frame(maxWidth: .infinity, minHeight: 142, alignment: .leading)
             .background { GlowView(glow: .mood(sample?.mood ?? "")) }
             .clipShape(.rect(cornerRadius: 28))
+            .contentShape([.interaction, .accessibility], .rect(cornerRadius: 28))
             .overlay { RoundedRectangle(cornerRadius: 28).strokeBorder(.white.opacity(isOn ? 1 : 0.28), lineWidth: isOn ? 3 : 1) }
         }
         .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(item.name). \(item.about). For example, \(sample?.text ?? "")")
         .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
         .accessibilityIdentifier("level-\(item.rawValue)")
