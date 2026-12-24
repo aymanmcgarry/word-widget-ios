@@ -56,7 +56,7 @@ if wants tests && phone main "iPhone 17" $NOW; then
   if [ -n "$ONLY" ]; then tests main $ONLY
   elif [ "$MAC" = 26 ]; then tests main AptwordTests AptwordUITests/WalkthroughTests AptwordUITests/BuyingTests AptwordUITests/AuditTests
   else
-    tests main AptwordTests/DiaryTests AptwordTests/LastingTests AptwordTests/ModelTests AptwordUITests/WalkthroughTests AptwordUITests/AuditTests
+    tests main AptwordTests/DiaryTests AptwordTests/LastingTests AptwordTests/ModelTests AptwordTests/WidgetLookTests AptwordUITests/WalkthroughTests AptwordUITests/AuditTests
     # Apple's pretend store broke after iOS 26.2. This finds out whether it works again.
     tests store AptwordTests/PurchaseTests AptwordUITests/BuyingTests
   fi
