@@ -91,7 +91,7 @@ nocturne|n|Music that suggests the night.|She played a Chopin nocturne.|J
 novella|n|A tale between a short story and a full book.|I read the novella in one evening.|P
 ode|n|A poem of praise.|He wrote an ode to his old boots.|E
 opus|n|A numbered musical work.|This is his opus 27.|I
-ornamental|a|Meant for decoration.|The sword is ornamental.|E
+ornamental|a|Meant for decoration.|The columns are only ornamental.|E
 overture|n|Music that opens an opera or show.|We arrived during the overture.|A
 palette|n|A board for mixing paint, or a set of colors.|The film uses a cool palette.|X
 panorama|n|A wide view.|The balcony offers a panorama of the bay.|H

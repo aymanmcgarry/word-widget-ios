@@ -1,4 +1,5 @@
 // The App Store pictures: `node store/make.js <folder>`. Each is 1206 x 2622, the size Apple requires, without transparency.
+// In captions.json, * marks the larger words and | a new line.
 // Put a real capture in shots/<language>/<home|evening|word|lock|past|level|topics>.png and it takes the place of the drawing.
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const captions = JSON.parse(fs.readFileSync(path.join(__dirname, 'captions.json'))), out = process.argv[2] || 'store-pictures';
@@ -17,8 +18,8 @@ const fonts = ['ExtraLight:200', 'Light:300', 'Medium:500', 'SemiBold:600', 'Bol
       const shot = path.join(__dirname, 'shots', language === 'en-GB' ? 'en-US' : language, name + '.png'), real = fs.existsSync(shot), [back, ink] = paper[name];
       if (!real) drawn.push(`${language}/${name}`);
       const inside = real ? `<img style="width:402px;height:874px;display:block" src="data:image/png;base64,${fs.readFileSync(shot).toString('base64')}">` : screens[name];
-      const caption = captions[language][i].replace(/\*(.+?)\*/, '<b>$1</b>');
-      await page.setContent(`<style>${fonts}*{box-sizing:content-box}body{margin:0}h1{margin:0;font:600 27px/1.16 Sora;letter-spacing:-.035em}h1 b{white-space:nowrap;display:inline-block;font-size:38px;font-weight:700;line-height:1.08}</style>
+      const caption = captions[language][i].replace(/\*(.+?)\*/, '<b>$1</b>').replaceAll('|', '<br>');
+      await page.setContent(`<style>${fonts}*{box-sizing:content-box}body{margin:0}h1{margin:0;font:600 27px/1.16 Sora;letter-spacing:-.035em}h1 b{font-size:38px;font-weight:700;line-height:1.08}</style>
         <div style="position:relative;width:402px;height:874px;overflow:hidden;background:${back};color:${ink};text-align:center">
         <div id="c" style="position:absolute;left:24px;right:24px;top:26px;height:124px;display:grid;align-content:center;gap:7px;justify-items:center"><h1>${caption}</h1>
         ${paid.includes(name) ? `<div style="font:600 15px Sora">${captions.plus[language]}</div>` : ''}</div>
