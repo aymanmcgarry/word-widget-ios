@@ -4,7 +4,12 @@ An iPhone app and widgets that show one new word a day. SwiftUI and WidgetKit, i
 No server, no account, no ads, no tracking, no outside packages.
 
 **State:** look 2 (Afterglow), logo 2 (Glowing quote), the 25-step workflow, the plan and the price are approved.
-The app is being built. Sending it to the App Store needs its own go-ahead.
+The app is built. All 25 schedule and purchase tests pass on the iOS 26.2 simulator, and the widget was added to a
+simulated Home Screen. Sending it to the App Store needs its own go-ahead.
+
+**Not checked yet:** commit 7f9d75b, which keeps taps inside their own topic tile, has not been built, because GitHub
+stopped Mac runs over billing on Dec 24, 2026. The next run is ready: it also checks a small iPhone, large text and
+the Lock Screen. Start it from the Actions tab.
 
 ## What it does
 
