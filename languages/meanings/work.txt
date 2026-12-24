@@ -1,0 +1,120 @@
+nexus|nexo, vínculo entre varias cosas|nexo, elo entre várias coisas|つながり、結びつき
+contingency|plan para un posible imprevisto|plano para um possível imprevisto|不測の事態への備え
+concession|algo que se cede para llegar a un acuerdo|algo que se cede para fechar um acordo|譲歩
+status quo|la situación actual|a situação atual|現状
+portfolio|conjunto de trabajos o inversiones|conjunto de trabalhos ou investimentos|作品集、投資の一覧
+moonlight|tener un segundo trabajo en secreto|ter um segundo emprego em segredo|こっそり副業をする
+renege|faltar a una promesa|voltar atrás em uma promessa|約束を破る
+reimburse|reembolsar gastos|reembolsar gastos|立て替えた金を払い戻す
+conglomerate|grupo grande de empresas distintas|grande grupo de empresas diferentes|複合企業
+initiative|iniciativa, o un plan nuevo|iniciativa, ou um plano novo|主体性、新しい取り組み
+throughput|cantidad procesada en cierto tiempo|quantidade processada em certo tempo|一定時間の処理量
+meritocracy|sistema que premia el mérito|sistema que premia o mérito|実力主義
+bureaucracy|burocracia, exceso de trámites|burocracia, excesso de regras|お役所仕事、官僚制
+sabbatical|licencia larga y pagada del trabajo|licença longa e paga do trabalho|長期の有給休暇
+logistics|logística, planear cómo se mueven las cosas|logística, planejar o transporte das coisas|物流、段取り
+lax|laxo, poco estricto|frouxo, pouco rígido|手ぬるい、いい加減な
+prospectus|folleto que describe una inversión|documento que descreve um investimento|投資の目論見書
+solvent|solvente, que puede pagar|solvente, que pode pagar|支払い能力のある
+proficient|competente gracias a la práctica|competente graças à prática|熟達した
+benchmark|punto de referencia para comparar|referência para comparar|比較の基準
+accountable|responsable, que debe rendir cuentas|responsável, que deve prestar contas|結果に責任を負う
+tender|oferta formal para hacer un trabajo|proposta formal para fazer um trabalho|入札
+caveat|advertencia o condición|ressalva ou aviso|但し書き、注意点
+mentor|mentor, guía con experiencia|mentor, guia experiente|助言者、指導者
+rebate|devolución de parte del pago|devolução de parte do pagamento|払い戻し、割戻金
+arrears|pagos atrasados|pagamentos atrasados|滞納金
+expertise|conocimiento o habilidad de experto|conhecimento ou habilidade de especialista|専門知識、専門技能
+collateral|garantía de un préstamo|garantia de um empréstimo|担保
+audit|auditoría, revisión de cuentas|auditoria, revisão das contas|監査
+subsidiary|filial, empresa que es de otra|subsidiária, empresa que é de outra|子会社
+output|producción, cantidad producida|produção, quantidade produzida|生産高、出力
+liability|responsabilidad legal, o desventaja|responsabilidade legal, ou desvantagem|法的責任、足かせ
+tactician|estratega, hábil planeando jugadas|estrategista, hábil em planejar lances|策略家、戦術家
+turnover|ventas, o rotación de personal|faturamento, ou rotatividade de pessoal|売上高、離職率
+morass|atolladero, lío sin salida|atoleiro, confusão sem saída|抜け出せない混乱
+industrious|trabajador, laborioso|trabalhador, esforçado|勤勉な
+prioritize|priorizar, decidir qué va primero|priorizar, decidir o que vem antes|優先順位をつける
+apprentice|aprendiz|aprendiz|見習い
+collaborate|colaborar|colaborar|協力する、共同で働く
+mitigate|mitigar, reducir el daño|mitigar, reduzir o dano|被害を和らげる
+liaise|servir de enlace entre grupos|fazer a ligação entre grupos|連絡を取り合う
+allot|asignar una parte|distribuir uma parte|割り当てる
+de facto|de hecho, aunque no oficial|de fato, embora não oficial|事実上の
+stipulate|estipular, poner como condición|estipular, pôr como condição|契約条件として定める
+patent|patente|patente|特許
+pro bono|gratis, por el bien público|de graça, pelo bem público|公益のために無償の
+leverage|influencia, poder de negociación|influência, poder de barganha|影響力、交渉力
+backlog|trabajo acumulado por hacer|trabalho acumulado por fazer|たまった仕事
+vocation|vocación|vocação|天職
+delegate|delegar una tarea|delegar uma tarefa|仕事を任せる
+dividend|dividendo, parte de las ganancias|dividendo, parte dos lucros|配当
+remuneration|remuneración, pago por un trabajo|remuneração, pagamento por trabalho|報酬
+attrition|desgaste o pérdida lenta de personal|desgaste ou perda lenta de pessoal|人員の自然減、消耗
+feedback|comentarios sobre cómo salió algo|comentários sobre como algo foi|意見、フィードバック
+quorum|quórum, mínimo para votar|quórum, mínimo para votar|定足数
+overhaul|revisar y mejorar por completo|revisar e reformar por completo|全面的に見直す
+stakeholder|cualquiera a quien afecta una decisión|qualquer um afetado por uma decisão|利害関係者
+mandate|mandato, orden oficial|mandato, ordem oficial|公式な命令、権限
+subordinate|subordinado|subordinado|部下
+bottleneck|cuello de botella, punto que frena todo|gargalo, ponto que atrasa tudo|全体を遅らせる要因、ネック
+protocol|protocolo, forma oficial de proceder|protocolo, forma oficial de agir|公式の手順
+equity|participación en una empresa, o equidad|participação em uma empresa, ou equidade|持ち分、公平さ
+lead time|tiempo entre el pedido y la entrega|tempo entre o pedido e a entrega|発注から納品までの期間
+addendum|anexo, algo agregado al final|adendo, algo acrescentado no fim|補遺、追加事項
+punctual|puntual|pontual|時間を守る
+franchise|franquicia|franquia|フランチャイズ権
+monopoly|monopolio|monopólio|独占
+outsource|subcontratar, pagar a externos|terceirizar|外部に委託する
+severance|liquidación por despido|indenização por demissão|退職金、解雇手当
+breach|incumplimiento de una regla o contrato|quebra de uma regra ou contrato|違反、不履行
+allocate|asignar para un propósito|destinar a um propósito|割り当てる、配分する
+incumbent|quien ocupa el cargo ahora|quem ocupa o cargo agora|現職者
+fiduciary|fiduciario, con deber de confianza|fiduciário, com dever de confiança|受託者としての
+proviso|condición en un acuerdo|condição em um acordo|但し書き、条件
+negotiate|negociar|negociar|交渉する
+deliverable|entregable, lo que hay que entregar|entregável, o que deve ser entregue|成果物
+niche|nicho de mercado|nicho de mercado|すき間市場、ニッチ
+rescind|rescindir, anular oficialmente|rescindir, anular oficialmente|正式に取り消す
+litigation|litigio, proceso judicial|litígio, processo judicial|訴訟
+autonomy|autonomía|autonomia|自主性、自治
+hierarchy|jerarquía|hierarquia|階層、序列
+venture|empresa o proyecto con riesgo|empreendimento ou projeto de risco|リスクのある新事業
+arbitrate|arbitrar, resolver como juez neutral|arbitrar, resolver como juiz neutro|仲裁する
+trajectory|trayectoria|trajetória|軌道、進路
+interim|interino, provisional|interino, provisório|暫定の
+redress|reparación de una injusticia|reparação de uma injustiça|不正の是正、補償
+facilitate|facilitar|facilitar|容易にする、円滑に進める
+metric|métrica, medida del éxito|métrica, medida do sucesso|評価の指標
+per diem|viáticos por día|diária para despesas|1日当たりの手当、日当
+workload|carga de trabajo|carga de trabalho|仕事量
+nepotism|nepotismo, favorecer a parientes|nepotismo, favorecer parentes|縁故採用、身内びいき
+internship|prácticas profesionales|estágio|インターンシップ
+proprietary|exclusivo, propiedad de una empresa|exclusivo, propriedade de uma empresa|専有の、独自の
+overhead|gastos fijos de un negocio|custos fixos de um negócio|間接費、諸経費
+agenda|orden del día, temas por tratar|pauta, assuntos a tratar|議題
+oversight|supervisión, o descuido|supervisão, ou descuido|監督、見落とし
+memorandum|memorándum, nota interna|memorando, nota interna|社内文書、覚書
+disburse|desembolsar|desembolsar|支出する
+ad hoc|para un fin específico|para um fim específico|その場限りの、特別の
+cartel|cartel, empresas que fijan precios|cartel, empresas que combinam preços|価格を取り決める企業連合
+commensurate|acorde, proporcional|compatível, proporcional|〜に見合った
+tenure|tiempo que alguien dura en un cargo|tempo que alguém fica em um cargo|在職期間
+synergy|sinergia, ganar más trabajando juntos|sinergia, ganhar mais trabalhando juntos|相乗効果
+stipend|estipendio, pago fijo y regular|bolsa, pagamento fixo e regular|定期的に払われる手当
+appraisal|valuación o evaluación formal|avaliação formal|査定、評価
+amortize|amortizar, pagar un costo con el tiempo|amortizar, pagar um custo com o tempo|分割して償却する
+perquisite|prestación extra de un empleo|benefício extra de um emprego|役得、特典
+itinerary|itinerario|itinerário|旅程
+clause|cláusula|cláusula|条項
+indemnity|indemnización, protección contra pérdidas|indenização, proteção contra perdas|損害の補償
+ratify|ratificar, aprobar oficialmente|ratificar, aprovar oficialmente|正式に承認する、批准する
+entrepreneur|emprendedor|empreendedor|起業家
+freelance|independiente, sin un solo patrón|autônomo, sem um único patrão|フリーランスの
+streamline|simplificar y agilizar|simplificar e agilizar|効率化する
+consolidate|consolidar, unir en algo más fuerte|consolidar, unir em algo mais forte|統合する、強固にする
+implement|implementar, poner en marcha|implementar, pôr em prática|実施する
+pivotal|clave, decisivo|crucial, decisivo|極めて重要な、要となる
+insolvent|insolvente, que no puede pagar|insolvente, que não pode pagar|支払い不能の
+colleague|colega, compañero de trabajo|colega de trabalho|同僚
+procurement|adquisición de insumos, compras|aquisição de suprimentos, compras|調達

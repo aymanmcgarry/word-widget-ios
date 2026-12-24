@@ -1,0 +1,120 @@
+kitsch|arte de mal gusto, a veces con gracia|arte de mau gosto, às vezes divertida|俗悪だが面白みのある芸術
+baroque|barroco, muy adornado|barroco, muito enfeitado|バロック様式の、過度に装飾的な
+motif|motivo, idea o diseño que se repite|motivo, ideia ou desenho que se repete|繰り返される主題や模様
+prose|prosa|prosa|散文
+vaudeville|vodevil, teatro de variedades|vaudeville, teatro de variedades|歌や喜劇の寄席演芸
+tremolo|trémolo, efecto tembloroso|trêmulo, efeito vibrante|トレモロ、震えるような音
+ensemble|conjunto de intérpretes|conjunto de artistas|合奏団、演者の一団
+staccato|de notas cortas y separadas|de notas curtas e separadas|音を短く切った
+simile|símil, comparación con "como"|símile, comparação com "como"|「〜のような」を使う直喩
+pathos|cualidad que conmueve|qualidade que comove|哀感
+ornamental|ornamental, decorativo|ornamental, decorativo|装飾用の
+poetic|poético|poético|詩的な
+ode|oda, poema de alabanza|ode, poema de louvor|頌歌、たたえる詩
+eclogue|égloga, poema del campo|écloga, poema do campo|牧歌、田園詩
+perspective|perspectiva|perspectiva|遠近法
+pentimento|imagen anterior visible bajo la pintura|imagem anterior visível sob a tinta|絵の具の下から透ける元の絵
+panorama|panorama, vista amplia|panorama, vista ampla|全景、広い眺め
+leitmotif|leitmotiv, tema que regresa|leitmotiv, tema que retorna|繰り返し現れる主題
+maestro|gran director o músico|grande regente ou músico|大指揮者、巨匠
+engraving|grabado|gravura|版画、彫版
+choreography|coreografía|coreografia|振り付け
+lullaby|canción de cuna|canção de ninar|子守歌
+playwright|dramaturgo|dramaturgo|劇作家
+sonata|sonata|sonata|ソナタ
+narrative|narración, relato|narrativa, relato|物語、語り
+stanza|estrofa|estrofe|詩の連
+composition|composición|composição|構成、構図
+still life|naturaleza muerta|natureza-morta|静物画
+diptych|díptico, obra en dos paneles|díptico, obra em dois painéis|二枚一組の絵
+hue|matiz, tono de color|matiz, tom de cor|色合い
+allusion|alusión|alusão|ほのめかし、引喩
+pastel|color suave, o gis de color|cor suave, ou giz colorido|淡い色、パステル
+debut|debut|estreia|初舞台、デビュー
+critique|crítica, análisis de una obra|crítica, análise de uma obra|批評
+magnum opus|obra maestra|obra-prima|最高傑作
+macabre|macabro|macabro|死を思わせる、不気味な
+filigree|filigrana|filigrana|金銀線の細工
+requiem|réquiem, música para los difuntos|réquiem, música para os mortos|死者のための曲、鎮魂歌
+catharsis|catarsis, desahogo por el arte|catarse, alívio pela arte|芸術による感情の浄化
+aria|aria|ária|オペラの独唱曲、アリア
+allegory|alegoría|alegoria|寓話、寓意
+burlesque|parodia cómica y exagerada|paródia cômica e exagerada|おどけた風刺劇
+troupe|compañía de artistas|trupe|巡業の一座
+alliteration|aliteración|aliteração|頭韻
+lyrical|lírico|lírico|叙情的な
+serenade|serenata|serenata|恋人にささげる曲、セレナーデ
+canon|canon, las obras más reconocidas|cânone, as obras mais reconhecidas|正典とされる名作群
+arpeggio|arpegio|arpejo|分散和音
+aesthetic|estético|estético|美の、美的な
+portrait|retrato|retrato|肖像画
+concerto|concierto para solista y orquesta|concerto para solista e orquestra|協奏曲
+repertoire|repertorio|repertório|演目、レパートリー
+decoupage|decoración con papel recortado|decoração com papel recortado|切り抜いた紙で飾る技法
+impasto|pintura aplicada muy espesa|tinta aplicada bem grossa|絵の具の厚塗り
+pirouette|pirueta, giro sobre un pie|pirueta, giro sobre um pé|つま先での回転
+medley|popurrí, mezcla de melodías|pot-pourri, mistura de músicas|メドレー
+overture|obertura|abertura musical|序曲
+kiln|horno para cerámica|forno para cerâmica|陶芸の窯
+cubism|cubismo|cubismo|立体派、キュビスム
+irony|ironía|ironia|皮肉、反語
+interlude|interludio|interlúdio|間奏、幕間
+protagonist|protagonista|protagonista|主人公
+dialogue|diálogo|diálogo|せりふ、対話
+collage|collage|colagem|コラージュ、貼り絵
+falsetto|falsete|falsete|裏声
+silhouette|silueta|silhueta|影絵、輪郭
+melodrama|melodrama|melodrama|感情過多な劇、メロドラマ
+cliche|cliché, frase trillada|clichê, frase batida|決まり文句
+atelier|taller de un artista|ateliê|芸術家の仕事場、アトリエ
+fugue|fuga musical|fuga musical|フーガ、遁走曲
+prelude|preludio|prelúdio|前奏曲
+cinematic|cinematográfico|cinematográfico|映画のような
+artisan|artesano|artesão|職人
+epigram|epigrama, frase breve e ingeniosa|epigrama, frase curta e espirituosa|警句
+ballad|balada, canción que cuenta algo|balada, canção que conta uma história|物語歌、バラード
+muse|musa|musa|創作のひらめきの源
+bravura|gran virtuosismo|grande virtuosismo|華麗な演奏技巧
+epilogue|epílogo|epílogo|終章、エピローグ
+etching|aguafuerte|água-forte|腐食銅版画、エッチング
+glissando|glissando, notas deslizadas|glissando, notas deslizadas|音をすべらせる奏法
+coda|coda, final de una pieza|coda, final de uma peça|曲の結尾部
+pastiche|pastiche, imitación de un estilo|pastiche, imitação de um estilo|作風をまねた作品
+vignette|viñeta, escena breve y vívida|vinheta, cena curta e vívida|短く印象的な場面
+opus|opus, obra musical numerada|opus, obra musical numerada|作品番号のついた曲
+narrator|narrador|narrador|語り手
+memoir|memorias|memórias|回想録
+caricature|caricatura|caricatura|風刺画、似顔絵
+imagery|imágenes creadas con palabras|imagens criadas com palavras|言葉が描くイメージ
+fresco|fresco, pintura sobre yeso húmedo|afresco|フレスコ画
+triptych|tríptico, obra en tres paneles|tríptico, obra em três painéis|三枚一組の絵
+mural|mural|mural|壁画
+epigraph|epígrafe, cita al inicio de un libro|epígrafe, citação no início do livro|本の冒頭の引用句
+impresario|empresario de espectáculos|empresário de espetáculos|興行主
+novella|novela corta|novela, entre o conto e o romance|中編小説
+canvas|lienzo|tela de pintura|画布、カンバス
+polyphony|polifonía|polifonia|多声音楽
+timbre|timbre de un sonido|timbre de um som|音色
+soliloquy|soliloquio|solilóquio|舞台での独白
+nocturne|nocturno, música de la noche|noturno, música da noite|夜想曲
+figurative|figurado, o que muestra formas reales|figurado, ou que mostra formas reais|比喩的な、具象の
+abstract|abstracto|abstrato|抽象的な
+elegy|elegía, poema de duelo|elegia, poema de luto|哀歌、挽歌
+libretto|libreto|libreto|オペラの台本
+metaphor|metáfora|metáfora|隠喩、比喩
+pantomime|pantomima|pantomima|無言劇
+tableau|escena inmóvil y llamativa|cena imóvel e marcante|静止した印象的な場面
+calligraphy|caligrafía|caligrafia|書道、美しい文字の技
+mosaic|mosaico|mosaico|モザイク画
+limerick|poema gracioso de cinco versos|poema engraçado de cinco versos|五行のこっけいな詩
+exposition|exposición de los antecedentes|apresentação do contexto da história|背景を説明する部分
+embroidery|bordado|bordado|刺しゅう
+gouache|gouache, acuarela opaca|guache|不透明水彩、ガッシュ
+tapestry|tapiz|tapeçaria|つづれ織り、タペストリー
+palette|paleta|paleta|絵の具のパレット、配色
+improvise|improvisar|improvisar|即興でする
+genre|género artístico|gênero artístico|芸術や文学の種類、ジャンル
+rhapsody|rapsodia|rapsódia|狂詩曲
+anthology|antología|antologia|作品集、選集
+satire|sátira|sátira|風刺
+denouement|desenlace|desfecho|結末、大団円
