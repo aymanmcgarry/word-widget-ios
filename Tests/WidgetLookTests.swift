@@ -10,7 +10,9 @@ final class WidgetLookTests: XCTestCase {
     func testFacesPaintNoBackground() throws {
         let word = try XCTUnwrap(WordList.bundled.word("luminous"))
         for (name, face) in [("small", AnyView(HomeFace(word: word, size: .small))), ("medium", AnyView(HomeFace(word: word, size: .medium))),
-                             ("large", AnyView(HomeFace(word: word, size: .large))), ("lock", AnyView(LockFace(word: word)))] {
+                             ("large", AnyView(HomeFace(word: word, size: .large))), ("lock", AnyView(LockFace(word: word))),
+                             ("small, evening", AnyView(HomeFace(word: word, size: .small, asks: true))), ("large, evening", AnyView(HomeFace(word: word, size: .large, asks: true))),
+                             ("lock, evening", AnyView(LockFace(word: word, asks: true)))] {
             let image = try XCTUnwrap(ImageRenderer(content: face.frame(width: 320, height: 160)).cgImage)
             var pixels = [UInt8](repeating: 0, count: image.width * image.height * 4)
             let context = try XCTUnwrap(CGContext(data: &pixels, width: image.width, height: image.height, bitsPerComponent: 8, bytesPerRow: image.width * 4,

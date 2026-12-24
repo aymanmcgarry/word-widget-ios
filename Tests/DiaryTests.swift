@@ -213,12 +213,40 @@ final class DiaryTests: XCTestCase {
         let now = Date(), moment = Moment(now)
         var diary = Diary(level: .sharp)
         diary.catchUp(to: now, words: words)
-        let times = WordTime.list(diary, from: now, days: 14, words: words)
+        let times = WordTime.list(diary, from: now, days: 14, asks: false, words: words)
         XCTAssertEqual(times.count, 15)
         XCTAssertEqual(times.first?.word?.text, "luminous")
         XCTAssertEqual(times[1].date, Moment(day: moment.day + 1).date())
         XCTAssertEqual(times.map(\.date), times.map(\.date).sorted())
         XCTAssertEqual(Set(times.compactMap { $0.word?.id }).count, 15)
+    }
+
+    func testTheMeaningHidesFromEightUntilMidnight() {
+        let times = WordTime.list(diary(), from: at(100), days: 2, in: zone, words: words)
+        XCTAssertEqual(times.map(\.date), [at(100), at(100, 20), at(101, 0), at(101, 20), at(102, 0)])
+        XCTAssertEqual(times.map(\.asks), [false, true, false, true, false])
+        XCTAssertEqual(times.compactMap(\.word?.text), ["luminous", "luminous", "ebullient", "ebullient", "lofty"], "it asks about the word of that day")
+        XCTAssertEqual(WordTime.list(diary(), from: at(100, 22), days: 0, in: zone, words: words).map(\.asks), [true])
+        XCTAssertFalse(WordTime.list(diary(), from: at(100), days: 14, asks: false, in: zone, words: words).contains(where: \.asks))
+    }
+
+    func testWithPlusTheQuestionIsAboutTheLastWordOfTheDay() {
+        var diary = diary()
+        diary.setPlus(from: at(100), to: .distantFuture, at: at(100), in: zone, words: words)
+        let times = WordTime.list(diary, from: at(101, 8), days: 1, in: zone, words: words)
+        XCTAssertEqual(times.map(\.date), [at(101, 8), at(101, 11), at(101, 15), at(101, 19), at(101, 20), at(102, 0), at(102, 7)])
+        XCTAssertEqual(times.map(\.asks), [false, false, false, false, true, false, false])
+        XCTAssertEqual(times[3].word, times[4].word)
+        XCTAssertEqual(times[4].word, times[5].word, "after midnight the meaning is back until the next word at 7")
+    }
+
+    func testTheEveningQuestionIsOnUntilTurnedOff() {
+        let defaults = UserDefaults(suiteName: "evening")!
+        defer { defaults.removePersistentDomain(forName: "evening") }
+        let store = DiaryStore(defaults: defaults)
+        XCTAssertTrue(store.asksInTheEvening)
+        store.asksInTheEvening = false
+        XCTAssertFalse(DiaryStore(defaults: defaults).asksInTheEvening)
     }
 
     func testAYearOfPlusIsQuick() {

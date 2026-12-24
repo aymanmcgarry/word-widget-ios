@@ -124,6 +124,13 @@ struct SayRow: View {
             .accessibilityLabel("Hear \(word.text)")
             word.sound(size: 17).minimumScaleFactor(0.8)
                 .accessibilityLabel(word.part.name)
+            Spacer(minLength: 0)
+            ShareLink(item: "\(word.text): \(word.meaning)\n\(word.example)") {
+                Image(systemName: "square.and.arrow.up").font(.system(size: 17, weight: .semibold))
+                    .frame(width: 44, height: 44).background(.white.opacity(0.2), in: .circle)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Share \(word.text)")
         }
     }
 }

@@ -64,6 +64,7 @@ final class WalkthroughTests: AppCase {
     func testFreeFromFirstOpen() {
         setUpApp()
         tap("Hear luminous")
+        XCTAssertTrue(app.buttons["Share luminous"].exists)
         tap("Past words")
         sees("Your last 7 days stay free.")
         back()
@@ -93,6 +94,10 @@ final class WalkthroughTests: AppCase {
             sees(text)
             back()
         }
+        let question = app.switches["Evening question"].firstMatch
+        XCTAssertEqual(question.value as? String, "1", "on from the start")
+        question.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        XCTAssertEqual(question.value as? String, "0")
         tap("Widget not showing?")
         tap("Refresh my widgets")
         tap("OK")

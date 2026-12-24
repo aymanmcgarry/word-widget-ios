@@ -30,6 +30,16 @@ struct SettingsScreen: View {
                     row("Words a day", model.isPlus ? "4" : "1, or 4 with Plus", isLocked: !model.isPlus) { openPlus() }
                 }
                 section("Widgets") {
+                    Toggle(isOn: Bindable(model).asksInTheEvening) {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("Evening question").font(.sora(16.5))
+                            Text("From \(evening) your widgets hide the meaning and ask if you remember it.").font(.sora(14.5))
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .tint(Color(hex: 0x7A2BE0))
+                    .padding(.horizontal, 18).padding(.vertical, 12).background(.white.opacity(0.14))
+                    .accessibilityIdentifier("Evening question")
                     row("Add to Lock Screen") { model.path.append(.lockGuide) }
                     row("Add to Home Screen") { model.path.append(.homeGuide) }
                     row("Widget not showing?") { model.path.append(.help) }
@@ -58,6 +68,9 @@ struct SettingsScreen: View {
             Text("They can’t be brought back, and your words start again from the first one. Your level, topics and Plus stay as they are.")
         }
     }
+
+    /// "8:00 PM", or "20:00" where people count to 24.
+    private var evening: String { Moment(day: 0, minute: WordTime.eveningMinute).date().formatted(date: .omitted, time: .shortened) }
 
     private func openPlus() {
         if model.isPlus { model.path.append(.plusStatus) } else { model.showsPaywall = true }

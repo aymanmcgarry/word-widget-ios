@@ -5,17 +5,32 @@ import WidgetKit
 extension WordTime: TimelineEntry {}
 #endif
 
-/// One step of a widget's day: from this time on, show this word.
+/// One step of a widget's day: from this time on, show this word, or ask what it means.
 struct WordTime: Equatable {
     let date: Date
     /// Nil until a level has been picked in the app.
     let word: Word?
     var entry: Diary.Entry?
+    /// In the evening the meaning goes and the word comes back as a question. A tap opens the app with the answer.
+    var asks = false
 
-    static func list(_ diary: Diary, from now: Date, days: Double, words: WordList) -> [WordTime] {
-        let entries = diary.entries(through: now.addingTimeInterval(days * 86_400), words: words), moment = Moment(now)
-        let showing = Diary.showing(entries, at: moment)
-        let first = WordTime(date: now, word: showing.flatMap { words.word($0.word) }, entry: showing)
-        return [first] + entries.filter { $0.at > moment }.map { WordTime(date: $0.at.date(), word: words.word($0.word), entry: $0) }
+    /// 8 PM. The question stays until midnight.
+    static let eveningMinute = 20 * 60
+
+    static func list(_ diary: Diary, from now: Date, days: Double, asks: Bool = true, in zone: TimeZone = .current, words: WordList) -> [WordTime] {
+        let last = now.addingTimeInterval(days * 86_400), entries = diary.entries(through: last, in: zone, words: words)
+        let start = Moment(now, in: zone), end = Moment(last, in: zone)
+        func time(_ date: Date, _ moment: Moment) -> WordTime {
+            let entry = Diary.showing(entries, at: moment)
+            return WordTime(date: date, word: entry.flatMap { words.word($0.word) }, entry: entry, asks: asks && entry != nil && moment.minute >= eveningMinute)
+        }
+        var changes = Set(entries.map(\.at))
+        if asks {
+            for day in start.day...end.day { changes.formUnion([Moment(day: day, minute: eveningMinute), Moment(day: day + 1)]) }
+        }
+        return changes.filter { $0 > start && $0 <= end }.sorted().reduce(into: [time(now, start)]) { times, moment in
+            let next = time(moment.date(in: zone), moment)
+            if next.entry != times.last?.entry || next.asks != times.last?.asks { times.append(next) }
+        }
     }
 }

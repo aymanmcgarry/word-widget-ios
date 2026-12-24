@@ -40,28 +40,29 @@ struct Demo: View {
         case "plus": PlusScreen()
         case "plusYearly": PlusScreen(plan: .yearly)
         case "failed": PlusScreen(showsNotCharged: true)
-        case "faces": faces
+        case "faces": faces()
+        case "evening": faces(asks: true)
         case "glows": glows
         default: RootView()
         }
     }
 
-    private var faces: some View {
+    private func faces(asks: Bool = false) -> some View {
         let words = ["luminous", "flibbertigibbet", "al dente", "prestidigitation"].compactMap(model.words.word)
         return ScrollView {
             VStack(spacing: 14) {
-                card(words[0], .large).frame(width: 338, height: 354)
-                HStack(spacing: 22) { card(words[0], .small); card(words[1], .small) }.frame(height: 158)
-                card(words[3], .medium).frame(width: 338, height: 158)
-                LockFace(word: words[1]).frame(width: 160, height: 72)
+                card(words[0], .large, asks).frame(width: 338, height: 354)
+                HStack(spacing: 22) { card(words[0], .small, asks); card(words[1], .small, asks) }.frame(height: 158)
+                card(words[3], .medium, asks).frame(width: 338, height: 158)
+                LockFace(word: words[1], asks: asks).frame(width: 160, height: 72)
             }
             .frame(maxWidth: .infinity)
         }
         .background(Color(hex: 0x8E9BFF))
     }
 
-    private func card(_ word: Word, _ size: HomeFace.Size) -> some View {
-        HomeFace(word: word, size: size).padding(16).background { GlowView(glow: .mood(word.mood)) }.clipShape(.rect(cornerRadius: 22))
+    private func card(_ word: Word, _ size: HomeFace.Size, _ asks: Bool) -> some View {
+        HomeFace(word: word, size: size, asks: asks).padding(16).background { GlowView(glow: .mood(word.mood)) }.clipShape(.rect(cornerRadius: 22))
     }
 
     private var glows: some View {

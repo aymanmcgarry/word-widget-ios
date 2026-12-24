@@ -7,7 +7,7 @@ STEPS=$(sed -n 2p ci/mac-run.txt)
 ONLY=$(sed -n 3p ci/mac-run.txt)
 FAILED=()
 APP=build/Build/Products/Debug-iphonesimulator/Duskword.app
-SCREENS="welcome level first lock home today ended past pastPlus settings settingsPlus topics topicsOn topic plus plusYearly failed plusStatus switching newTopic help about privacy licenses faces"
+SCREENS="welcome level first lock home today ended past pastPlus settings settingsPlus topics topicsOn topic plus plusYearly failed plusStatus switching newTopic help about privacy licenses faces evening"
 WALKS="WalkthroughTests/testFreeFromFirstOpen WalkthroughTests/testEveryButtonLeadsSomewhere WalkthroughTests/testSetupCarriesOnWhereItStopped"
 mkdir -p results/pictures
 

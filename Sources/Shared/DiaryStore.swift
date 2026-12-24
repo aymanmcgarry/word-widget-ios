@@ -7,6 +7,12 @@ struct DiaryStore: @unchecked Sendable {
 
     static let shared = DiaryStore(defaults: UserDefaults(suiteName: AppInfo.group) ?? .standard)
 
+    /// Whether the widgets hide the meaning in the evening. On until somebody turns it off.
+    var asksInTheEvening: Bool {
+        get { defaults.object(forKey: "asksInTheEvening") as? Bool ?? true }
+        nonmutating set { defaults.set(newValue, forKey: "asksInTheEvening") }
+    }
+
     func load() -> Diary? {
         defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(Diary.self, from: $0) }
     }

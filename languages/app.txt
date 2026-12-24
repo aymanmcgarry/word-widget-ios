@@ -112,10 +112,35 @@ Palabra y significado
 Palavra e significado
 単語と意味
 
-A new word every day.
-Una palabra nueva cada día.
-Uma palavra nova por dia.
-毎日ひとつ、新しい単語。
+A new word every day, and a question in the evening.
+Una palabra nueva cada día y una pregunta en la noche.
+Uma palavra nova por dia e uma pergunta à noite.
+毎日ひとつ新しい単語、夜にはひとつ質問。
+
+What does it mean?
+¿Qué significa?
+O que significa?
+意味は？
+
+%@: what does it mean?
+%@: ¿qué significa?
+%@: o que significa?
+%@: 意味は？
+
+Evening question
+Pregunta de la noche
+Pergunta da noite
+夜の質問
+
+From %@ your widgets hide the meaning and ask if you remember it.
+Desde las %@, tus widgets ocultan el significado y te preguntan si lo recuerdas.
+A partir das %@, seus widgets escondem o significado e perguntam se você se lembra.
+%@からウィジェットが意味を隠し、覚えているかたずねます。
+
+Share %@
+Compartir %@
+Compartilhar %@
+%@を共有
 
 Open %@ to pick your level
 Abre %@ para elegir tu nivel
@@ -597,10 +622,10 @@ Una palabra\npara llevar\nhoy
 Uma palavra\npara levar\nhoje
 今日を\n共にする\n一語
 
-One new word a day, lit in its own color. Free, no ads, no account.
-Una palabra en inglés al día, iluminada con su propio color. Gratis, sin anuncios ni cuenta.
-Uma palavra em inglês por dia, iluminada com sua própria cor. Grátis, sem anúncios nem conta.
-英単語を1日ひとつ、その言葉だけの色で。無料、広告なし、アカウント不要。
+One new word a day, lit in its own color. In the evening your widget asks if you still know it. Free, no ads, no account.
+Una palabra en inglés al día, iluminada con su propio color. En la noche, tu widget te pregunta si aún la sabes. Gratis, sin anuncios ni cuenta.
+Uma palavra em inglês por dia, iluminada com sua própria cor. À noite, seu widget pergunta se você ainda sabe o que ela significa. Grátis, sem anúncios nem conta.
+英単語を1日ひとつ、その言葉だけの色で。夜にはウィジェットが、まだ覚えているかをたずねます。無料、広告なし、アカウント不要。
 
 Choose a level
 Elegir un nivel

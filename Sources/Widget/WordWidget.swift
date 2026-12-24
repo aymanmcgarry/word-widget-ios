@@ -6,7 +6,7 @@ struct WordWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "word", provider: WordProvider()) { WordWidgetView(entry: $0) }
             .configurationDisplayName("Word and meaning")
-            .description("A new word every day.")
+            .description("A new word every day, and a question in the evening.")
             .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryInline])
     }
 }
@@ -20,7 +20,9 @@ struct WordProvider: TimelineProvider {
     func getSnapshot(in context: Context, completion: @escaping @Sendable (WordTime) -> Void) {
         let preview = context.isPreview
         Task {
-            let now = await Self.times(from: .now, days: 0).first
+            var now = await Self.times(from: .now, days: 0).first
+            // The gallery shows what the widget is for, whatever the hour.
+            if preview { now?.asks = false }
             completion(now?.word == nil && preview ? WordTime(date: .now, word: Self.sample) : now ?? WordTime(date: .now, word: nil))
         }
     }
@@ -39,7 +41,7 @@ struct WordProvider: TimelineProvider {
         guard var diary = DiaryStore.shared.load() else { return [WordTime(date: now, word: nil)] }
         let plus = await PlusStatus.current(now: now)
         diary.setPlus(from: plus.start, to: plus.end, at: now, words: .bundled)
-        return WordTime.list(diary, from: now, days: days, words: .bundled)
+        return WordTime.list(diary, from: now, days: days, asks: DiaryStore.shared.asksInTheEvening, words: .bundled)
     }
 }
 
@@ -56,11 +58,11 @@ struct WordWidgetView: View {
     @ViewBuilder private var content: some View {
         if let word = entry.word {
             switch family {
-            case .accessoryInline: Text("\(word.text): \(word.meaning)")
-            case .accessoryRectangular: LockFace(word: word)
-            case .systemSmall: HomeFace(word: word, size: .small)
-            case .systemLarge: HomeFace(word: word, size: .large)
-            default: HomeFace(word: word, size: .medium)
+            case .accessoryInline: if entry.asks { Text("\(word.text): what does it mean?") } else { Text("\(word.text): \(word.meaning)") }
+            case .accessoryRectangular: LockFace(word: word, asks: entry.asks)
+            case .systemSmall: HomeFace(word: word, size: .small, asks: entry.asks)
+            case .systemLarge: HomeFace(word: word, size: .large, asks: entry.asks)
+            default: HomeFace(word: word, size: .medium, asks: entry.asks)
             }
         } else {
             Text("Open \(AppInfo.name) to pick your level").font(.soraFixed(15, .semibold)).foregroundStyle(.white)

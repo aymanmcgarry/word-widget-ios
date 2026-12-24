@@ -27,6 +27,14 @@ final class AppModel {
     /// The day Apple's rating request was last asked for.
     private var ratingDay: Int?
     private(set) var showsPlusEnded = false
+    /// The widgets hide the meaning in the evening and ask for it.
+    var asksInTheEvening: Bool {
+        didSet {
+            guard !isPretending, asksInTheEvening != oldValue else { return }
+            store.asksInTheEvening = asksInTheEvening
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+    }
     /// The topic that came with the last monthly update.
     @ObservationIgnored var newestTopic = Topic.monthly.last
     /// The last monthly topic this person has been told about.
@@ -40,6 +48,7 @@ final class AppModel {
         store.keepUnreadable()
         let saved = store.load()
         diary = saved
+        asksInTheEvening = store.asksInTheEvening
         isSettingUp = saved == nil || store.defaults.bool(forKey: "setupUnfinished")
         // Closed halfway: carry on from the first word, without asking for the level again.
         if saved != nil && isSettingUp { path = [.firstWord] }

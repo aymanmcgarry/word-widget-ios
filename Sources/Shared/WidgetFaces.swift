@@ -5,6 +5,8 @@ import WidgetKit
 struct HomeFace: View {
     enum Size { case small, medium, large }
     let word: Word, size: Size
+    /// The evening question: the sentence stays as a hint, the meaning goes.
+    var asks = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -15,14 +17,14 @@ struct HomeFace: View {
                 word.sound(size: 14, fixed: true).lineLimit(1).minimumScaleFactor(0.7)
                     .padding(.top, 6)
             }
-            Text(word.meaning)
-                .font(.soraFixed(size == .large ? 20 : size == .medium ? 15 : 14, size == .large ? .semibold : .medium))
-                .lineLimit(size == .small ? 4 : 2).minimumScaleFactor(0.75)
+            Group { if asks { Text("What does it mean?") } else { Text(word.meaning) } }
+                .font(.soraFixed(size == .large ? 20 : size == .medium ? 15 : 14, size == .large || asks ? .semibold : .medium))
+                .lineLimit(asks ? 1 : size == .small ? 4 : 2).minimumScaleFactor(0.75)
                 .padding(.top, size == .large ? 22 : 5)
-            if size == .large {
+            if size == .large || asks {
                 Text(word.example)
-                    .font(.soraFixed(15, .medium)).lineLimit(2).minimumScaleFactor(0.8)
-                    .padding(.top, 8)
+                    .font(.soraFixed(size == .small ? 13 : 15, .medium)).lineLimit(size == .small ? 3 : 2).minimumScaleFactor(0.75)
+                    .padding(.top, size == .large ? 8 : 3)
             }
         }
         .foregroundStyle(.white)
@@ -34,11 +36,13 @@ struct HomeFace: View {
 /// The Lock Screen widget. The iPhone picks the one color it is drawn in.
 struct LockFace: View {
     let word: Word
+    var asks = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(word.text).font(.system(size: 19, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6).widgetAccentable()
-            Text(word.meaning).font(.system(size: 14, weight: .medium)).lineLimit(2).minimumScaleFactor(0.8)
+            Group { if asks { Text("What does it mean?") } else { Text(word.meaning) } }
+                .font(.system(size: 14, weight: .medium)).lineLimit(2).minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
