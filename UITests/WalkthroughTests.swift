@@ -99,6 +99,7 @@ final class WalkthroughTests: AppCase {
         tap("Done")
         back()
         tap("About the words")
+        sees("Report a mistake")
         tap("Read the licenses")
         sees("WordNet")
         back()

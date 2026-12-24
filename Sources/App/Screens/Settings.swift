@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsScreen: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
     @State private var message: String?
     @State private var isRestoring = false
 
@@ -34,6 +35,7 @@ struct SettingsScreen: View {
                     row("Plus", plusValue) { openPlus() }
                     row("Restore purchase", isRestoring ? "Checking" : "") { restore() }
                     row("About the words") { model.path.append(.about) }
+                    row("Help and contact") { openURL(AppInfo.support) }
                     row("Privacy") { model.path.append(.privacy) }
                 }
             }
@@ -140,9 +142,7 @@ struct AboutScreen: View {
             }
             .padding(.horizontal, 20).padding(.vertical, 12)
         } bottom: {
-            if let email = AppInfo.supportEmail, let url = URL(string: "mailto:\(email)?subject=Mistake%20in%20a%20word") {
-                Link("Report a mistake", destination: url).buttonStyle(PillButton())
-            }
+            Link("Report a mistake", destination: AppInfo.reportMistake).buttonStyle(PillButton())
             Button("Read the licenses") { model.path.append(.licenses) }.buttonStyle(QuietButton())
         }
     }
@@ -181,6 +181,7 @@ struct PrivacyScreen: View {
         Page(title: "Privacy") {
             FactCard(facts: facts).padding(.horizontal, 20).padding(.vertical, 12)
         } bottom: {
+            Link("Read the full policy", destination: AppInfo.privacy).buttonStyle(QuietButton())
             if isSheet { Button("Done") { dismiss() }.buttonStyle(PillButton()) }
         }
     }

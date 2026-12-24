@@ -40,8 +40,7 @@ To open one screen with sample history, launch a debug build with `-demo past` (
 
 ## Before launch
 
-- `AppInfo.supportEmail` is empty, so "Report a mistake" is hidden.
-- The App Store needs a web page with the privacy text (`PrivacyScreen`).
+- The privacy, help and terms pages in `AppInfo` are live. If the app starts to keep, ask for or send anything new, they change too.
 - The products `aptword.plus.yearly` and `aptword.plus.once` have to be made in App Store Connect.
 - The name has had no trademark check.
 
