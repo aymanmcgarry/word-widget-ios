@@ -15,7 +15,7 @@ raconteur|buen contador de anécdotas|bom contador de histórias|話し上手な
 prodigy|prodigio, joven de gran talento|prodígio, jovem de grande talento|神童、天才児
 mercurial|de humor muy cambiante|de humor muito instável|気分がころころ変わる
 effusive|efusivo, muy expresivo|efusivo, muito expressivo|感情をあふれさせる
-savant|sabio, o de talento excepcional|sábio, ou de talento raro|碩学、まれな才能の持ち主
+savant|sabio, o persona de talento excepcional|sábio, ou pessoa de talento raro|碩学、まれな才能の持ち主
 confidant|confidente|confidente|秘密を打ち明けられる相手
 pariah|paria, rechazado por todos|pária, rejeitado por todos|のけ者
 vagabond|vagabundo|andarilho, sem morada fixa|放浪者
@@ -51,7 +51,7 @@ flippant|frívolo ante algo serio|irreverente em hora séria|ふざけた、軽�
 gruff|brusco, de voz ronca|ríspido, de voz rouca|しわがれ声の、ぶっきらぼうな
 suave|encantador y refinado|charmoso e refinado|物腰の柔らかい、洗練された
 churlish|grosero y antipático|grosseiro e antipático|無礼で意地の悪い
-iconoclast|iconoclasta, ataca ideas aceptadas|iconoclasta, ataca ideias aceitas|因習を打破する人
+iconoclast|iconoclasta, ataca ideas aceptadas|iconoclasta, que ataca ideias aceitas|因習を打破する人
 stoic|estoico, que aguanta sin quejarse|estoico, que aguenta sem reclamar|苦痛に耐え不平を言わない
 braggart|fanfarrón, presumido|fanfarrão, gabola|自慢ばかりする人
 nemesis|rival al que no puedes vencer|rival que não se consegue vencer|勝てない宿敵
@@ -68,7 +68,7 @@ rectitude|rectitud moral|retidão moral|道徳的な正しさ
 crony|compinche, amigote|comparsa, amigo de esquemas|悪友、取り巻き
 fastidious|muy exigente con limpieza y detalles|muito exigente com limpeza e detalhes|潔癖な、好みにうるさい
 debonair|elegante, encantador y seguro|elegante, charmoso e confiante|粋で愛想のよい
-altruist|altruista, pone primero a los demás|altruísta, põe os outros em primeiro|利他的な人
+altruist|altruista, pone primero a los demás|altruísta, que põe os outros em primeiro lugar|利他的な人
 matriarch|matriarca|matriarca|女家長
 gregarious|sociable, que ama la compañía|sociável, que adora companhia|社交的な、人好きな
 wily|astuto, lleno de mañas|astuto, cheio de manhas|ずる賢い、抜け目ない
@@ -103,7 +103,7 @@ precocious|precoz, adelantado para su edad|precoce, adiantado para a idade|早�
 maverick|independiente que ignora las reglas|independente que ignora as regras|一匹おおかみ、型破りな人
 vain|vanidoso|vaidoso|うぬぼれの強い、見栄っ張りな
 aficionado|aficionado, conocedor entusiasta|aficionado, fã que entende do assunto|熱心な愛好家
-hedonist|hedonista, vive para el placer|hedonista, vive para o prazer|快楽主義者
+hedonist|hedonista, vive para el placer|hedonista, que vive para o prazer|快楽主義者
 insolent|insolente|insolente|無礼な、横柄な
 self-effacing|modesto, que evita llamar la atención|modesto, que evita chamar atenção|控えめな、出しゃばらない
 obsequious|servil, demasiado complaciente|servil, bajulador|こびへつらう

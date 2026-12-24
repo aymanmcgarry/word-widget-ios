@@ -16,7 +16,7 @@ condescending|condescendiente, que ve a otros como menos|que trata os outros com
 ingenuous|inocente y confiado|inocente e confiante|純真な、無邪気な
 proximity|proximidad, cercanía|proximidade|近いこと、近接
 recalcitrant|recalcitrante, muy desobediente|recalcitrante, muito desobediente|頑として反抗する
-inadvertent|sin querer, involuntario|sem querer, involuntário|うっかりした、故意でない
+inadvertent|hecho sin querer, involuntario|sem querer, involuntário|うっかりした、故意でない
 laconic|lacónico, de pocas palabras|lacônico, de poucas palavras|口数の少ない、簡潔な
 endemic|endémico, propio de un lugar o grupo|endêmico, próprio de um lugar ou grupo|ある地域や集団に特有の
 colloquial|coloquial|coloquial|口語の、話し言葉の
@@ -25,7 +25,7 @@ imperturbable|imperturbable|imperturbável|何事にも動じない
 clairvoyance|clarividencia|clarividência|千里眼、透視力
 circuitous|indirecto, lleno de rodeos|indireto, cheio de voltas|遠回りの、回りくどい
 decadent|decadente, demasiado lujoso|decadente, luxuoso demais|退廃的な、ぜいたくすぎる
-proclivity|tendencia natural|tendência natural|傾向、性癖
+proclivity|tendencia natural|tendência natural|傾向、性向
 construe|interpretar de cierta forma|interpretar de certa forma|解釈する
 oscillate|oscilar|oscilar|揺れ動く、振動する
 fractious|irritable y difícil de controlar|irritadiço e difícil de controlar|怒りっぽく手に負えない

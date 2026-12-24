@@ -79,7 +79,7 @@ pride|orgullo|orgulho|誇り
 reverie|ensueño|devaneio|心地よい空想
 hankering|antojo, ganas inquietas de algo|vontade insistente de algo|しきりに欲しがる気持ち
 anticipation|expectativa, espera con emoción|expectativa, espera animada|わくわくする期待
-jitters|nervios|nervosismo|緊張、びくびく
+jitters|nervios|nervosismo|緊張、神経過敏
 listless|apático, sin energía|apático, sem energia|気力のない、だるそうな
 indifference|indiferencia|indiferença|無関心
 trauma|trauma|trauma|心の傷、トラウマ
@@ -99,7 +99,7 @@ giddy|mareado o tonto de la emoción|tonto ou bobo de tanta emoção|めまい�
 loneliness|soledad|solidão|孤独、寂しさ
 misgiving|recelo, duda|receio, dúvida|疑念、不安
 glee|regocijo|grande alegria|大喜び
-heartache|pena del corazón|dor no coração|心の痛み、心痛
+heartache|pena profunda, dolor emocional|sofrimento emocional, mágoa profunda|心の痛み、心痛
 astonishment|gran asombro|grande espanto|非常な驚き
 insecurity|inseguridad|insegurança|自信のなさ
 agony|agonía, dolor extremo|agonia, dor extrema|激しい苦痛

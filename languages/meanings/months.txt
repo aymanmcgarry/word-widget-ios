@@ -1,4 +1,4 @@
-windfall|dinero grande e inesperado|dinheirão inesperado|思いがけない大金
+windfall|ganancia grande e inesperada|dinheirão inesperado|思いがけない大金
 largesse|generosidad con el dinero|generosidade com dinheiro|気前のよい施し
 tycoon|magnate|magnata|大富豪の実業家
 penury|miseria, pobreza extrema|miséria, pobreza extrema|極貧
@@ -96,7 +96,7 @@ roam|vagar sin rumbo fijo|vagar sem rumo fixo|歩き回る、放浪する
 amble|caminar tranquilamente|caminhar tranquilamente|ゆっくり歩く
 gangway|pasarela para abordar un barco|passarela para embarcar no navio|船のタラップ
 hostel|hostal, alojamiento barato|albergue, hospedagem barata|相部屋の安い宿
-voyage|viaje largo por mar o espacio|longa viagem por mar ou espaço|航海、宇宙の旅
+voyage|viaje largo por mar o por el espacio|longa viagem por mar ou espaço|航海、宇宙の旅
 frontier|frontera, límite de lo conocido|fronteira, limite do conhecido|辺境、最前線
 thoroughfare|vía principal|via principal|大通り
 souvenir|recuerdo de un viaje|lembrancinha de viagem|旅のみやげ
@@ -149,8 +149,8 @@ amnesty|amnistía|anistia|恩赦
 magistrate|juez de casos menores|juiz de casos menores|軽い事件を扱う判事
 larceny|robo, hurto|furto|窃盗
 maritime|marítimo|marítimo|海の、海運の
-undertow|corriente que jala mar adentro|corrente que puxa para o fundo|沖へ引く流れ、引き波
-adrift|a la deriva|à deriva|漂流して
+undertow|corriente que jala mar adentro|corrente submarina que puxa para longe da praia|沖へ引く流れ、引き波
+adrift|a la deriva|à deriva|漂流している
 buccaneer|bucanero, pirata del Caribe|bucaneiro, pirata do Caribe|カリブ海の海賊
 hull|casco de un barco|casco de navio|船体
 billow|inflarse con el viento|inflar-se com o vento|風をはらんでふくらむ

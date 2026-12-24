@@ -25,7 +25,7 @@ curb|frenar, limitar|frear, limitar|抑える、制限する
 falter|flaquear, perder fuerza o confianza|fraquejar, perder força ou confiança|勢いや自信を失う、ためらう
 appease|calmar a alguien cediendo a lo que pide|acalmar alguém cedendo ao que pede|要求をのんでなだめる
 enhance|mejorar, realzar|melhorar, realçar|高める、より良くする
-pragmatic|práctico más que idealista|prático mais que idealista|現実的な、実際的な
+pragmatic|práctico más que idealista|mais prático que idealista|現実的な、実際的な
 vicious|cruel y violento|cruel e violento|残忍な、悪意のある
 grapple|luchar con alguien o con un problema|lutar com alguém ou com um problema|取っ組み合う、問題に取り組む
 steadfast|firme, que no cambia|firme, que não muda|揺るぎない、不動の
@@ -62,7 +62,7 @@ rampant|que se extiende sin control|que se espalha sem controle|はびこる、�
 ruthless|despiadado|impiedoso|無慈悲な、容赦ない
 plausible|verosímil, que parece cierto|plausível, que parece verdade|もっともらしい
 caress|acariciar con cariño|acariciar com carinho|優しくなでる
-ravenous|muerto de hambre|morto de fome|飢えた、腹ぺこの
+ravenous|con muchísima hambre|morto de fome|飢えた、腹ぺこの
 quirk|manía o rasgo peculiar|mania ou traço peculiar|変わった癖、特徴
 recede|retroceder, alejarse|recuar, afastar-se|後退する、遠ざかる
 awry|mal, fuera de lo planeado|errado, fora do planejado|予定からそれて、狂って
@@ -110,10 +110,10 @@ volatile|inestable, que cambia de golpe|instável, que muda de repente|不安定
 cynical|que cree que todos son egoístas|que acha todo mundo egoísta|冷笑的な、人の善意を疑う
 tedious|largo, lento y aburrido|longo, lento e chato|長くて退屈な
 dejected|triste y desanimado|triste e desanimado|落胆した、しょげた
-impending|inminente, a menudo algo malo|prestes a vir, geralmente algo ruim|差し迫った
+impending|inminente, a menudo dicho de algo malo|prestes a vir, geralmente algo ruim|差し迫った
 loom|aparecer enorme y amenazante|surgir enorme e ameaçador|不気味に迫る、ぼんやり現れる
 tentative|provisional, no seguro|provisório, não definitivo|仮の、ためらいがちな
-famished|muerto de hambre|morto de fome|おなかがぺこぺこの
+famished|hambriento, con muchísima hambre|morto de fome|おなかがぺこぺこの
 flimsy|endeble o poco convincente|frágil ou pouco convincente|薄っぺらな、説得力のない
 covet|codiciar lo que otro tiene|cobiçar o que é do outro|人のものをひどく欲しがる
 gullible|crédulo, fácil de engañar|ingênuo, fácil de enganar|だまされやすい
@@ -153,7 +153,7 @@ overt|abierto, sin disimulo|aberto, sem disfarce|公然の、あからさまな
 dormant|inactivo por ahora|inativo por enquanto|休眠中の、活動していない
 gusto|mucho entusiasmo y ganas|muito entusiasmo e vontade|大きな楽しみと熱意
 apathy|apatía, falta de interés|apatia, falta de interesse|無関心、無気力
-wary|cauteloso ante un posible peligro|cauteloso diante de um possível perigo|用心深い、警戒して
+wary|cauteloso ante un posible peligro|cauteloso diante de um possível perigo|用心深い、警戒した
 sullen|callado y malhumorado|calado e mal-humorado|むっつりした、不機嫌な
 pungent|de olor o sabor fuerte y picante|de cheiro ou sabor forte e picante|鼻や舌をつく、刺激の強い
 profound|profundo, intenso|profundo, intenso|深い、深遠な
@@ -174,7 +174,7 @@ ruse|ardid, truco para engañar|ardil, truque para enganar|策略、計略
 gracious|amable, cortés y generoso|gentil, cortês e generoso|親切で礼儀正しい、寛大な
 gist|lo esencial, la idea principal|o essencial, a ideia principal|要点、骨子
 immaculate|impecable, perfectamente limpio|impecável, perfeitamente limpo|汚れひとつない、完璧な
-balmy|templado y agradable, del clima|ameno e agradável, do clima|さわやかで暖かい
+balmy|de clima templado y agradable|de clima ameno e agradável|さわやかで暖かい
 nimble|ágil y ligero|ágil e leve|軽快な、すばしこい
 wane|menguar, debilitarse|minguar, enfraquecer|衰える、欠ける
 quaint|pintoresco, con encanto antiguo|pitoresco, com charme antigo|古風で趣のある
@@ -264,7 +264,7 @@ ferocious|feroz, violento|feroz, violento|どう猛な、激しい
 caliber|calibre, nivel de calidad|calibre, nível de qualidade|力量、質の程度
 pompous|pomposo, que se da importancia|pomposo, que se acha importante|もったいぶった、尊大な
 zenith|cenit, el punto más alto|zênite, o ponto mais alto|頂点、天頂
-hypocrite|hipócrita, dice una cosa y hace otra|hipócrita, diz uma coisa e faz outra|偽善者
+hypocrite|hipócrita, dice una cosa y hace otra|hipócrita, que diz uma coisa e faz outra|偽善者
 serene|sereno, tranquilo|sereno, tranquilo|穏やかな、澄み切った
 relinquish|renunciar a algo, soltarlo|abrir mão de algo|手放す、放棄する
 feud|enemistad larga y amarga|inimizade longa e amarga|長年の争い、確執
@@ -278,7 +278,7 @@ morale|ánimo y confianza de un grupo|ânimo e confiança de um grupo|士気、�
 urgent|urgente|urgente|緊急の
 mimic|imitar cómo actúa o habla alguien|imitar como alguém age ou fala|まねる、模倣する
 leeway|margen de libertad para actuar|margem de liberdade para agir|裁量の余地、ゆとり
-brink|borde, al filo de algo|beira, bem no limite de algo|瀬戸際、縁
+brink|borde mismo de algo|beira, bem no limite de algo|瀬戸際、縁
 notorious|famoso por algo malo|famoso por algo ruim|悪名高い
 dawdle|perder el tiempo, ir lento|enrolar, andar devagar|ぐずぐずする、だらだら過ごす
 timid|tímido, que se asusta fácil|tímido, que se assusta fácil|臆病な、内気な
@@ -309,7 +309,7 @@ renowned|renombrado, famoso por algo bueno|renomado, famoso por algo bom|名高�
 inevitable|inevitable|inevitável|避けられない、必然の
 intrigue|despertar mucha curiosidad|despertar muita curiosidade|好奇心をかき立てる
 infamous|de mala fama|de má fama|悪名高い
-gloat|regodearse del éxito propio|vangloriar-se do próprio sucesso|満足げに勝ち誇る
+gloat|regodearse en el éxito propio|vangloriar-se do próprio sucesso|満足げに勝ち誇る
 hardy|resistente al frío y al hambre|resistente ao frio e à fome|丈夫な、寒さに強い
 sluggish|lento, sin energía|lento, sem energia|動きの鈍い、のろい
 dwindle|disminuir poco a poco|diminuir aos poucos|だんだん減る
@@ -321,7 +321,7 @@ sparse|escaso, muy disperso|esparso, muito espalhado|まばらな、希薄な
 adverse|adverso, desfavorable|adverso, desfavorável|不利な、有害な
 bewilder|desconcertar, dejar perplejo|desnortear, deixar perplexo|ひどく戸惑わせる
 unanimous|unánime|unânime|満場一致の
-paramount|primordial, lo más importante|primordial, o mais importante|最も重要な
+paramount|primordial, más importante que todo|primordial, o mais importante|最も重要な
 abrupt|abrupto, repentino|abrupto, repentino|突然の、不意の
 obscure|poco conocido o difícil de entender|pouco conhecido ou difícil de entender|無名の、わかりにくい
 endeavor|intento serio, empeño|tentativa séria, empenho|真剣な努力、試み
@@ -337,7 +337,7 @@ clarity|claridad|clareza|明快さ、明瞭さ
 pessimist|pesimista, que espera lo peor|pessimista, que espera o pior|悲観的な人
 muster|reunir, como valor o gente|reunir, como coragem ou pessoas|勇気を奮い起こす、集める
 debris|escombros, restos|destroços, restos|がれき、破片
-linger|quedarse más de lo necesario|demorar-se mais que o necessário|なかなか去らない、長居する
+linger|quedarse más de lo necesario|demorar-se mais que o necessário|いつまでも残る、長居する
 clamor|ruido fuerte y confuso|barulho alto e confuso|騒がしい音、叫び
 benign|benigno, inofensivo|benigno, inofensivo|無害な、穏やかな
 illicit|ilícito, no permitido|ilícito, não permitido|違法の、禁じられた

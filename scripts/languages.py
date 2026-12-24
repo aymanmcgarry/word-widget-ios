@@ -13,6 +13,8 @@ from swift_texts import texts
 
 ROOT = Path(__file__).resolve().parent.parent
 LANGUAGES = ["es-MX", "pt-BR", "ja"]
+# The ones that go live first. Japanese is written too, and joins by adding it here.
+READY = ["es-MX", "pt-BR"]
 LONGEST = {"es-MX": 50, "pt-BR": 50, "ja": 23}
 # In the code but not for translating: sample words, a file ending and a picture name.
 NOT_TEXT = {"nascent", "incisive", "languid", "halcyon", "candid", "luminous", "susurrus", "txt", "chevron.right", "Aptword.csv"}
@@ -82,12 +84,12 @@ def main():
     if "--write" in sys.argv:
         built = ROOT / "languages/built"
         built.mkdir(exist_ok=True)
-        strings = {k: {"extractionState": "manual", "localizations": {l: {"stringUnit": {"state": "translated", "value": v}} for l, v in t.items()}}
+        strings = {k: {"extractionState": "manual", "localizations": {l: {"stringUnit": {"state": "translated", "value": v}} for l, v in t.items() if l in READY}}
                    for k, t in app.items()}
         catalog = {"sourceLanguage": "en", "strings": dict(sorted(strings.items())), "version": "1.0"}
         (built / "Localizable.xcstrings").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        for language, list_ in words.items():
-            (built / f"meanings-{language}.json").write_text(json.dumps(list_, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        for language in READY:
+            (built / f"meanings-{language}.json").write_text(json.dumps(words[language], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 if __name__ == "__main__":

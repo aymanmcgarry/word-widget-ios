@@ -66,7 +66,7 @@ impugn|impugnar, poner en duda|impugnar, pôr em dúvida|疑問を投げかけ�
 candidate|candidato|candidato|候補者
 skeptic|escéptico|cético|懐疑的な人
 equivocal|equívoco, ambiguo|equívoco, ambíguo|どちらにもとれる、あいまいな
-filibuster|discurso largo para frenar un voto|discurso longo para barrar uma votação|議事妨害の長演説
+filibuster|discurso largo para frenar una votación|discurso longo para barrar uma votação|議事妨害の長演説
 liberty|libertad|liberdade|自由
 detractor|detractor|detrator|けなす人、批判者
 fallacy|falacia, error de lógica|falácia, erro de lógica|誤った考え、誤謬
@@ -74,7 +74,7 @@ controversy|controversia, polémica|controvérsia, polêmica|論争
 polemic|ataque enérgico, escrito o hablado|ataque forte, escrito ou falado|激しい論難
 advocate|defender públicamente|defender publicamente|公に支持する、提唱する
 rhetoric|retórica, arte de persuadir|retórica, arte de persuadir|弁論術、修辞
-overrule|anular una decisión desde arriba|anular uma decisão de cima|上の権限で却下する
+overrule|anular una decisión desde arriba|anular uma decisão usando autoridade superior|上の権限で却下する
 acquiesce|aceptar sin protestar|aceitar sem protestar|黙って従う
 demur|poner reparos con cortesía|fazer objeções com educação|異議を唱える、難色を示す
 litigious|que demanda por todo|que processa por tudo|すぐに訴訟を起こす

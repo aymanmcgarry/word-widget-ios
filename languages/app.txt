@@ -703,7 +703,7 @@ Já adicionei
 追加しました
 
 Skip to Home Screen
-Ir a la pantalla de inicio
+Pasar a la pantalla de inicio
 Ir para a Tela de Início
 ホーム画面の手順へ進む
 
@@ -800,7 +800,7 @@ Plusは終了しました
 You are back to one free word a day. Your topics and past words are saved if you return.
 Vuelves a una palabra gratis al día. Tus temas y palabras anteriores quedan guardados por si regresas.
 Você voltou para uma palavra grátis por dia. Seus temas e palavras anteriores ficam guardados caso você volte.
-毎日1語の無料版に戻りました。テーマとこれまでの単語は保存されているので、いつでも再開できます。
+毎日1語の無料版に戻りました。テーマとこれまでの単語は保存されています。Plusに再登録すると、続きから使えます。
 
 Got it
 Entendido
@@ -808,8 +808,8 @@ Entendi
 わかりました
 
 Your last 7 days stay free.
-Tus últimos 7 días siguen siendo gratis.
-Seus últimos 7 dias continuam grátis.
+Las palabras de tus últimos 7 días siguen gratis.
+As palavras dos seus últimos 7 dias continuam grátis.
 直近7日分は無料で見られます。
 
 Plus keeps every word you have met.

@@ -4,7 +4,7 @@ dalliance|romance o interés pasajero|romance ou interesse passageiro|つかの�
 decrepit|decrépito, gastado por los años|decrépito, gasto pelos anos|老朽化した、よぼよぼの
 refulgent|refulgente, muy brillante|refulgente, muito brilhante|光り輝く、まばゆい
 moribund|moribundo, casi acabado|moribundo, quase no fim|瀕死の、消滅寸前の
-akimbo|con las manos en la cintura|com as mãos na cintura|両手を腰に当てて
+akimbo|con las manos en la cintura|com as mãos na cintura|両手を腰に当てた
 salubrious|saludable, bueno para la salud|saudável, bom para a saúde|健康によい
 incipient|incipiente, que empieza a aparecer|incipiente, que começa a surgir|始まったばかりの、兆しの見える
 eldritch|extraño, fantasmal y aterrador|estranho, fantasmagórico e assustador|この世ならぬ不気味な
@@ -84,7 +84,7 @@ solecism|error de gramática o de modales|erro de gramática ou de etiqueta|文�
 humdinger|algo buenísimo|algo sensacional|とびきりすばらしいもの
 prestidigitation|prestidigitación, magia de manos|prestidigitação, mágica com as mãos|手品、早業
 kerfuffle|alboroto por poca cosa|alvoroço por pouca coisa|つまらないことでの騒ぎ
-gibbous|gibosa, luna más que media iluminada|gibosa, lua mais que meio iluminada|月が半分より膨らんだ
+gibbous|giboso, con más de la mitad iluminada (la luna)|giboso, com mais da metade iluminada (lua)|月が半分より膨らんだ
 usurious|que cobra intereses abusivos|que cobra juros abusivos|高利の
 pellucid|claro como el cristal|claro como cristal|透き通った、明快な
 sepulchral|sepulcral, como de tumba|sepulcral, como de túmulo|墓のように陰気な
@@ -160,10 +160,10 @@ squalid|sucio y miserable|imundo e miserável|不潔でむさくるしい
 idyll|idilio, época o lugar perfecto|idílio, época ou lugar perfeito|牧歌的で幸せなひととき
 modicum|pizca de algo bueno|um mínimo de algo bom|ほんの少しの量
 philistine|persona a la que no le importa el arte|pessoa que não liga para a arte|芸術に無関心な人、俗物
-canard|bulo, rumor falso|boato falso|デマ、虚報
+canard|rumor falso, noticia inventada|boato falso|デマ、虚報
 palaver|palabrería, tanto alboroto|falatório, muita enrolação|長話、面倒な騒ぎ
 boondoggle|proyecto inútil y costoso|projeto inútil e caro|金の無駄になる事業
-dotage|senilidad, chochez|senilidade, velhice caduca|老いぼれ、もうろく
+dotage|senilidad, chochez|senilidade, velhice caduca|老いて心身が衰えた時期
 hodgepodge|revoltijo|salada, mistura confusa|ごちゃ混ぜ
 patina|pátina, brillo que da el tiempo|pátina, brilho que vem com o tempo|古びて出るつや
 concomitant|que ocurre junto con algo|que ocorre junto com algo|付随する、同時に起こる
@@ -199,7 +199,7 @@ sacrosanct|sacrosanto, intocable|sacrossanto, intocável|神聖で侵しがた�
 turbid|turbio, lodoso|turvo, barrento|濁った
 extant|que todavía existe|que ainda existe|現存する
 ineffable|inefable, que no cabe en palabras|inefável, que não cabe em palavras|言葉にできないほどの
-nostrum|remedio charlatán o idea favorita|remédio charlatão ou ideia de estimação|いんちき薬、お決まりの解決策
+nostrum|remedio de charlatán, o plan favorito|remédio de charlatão, ou solução milagrosa|いんちき薬、お決まりの解決策
 purloin|hurtar|furtar|盗む、くすねる
 syzygy|sizigia, tres astros en línea|sizígia, três astros alinhados|3つの天体が一直線に並ぶこと
 saturnine|taciturno y sombrío|taciturno e sombrio|陰気でめったに笑わない
@@ -286,7 +286,7 @@ mawkish|sensiblero, cursi|piegas, sentimental demais|めそめそ感傷的な
 surfeit|exceso de algo|excesso de algo|過多、過剰
 cadge|gorronear, conseguir pidiendo|filar, conseguir pedindo|ねだって手に入れる、たかる
 bellicose|belicoso, listo para pelear|belicoso, pronto para brigar|好戦的な
-defenestration|arrojar algo o a alguien por la ventana|jogar algo ou alguém pela janela|窓から投げ出すこと
+defenestration|acto de arrojar a alguien por la ventana|jogar algo ou alguém pela janela|窓から投げ出すこと
 crepuscular|crepuscular, del anochecer o amanecer|crepuscular, do anoitecer ou amanhecer|薄明の、薄明に活動する
 quiddity|esencia, lo que hace a algo ser lo que es|essência, o que faz algo ser o que é|物の本質
 obdurate|obstinado, que se niega a cambiar|obstinado, que se recusa a mudar|頑固な、かたくなな
@@ -330,7 +330,7 @@ inveterate|empedernido, de hábito arraigado|inveterado, de hábito enraizado|�
 meretricious|vistoso pero sin valor real|vistoso mas sem valor real|見かけ倒しの、けばけばしい
 fusillade|ráfaga de disparos o preguntas|rajada de tiros ou perguntas|一斉射撃、質問攻め
 afflatus|inspiración repentina|inspiração repentina|突然の霊感
-ersatz|sustituto artificial e inferior|substituto artificial e inferior|代用の、まがいの
+ersatz|artificial y de menor calidad|artificial e inferior ao original|代用の、まがいの
 bathos|caída brusca de lo serio a lo ridículo|queda brusca do sério ao ridículo|厳粛から滑稽への急転落
 ribald|chistoso de forma vulgar|engraçado de forma vulgar|下品でおかしい
 louche|de mala fama pero con encanto|de má fama mas com charme|いかがわしいが魅力のある
@@ -352,7 +352,7 @@ prolix|prolijo, con demasiadas palabras|prolixo, com palavras demais|冗長な�
 remonstrate|protestar enérgicamente|protestar energicamente|強く抗議する
 anachronism|anacronismo, algo fuera de su época|anacronismo, algo fora de sua época|時代錯誤
 myrmidon|seguidor que obedece sin dudar|seguidor que obedece sem questionar|盲従する手下
-plangent|fuerte y triste, de sonido|alto e triste, de som|悲しげに鳴り響く
+plangent|de sonido fuerte y triste|de som alto e triste|悲しげに鳴り響く
 neophyte|novato total|novato total|まったくの初心者
 traduce|calumniar|caluniar, difamar|中傷する、悪く言う
 miasma|miasma, mal olor o ambiente malsano|miasma, mau cheiro ou clima doentio|悪臭、有害な空気

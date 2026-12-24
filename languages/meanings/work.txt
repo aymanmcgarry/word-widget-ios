@@ -90,7 +90,7 @@ per diem|viáticos por día|diária para despesas|1日当たりの手当、日�
 workload|carga de trabajo|carga de trabalho|仕事量
 nepotism|nepotismo, favorecer a parientes|nepotismo, favorecer parentes|縁故採用、身内びいき
 internship|prácticas profesionales|estágio|インターンシップ
-proprietary|exclusivo, propiedad de una empresa|exclusivo, propriedade de uma empresa|専有の、独自の
+proprietary|exclusivo, propiedad de una empresa|exclusivo, de propriedade de uma empresa|専有の、独自の
 overhead|gastos fijos de un negocio|custos fixos de um negócio|間接費、諸経費
 agenda|orden del día, temas por tratar|pauta, assuntos a tratar|議題
 oversight|supervisión, o descuido|supervisão, ou descuido|監督、見落とし

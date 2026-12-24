@@ -3,7 +3,7 @@ succulent|suculento, jugoso|suculento|汁気が多くおいしい
 al dente|cocido pero firme al morder|cozido mas firme ao morder|歯ごたえを残してゆでた
 broil|asar bajo fuego directo|grelhar sob calor direto|直火であぶり焼きにする
 appetizing|apetitoso|apetitoso|食欲をそそる
-tangy|de un ácido agradable|de um azedinho gostoso|ぴりっと酸味のある
+tangy|de sabor ácido y agradable|de um azedinho gostoso|ぴりっと酸味のある
 entree|plato principal|prato principal|主菜
 mince|picar muy fino|picar bem miudinho|細かく刻む
 gastronomy|gastronomía|gastronomia|美食、料理法
@@ -49,7 +49,7 @@ render|derretir la grasa de la carne|derreter a gordura da carne|脂を溶かし
 epicure|persona de gusto refinado al comer|pessoa de paladar refinado|食通、美食家
 garnish|adorno de un platillo|enfeite de um prato|料理の飾り、付け合わせ
 tart|ácido|azedo, ácido|酸っぱい
-shallot|chalota|chalota, cebolinha suave|エシャロット、小玉ねぎ
+shallot|echalote, cebolla pequeña y suave|chalota, cebola pequena e suave|エシャロット
 canape|canapé, bocadito|canapé|カナッペ
 acidic|ácido|ácido|酸っぱい、酸性の
 brine|salmuera|salmoura|塩水、漬け汁
@@ -67,7 +67,7 @@ marinade|marinada, adobo|marinada|漬け汁
 cuisine|cocina, estilo de cocinar|culinária, estilo de cozinhar|料理、調理法
 bisque|sopa espesa y cremosa|sopa grossa e cremosa|濃厚なクリームスープ
 delicacy|manjar, bocado especial|iguaria|珍味、ごちそう
-infuse|infundir, dejar que suelte el sabor|deixar em infusão para soltar o sabor|風味を煎じ出す
+infuse|dejar en infusión para que suelte sabor|deixar em infusão para soltar o sabor|風味を煎じ出す
 nutritious|nutritivo|nutritivo|栄養のある
 nutty|con sabor a nuez|com sabor de nozes|ナッツの風味の
 herbivore|herbívoro|herbívoro|草食動物

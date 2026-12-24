@@ -11,7 +11,7 @@ brazen|descarado, sin vergüenza|descarado, sem vergonha|厚かましい、恥�
 oblivious|que no se da cuenta de lo que pasa|que não percebe o que acontece|気づいていない、上の空の
 amiable|amable y simpático|amável e simpático|気立てのよい、愛想のよい
 jaunty|alegre y seguro de sí|alegre e confiante|軽快で自信ありげな
-salient|lo más destacado o importante|o que mais se destaca|顕著な、最も重要な
+salient|muy destacado o importante|saliente, que mais se destaca|顕著な、最も重要な
 feign|fingir un sentimiento|fingir um sentimento|ふりをする、装う
 innocuous|inofensivo|inofensivo|無害な、当たり障りのない
 dank|húmedo y frío, desagradable|úmido e frio, desagradável|じめじめして寒い
@@ -91,7 +91,7 @@ staunch|leal y firme|leal e firme|忠実な、断固とした
 thwart|frustrar los planes de alguien|frustrar os planos de alguém|計画を妨げる
 verbose|que usa demasiadas palabras|que usa palavras demais|くどい、言葉数の多い
 blithe|despreocupado, quizá demasiado|despreocupado, talvez até demais|のんきな、屈託のない
-disparate|totalmente distintos entre sí|totalmente diferentes entre si|全く異なる、異質の
+disparate|totalmente distinto, sin nada en común|totalmente diferentes entre si|全く異なる、異質の
 vehement|vehemente, de sentimiento intenso|veemente, de sentimento intenso|激しい、熱烈な
 laud|elogiar en público|louvar em público|公に称賛する
 virulent|virulento, venenoso o lleno de odio|virulento, venenoso ou cheio de ódio|猛毒の、憎しみに満ちた
@@ -108,12 +108,12 @@ insidious|que daña poco a poco y sin notarse|que prejudica aos poucos e em segr
 derelict|abandonado y en ruinas|abandonado e em ruínas|荒れ果てた、廃墟の
 nefarious|perverso, malvado|perverso, malvado|極悪な、非道な
 plight|situación difícil o triste|situação difícil ou triste|窮状、苦境
-propensity|tendencia natural|tendência natural|傾向、性癖
+propensity|tendencia natural|tendência natural|傾向、性向
 noxious|nocivo, tóxico|nocivo, tóxico|有害な、有毒な
 beset|acosar por todos lados|atormentar por todos os lados|四方から悩ませる
 immerse|sumergir por completo|imergir por completo|浸す、没頭させる
 bask|disfrutar del sol o del elogio|curtir o sol ou os elogios|日光や称賛を浴びて楽しむ
-inclement|malo, tormentoso o frío, del clima|ruim, tempestuoso ou frio, do clima|荒れ模様の、厳しい天候の
+inclement|de clima malo, tormentoso o frío|de clima ruim, frio ou tempestuoso|荒れ模様の、厳しい天候の
 docile|dócil, fácil de controlar|dócil, fácil de controlar|従順な、扱いやすい
 debacle|fracaso repentino y total|fracasso repentino e total|突然の大失敗、総崩れ
 discrepancy|discrepancia, diferencia que no cuadra|discrepância, diferença que não bate|食い違い、不一致
@@ -147,7 +147,7 @@ paragon|modelo perfecto de una cualidad|modelo perfeito de uma qualidade|模範�
 smolder|arder lento y sin llama|queimar devagar e sem chama|くすぶる
 amicable|amistoso, sin pleitos|amigável, sem brigas|友好的な、円満な
 waver|vacilar, titubear|vacilar, hesitar|ためらう、揺らぐ
-redolent|que huele o recuerda mucho a algo|que cheira ou lembra muito algo|香り高い、〜を思わせる
+redolent|que huele o recuerda mucho a algo|que cheira muito a algo ou o faz lembrar|香り高い、〜を思わせる
 stymie|bloquear, impedir|bloquear, impedir|妨害する、行き詰まらせる
 beguile|cautivar, a veces con engaño|encantar, às vezes para enganar|魅了する、だます
 dogged|tenaz, que no se rinde|persistente, que não desiste|根気強い、不屈の
@@ -227,7 +227,7 @@ eschew|evitar a propósito|evitar de propósito|意識して避ける
 sardonic|sarcástico y amargo|sarcástico e amargo|冷笑的な、皮肉な
 glean|reunir poco a poco|reunir aos poucos|少しずつ集める
 formidable|imponente, que da respeto o miedo|imponente, que mete medo|手ごわい、恐るべき
-atrophy|atrofiarse por falta de uso|atrofiar por falta de uso|使わずに衰える、萎縮する
+atrophy|atrofiarse por falta de uso|atrofiar por falta de uso|使わないせいで衰える、萎縮する
 quixotic|quijotesco, idealista y poco práctico|quixotesco, idealista e pouco prático|理想に走り非現実的な
 fervor|fervor, sentimiento intenso|fervor, sentimento intenso|熱情、熱意
 poignant|conmovedor, que da tristeza|comovente, que dá tristeza|胸に迫る、痛切な
@@ -318,7 +318,7 @@ bemused|algo desconcertado|meio confuso|少し戸惑った
 capitulate|rendirse tras resistir|render-se depois de resistir|抵抗の末に降伏する
 frenetic|frenético, acelerado|frenético, acelerado|熱狂的で慌ただしい
 haphazard|al azar, sin orden|ao acaso, sem ordem|行き当たりばったりの
-rife|muy extendido, algo malo|muito comum, algo ruim|悪いことが蔓延した
+rife|muy extendido, dicho de algo malo|muito comum, dito de algo ruim|悪いことが蔓延した
 gaunt|demacrado, muy flaco|abatido, muito magro|やつれた、げっそりした
 dissuade|disuadir, convencer de no hacer algo|dissuadir, convencer a não fazer|説得してやめさせる
 demeanor|porte, forma de comportarse|jeito de ser e de se portar|物腰、態度

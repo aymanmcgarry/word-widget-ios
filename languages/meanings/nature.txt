@@ -9,7 +9,7 @@ vernal|primaveral|primaveril|春の
 equinox|equinoccio|equinócio|春分、秋分
 precipice|precipicio|precipício|断崖絶壁
 celestial|celeste, del cielo|celeste, do céu|空の、天体の
-canopy|dosel, techo de hojas del bosque|dossel, teto de folhas da floresta|森の頂上を覆う枝葉
+canopy|dosel, techo de hojas del bosque|dossel, teto de folhas da floresta|森の上部を覆う枝葉
 aurora|aurora polar|aurora polar|オーロラ
 savanna|sabana|savana|サバンナ
 erosion|erosión|erosão|浸食
@@ -55,7 +55,7 @@ isthmus|istmo|istmo|地峡
 pastoral|pastoril, del campo|pastoril, do campo|牧歌的な、田園の
 moss|musgo|musgo|コケ
 chrysalis|crisálida|crisálida|チョウのさなぎ
-arboreal|arbóreo, que vive en los árboles|arborícola, que vive nas árvores|木の上で暮らす
+arboreal|arborícola, que vive en los árboles|arborícola, que vive nas árvores|木の上で暮らす
 meadow|pradera|campina|草地、牧草地
 cove|cala, bahía pequeña|enseada|入り江
 copse|bosquecillo|pequeno bosque|小さな林、雑木林

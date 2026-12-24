@@ -1,6 +1,7 @@
 # Aptword (working name)
 
 An iPhone app and widgets that show one new word a day. SwiftUI and WidgetKit, iOS 18 and later.
+Its name in the App Store is "Vocabulary Widget: Aptword". Under the icon it says "Aptword".
 No server, no account, no ads, no tracking, no outside packages.
 
 **State:** look 2 (Afterglow), logo 2 (Glowing quote), the 25-step workflow, the plan and the price are approved.
@@ -42,6 +43,7 @@ The first release is English only. Spanish (Mexico), Portuguese (Brazil) and Jap
   `scripts/build_sounds.py` makes it.
 - `python3 scripts/languages.py` finds texts in the code that have no translation, and lines that are missing, too long or
   in the wrong alphabet. It runs on every push, so a new text in the app needs its three translations in the same change.
+- `READY` in that script says which ones go live first: Spanish and Portuguese.
 - To switch them on: `python3 scripts/languages.py --write`, then `xcodegen generate --spec project-languages.yml`.
   Before that goes to the App Store, a fluent reader has to check the payment texts, the store page and 100 words in each language.
 
