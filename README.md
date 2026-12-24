@@ -7,10 +7,6 @@ No server, no account, no ads, no tracking, no outside packages.
 The app is built. All 25 schedule and purchase tests pass on the iOS 26.2 simulator, and the widget was added to a
 simulated Home Screen. Sending it to the App Store needs its own go-ahead.
 
-**Not checked yet:** commit 7f9d75b, which keeps taps inside their own topic tile, has not been built, because GitHub
-stopped Mac runs over billing on Dec 24, 2026. The next run is ready: it also checks a small iPhone, large text and
-the Lock Screen. Start it from the Actions tab.
-
 ## What it does
 
 | | Free | Plus ($14.99 a year, or $24.99 once) |
@@ -36,7 +32,7 @@ the Lock Screen. Start it from the Actions tab.
 `xcodegen generate`, then open `Aptword.xcodeproj`. There is no Mac here, so checks run on GitHub's Mac:
 put `build`, `pictures`, `test` or `all` in `ci/mac-run.txt` and push to main. `test` can be followed by test names,
 such as `AptwordTests/DiaryTests`. Add a space or a comment line below to run the same thing again.
-Results land on the `check-results` branch. The free minutes are shared by several apps, so run it sparingly.
+Results land on the `check-results` branch, which is public like the rest of this repo.
 
 To open one screen with sample history, launch a debug build with `-demo past` (names are in `Sources/App/Demo.swift`).
 
