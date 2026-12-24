@@ -1,2 +1,2 @@
 27
-tests store release
+store tests release

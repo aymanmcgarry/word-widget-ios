@@ -57,7 +57,7 @@ struct TodayScreen: View {
             Text("New topic: \(topic.name)").font(.sora(19, .bold))
             Text("\(model.words.topics[topic]?.count ?? 0) new words. Add it to your topics?")
                 .font(.sora(15.5)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 10) {
+            SideBySide {
                 Button("Add it") { withAnimation { model.choose(topics: model.topics.union([topic])); model.sawNewTopic() } }
                     .buttonStyle(PillButton(kind: .violet, height: 50))
                 Button("Not now") { withAnimation { model.sawNewTopic() } }.buttonStyle(PillButton(kind: .lilac, height: 50))
@@ -74,7 +74,7 @@ struct TodayScreen: View {
             Text("Plus has ended").font(.sora(19, .bold))
             Text("You are back to one free word a day. Your topics and past words are saved if you return.")
                 .font(.sora(15.5)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 10) {
+            SideBySide {
                 Button("Got it") { withAnimation { model.dismissPlusEnded() } }.buttonStyle(PillButton(kind: .violet, height: 50))
                 Button("See Plus") { model.showsPaywall = true }.buttonStyle(PillButton(kind: .lilac, height: 50))
             }

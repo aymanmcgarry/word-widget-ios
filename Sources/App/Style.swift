@@ -52,6 +52,18 @@ struct QuietButton: ButtonStyle {
     }
 }
 
+/// Two buttons in a row, or one above the other when large text needs the room.
+struct SideBySide<Buttons: View>: View {
+    @ViewBuilder let buttons: Buttons
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 10) { buttons }
+            VStack(spacing: 10) { buttons }
+        }
+    }
+}
+
 /// Text with line breaks that suit normal sizes. With very large text it breaks where it has to.
 struct Lines: View {
     let text: LocalizedStringResource
