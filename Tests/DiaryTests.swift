@@ -19,7 +19,7 @@ final class DiaryTests: XCTestCase {
         XCTAssertEqual(words.count, 2058)
         for level in Level.allCases { XCTAssertEqual(words.levels[level]?.count, 366) }
         for topic in Topic.allCases { XCTAssertEqual(words.topics[topic]?.count, 120) }
-        for word in (words.levels.values.joined() + words.topics.values.joined()) {
+        for word in words.all {
             XCTAssertFalse(word.say.isEmpty || word.meaning.isEmpty || word.example.isEmpty, word.text)
             XCTAssertNotNil(Glow.moods[word.mood], word.text)
         }

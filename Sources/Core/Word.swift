@@ -63,7 +63,7 @@ struct WordList: Sendable {
     init(levels: [Level: [Word]], topics: [Topic: [Word]]) {
         self.levels = levels
         self.topics = topics
-        byID = Dictionary((levels.values.joined() + topics.values.joined()).map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        byID = Dictionary((Array(levels.values.joined()) + Array(topics.values.joined())).map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
     init(json: Data) throws {
@@ -73,6 +73,7 @@ struct WordList: Sendable {
     }
 
     var count: Int { byID.count }
+    var all: [Word] { Array(byID.values) }
     func word(_ id: String) -> Word? { byID[id] }
 
     /// Read once. The file ships inside both the app and the widget.
