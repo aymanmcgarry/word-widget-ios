@@ -111,7 +111,8 @@ final class DiaryTests: XCTestCase {
         plus.setPlus(from: at(9480), to: .distantFuture, at: at(9480), in: zone, words: words)
         plus.setTopics([], at: at(9480), in: zone, words: words)
         plus.catchUp(to: at(9700, 23), in: zone, words: words)
-        for (topic, opens) in Topic.months {
+        for month in Topic.months {
+            let topic = month.topic, opens = month.opens
             let days = plus.past.filter { $0.topic == topic }.map(\.at.day)
             XCTAssertGreaterThanOrEqual(days.min() ?? 0, opens.day, topic.name)
             XCTAssertLessThan(days.min() ?? .max, opens.day + 7, "a new topic shows up in its first week")

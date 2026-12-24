@@ -57,10 +57,15 @@ enum Topic: String, Codable, CaseIterable, Identifiable, Sendable {
 
     /// One new topic for Plus on the first of every month. They ship ahead of time, so never let the list run
     /// out: add the next ones here and in words/ at least two months before the last one opens.
-    static let months: [(topic: Topic, opens: Moment)] = [
-        (.money, Moment(year: 2027, month: 1)), (.romance, Moment(year: 2027, month: 2)), (.weather, Moment(year: 2027, month: 3)),
-        (.travel, Moment(year: 2027, month: 4)), (.law, Moment(year: 2027, month: 5)), (.sea, Moment(year: 2027, month: 6)),
+    static let months: [Opening] = [
+        Opening(topic: .money, opens: Moment(year: 2027, month: 1)), Opening(topic: .romance, opens: Moment(year: 2027, month: 2)),
+        Opening(topic: .weather, opens: Moment(year: 2027, month: 3)), Opening(topic: .travel, opens: Moment(year: 2027, month: 4)),
+        Opening(topic: .law, opens: Moment(year: 2027, month: 5)), Opening(topic: .sea, opens: Moment(year: 2027, month: 6)),
     ]
+
+    struct Opening: Hashable, Sendable {
+        let topic: Topic, opens: Moment
+    }
 
     /// Everything that can be picked on a day.
     static func open(on day: Int) -> [Topic] { lasting + months.filter { $0.opens.day <= day }.map(\.topic) }
@@ -70,7 +75,7 @@ enum Topic: String, Codable, CaseIterable, Identifiable, Sendable {
         months.last { $0.opens <= moment }.flatMap { $0.opens.isSameMonth(as: moment) ? $0.topic : nil }
     }
 
-    static func coming(after moment: Moment) -> [(topic: Topic, opens: Moment)] { months.filter { $0.opens > moment } }
+    static func coming(after moment: Moment) -> [Opening] { months.filter { $0.opens > moment } }
 
     var id: String { rawValue }
     var name: String { rawValue.capitalized }

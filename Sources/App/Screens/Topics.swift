@@ -58,7 +58,7 @@ struct TopicsScreen: View {
 
     private var now: Moment { Moment(Clock.now) }
     private var opened: [Topic] { Topic.months.filter { $0.opens <= now }.map(\.topic).reversed() }
-    private var coming: [(topic: Topic, opens: Moment)] { Topic.coming(after: now) }
+    private var coming: [Topic.Opening] { Topic.coming(after: now) }
 
     /// One new topic a month: what has opened, newest first, and what is on its way.
     private var monthly: some View {
