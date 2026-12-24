@@ -1,8 +1,10 @@
+import StoreKit
 import SwiftUI
 
 struct TodayScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var phase
+    @Environment(\.requestReview) private var requestReview
     /// Long enough to read the word, what it means and the example.
     private static let readingTime = Duration.seconds(8)
 
@@ -16,6 +18,7 @@ struct TodayScreen: View {
             .animation(.easeInOut(duration: 0.4), value: word)
             // Leaving this screen or the app starts the reading time again.
             .task(id: model.mayOfferPlus && phase == .active) { await offerPlus() }
+            .task(id: Speaker.shared.finished) { await askForRating() }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Text(entry.at.longDay).font(.sora(15, .semibold)).fixedSize()
@@ -38,6 +41,14 @@ struct TodayScreen: View {
         while Speaker.shared.isSpeaking, !Task.isCancelled { try? await Task.sleep(for: .seconds(1)) }
         guard !Task.isCancelled, model.mayOfferPlus, model.purchases.shelf == .ready else { return }
         model.showsPaywall = true
+    }
+
+    private func askForRating() async {
+        guard Speaker.shared.finished > 0, model.mayAskForRating else { return }
+        try? await Task.sleep(for: .seconds(1))
+        guard !Task.isCancelled, phase == .active, model.mayAskForRating else { return }
+        model.askedForRating()
+        requestReview()
     }
 
     /// Once for each new topic, for people with Plus, until they answer it.

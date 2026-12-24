@@ -19,6 +19,9 @@ The app is built and in testing. Sending it to the App Store needs its own go-ah
 The prices come up by themselves once ever, on somebody's second day or later, after the word has been on show for 8
 seconds (`mayOfferPlus` in `AppModel`). Otherwise they open only when a Plus item is tapped.
 
+Apple's own rating request is asked for after somebody has heard a word to the end, from their second week on, and then not again
+for 120 days (`mayAskForRating`). Never in the same visit as the prices.
+
 ## Where things are
 
 - `Sources/Core`: the rules, with no screens. `Diary` decides which word shows when. The app and the widgets both use it,

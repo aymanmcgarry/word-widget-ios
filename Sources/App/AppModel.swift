@@ -22,6 +22,10 @@ final class AppModel {
     }
     /// The prices have been on screen, so they never come up by themselves again.
     private var hasSeenPrices = false
+    /// True once the prices have been up since the app was started.
+    private var hadPricesUp = false
+    /// The day Apple's rating request was last asked for.
+    private var ratingDay: Int?
     private(set) var showsPlusEnded = false
     /// The topic that came with the last monthly update.
     @ObservationIgnored var newestTopic = Topic.monthly.last
@@ -42,6 +46,7 @@ final class AppModel {
         showsPlusEnded = store.defaults.bool(forKey: "plusEndedNotice")
         hasSeenPrices = store.defaults.bool(forKey: "seenPrices")
         seenTopic = store.defaults.string(forKey: "seenTopic")
+        ratingDay = store.defaults.object(forKey: "ratingDay") as? Int
         purchases.onChange = { [weak self] in self?.apply($0) }
         catchUp()
     }
@@ -63,6 +68,14 @@ final class AppModel {
         guard !isPretending, !hasSeenPrices, !isSettingUp, !showsPaywall, !showsPlusEnded, path.isEmpty, let diary, diary.plusEnds == nil,
               let first = diary.past.first, let current else { return false }
         return current.at.day > first.at.day
+    }
+    /// After hearing a word to the end, from the second week on, and then not again for four months.
+    /// Never beside a notice or the prices. Apple decides whether it really shows.
+    var mayAskForRating: Bool {
+        guard !isPretending, !isSettingUp, !showsPaywall, !hadPricesUp, !mayOfferPlus, !showsPlusEnded, newTopic == nil, path.isEmpty,
+              let first = diary?.past.first else { return false }
+        let today = Moment(Clock.now).day
+        return today - first.at.day >= 7 && today - (ratingDay ?? -1000) >= 120
     }
     func word(_ entry: Diary.Entry) -> Word? { words.word(entry.word) }
 
@@ -88,7 +101,13 @@ final class AppModel {
 
     private func sawPrices() {
         hasSeenPrices = true
+        hadPricesUp = true
         if !isPretending { store.defaults.set(true, forKey: "seenPrices") }
+    }
+
+    func askedForRating() {
+        ratingDay = Moment(Clock.now).day
+        if !isPretending { store.defaults.set(ratingDay, forKey: "ratingDay") }
     }
 
     func sawNewTopic() {

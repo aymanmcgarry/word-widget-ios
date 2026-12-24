@@ -1,10 +1,14 @@
 import AVFoundation
+import Observation
 
 /// Says a word in the iPhone's own voice. Works with no internet.
 @MainActor
+@Observable
 final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
     static let shared = Speaker()
-    private let voice = AVSpeechSynthesizer()
+    @ObservationIgnored private let voice = AVSpeechSynthesizer()
+    /// How many words have been said to the end.
+    private(set) var finished = 0
 
     var isSpeaking: Bool { voice.isSpeaking }
 
@@ -27,5 +31,6 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        Task { @MainActor in finished += 1 }
     }
 }

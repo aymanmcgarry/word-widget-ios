@@ -319,6 +319,33 @@ final class ModelTests: XCTestCase {
         XCTAssertFalse(AppModel(store: DiaryStore(defaults: defaults)).mayOfferPlus, "once ever")
     }
 
+    func testWhenApplesRatingRequestMayBeAskedFor() {
+        defer { Clock.pinned = nil }
+        func open(day: Int) -> AppModel {
+            Clock.pinned = Moment(day: day, minute: 600).date()
+            return AppModel(store: DiaryStore(defaults: defaults))
+        }
+        let first = open(day: 9500)
+        first.choose(level: .sharp)
+        first.finishSetup()
+        XCTAssertFalse(first.mayAskForRating, "not on the first day")
+        XCTAssertFalse(open(day: 9507).mayAskForRating, "the prices have not been up yet, and they go first")
+        let week = open(day: 9507)
+        week.showsPaywall = true
+        week.showsPaywall = false
+        XCTAssertFalse(week.mayAskForRating, "not in the same visit as the prices")
+        XCTAssertFalse(open(day: 9506).mayAskForRating, "not in the first week")
+        let later = open(day: 9508)
+        XCTAssertTrue(later.mayAskForRating)
+        later.path = [.settings]
+        XCTAssertFalse(later.mayAskForRating, "not on another screen")
+        later.path = []
+        later.askedForRating()
+        XCTAssertFalse(later.mayAskForRating)
+        XCTAssertFalse(open(day: 9627).mayAskForRating, "not again for four months")
+        XCTAssertTrue(open(day: 9628).mayAskForRating)
+    }
+
     func testPricesNeverComeUpForPeopleWhoHaveOrHadPlus() {
         defer { Clock.pinned = nil }
         Clock.pinned = Moment(day: 9500, minute: 600).date()
