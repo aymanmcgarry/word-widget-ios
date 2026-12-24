@@ -1,0 +1,188 @@
+morale|n|The confidence of a group.|Free lunches lifted morale.|A
+morose|a|Gloomy and silent.|He was morose for days after the loss.|M
+mundane|a|Ordinary and dull.|I like mundane jobs like ironing.|N
+murky|a|Dark and hard to see through.|Something moved in the murky water.|J
+muster|v|To gather up, as courage or people.|She could barely muster a smile.|U
+myriad|n|A very large number.|A myriad of stars filled the sky.|J
+naive|a|Too trusting from lack of experience.|I was naive to lend him the car.|P
+negligent|a|Failing to take proper care.|The owner was negligent about repairs.|R
+nimble|a|Quick and light in movement.|Her nimble fingers fixed the chain.|Q
+nomad|n|Someone who moves from place to place.|She lived like a nomad for two years.|O
+nonchalant|a|Calm and seeming not to care.|He gave a nonchalant shrug.|G
+nostalgia|n|A warm longing for the past.|The old theme tune brought on nostalgia.|A
+notorious|a|Famous for something bad.|The bend is notorious for accidents.|R
+novice|n|A beginner.|The course suits a complete novice.|F
+nuance|n|A small, subtle difference.|He missed the nuance in her reply.|K
+nurture|v|To care for and help grow.|Good teachers nurture curiosity.|F
+oblivious|a|Not aware of what is happening.|He was oblivious to the noise.|K
+obscure|a|Not well known or hard to understand.|She collects obscure jazz records.|J
+obsolete|a|No longer used.|My charger is already obsolete.|N
+obstinate|a|Refusing to change your mind.|The obstinate mule would not move.|R
+ominous|a|Suggesting something bad will happen.|There was an ominous creak above us.|J
+opaque|a|Not letting light through.|The bathroom has opaque glass.|N
+opulent|a|Rich and luxurious.|They met in an opulent hotel lobby.|W
+ordeal|n|A long and painful experience.|The move was an ordeal for everyone.|R
+ornate|a|Covered with decoration.|An ornate mirror hung in the hall.|W
+outlandish|a|Strange and unusual.|He wore an outlandish feathered hat.|T
+overt|a|Done openly.|There was no overt sign of trouble.|H
+pacify|v|To make calm or peaceful.|She sang to pacify the baby.|G
+painstaking|a|Done with great care and effort.|It took years of painstaking repair.|V
+paltry|a|So small it is almost worthless.|They offered a paltry five dollars.|N
+paramount|a|More important than anything else.|Safety is paramount on the site.|U
+parched|a|Very dry or thirsty.|The parched lawn turned yellow.|D
+patronize|v|To treat as if less intelligent.|Please don't patronize me.|W
+peculiar|a|Strange or special.|The milk had a peculiar taste.|T
+pensive|a|Deep in thought, often a little sad.|She stood pensive at the window.|I
+perceive|v|To notice or become aware of.|I began to perceive a pattern.|Q
+perplex|v|To puzzle.|The final rule may perplex new players.|J
+persevere|v|To keep trying despite difficulty.|If you persevere, it gets easier.|U
+pessimist|n|One who expects the worst.|A pessimist packs two umbrellas.|M
+petty|a|Small-minded or unimportant.|They argued over petty details.|N
+pinnacle|n|The highest point.|Winning gold was the pinnacle of her career.|H
+placid|a|Calm and peaceful.|The lake was placid at dawn.|G
+plausible|a|Seeming likely to be true.|That is a plausible excuse.|Q
+plight|n|A difficult or sad situation.|The film shows the plight of refugees.|M
+plunder|v|To steal by force.|Pirates came to plunder the port.|R
+poise|n|Calm confidence and balance.|She answered with poise.|I
+ponder|v|To think about carefully.|He sat down to ponder his next move.|I
+pompous|a|Too proud and full of self-importance.|A pompous official made us wait.|W
+potent|a|Powerful in effect.|It is a small but potent chili.|D
+pragmatic|a|Practical rather than idealistic.|She took a pragmatic view of the cost.|N
+precarious|a|Not safe or steady.|The ladder was in a precarious position.|T
+predicament|n|A difficult situation.|Locked out, we were in a predicament.|T
+pretext|n|A false reason given to hide the real one.|He called on the pretext of a survey.|J
+prevail|v|To win or be most common.|Common sense will prevail.|U
+pristine|a|Clean and as good as new.|The car was in pristine condition.|H
+procrastinate|v|To put off what needs doing.|I procrastinate by cleaning the oven.|K
+profound|a|Very deep or intense.|The book had a profound effect on me.|I
+profuse|a|Pouring out in large amounts.|He offered profuse apologies.|L
+prolific|a|Producing a great deal.|She is a prolific songwriter.|F
+prone|a|Likely to suffer or do something.|This road is prone to flooding.|M
+prosper|v|To do well and succeed.|Small shops can still prosper.|E
+prowess|n|Great skill.|He is known for his cooking prowess.|U
+prudent|a|Careful and sensible.|It is prudent to keep some savings.|N
+pry|v|To ask about private matters.|I don't mean to pry.|J
+pungent|a|Having a strong, sharp smell or taste.|The cheese was soft and pungent.|D
+quaint|a|Charming in an old-fashioned way.|We stayed in a quaint fishing village.|P
+quench|v|To satisfy a thirst or put out a fire.|Cold tea will quench your thirst.|G
+quirk|n|An odd habit or feature.|The door has one quirk: it sings.|T
+quiver|v|To shake with small, fast movements.|I saw the leaves quiver.|K
+radiant|a|Bright and glowing.|The bride looked radiant.|A
+ramble|v|To talk or walk without a clear aim.|He tends to ramble after dinner.|O
+rampant|a|Spreading without control.|Rumors ran rampant in the office.|C
+rapport|n|A friendly understanding between people.|She built a quick rapport with the class.|P
+ravenous|a|Extremely hungry.|The ravenous boys ate two pizzas each.|D
+rebuke|v|To criticize sharply.|The judge had to rebuke the lawyer.|C
+recede|v|To move back or away.|The floodwater began to recede.|G
+recluse|n|A person who avoids other people.|The painter lived as a recluse.|J
+reconcile|v|To become friendly again.|The brothers wanted to reconcile.|P
+rectify|v|To put right.|We will rectify the billing error.|N
+redundant|a|More than is needed, or repeated.|The second lock is redundant.|N
+refute|v|To prove wrong.|She had the data to refute his claim.|Q
+relentless|a|Never easing or giving up.|We walked on in relentless rain.|R
+relinquish|v|To give something up.|He would not relinquish the remote.|K
+relish|v|To enjoy greatly.|I relish a quiet Sunday.|D
+reluctant|a|Not willing or eager.|He was a reluctant hero.|M
+reminisce|v|To talk fondly about the past.|They meet each year to reminisce.|A
+remorse|n|Deep regret for doing wrong.|The thief showed no remorse.|M
+renowned|a|Famous for something good.|The town is renowned for its cheese.|E
+reprimand|v|To scold officially.|They had to reprimand two guards.|R
+resilient|a|Able to recover quickly.|Children are often resilient.|F
+resolute|a|Determined and firm.|She stayed resolute under pressure.|U
+restrain|v|To hold back.|He could not restrain his laughter.|R
+retort|v|To reply quickly and sharply.|"So are you," was all he could retort.|Q
+revere|v|To respect very deeply.|Many climbers revere that mountain.|W
+rigorous|a|Very thorough and strict.|The tests are rigorous.|N
+robust|a|Strong and healthy.|They built a robust wooden table.|O
+rowdy|a|Noisy and disorderly.|A rowdy group sat behind us.|B
+rugged|a|Rough and uneven, or tough.|They hiked along a rugged coast.|O
+ruse|n|A trick meant to deceive.|The phone call was a ruse.|T
+ruthless|a|Having no pity.|He was ruthless in business.|C
+sanctuary|n|A safe or holy place.|The garden became her sanctuary.|G
+scant|a|Barely enough.|They paid scant attention.|N
+scarce|a|Hard to find because there is little.|Fresh water was scarce on the ship.|O
+scoff|v|To speak with mocking disbelief.|Experts may scoff, but it works.|C
+scorn|n|Open lack of respect.|She poured scorn on the idea.|C
+scrutinize|v|To examine closely.|Always scrutinize the small print.|Q
+seclude|v|To keep apart from others.|Tall hedges seclude the cottage.|J
+seethe|v|To be silently furious.|She could only seethe and nod.|C
+serene|a|Calm and untroubled.|He had a serene smile.|G
+shrewd|a|Clever and good at judging.|It was a shrewd investment.|Q
+sinister|a|Suggesting evil or harm.|A sinister figure stood by the gate.|J
+skeptical|a|Doubting that something is true.|I'm skeptical of miracle diets.|N
+sleek|a|Smooth, shiny and stylish.|A sleek black boat slid past.|X
+sluggish|a|Slow moving.|Trade was sluggish all winter.|K
+smug|a|Too pleased with yourself.|He gave a smug little grin.|E
+solace|n|Comfort in sadness.|She found solace in music.|G
+solemn|a|Serious and formal.|They made a solemn promise.|I
+somber|a|Dark and sad.|A somber mood hung over the room.|M
+sparse|a|Thinly spread.|The hills had only sparse trees.|O
+spontaneous|a|Happening without planning.|There was spontaneous applause.|B
+sporadic|a|Happening only now and then.|We had sporadic phone signal.|X
+spurn|v|To reject with scorn.|He would spurn every offer of help.|C
+squander|v|To waste foolishly.|Don't squander your bonus.|R
+stagnant|a|Not moving or growing.|Mosquitoes breed in stagnant water.|O
+stark|a|Plain, harsh or very clear.|The two photos are a stark contrast.|N
+staunch|a|Loyal and firm.|She was a staunch ally.|U
+steadfast|a|Firm and unchanging.|He was steadfast in his support.|I
+stern|a|Serious and strict.|One stern look stopped the giggling.|R
+stifle|v|To hold back or smother.|She tried to stifle a yawn.|M
+strenuous|a|Needing great effort.|Avoid strenuous exercise for a week.|R
+strive|v|To try very hard.|We strive to answer within a day.|U
+subdue|v|To bring under control.|It took three men to subdue him.|I
+sublime|a|So good or beautiful it inspires awe.|The view from the top was sublime.|A
+subside|v|To become less strong.|Wait for the pain to subside.|G
+subtle|a|Not obvious.|There is a subtle hint of lemon.|K
+succinct|a|Said clearly in few words.|Her notes were succinct.|N
+sullen|a|Silent and bad-tempered.|A sullen teenager opened the door.|M
+superficial|a|Only on the surface.|The cut was superficial.|N
+surmise|v|To guess from small clues.|I can only surmise that he forgot.|J
+surpass|v|To go beyond or do better than.|Sales may surpass last year's.|U
+sway|v|To move slowly, or influence.|Nothing he says will sway her.|K
+swindle|v|To cheat someone out of money.|He tried to swindle his own cousin.|T
+tactful|a|Careful not to offend.|She was tactful about his haircut.|P
+tangible|a|Real enough to touch or measure.|We need tangible results.|O
+tedious|a|Long, slow and boring.|Filing receipts is tedious.|N
+tenacious|a|Refusing to let go or give up.|A tenacious reporter broke the story.|R
+tentative|a|Not certain or final.|We set a tentative date in May.|K
+tepid|a|Slightly warm, or lacking enthusiasm.|The tea was tepid.|G
+thrive|v|To grow strongly and do well.|Ferns thrive in the shade.|F
+thwart|v|To stop someone's plan.|Bad weather may thwart the launch.|R
+timid|a|Shy and easily frightened.|A timid knock came at the door.|P
+tranquil|a|Peaceful.|We found a tranquil spot by the river.|G
+transient|a|Lasting only a short time.|The pain was transient.|K
+treacherous|a|Full of hidden danger, or disloyal.|Ice made the path treacherous.|J
+trepidation|n|Nervous fear about the future.|He opened the letter with trepidation.|M
+trivial|a|Of little importance.|It was a trivial mistake.|N
+turmoil|n|Great confusion.|The news threw the city into turmoil.|C
+unanimous|a|Agreed by everyone.|The vote was unanimous.|I
+uncanny|a|Strange in an unsettling way.|He bore an uncanny likeness to my dad.|T
+unscathed|a|Not hurt.|The driver walked away unscathed.|H
+unwieldy|a|Hard to move or manage because of size.|The sofa was too unwieldy for the stairs.|O
+upbeat|a|Cheerful and hopeful.|The report ends on an upbeat note.|A
+urgent|a|Needing attention at once.|She left an urgent message.|C
+vague|a|Not clear or exact.|I have a vague memory of him.|K
+valiant|a|Brave and determined.|They made a valiant effort to win.|U
+vast|a|Extremely large.|The vast plain stretched for miles.|H
+vehement|a|Showing strong feeling.|He met the claim with vehement denial.|C
+vengeance|n|Harm done in return for harm.|She wanted justice, not vengeance.|C
+versatile|a|Having many uses or skills.|An egg is a versatile ingredient.|X
+viable|a|Able to work or succeed.|Is the shop still viable?|F
+vibrant|a|Full of life and color.|It is a vibrant neighborhood.|B
+vicious|a|Cruel and violent.|A vicious rumor went around.|C
+vigilant|a|Watching carefully for danger.|Stay vigilant near the water.|Q
+vigor|n|Physical strength and energy.|She scrubbed the pan with vigor.|B
+vivid|a|Very bright or clear in the mind.|I had a vivid dream about whales.|L
+volatile|a|Likely to change suddenly.|Fuel prices are volatile.|D
+voracious|a|Wanting great amounts of something.|He is a voracious reader.|D
+vulnerable|a|Easy to hurt or attack.|Seedlings are vulnerable to frost.|P
+wane|v|To grow smaller or weaker.|His interest began to wane.|K
+wary|a|Careful because of possible danger.|Be wary of deals that sound too good.|N
+whimsical|a|Playful and fanciful.|The garden has a whimsical feel.|T
+wistful|a|Sadly wishing for something.|She gave a wistful look at the sea.|K
+wither|v|To dry up and die.|Cut flowers wither quickly.|O
+wrath|n|Great anger.|He feared the wrath of his aunt.|C
+yearn|v|To want something deeply.|In winter I yearn for the beach.|L
+yield|v|To give way or to produce.|These trees yield 40 pounds of plums.|F
+zeal|n|Great energy for a cause.|She cleaned with the zeal of a convert.|D
+zenith|n|The highest point.|His fame reached its zenith in May.|H

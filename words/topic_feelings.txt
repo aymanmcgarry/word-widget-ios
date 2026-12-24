@@ -1,0 +1,128 @@
+ennui|n|Boredom from having nothing to do.|Rain and ennui filled the week.|N
+mirth|n|Laughter and high spirits.|The story caused great mirth.|B
+malaise|n|A vague feeling of being unwell or unhappy.|A strange malaise hung over the team.|M
+rancor|n|Bitter, lasting resentment.|They parted without rancor.|C
+chagrin|n|Annoyance at having failed.|To my chagrin, the cake sank.|M
+angst|n|A feeling of deep worry.|Teenage angst fills the album.|J
+contrite|a|Truly sorry.|The contrite dog hid under the bed.|M
+despondent|a|Without hope or courage.|He grew despondent after the third no.|M
+doleful|a|Very sad.|The hound let out a doleful howl.|M
+elation|n|Great happiness and excitement.|Her elation lasted all day.|B
+envy|n|Wanting what another has.|I felt envy at her clean desk.|F
+equanimity|n|Calmness of mind.|She took the news with equanimity.|G
+euphoria|n|A feeling of intense happiness.|Euphoria swept the stadium.|A
+exultant|a|Triumphantly happy.|An exultant shout went up.|B
+fury|n|Wild anger.|He shook with fury.|C
+giddy|a|Dizzy or silly with excitement.|We were giddy with relief.|K
+gleeful|a|Full of joy.|The gleeful toddler splashed on.|B
+homesick|a|Sad from missing home.|I was homesick by the second night.|A
+indignant|a|Angry at something unfair.|She wrote an indignant letter.|C
+ire|n|Anger.|The new fee raised my ire.|C
+jitters|n|A feeling of nervousness.|He had wedding day jitters.|X
+languor|n|Pleasant tiredness.|A summer languor settled on us.|K
+listless|a|Without energy or interest.|The heat made the cattle listless.|K
+longing|n|A strong wish for something.|He looked at the cake with longing.|L
+lovelorn|a|Sad because of love.|A lovelorn poet rents the attic.|L
+melancholy|n|Deep, thoughtful sadness.|The tune is full of melancholy.|I
+mortified|a|Extremely embarrassed.|I was mortified when my phone rang.|D
+nettle|v|To irritate.|Little things nettle him.|F
+nonplussed|a|So surprised you don't know how to react.|The question left him nonplussed.|T
+overwrought|a|Too upset or excited.|She was tired and overwrought.|C
+pang|n|A sudden, sharp feeling.|I felt a pang of guilt.|M
+peeved|a|Annoyed.|He was peeved at having to wait.|R
+pique|n|Annoyance from hurt pride.|She left in a fit of pique.|C
+pity|n|Sorrow for another's trouble.|He took pity on the wet kitten.|P
+qualm|n|An uneasy feeling of doubt.|He lied without a qualm.|K
+rapture|n|Extreme joy.|They listened in rapture.|L
+relief|n|The easing of worry or pain.|What a relief to sit down!|G
+repugnance|n|Strong disgust.|He looked at the liver with repugnance.|O
+reverie|n|A pleasant daydream.|The bell broke my reverie.|K
+rueful|a|Showing regret, often with humor.|He gave a rueful grin.|M
+smitten|a|Suddenly in love.|He was smitten at first sight.|L
+sorrow|n|Deep sadness.|They shared joy and sorrow.|M
+sulk|v|To be silent and cross.|Don't sulk just because you lost.|M
+umbrage|n|Offense or annoyance.|He took umbrage at the joke.|C
+woe|n|Great sorrow or trouble.|He told us his tale of woe.|M
+wonder|n|Surprise and admiration.|We stared in wonder at the whale.|H
+zest|n|Keen enjoyment.|She has a zest for life.|D
+bliss|n|Perfect happiness.|An hour alone was bliss.|A
+affection|n|A gentle feeling of love.|He patted the car with affection.|P
+aversion|n|A strong dislike.|I have an aversion to mayonnaise.|O
+antipathy|n|A deep feeling of dislike.|Their antipathy goes back to school.|C
+trauma|n|A deeply upsetting shock.|The trauma took years to heal.|M
+anguish|n|Severe pain or sadness.|A cry of anguish came from the cook.|M
+agony|n|Extreme pain.|The wait was agony.|C
+dread|n|Great fear of what is coming.|She thought of Monday with dread.|J
+panic|n|Sudden, uncontrolled fear.|Panic spread when the lights failed.|C
+foreboding|n|A feeling that something bad will happen.|A sense of foreboding kept him awake.|J
+misgiving|n|A feeling of doubt.|I had one misgiving about the plan.|K
+unease|n|A feeling of slight worry.|His smile caused me some unease.|J
+vexation|n|The state of being annoyed.|She sighed with vexation.|R
+exasperation|n|Great annoyance.|He threw up his hands in exasperation.|C
+disgust|n|A strong feeling of dislike.|She spat it out in disgust.|O
+revulsion|n|A strong feeling of horror.|He drew back in revulsion.|O
+bitterness|n|Anger from being treated badly.|There was no bitterness in her voice.|R
+resentment|n|Anger held over time.|Years of resentment came out at once.|R
+grudge|n|A lasting feeling of ill will.|He still holds a grudge over the bike.|R
+spite|n|A wish to hurt someone.|She sold the piano out of spite.|C
+jealousy|n|Fear of losing love to another.|Jealousy ruined the friendship.|F
+shame|n|A painful sense of having done wrong.|His ears burned with shame.|D
+guilt|n|A feeling of having done wrong.|Guilt made him return the wallet.|M
+regret|n|Sadness about something done or not done.|My one regret is selling that guitar.|M
+gratitude|n|The feeling of being thankful.|She hugged him with gratitude.|A
+compassion|n|Concern for others' suffering.|The vet showed real compassion.|P
+sympathy|n|Sharing in another's sorrow.|Cards of sympathy covered the table.|P
+tenderness|n|Gentleness and care.|He held the chick with tenderness.|P
+adoration|n|Deep love and respect.|She gazed at the baby in adoration.|L
+infatuation|n|A strong but short-lived passion.|His infatuation ended by August.|L
+ardor|n|Great warmth of feeling.|Time did not cool his ardor.|D
+passion|n|Very strong feeling.|He talks about soil with passion.|D
+desire|n|A strong wish.|I have no desire to go back.|L
+craving|n|A powerful wish, often for food.|I woke with a craving for pickles.|D
+yen|n|A strong desire.|She had a yen for the sea.|H
+hankering|n|A restless wish for something.|I've a hankering for fried fish.|D
+exhilaration|n|A thrill of excitement.|He felt the exhilaration of speed.|B
+exuberance|n|Overflowing energy and joy.|The puppies' exuberance wore us out.|B
+glee|n|Great delight.|The children shrieked with glee.|B
+joviality|n|Cheerfulness and good humor.|His joviality hid a sharp mind.|A
+contentment|n|A state of quiet happiness.|The cat purred with contentment.|G
+serenity|n|A state of calm.|She misses the serenity of the lake.|G
+tranquility|n|Peace and quiet.|A drill broke the tranquility.|G
+complacency|n|Too much ease with how things are.|Success bred complacency.|K
+smugness|n|Too much satisfaction with yourself.|His smugness was hard to bear.|E
+pride|n|Satisfaction in what you have done.|She framed it with pride.|U
+humiliation|n|A deep loss of dignity.|Falling on stage was a humiliation.|D
+embarrassment|n|A feeling of being foolish.|He turned pink with embarrassment.|D
+self-esteem|n|Confidence in your own worth.|The praise lifted her self-esteem.|U
+insecurity|n|Lack of confidence.|His jokes hide deep insecurity.|K
+vulnerability|n|Openness to being hurt.|The song shows her vulnerability.|P
+loneliness|n|Sadness from being alone.|The dog cured his loneliness.|I
+isolation|n|The state of being apart.|He wrote it in total isolation.|N
+estrangement|n|The loss of a close relationship.|Their estrangement lasted ten years.|M
+heartache|n|Emotional pain.|Selling the farm was a heartache.|M
+grief|n|Deep sadness after a loss.|Grief comes in waves.|I
+bereavement|n|The loss of a loved one.|She took a week off for bereavement.|I
+despondency|n|Low spirits and loss of hope.|A walk lifted his despondency.|M
+gloom|n|A feeling of sadness, or darkness.|Good news broke the gloom.|J
+dismay|n|Worry and disappointment.|She saw the bill with dismay.|M
+consternation|n|Sudden worry and confusion.|The empty chair caused consternation.|T
+bewilderment|n|Complete confusion.|He looked at the map in bewilderment.|T
+astonishment|n|Very great surprise.|To our astonishment, it worked.|X
+awe|n|Wonder mixed with respect.|We stood in awe of the falls.|H
+amazement|n|Extreme surprise.|She shook her head in amazement.|X
+curiosity|n|The wish to know more.|Curiosity got him through the door.|Q
+anticipation|n|Excited waiting.|The kids buzzed with anticipation.|A
+suspense|n|Tense waiting to find out.|The suspense is killing me.|J
+impatience|n|Annoyance at having to wait.|He tapped the desk with impatience.|D
+restlessness|n|An inability to be still.|Spring brings on a certain restlessness.|H
+weariness|n|Great tiredness.|Weariness crept into her voice.|K
+fatigue|n|Extreme tiredness.|Fatigue caused the mistake.|K
+numbness|n|A lack of feeling.|After the shock came numbness.|N
+indifference|n|A lack of interest.|His indifference hurt more than anger.|N
+nerve|n|Courage, or rude boldness.|I lost my nerve at the last step.|U
+swagger|n|A very confident manner.|He came back with a new swagger.|W
+sentimental|a|Moved by tender memories.|I keep it for sentimental reasons.|P
+crestfallen|a|Sad and disappointed.|He was crestfallen when it rained.|M
+ecstatic|a|Overwhelmingly happy.|She was ecstatic to get in.|L
+livid|a|Extremely angry.|Dad was livid about the dent.|C
+sheepish|a|Embarrassed at being foolish.|He came back with a sheepish grin.|P

@@ -1,0 +1,121 @@
+piquant|a|Pleasantly sharp or spicy.|A piquant sauce came with the lamb.|D
+succulent|a|Juicy, tender and good to eat.|The peaches were ripe and succulent.|B
+al dente|a|Cooked but still firm to bite.|Drain the pasta while it is al dente.|E
+savory|a|Salty or spicy rather than sweet.|I prefer a savory breakfast.|D
+tangy|a|Having a pleasantly sharp taste.|The yogurt was cool and tangy.|S
+zesty|a|Full of sharp, lively flavor.|She tossed it in a zesty dressing.|S
+pungency|n|Strength of smell or taste.|Raw onion adds pungency.|D
+aromatic|a|Having a strong, pleasant smell.|The rice was aromatic with cloves.|A
+delicacy|n|A rare or special food.|Snails are a delicacy here.|W
+morsel|n|A small piece of food.|He saved the last morsel for the dog.|P
+appetizing|a|Looking or smelling good to eat.|The stew was not appetizing, but it was hot.|A
+unpalatable|a|Not pleasant to taste.|The tap water is unpalatable.|O
+bland|a|Having little taste.|Hospital food is often bland.|N
+rancid|a|Stale and sour, as old fat.|The butter had gone rancid.|O
+stale|a|No longer fresh.|Use stale bread for the pudding.|N
+crisp|a|Firm, dry and easily broken.|We ate crisp apples by the lake.|Q
+creamy|a|Smooth, thick and rich.|The center should stay creamy.|P
+velvety|a|Smooth, soft and rich.|It was a velvety chocolate mousse.|W
+flaky|a|Breaking easily into thin layers.|The pie had a flaky crust.|E
+chewy|a|Needing a lot of biting.|I like a chewy cookie.|O
+tart|a|Sharp or sour in taste.|The cherries were tart.|C
+acidic|a|Sour, like lemon or vinegar.|Tomatoes are quite acidic.|S
+briny|a|Salty like the sea.|He loves briny olives.|G
+smoky|a|Tasting or smelling of a wood fire.|The ham has a smoky flavor.|N
+nutty|a|Tasting like nuts.|Brown butter smells nutty.|O
+luscious|a|Rich, sweet and delicious.|She served luscious ripe figs.|L
+scrumptious|a|Extremely tasty.|What a scrumptious pie!|B
+gourmet|n|A person who loves fine food.|The gourmet sniffed the cheese.|W
+gourmand|n|One who enjoys eating a great deal.|The gourmand ordered a third plate.|W
+epicure|n|One with refined taste in food.|An epicure would send it back.|W
+glutton|n|A person who eats too much.|I was a glutton at the buffet.|D
+gluttony|n|The habit of eating too much.|Two desserts is not gluttony.|D
+carnivore|n|An animal or person that eats meat.|My son is a dedicated carnivore.|C
+omnivore|n|One that eats both plants and meat.|A bear is an omnivore.|O
+herbivore|n|An animal that eats only plants.|The giraffe is a tall herbivore.|F
+vegetarian|n|A person who eats no meat.|One guest is a vegetarian.|F
+culinary|a|Relating to cooking.|She went to culinary school.|D
+cuisine|n|A style of cooking.|Peruvian cuisine uses a lot of lime.|D
+gastronomy|n|The art of good eating.|Lyon is famous for its gastronomy.|W
+palate|n|The sense of taste.|She has a trained palate.|L
+appetite|n|The desire to eat.|Swimming gives me an appetite.|D
+condiment|n|Something added to give flavor.|Mustard is my favorite condiment.|S
+garnish|n|A small decoration on food.|Add mint as a garnish.|F
+seasoning|n|Salt, herbs or spices for flavor.|It only needs a little seasoning.|D
+marinade|n|A liquid used to flavor food before cooking.|Leave the chicken in the marinade.|D
+brine|n|Salty water used to preserve food.|Keep the cheese in brine.|G
+puree|n|Food mashed until smooth.|Stir in the tomato puree.|C
+broth|n|Thin soup made by boiling meat or vegetables.|Simmer the bones for a rich broth.|E
+bouillon|n|A clear, seasoned soup.|Dissolve the bouillon in hot water.|E
+consomme|n|A clear soup from strong stock.|They began with a cold consomme.|E
+bisque|n|A thick, creamy soup.|The lobster bisque was superb.|B
+chowder|n|A thick soup, often with seafood.|We warmed up with clam chowder.|P
+ragout|n|A well-seasoned stew.|The ragout simmered all day.|D
+casserole|n|A dish baked slowly in the oven.|Dad brought a tuna casserole.|D
+souffle|n|A light, puffy baked egg dish.|The souffle fell as we sat down.|K
+quiche|n|A savory egg and cream tart.|She baked a leek quiche.|S
+canape|n|A small bite served with drinks.|He took one canape and left.|P
+hors d'oeuvre|n|A small dish before the main meal.|Each hors d'oeuvre was a work of art.|W
+entree|n|The main course of a meal.|The entree comes with rice.|W
+antipasto|n|An Italian first course.|The antipasto had olives and ham.|F
+croissant|n|A flaky, crescent-shaped roll.|He dipped his croissant in coffee.|E
+brioche|n|A soft, rich French bread.|Toast the brioche lightly.|E
+baguette|n|A long, thin French loaf.|She carried a baguette under her arm.|E
+leaven|v|To make dough rise.|Yeast will leaven the bread.|H
+knead|v|To press and fold dough.|Knead it for ten minutes.|P
+ferment|v|To change slowly through yeast or bacteria.|Let the cabbage ferment for a week.|O
+simmer|v|To cook just below boiling.|Let the sauce simmer.|D
+saute|v|To fry quickly in a little fat.|Saute the onions until soft.|D
+braise|v|To brown, then cook slowly in liquid.|Braise the beef for three hours.|R
+poach|v|To cook gently in liquid.|I never learned to poach an egg.|G
+blanch|v|To dip briefly in boiling water.|Blanch the beans, then cool them.|F
+sear|v|To brown quickly at high heat.|Sear the steak on both sides.|D
+broil|v|To cook under direct heat.|Broil the fish for six minutes.|D
+baste|v|To pour juices over while cooking.|Baste the turkey every half hour.|E
+marinate|v|To soak in a flavored liquid.|Marinate the tofu overnight.|D
+caramelize|v|To brown sugar by heating.|Wait for the onions to caramelize.|E
+deglaze|v|To loosen browned bits with liquid.|Deglaze the pan with wine.|W
+julienne|v|To cut into thin strips.|Julienne the carrots.|B
+mince|v|To cut into very small pieces.|Mince the garlic finely.|N
+dice|v|To cut into small cubes.|Dice two onions.|N
+whisk|v|To beat quickly with light strokes.|Whisk the eggs with sugar.|H
+drizzle|v|To pour in a thin stream.|Drizzle honey over the figs.|E
+render|v|To melt fat slowly out of meat.|Render the bacon on low heat.|D
+infuse|v|To soak so that flavor spreads.|Infuse the milk with vanilla.|A
+steep|v|To soak in hot liquid.|Steep the tea for four minutes.|O
+nourish|v|To feed and keep healthy.|Soup can nourish body and soul.|F
+nutritious|a|Giving the body what it needs.|Lentils are cheap and nutritious.|F
+wholesome|a|Good for body or mind.|They ate plain, wholesome food.|F
+sustenance|n|Food and drink that keep you alive.|We had nuts for sustenance.|O
+victuals|n|Food supplies.|They packed victuals for a week.|O
+provender|n|Food, especially for animals.|The barn held provender for winter.|O
+larder|n|A cool room for storing food.|The larder was full of jam.|N
+buffet|n|A meal where guests serve themselves.|The buffet closed at nine.|B
+banquet|n|A large formal meal.|The banquet had nine courses.|W
+feast|n|A large, special meal.|We had a feast on New Year's Day.|D
+potluck|n|A meal to which each guest brings a dish.|Bring a salad to the potluck.|X
+aperitif|n|A drink before a meal.|We had an aperitif on the terrace.|A
+sommelier|n|A wine expert in a restaurant.|The sommelier suggested a red.|W
+patisserie|n|A shop that sells French pastries.|The patisserie opens at six.|P
+bistro|n|A small, simple restaurant.|We ate at a bistro by the canal.|R
+crumb|n|A tiny piece of bread or cake.|There wasn't a crumb left.|E
+zucchini|n|A long green summer squash.|She grilled a zucchini.|F
+shallot|n|A small, mild onion.|Chop one shallot.|L
+saffron|n|A costly orange-yellow spice.|A pinch of saffron colors the rice.|E
+cardamom|n|A sweet, strong spice.|Add cardamom to the coffee.|F
+turmeric|n|A yellow spice used in curry.|Turmeric stained my fingers.|E
+cilantro|n|The fresh leaves of coriander.|Some people hate cilantro.|F
+arugula|n|A peppery salad leaf.|Top the pizza with arugula.|F
+pomegranate|n|A red fruit full of juicy seeds.|He split a pomegranate in two.|C
+persimmon|n|A sweet orange fruit of autumn.|A ripe persimmon is soft as jam.|B
+quince|n|A hard, sour, yellow fruit.|Quince makes a lovely jelly.|S
+truffle|n|A prized underground fungus.|The pig dug up a truffle.|O
+caviar|n|Salted fish eggs, eaten as a luxury.|They served caviar on toast.|J
+nectar|n|A sweet liquid in flowers.|Bees gather nectar.|A
+ambrosia|n|The food of the gods.|After the hike, toast was ambrosia.|A
+treacle|n|A thick, dark syrup.|She poured treacle on the sponge.|O
+molasses|n|A dark syrup from sugar making.|Molasses gives the cake its color.|O
+decant|v|To pour gently from one container to another.|Decant the wine an hour early.|W
+tureen|n|A deep dish with a lid for serving soup.|She lifted the lid of the tureen.|P
+ladle|n|A large, deep spoon for serving.|He filled each bowl with a ladle.|N
+skewer|n|A long pin that holds food over a fire.|Thread the shrimp on a skewer.|D

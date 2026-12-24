@@ -1,0 +1,122 @@
+nexus|n|A link that ties several things together.|The office is a nexus for the whole trade.|X
+synergy|n|Extra benefit from working together.|The two teams found real synergy.|X
+leverage|n|Power to influence a result.|A rival offer gave her leverage.|U
+delegate|v|To give a task to someone else.|Good managers delegate early.|H
+mitigate|v|To make less harmful.|Backups mitigate the risk of data loss.|G
+stakeholder|n|Anyone affected by a decision.|We asked every stakeholder for a view.|I
+liaise|v|To keep contact between groups.|I liaise with the design team.|X
+arbitrate|v|To settle a dispute as a neutral judge.|She was asked to arbitrate the claim.|N
+tenure|n|The time someone holds a job.|Profits doubled during her tenure.|E
+attrition|n|A slow loss of staff or strength.|Attrition cut the team from ten to six.|M
+consolidate|v|To combine into one stronger whole.|They will consolidate three offices.|I
+contingency|n|A plan for something that might happen.|Keep some cash as a contingency.|N
+fiduciary|a|Involving a duty of trust over money.|The board has a fiduciary duty.|E
+remuneration|n|Payment for work.|The remuneration is fair for the hours.|E
+stipend|n|A fixed, regular payment.|Interns receive a small stipend.|E
+severance|n|Pay given when a job ends.|He got six months of severance.|M
+incumbent|n|The person who now holds a post.|The incumbent retires in June.|N
+protocol|n|The official way of doing things.|Follow the safety protocol.|N
+benchmark|n|A standard to measure against.|Last year's sales are our benchmark.|H
+scalable|a|Able to grow without breaking.|We need a scalable system.|F
+autonomy|n|Freedom to make your own decisions.|Senior staff have more autonomy.|H
+accountable|a|Expected to answer for results.|One person is accountable for the budget.|I
+collaborate|v|To work together.|Two rivals chose to collaborate.|X
+facilitate|v|To make easier.|She will facilitate the workshop.|G
+implement|v|To put into action.|We implement the new rules on Monday.|Q
+prioritize|v|To decide what comes first.|Prioritize the tasks that block others.|Q
+streamline|v|To make simpler and faster.|We must streamline the approval process.|Q
+deliverable|n|Something that must be produced.|The first deliverable is a draft.|V
+agenda|n|A list of things to discuss.|Lunch is not on the agenda.|N
+itinerary|n|A planned route or schedule.|Your itinerary includes two flights.|H
+memorandum|n|A short written message at work.|A memorandum went to all staff.|N
+quorum|n|The minimum number needed for a vote.|We were one short of a quorum.|I
+ratify|v|To approve officially.|Members must ratify the contract.|U
+mandate|n|An official order or authority.|She has a mandate to cut costs.|U
+oversight|n|Supervision, or a mistake of not noticing.|The missing page was an oversight.|N
+logistics|n|The planning of how things get moved.|Logistics nearly sank the event.|O
+procurement|n|The act of buying supplies.|Procurement takes about a month.|E
+solvent|a|Able to pay what is owed.|The firm is solvent again.|G
+insolvent|a|Unable to pay debts.|Two suppliers went insolvent.|M
+overhead|n|The regular costs of running a business.|Rent is our biggest overhead.|N
+amortize|v|To pay off a cost over time.|We amortize the van over five years.|N
+audit|n|An official check of accounts.|The audit found two errors.|Q
+arrears|n|Money owed that is late.|The tenant is in arrears.|M
+collateral|n|Property promised against a loan.|The shop was collateral for the loan.|E
+equity|n|Ownership value, or fairness.|Founders kept most of the equity.|E
+dividend|n|A share of profit paid to owners.|The dividend rose by two cents.|E
+subsidiary|n|A company owned by another.|The subsidiary makes tires.|I
+conglomerate|n|A large group of different companies.|A conglomerate bought the bakery.|I
+franchise|n|A right to sell under a company's name.|She runs a coffee franchise.|B
+monopoly|n|Total control of a market.|One airline has a monopoly on the route.|U
+cartel|n|Firms that secretly fix prices.|The cartel was fined millions.|J
+entrepreneur|n|One who starts businesses.|She became an entrepreneur at 19.|A
+venture|n|A risky new project or business.|Their first venture sold umbrellas.|A
+patent|n|The legal right to an invention.|He holds a patent for the hinge.|V
+proprietary|a|Owned and protected by a company.|The sauce is a proprietary recipe.|J
+infringe|v|To break a rule or right.|Does the logo infringe a trademark?|R
+indemnity|n|Protection against loss.|The contract includes an indemnity.|N
+liability|n|Legal responsibility, or a disadvantage.|The old truck is a liability.|R
+litigation|n|The process of taking legal action.|They settled to avoid litigation.|C
+stipulate|v|To demand as part of an agreement.|The terms stipulate cash only.|N
+renege|v|To go back on a promise.|They tried to renege on the deal.|J
+rescind|v|To cancel officially.|The firm had to rescind the offer.|R
+rebate|n|Money given back after a payment.|Mail the form for a $20 rebate.|E
+allocate|v|To set aside for a purpose.|We allocate ten hours to testing.|N
+allot|v|To give out as a share.|They allot one desk per person.|N
+disburse|v|To pay out from a fund.|The charity will disburse grants in May.|E
+reimburse|v|To pay back money spent.|We reimburse travel costs.|E
+apprentice|n|One who learns a trade on the job.|The apprentice wired the lamp.|V
+internship|n|A trial period of work to learn.|Her internship led to a job.|F
+mentor|n|An experienced guide.|My first boss became my mentor.|A
+vocation|n|Work one feels called to do.|Teaching is her vocation.|D
+sabbatical|n|A long paid break from work.|He wrote a book on his sabbatical.|H
+moonlight|v|To work a second job in secret.|Teachers moonlight as drivers.|J
+freelance|a|Working for many clients, not one employer.|She does freelance illustration.|H
+colleague|n|A person you work with.|A colleague covered my shift.|P
+subordinate|n|A person of lower rank.|He never blamed a subordinate.|N
+hierarchy|n|A system of ranks.|The firm has a flat hierarchy.|I
+bureaucracy|n|Too many rules and officials.|Bureaucracy slowed the permit.|N
+nepotism|n|Favoring relatives for jobs.|Hiring his son looked like nepotism.|J
+meritocracy|n|A system that rewards ability.|They claim to run a meritocracy.|E
+morass|n|A confused situation, hard to escape.|We sank into a morass of forms.|O
+bottleneck|n|A point that slows everything.|Packing is the bottleneck.|R
+backlog|n|A pile of work not yet done.|We cleared the backlog by Friday.|N
+workload|n|The amount of work to do.|My workload doubles in March.|R
+turnover|n|Sales, or the rate at which staff leave.|High turnover hurts training.|T
+throughput|n|The amount handled in a set time.|The new line has twice the throughput.|Q
+output|n|The amount produced.|Output fell during the strike.|N
+metric|n|A measure used to judge success.|Pick one metric and watch it.|N
+feedback|n|Comments on how something went.|Her feedback was short and useful.|G
+appraisal|n|A formal judgment of value or work.|My annual appraisal is tomorrow.|N
+caveat|n|A warning or condition.|I agree, with one caveat.|A
+proviso|n|A condition in an agreement.|She agreed, with the proviso of a refund.|N
+addendum|n|Something added at the end.|An addendum lists the prices.|N
+clause|n|A section of a legal document.|Read the clause about fees.|N
+breach|n|A failure to keep to a rule or contract.|Late payment is a breach.|C
+tender|n|A formal offer to do work for a price.|We won the tender for the bridge.|U
+prospectus|n|A document describing an investment.|The prospectus runs to 90 pages.|N
+portfolio|n|A collection of work or investments.|Bring your portfolio to the interview.|V
+niche|n|A small, special part of a market.|They found a niche in left-handed tools.|F
+lead time|n|The wait between order and delivery.|The lead time is six weeks.|K
+pro bono|a|Done for free for the public good.|The firm takes on pro bono cases.|P
+per diem|n|A daily allowance for expenses.|The per diem covers meals.|E
+ad hoc|a|Made for one particular purpose.|An ad hoc group solved it in a day.|X
+de facto|a|Existing in fact, if not officially.|She is the de facto manager.|I
+status quo|n|The way things are now.|No one dared upset the status quo.|N
+expertise|n|Special skill or knowledge.|We need your expertise on tax.|Q
+initiative|n|The ability to act first, or a new plan.|She showed initiative and called them.|A
+pivotal|a|Of central importance.|It was a pivotal hire.|U
+interim|a|Meant for the time between.|He serves as interim director.|K
+perquisite|n|An extra benefit of a job.|A free lunch is a perquisite here.|P
+punctual|a|Arriving on time.|Be punctual for the interview.|N
+proficient|a|Skilled through practice.|She is proficient in Excel.|Q
+industrious|a|Hardworking.|He is an industrious baker.|V
+lax|a|Not strict enough.|Security was lax at night.|K
+negotiate|v|To talk in order to reach a deal.|Always negotiate the start date.|U
+concession|n|Something given up to reach a deal.|Free delivery was their one concession.|P
+outsource|v|To pay outsiders to do work.|They outsource the payroll.|H
+overhaul|v|To examine and improve completely.|We need to overhaul the website.|V
+redress|n|Payment or action to fix a wrong.|Workers sought redress for lost pay.|I
+tactician|n|A person skilled at planning moves.|She is a sharp tactician in talks.|Q
+trajectory|n|The path something follows.|Her career trajectory is steep.|H
+commensurate|a|Equal in measure.|Pay is commensurate with experience.|N

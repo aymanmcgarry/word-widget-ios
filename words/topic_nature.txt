@@ -1,0 +1,121 @@
+verdant|a|Green with healthy plants.|We walked through a verdant valley.|F
+arboreal|a|Living in trees.|The sloth is an arboreal animal.|F
+arbor|n|A shady place under climbing plants.|Roses covered the arbor.|F
+canopy|n|The leafy top layer of a forest.|Monkeys crossed the canopy.|F
+undergrowth|n|Bushes and plants below trees.|Something rustled in the undergrowth.|F
+thicket|n|A dense group of bushes.|The deer hid in a thicket.|F
+copse|n|A small group of trees.|A copse of birch stood on the hill.|F
+grove|n|A small wood or orchard.|They picnicked in an olive grove.|O
+glade|n|An open space in a forest.|Sun lit the glade.|S
+sylvan|a|Relating to woods.|The hotel has a sylvan setting.|F
+bucolic|a|Relating to pleasant country life.|The painting shows a bucolic scene.|S
+pastoral|a|Relating to fields and shepherds.|It is a quiet pastoral landscape.|S
+idyllic|a|Peaceful and beautiful.|They have an idyllic cottage.|A
+meadow|n|A field of grass and wildflowers.|Poppies filled the meadow.|S
+heath|n|Open land covered in low shrubs.|Ponies graze on the heath.|L
+moor|n|High, open, wild land.|Mist rolled across the moor.|N
+marsh|n|Low, wet land.|Herons feed in the marsh.|O
+bog|n|Soft, wet, spongy ground.|He lost a boot in the bog.|O
+fen|n|Low land covered with shallow water.|Reeds grew across the fen.|G
+wetland|n|Land soaked with water.|The wetland shelters rare birds.|G
+estuary|n|The wide mouth of a river at the sea.|Seals rest in the estuary.|G
+delta|n|Land where a river splits before the sea.|Rice grows in the delta.|G
+tributary|n|A stream that flows into a larger one.|The creek is a tributary of the Ohio.|G
+rivulet|n|A very small stream.|A rivulet ran down the window.|G
+brook|n|A small stream.|We crossed the brook on stones.|G
+cascade|n|A small waterfall.|A cascade fell into the pool.|H
+cataract|n|A large waterfall.|We heard the cataract from a mile away.|H
+eddy|n|A small whirl of water or air.|A leaf spun in the eddy.|G
+ripple|n|A small wave.|The duck left hardly a ripple.|G
+surf|n|Waves breaking on the shore.|The surf was loud all night.|G
+tide|n|The regular rise and fall of the sea.|The tide took our sandcastle.|I
+lagoon|n|A calm lake cut off from the sea.|Turtles swim in the lagoon.|G
+atoll|n|A ring-shaped coral island.|The atoll is barely above water.|G
+archipelago|n|A group of islands.|Ferries link the archipelago.|H
+isthmus|n|A narrow strip joining two lands.|A road runs along the isthmus.|O
+peninsula|n|Land almost surrounded by water.|The peninsula has 12 beaches.|H
+promontory|n|High land that juts into the sea.|A lighthouse stands on the promontory.|I
+cove|n|A small, sheltered bay.|We anchored in a quiet cove.|G
+fjord|n|A deep, narrow inlet between cliffs.|The ship entered the fjord at dawn.|I
+ravine|n|A deep, narrow valley.|A rope bridge crossed the ravine.|O
+gorge|n|A steep, narrow valley with a river.|The train follows the gorge.|R
+canyon|n|A deep valley with steep sides.|His shout echoed in the canyon.|D
+crevasse|n|A deep crack in ice.|A ladder lay across the crevasse.|H
+crevice|n|A narrow crack in rock.|A lizard slipped into a crevice.|O
+precipice|n|A very steep cliff.|The goat stood at the precipice.|I
+bluff|n|A high, steep bank.|The house sits on a bluff.|O
+summit|n|The top of a mountain.|We reached the summit by noon.|H
+ridge|n|A long, narrow crest.|Pines grow along the ridge.|I
+plateau|n|A high, flat area of land.|The village is on a windy plateau.|O
+mesa|n|A flat-topped hill with steep sides.|The mesa glowed red at sunset.|R
+butte|n|A lone, steep hill with a flat top.|One butte stood in the desert.|R
+knoll|n|A small round hill.|We sat on a grassy knoll.|F
+dune|n|A hill of sand made by wind.|The dune moves a little each year.|E
+oasis|n|A place with water in a desert.|Palms marked the oasis.|G
+savanna|n|A grassy plain with few trees.|Lions rest on the savanna.|E
+steppe|n|A vast, treeless, grassy plain.|Horses crossed the steppe.|S
+tundra|n|A cold, treeless plain.|Reindeer cross the tundra.|H
+glacier|n|A slow-moving river of ice.|The glacier shrinks each summer.|H
+moraine|n|Rocks left behind by a glacier.|We hiked over the moraine.|N
+permafrost|n|Ground that stays frozen all year.|The house was built on permafrost.|N
+floe|n|A sheet of floating ice.|A seal dozed on a floe.|H
+hoarfrost|n|White, feathery frost.|Hoarfrost covered every twig.|H
+rime|n|A coating of frost.|Rime whitened the fence.|H
+dew|n|Drops of water that form at night.|The grass was wet with dew.|G
+squall|n|A sudden, violent wind.|A squall flipped the boat.|N
+gale|n|A very strong wind.|The gale took down two trees.|N
+tempest|n|A violent storm.|The tempest lasted three days.|J
+deluge|n|A great flood or heavy rain.|The deluge filled the cellar.|I
+downpour|n|A sudden heavy rain.|We were caught in a downpour.|I
+monsoon|n|A season of heavy rain.|Farmers wait for the monsoon.|G
+drought|n|A long time without rain.|The drought killed the corn.|D
+mirage|n|Something seen that is not there.|The lake was only a mirage.|T
+overcast|a|Covered with clouds.|The morning was gray and overcast.|N
+nocturnal|a|Active at night.|Owls are nocturnal.|J
+diurnal|a|Active in the day.|Squirrels are diurnal.|A
+vernal|a|Relating to spring.|The vernal rains came early.|S
+autumnal|a|Relating to the fall season.|The room had autumnal colors.|D
+wintry|a|Cold and snowy.|A wintry wind came off the lake.|H
+solstice|n|The longest or shortest day of the year.|They light fires at the solstice.|A
+equinox|n|When day and night are equal in length.|The equinox falls in late March.|X
+dusk|n|The time just before night.|Bats come out at dusk.|K
+twilight|n|The soft light after sunset.|We rowed home in the twilight.|K
+aurora|n|Bands of colored light in polar skies.|Green aurora danced overhead.|F
+celestial|a|Relating to the sky or heavens.|He mapped celestial bodies.|I
+lunar|a|Relating to the moon.|The lunar surface is dusty.|N
+constellation|n|A group of stars that forms a pattern.|Orion is an easy constellation.|J
+meteor|n|A streak of light from burning space rock.|A meteor crossed the sky.|X
+horizon|n|The line where earth meets sky.|A ship appeared on the horizon.|A
+flora|n|The plants of a region.|The island's flora is unique.|F
+fauna|n|The animals of a region.|The desert fauna hides by day.|O
+foliage|n|The leaves of plants.|We drove north to see the foliage.|D
+frond|n|A large divided leaf, as of a fern.|A palm frond shaded the door.|F
+tendril|n|A thin, curling stem of a climbing plant.|A tendril wrapped the wire.|F
+petal|n|A colored part of a flower.|One petal fell on the page.|L
+pollen|n|Fine powder made by flowers.|Pollen makes me sneeze.|E
+pollinate|v|To carry pollen from flower to flower.|Bees pollinate the apple trees.|E
+germinate|v|To begin to grow from a seed.|The beans germinate in a week.|F
+sapling|n|A young tree.|We planted an oak sapling.|F
+deciduous|a|Losing its leaves each year.|Maples are deciduous.|D
+coniferous|a|Bearing cones, as pines do.|A coniferous forest smells of resin.|F
+perennial|a|Living or returning for many years.|Mint is a perennial herb.|F
+lichen|n|A crusty growth on rocks and trees.|Lichen covered the old wall.|O
+moss|n|A soft green plant on damp ground.|The stones were thick with moss.|F
+humus|n|Dark, rich matter in soil.|Worms help make humus.|O
+loam|n|Rich, crumbly soil.|Carrots do well in sandy loam.|O
+silt|n|Fine soil left by water.|Silt blocked the harbor.|O
+sediment|n|Matter that settles at the bottom.|The river carries sediment to the sea.|O
+erosion|n|The slow wearing away of land.|Erosion is eating the cliff.|O
+fossil|n|Remains of ancient life in rock.|She found a fern fossil.|N
+habitat|n|The natural home of a living thing.|The pond is a habitat for newts.|F
+ecosystem|n|Living things and their surroundings.|One new fish changed the ecosystem.|F
+biodiversity|n|The variety of life in a place.|Hedges support biodiversity.|F
+symbiosis|n|Two species living in close partnership.|The fish and shrimp live in symbiosis.|X
+predator|n|An animal that hunts others.|The owl is a silent predator.|C
+scavenger|n|An animal that eats dead things.|The vulture is a scavenger.|O
+hibernate|v|To sleep through the winter.|Bears hibernate in caves.|J
+migrate|v|To move with the seasons.|Geese migrate in huge flocks.|H
+plumage|n|A bird's feathers.|The male has brighter plumage.|G
+feral|a|Wild, after being tame.|A feral cat lives behind the shop.|O
+chrysalis|n|The case in which a butterfly forms.|The chrysalis hung from a leaf.|K
+metamorphosis|n|A complete change of form.|A tadpole's metamorphosis takes weeks.|K

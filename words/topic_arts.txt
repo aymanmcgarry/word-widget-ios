@@ -1,0 +1,139 @@
+aesthetic|a|Relating to beauty.|The choice was purely aesthetic.|L
+avant-garde|a|New and experimental.|They staged an avant-garde opera.|X
+abstract|a|Not showing things as they look.|He paints large abstract shapes.|X
+allegory|n|A story with a hidden meaning.|The fable is an allegory of greed.|K
+alliteration|n|Repeating the same first sound.|"Wild wind" is alliteration.|B
+allusion|n|An indirect reference.|The title is an allusion to Homer.|K
+anthology|n|A collection of writings.|Her poem opens the anthology.|V
+aria|n|A song for one voice in an opera.|The aria brought down the house.|L
+arpeggio|n|Notes of a chord played one by one.|He practiced one arpeggio all day.|G
+artisan|n|A skilled worker in a craft.|An artisan carved the door.|V
+atelier|n|An artist's studio.|Her atelier smells of turpentine.|V
+ballad|n|A song that tells a story.|He sang a ballad about a lost ship.|M
+baroque|a|Highly ornate, as 1600s European art.|The church has a baroque ceiling.|W
+bravura|n|Brilliant skill in performance.|She played the finale with bravura.|D
+burlesque|n|A comic, exaggerated imitation.|The play is a burlesque of royal life.|B
+calligraphy|n|The art of beautiful handwriting.|The menu was done in calligraphy.|J
+cameo|n|A brief appearance by a known person.|The author has a cameo in the film.|P
+canon|n|The works accepted as the best.|She joined the literary canon.|E
+canvas|n|Cloth stretched for painting.|The canvas is ten feet wide.|O
+caricature|n|A drawing that exaggerates features.|The caricature gave him huge ears.|B
+catharsis|n|Release of strong feelings through art.|A good cry at the movies is catharsis.|G
+chiaroscuro|n|Strong contrast of light and dark.|Rembrandt was a master of chiaroscuro.|J
+choreography|n|The planned steps of a dance.|The choreography took a month.|L
+cinematic|a|Like a film.|The novel has a cinematic opening.|J
+cliche|n|A phrase or idea used too often.|"At the end of the day" is a cliche.|N
+coda|n|The closing part of a piece.|A quiet coda ends the song.|K
+collage|n|A picture made of pasted pieces.|She made a collage from tickets.|X
+composition|n|The way parts are arranged.|The photo has a strong composition.|I
+concerto|n|A piece for soloist and orchestra.|He wrote a concerto for tuba.|W
+contrapuntal|a|Weaving several melodies together.|The fugue is a contrapuntal form.|I
+critique|n|A careful judgment of a work.|Her critique was fair and detailed.|Q
+crescent|n|A thin curved shape, like a new moon.|A silver crescent hung on the wall.|N
+cubism|n|Art that breaks objects into flat shapes.|Picasso helped invent cubism.|X
+debut|n|A first public appearance.|She made her debut at 16.|A
+decoupage|n|Decorating with cut paper.|The box is covered in decoupage.|P
+denouement|n|The final part, when all is explained.|The denouement surprised everyone.|A
+dialogue|n|The spoken words in a story.|The dialogue sounds real.|H
+diptych|n|A work on two panels.|The diptych folds shut like a book.|E
+dirge|n|A slow, sad song for the dead.|The pipes played a dirge.|M
+diva|n|A famous, demanding female singer.|The diva sent back the flowers.|W
+eclogue|n|A short poem of country life.|Virgil wrote more than one eclogue.|S
+elegy|n|A poem of mourning.|He read an elegy for his teacher.|M
+embroidery|n|Decoration sewn with thread.|The collar has fine embroidery.|P
+engraving|n|A picture cut into metal or wood.|An old engraving shows the port.|N
+ensemble|n|A group of performers.|The ensemble has seven players.|X
+epic|n|A long story of heroic deeds.|The epic runs to 12 books.|W
+epigram|n|A short, witty saying.|Oscar Wilde loved an epigram.|Q
+epigraph|n|A quotation at the start of a book.|The epigraph is from Rumi.|I
+epilogue|n|A closing section.|The epilogue is set 20 years later.|K
+etching|n|A print made with acid on metal.|A small etching hung by the door.|N
+exposition|n|The part that explains the background.|The first chapter is all exposition.|N
+falsetto|n|A very high singing voice.|He sang the chorus in falsetto.|H
+farce|n|A comedy of silly situations.|The farce has six slamming doors.|B
+figurative|a|Not literal, or showing real forms.|"Drowning in work" is figurative.|K
+filigree|n|Delicate work in fine metal wire.|The earrings are silver filigree.|N
+fresco|n|A painting on wet plaster.|A fresco covers the chapel wall.|D
+fugue|n|A piece where voices repeat one theme.|She played a Bach fugue.|I
+genre|n|A type of art or writing.|Horror is my favorite genre.|J
+glissando|n|A smooth slide between notes.|The harp plays a glissando.|G
+gouache|n|Thick, matte watercolor paint.|She works in gouache on card.|U
+harmony|n|Notes that sound good together.|The sisters sang in harmony.|G
+hue|n|A color or shade.|The walls have a warm hue.|B
+imagery|n|Pictures made by words.|The poem is rich in sea imagery.|K
+impasto|n|Paint laid on very thickly.|Van Gogh is known for impasto.|E
+impresario|n|One who puts on shows.|The impresario booked the opera house.|W
+improvise|v|To make up as you go.|Jazz players love to improvise.|X
+interlude|n|A short piece between longer parts.|A piano interlude covered the change.|G
+irony|n|Saying the opposite of what is meant.|"Lovely weather," he said with irony.|T
+kitsch|n|Tasteless art, sometimes enjoyed as a joke.|Her shelf of kitsch includes a glass pig.|B
+kiln|n|An oven for baking clay.|The pots spend a day in the kiln.|D
+leitmotif|n|A theme that returns throughout a work.|Rain is a leitmotif in the film.|I
+libretto|n|The words of an opera.|The libretto is in Italian.|V
+limerick|n|A funny poem of five lines.|He wrote a limerick about his boss.|B
+lyrical|a|Expressing feeling in a beautiful way.|It is a slow, lyrical film.|L
+lithograph|n|A print made from a flat stone or plate.|The lithograph is number 12 of 50.|N
+lullaby|n|A song to send a child to sleep.|She hummed a lullaby.|K
+macabre|a|Gruesome and concerned with death.|He draws macabre cartoons.|J
+maestro|n|A great conductor or musician.|The maestro raised his baton.|W
+magnum opus|n|An artist's greatest work.|The mural is her magnum opus.|E
+medley|n|A mix of tunes played as one.|The band played a medley of hits.|X
+melodrama|n|A story with exaggerated emotion.|The finale was pure melodrama.|L
+memoir|n|A written account of one's own life.|Her memoir begins in a circus.|A
+metaphor|n|Describing one thing as another.|"Time is a thief" is a metaphor.|K
+mosaic|n|A picture made of small tiles.|A mosaic of fish covers the floor.|G
+motif|n|A repeated design or idea.|A leaf motif runs along the wall.|F
+mural|n|A picture painted on a wall.|The mural brightens the car park.|B
+muse|n|A source of inspiration.|His dog was his muse.|L
+narrative|n|A story or account.|The narrative jumps back in time.|O
+narrator|n|The one who tells a story.|The narrator is a talking cat.|O
+nocturne|n|Music that suggests the night.|She played a Chopin nocturne.|J
+novella|n|A tale between a short story and a full book.|I read the novella in one evening.|P
+ode|n|A poem of praise.|He wrote an ode to his old boots.|E
+opus|n|A numbered musical work.|This is his opus 27.|I
+ornamental|a|Meant for decoration.|The sword is ornamental.|E
+overture|n|Music that opens an opera or show.|We arrived during the overture.|A
+palette|n|A board for mixing paint, or a set of colors.|The film uses a cool palette.|X
+panorama|n|A wide view.|The balcony offers a panorama of the bay.|H
+pantomime|n|Acting without words.|He explained in pantomime.|B
+parody|n|A funny imitation.|The song is a parody of a love ballad.|T
+pastel|n|A soft, pale color or colored chalk.|She sketched the cat in pastel.|P
+pastiche|n|A work that copies another's style.|The house is a pastiche of a castle.|T
+pathos|n|A quality that stirs sadness.|The clown's act was full of pathos.|M
+pentimento|n|An earlier image showing through paint.|A pentimento reveals a second hand.|V
+perspective|n|Showing depth on a flat surface.|The road shows perfect perspective.|I
+pigment|n|A substance that gives color.|The blue pigment came from stone.|U
+pirouette|n|A full turn on one foot.|She ended with a pirouette.|P
+playwright|n|A person who writes plays.|The playwright sat in the back row.|V
+poetic|a|Beautiful and expressive.|It is a poetic way to say no.|K
+polyphony|n|Several melodies at once.|The choir sang medieval polyphony.|I
+portrait|n|A picture of a person.|The portrait follows you with its eyes.|W
+prelude|n|A short opening piece.|The prelude lasts two minutes.|A
+prologue|n|An opening section.|The prologue gives away the killer.|A
+prose|n|Ordinary writing, not poetry.|His prose is clean and dry.|N
+protagonist|n|The main character.|The protagonist never gets a name.|U
+prototype|n|A first model.|The prototype was made of cardboard.|Q
+repertoire|n|All the pieces one can perform.|Her repertoire includes 90 songs.|W
+requiem|n|Music for the dead.|The choir sang a requiem.|M
+rhapsody|n|A free, emotional piece of music.|He composed a rhapsody for piano.|L
+rococo|a|Light, curvy and very decorated.|The mirror has a rococo frame.|P
+satire|n|Humor used to criticize.|The show is a satire of office life.|D
+serenade|n|Music performed for a loved one.|He sang a serenade under her window.|L
+silhouette|n|A dark outline against light.|I knew his silhouette at once.|J
+simile|n|A comparison made with "like" or "as".|"Brave as a lion" is a simile.|K
+soliloquy|n|A speech to oneself on stage.|Hamlet's soliloquy is famous.|I
+sonata|n|A piece for one or two instruments.|The sonata has three movements.|G
+sonnet|n|A poem of 14 lines.|He wrote her a sonnet.|L
+staccato|a|Short and sharp, as notes.|Her heels made a staccato sound.|Q
+still life|n|A painting of objects.|The still life shows two lemons.|S
+stanza|n|A group of lines in a poem.|The last stanza is the saddest.|N
+tableau|n|A still, striking scene.|The family made a sleepy tableau.|A
+tapestry|n|A woven picture.|A tapestry kept out the cold.|W
+tempo|n|The speed of music.|The drummer raised the tempo.|Q
+timbre|n|The quality of a sound.|The cello has a warm timbre.|O
+tremolo|n|A trembling musical effect.|The strings play a soft tremolo.|K
+triptych|n|A work in three panels.|A triptych stands behind the altar.|E
+troupe|n|A group of touring performers.|The troupe slept on the bus.|B
+vaudeville|n|Old variety shows with songs and jokes.|His grandfather danced in vaudeville.|B
+vignette|n|A short, vivid scene.|Each chapter is a small vignette.|P
+virtuosity|n|Great skill in performance.|The solo showed off his virtuosity.|W

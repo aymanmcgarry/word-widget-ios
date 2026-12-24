@@ -1,0 +1,123 @@
+cogent|a|Clear, logical and convincing.|She made a cogent case for trains.|Q
+fallacy|n|A mistaken belief or bad argument.|It's a fallacy that bats are blind.|T
+conjecture|n|A guess based on little evidence.|His theory is pure conjecture.|K
+premise|n|A statement an argument is built on.|I don't accept your premise.|I
+inference|n|A conclusion drawn from evidence.|From the mud, her inference was rain.|Q
+corroborate|v|To support with evidence.|Two witnesses corroborate her story.|N
+substantiate|v|To give facts that prove.|Can you substantiate that claim?|N
+rebut|v|To argue against with evidence.|You have two minutes to rebut.|C
+rebuttal|n|An answer that argues against a claim.|His rebuttal was short and sharp.|C
+diatribe|n|A bitter verbal attack.|The memo was a diatribe about parking.|C
+polemic|n|A strong written or spoken attack.|She wrote a polemic against zoos.|C
+rhetoric|n|The art of persuasive speaking.|Behind the rhetoric there was no plan.|W
+dogma|n|A belief that may not be questioned.|He attacked the dogma of his party.|R
+dogmatic|a|Stating opinions as if they were facts.|She is dogmatic about grammar.|R
+partisan|a|Strongly supporting one side.|It was a loud, partisan crowd.|C
+bipartisan|a|Supported by two opposing parties.|The bill had bipartisan support.|X
+contentious|a|Likely to cause argument.|Pineapple pizza is a contentious topic.|C
+polarize|v|To split into opposite sides.|The issue may polarize voters.|X
+equivocate|v|To avoid giving a clear answer.|Politicians often equivocate.|K
+equivocal|a|Open to more than one reading.|The results were equivocal.|K
+unequivocal|a|Leaving no doubt.|His answer was an unequivocal no.|U
+hypothesis|n|An idea to be tested.|The test proved her hypothesis.|Q
+hypothetical|a|Imagined for the sake of argument.|Let's take a hypothetical case.|K
+empirical|a|Based on observation, not theory.|We need empirical evidence.|N
+axiom|n|A statement accepted as true.|"Buy low" is an old axiom.|I
+tenet|n|A main belief of a group.|Honesty is a tenet of the club.|I
+ideology|n|A system of political ideas.|Ideology blinded both sides.|R
+advocate|v|To support publicly.|They advocate shorter school days.|U
+proponent|n|A person who supports an idea.|He is a proponent of night trains.|U
+opponent|n|One who is against you.|Her opponent spoke first.|C
+adversary|n|An enemy or rival.|He shook hands with his adversary.|C
+antagonist|n|One who opposes another.|The mayor's chief antagonist was his sister.|C
+detractor|n|One who criticizes and belittles.|Even a detractor admired the speech.|M
+skeptic|n|One who doubts.|The skeptic asked for proof.|N
+heretic|n|One who rejects accepted beliefs.|They called him a heretic for using jam.|D
+concur|v|To agree.|Three doctors concur.|G
+acquiesce|v|To accept without protest.|I had to acquiesce to the new time.|K
+accede|v|To agree to a demand.|They would not accede to his terms.|G
+assent|n|Official or willing agreement.|She gave her assent with a nod.|G
+dissent|n|Disagreement with the majority.|One vote of dissent was recorded.|C
+demur|v|To raise objections politely.|He asked her to sing, but she would demur.|P
+contradict|v|To say the opposite.|The two reports contradict each other.|X
+contravene|v|To go against a rule.|The signs contravene city law.|R
+controvert|v|To argue against the truth of.|No one could controvert the figures.|C
+discredit|v|To damage trust in someone.|They tried to discredit the witness.|M
+impugn|v|To call into question.|Do not impugn my motives.|C
+altercation|n|A noisy argument.|There was an altercation over a seat.|C
+squabble|n|A petty quarrel.|The squabble was about crayons.|B
+quibble|v|To argue over small points.|Let's not quibble about pennies.|N
+nitpick|v|To find tiny faults.|I don't want to nitpick, but it's late.|N
+mediate|v|To help two sides agree.|She offered to mediate the dispute.|G
+moderator|n|One who runs a debate fairly.|The moderator cut him off.|I
+compromise|n|A deal where each side gives a little.|Thursday was our compromise.|G
+concord|n|Harmony and agreement.|The treaty brought years of concord.|G
+stalemate|n|A deadlock in which no one can win.|The talks ended in stalemate.|R
+ultimatum|n|A final demand backed by a threat.|She gave him an ultimatum.|C
+manifesto|n|A public statement of aims.|The party published its manifesto.|U
+rationale|n|The reasons behind a decision.|What is the rationale for the fee?|Q
+analogy|n|A comparison used to explain.|He used the analogy of a leaky boat.|X
+paraphrase|v|To put into other words.|Let me paraphrase your point.|K
+digression|n|A turn away from the main subject.|After a long digression, he sat down.|O
+tangent|n|A sudden change of subject.|She went off on a tangent about eels.|O
+irrelevant|a|Not connected to the matter.|My age is irrelevant.|N
+moot|a|No longer worth deciding.|It rained, so the question was moot.|N
+paradigm|n|A typical model or way of thinking.|The phone changed the whole paradigm.|X
+bias|n|An unfair leaning to one side.|Every source has some bias.|T
+prejudice|n|An opinion formed without knowledge.|He admitted his prejudice against cats.|R
+bigotry|n|Hatred of people who differ.|The book fights bigotry.|C
+propaganda|n|One-sided information used to persuade.|The poster was wartime propaganda.|C
+demagogue|n|One who wins power by stirring up anger.|The demagogue blamed newcomers.|C
+orator|n|A skilled public speaker.|She is a gifted orator.|W
+eloquence|n|Graceful, powerful speech.|His eloquence won the vote.|W
+persuasive|a|Able to change minds.|He has a persuasive smile.|L
+compelling|a|Very convincing or interesting.|She gave a compelling reason to stay.|U
+tenable|a|Able to be defended.|That view is no longer tenable.|I
+irrefutable|a|Impossible to disprove.|The photo was irrefutable proof.|H
+incontrovertible|a|Not open to question.|The evidence is incontrovertible.|H
+debatable|a|Open to argument.|Whether it's art is debatable.|K
+disputatious|a|Fond of arguing.|He came from a disputatious family.|C
+litigious|a|Quick to go to court.|Our litigious neighbor sued the cat's owner.|C
+objective|a|Based on facts, not feelings.|Try to give an objective view.|N
+subjective|a|Based on personal feelings.|Taste is subjective.|L
+detached|a|Not emotionally involved.|A judge must stay detached.|N
+candidate|n|One who seeks a job or office.|Each candidate spoke for five minutes.|U
+constituent|n|A voter in a politician's area.|A constituent asked about the bridge.|N
+referendum|n|A public vote on one question.|The referendum was close.|U
+veto|n|The power to reject.|The president used his veto.|R
+filibuster|n|A long speech to block a vote.|The filibuster lasted 15 hours.|K
+caucus|n|A meeting of members of a party.|The caucus met behind closed doors.|J
+coalition|n|A union of groups for one purpose.|Four parties formed a coalition.|X
+faction|n|A small group that disagrees with the rest.|One faction wanted to leave.|C
+allegiance|n|Loyalty to a group or cause.|He switched allegiance twice.|I
+sovereignty|n|Supreme power over a territory.|Both states claimed sovereignty.|W
+autocrat|n|A ruler with total power.|The autocrat banned umbrellas.|R
+tyranny|n|Cruel, unfair rule.|They fled from tyranny.|C
+anarchy|n|A state without government or order.|Without the referee it was anarchy.|T
+democracy|n|Government by the people.|Democracy needs patience.|H
+egalitarian|a|Believing that all people are equal.|They ran an egalitarian household.|H
+liberty|n|Freedom.|They fought for liberty.|H
+justice|n|Fair treatment.|She waited years for justice.|I
+injustice|n|Unfair treatment.|He could not ignore the injustice.|C
+verdict|n|A decision reached after judging.|The verdict came after two hours.|N
+testimony|n|A formal statement of evidence.|Her testimony changed the case.|N
+allegation|n|A claim not yet proved.|He denied every allegation.|J
+insinuate|v|To suggest something bad indirectly.|Did you insinuate that I cheated?|J
+imply|v|To suggest without saying.|I didn't imply you were wrong.|K
+assertion|n|A confident statement.|Back up that assertion.|U
+contention|n|A point argued, or a disagreement.|My contention is that both are wrong.|C
+proposition|n|A statement or offer to consider.|He came to me with a proposition.|A
+syllogism|n|An argument of two premises and a conclusion.|He proved it with a neat syllogism.|I
+sophistry|n|Clever but false reasoning.|His defense was pure sophistry.|T
+casuistry|n|Clever, misleading moral reasoning.|He excused it with casuistry.|T
+dialectic|n|Finding truth by weighing opposing ideas.|Socrates taught by dialectic.|I
+discourse|n|Serious discussion.|We need calmer public discourse.|I
+parley|n|A talk between enemies.|The captains met for a parley.|O
+overrule|v|To reject a decision using higher power.|The judge can overrule you.|R
+refrain|v|To hold yourself back.|Please refrain from shouting.|N
+retract|v|To take back a statement.|The paper had to retract the story.|K
+recant|v|To give up a belief publicly.|Galileo was forced to recant.|M
+vocal|a|Expressing opinions freely.|She is a vocal critic of the plan.|B
+outspoken|a|Saying exactly what you think.|An outspoken nurse changed the rules.|U
+controversy|n|Public disagreement.|The statue caused controversy.|C
+clincher|n|The point that settles an argument.|The price was the clincher.|Q

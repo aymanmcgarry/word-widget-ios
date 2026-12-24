@@ -1,0 +1,169 @@
+hackneyed|a|Overused and no longer interesting.|He ended with a hackneyed joke.|N
+hapless|a|Unlucky.|The hapless tourist lost his bag again.|M
+harangue|n|A long, angry speech.|We sat through an hour's harangue.|C
+harbinger|n|A sign of what is coming.|The robin is a harbinger of spring.|A
+heinous|a|Shockingly evil.|It was a heinous crime.|C
+hiatus|n|A break or gap.|The band is back after a long hiatus.|G
+hubris|n|Pride so great it leads to a fall.|Hubris sank the company.|W
+illustrious|a|Famous for great achievements.|She retired after an illustrious career.|E
+imbue|v|To fill with a feeling or quality.|He could imbue a dull poem with life.|L
+immutable|a|Never changing.|There are no immutable rules in art.|I
+impasse|n|A point where no progress is possible.|Talks have reached an impasse.|R
+impede|v|To slow or block.|Fallen trees impede the traffic.|R
+impervious|a|Not affected by something.|She seems impervious to cold.|N
+impetus|n|The force that gets something moving.|The prize gave him fresh impetus.|U
+implacable|a|Impossible to calm or satisfy.|He made an implacable enemy.|C
+implore|v|To beg with great feeling.|I implore you to see a doctor.|L
+incisive|a|Clear, sharp and to the point.|She asked one incisive question.|Q
+inclement|a|Stormy or cold, of weather.|The game was off due to inclement weather.|I
+incognito|d|With your identity hidden.|The star shopped incognito.|J
+incongruous|a|Out of place.|His tie looked incongruous at the beach.|T
+incredulous|a|Unable to believe something.|She gave me an incredulous stare.|T
+indelible|a|Impossible to remove or forget.|The trip left an indelible impression.|W
+inexorable|a|Impossible to stop.|We watched the tide's inexorable rise.|I
+inherent|a|Existing as a natural part.|There are risks inherent in climbing.|F
+innocuous|a|Harmless.|It began with an innocuous question.|G
+innuendo|n|A sly hint, often a rude one.|The sketch relied on innuendo.|L
+insidious|a|Causing harm slowly and secretly.|Damp is an insidious problem.|J
+insipid|a|Without flavor or interest.|The soup was thin and insipid.|N
+inundate|v|To flood or overwhelm.|Fans inundate her with letters.|G
+jaunty|a|Lively and confident.|He wore his cap at a jaunty angle.|B
+jettison|v|To throw away what is not wanted.|We had to jettison the old plan.|Q
+judicious|a|Showing good sense.|Make judicious use of salt.|N
+juxtapose|v|To place side by side to compare.|The photos juxtapose old and new.|X
+lackluster|a|Without energy or shine.|It was a lackluster performance.|N
+languish|v|To suffer or be neglected for a long time.|His guitar was left to languish in a cupboard.|M
+latent|a|Present but not yet showing.|She found a latent talent for math.|F
+laud|v|To praise publicly.|Parents laud the new principal.|E
+levity|n|Humor in a serious situation.|A little levity helped us all.|A
+lucid|a|Clear and easy to understand.|He gave a lucid account of the crash.|H
+luminous|a|Giving off soft, steady light.|The harbor was luminous under the moon.|A
+lurid|a|Shocking, or harshly bright.|The paper printed every lurid detail.|C
+malleable|a|Easily shaped or influenced.|Gold is a malleable metal.|E
+mollify|v|To make less angry.|Flowers failed to mollify her.|P
+nascent|a|Just beginning to exist.|She runs a nascent bakery business.|A
+nebulous|a|Vague and without clear form.|He had a nebulous idea for an app.|K
+nefarious|a|Wicked.|They used the data for nefarious ends.|J
+noxious|a|Harmful or poisonous.|Noxious fumes filled the garage.|O
+obfuscate|v|To make something harder to understand.|Long words often obfuscate the point.|J
+oblique|a|Indirect or slanting.|He made an oblique reference to his ex.|K
+onerous|a|Heavy and difficult, as a duty.|Caring for ten cats is onerous.|R
+ostensible|a|Seeming to be true, but perhaps not.|His ostensible reason was a headache.|T
+ostentatious|a|Showy in order to impress.|They built an ostentatious gate.|W
+ostracize|v|To shut someone out of a group.|Do not ostracize the new kid.|N
+palatable|a|Pleasant to taste, or acceptable.|Honey made the medicine palatable.|D
+palpable|a|So strong it can almost be felt.|The relief in the room was palpable.|X
+panacea|n|A cure for every problem.|Money is not a panacea.|G
+paradox|n|A statement that seems to contradict itself.|It's a paradox that less can be more.|X
+paragon|n|A perfect model of a quality.|She is a paragon of patience.|E
+penchant|n|A strong liking.|He has a penchant for loud socks.|L
+perfunctory|a|Done without care or interest.|He gave a perfunctory smile.|N
+pernicious|a|Very harmful, often in a hidden way.|Gossip has a pernicious effect.|J
+pertinent|a|Relevant to the matter.|Please bring any pertinent papers.|Q
+peruse|v|To read carefully.|I like to peruse the menu first.|I
+pervasive|a|Spread through every part.|A pervasive smell of paint met us.|K
+pithy|a|Short and full of meaning.|He is known for pithy advice.|Q
+platitude|n|A dull remark said as if it were wise.|She offered a platitude about time.|N
+plethora|n|A very large or excessive amount.|There is a plethora of cookbooks.|F
+poignant|a|Causing deep sadness or feeling.|The film has a poignant ending.|M
+precipitous|a|Very steep or sudden.|There was a precipitous drop in sales.|I
+preclude|v|To make impossible.|Rain does not preclude a picnic.|R
+prescient|a|Knowing what will happen.|Her warning now seems prescient.|J
+prodigious|a|Amazingly large or great.|He has a prodigious appetite.|U
+propensity|n|A natural tendency.|She has a propensity to overpack.|K
+prosaic|a|Ordinary and without imagination.|The truth was more prosaic.|N
+quandary|n|A state of not knowing what to do.|I'm in a quandary over the two offers.|J
+quell|v|To calm or put a stop to.|One phone call helped quell the rumor.|I
+quixotic|a|Hopeful and noble but not practical.|He made a quixotic run for mayor.|T
+raze|v|To destroy a building completely.|They plan to raze the old stadium.|C
+reciprocate|v|To give or feel the same in return.|She invited us, so we must reciprocate.|P
+redolent|a|Smelling strongly of, or bringing to mind.|The hall was redolent of pine.|F
+remiss|a|Careless about a duty.|I'd be remiss not to thank the cooks.|M
+repudiate|v|To reject or refuse to accept.|He had to repudiate his own report.|R
+respite|n|A short rest from something hard.|The shade gave some respite from the heat.|G
+resplendent|a|Shining and splendid.|She was resplendent in gold.|E
+revelry|n|Noisy celebration.|The revelry went on until dawn.|B
+rife|a|Widespread, usually of something bad.|The town was rife with rumors.|O
+salient|a|Most important or noticeable.|He listed the salient points.|U
+sardonic|a|Mocking in a bitter way.|She gave a sardonic laugh.|D
+satiate|v|To satisfy fully.|Nothing could satiate his curiosity.|D
+scathing|a|Severely critical.|The review was scathing.|C
+scrupulous|a|Careful to be honest and exact.|She is scrupulous about expenses.|N
+serendipity|n|Finding something good by luck.|They met by pure serendipity.|A
+spurious|a|False, though it may look real.|He made a spurious claim to the land.|T
+stringent|a|Strict and exact.|The lab has stringent rules.|N
+strident|a|Loud and harsh.|Her voice grew strident.|C
+stymie|v|To block or prevent.|A missing form can stymie the sale.|R
+succumb|v|To give in to something stronger.|I always succumb to dessert.|L
+superfluous|a|More than is needed.|His help was superfluous.|N
+surreal|a|Strange, like a dream.|Winning felt completely surreal.|T
+surreptitious|a|Done secretly.|She took a surreptitious bite.|J
+tantamount|a|Equal in effect.|Silence was tantamount to a yes.|N
+teeter|v|To wobble as if about to fall.|I saw the stack of plates teeter.|T
+temerity|n|Foolish boldness.|He had the temerity to correct the judge.|C
+tenuous|a|Weak or thin.|There is only a tenuous link.|K
+terse|a|Using few words, sometimes rudely.|His terse reply ended the meeting.|C
+torrid|a|Very hot, or full of passion.|They worked through a torrid July.|D
+trite|a|Dull from being said too often.|The card had a trite message.|N
+ubiquitous|a|Seeming to be everywhere.|Coffee shops are ubiquitous here.|X
+unfettered|a|Free from limits.|The dogs had unfettered use of the yard.|H
+untenable|a|Impossible to defend or keep up.|His position became untenable.|R
+vacillate|v|To keep changing your mind.|I vacillate between tea and coffee.|K
+vapid|a|Empty and dull.|It was a vapid chat about the weather.|N
+verbose|a|Using too many words.|The manual is verbose and confusing.|O
+vestige|n|A small trace of what once was.|One arch is the last vestige of the abbey.|O
+vex|v|To annoy or puzzle.|Such small problems vex him.|C
+vilify|v|To say cruel things about someone.|The press loved to vilify him.|C
+vindicate|v|To prove right or free from blame.|Time will vindicate her decision.|H
+virulent|a|Very poisonous or full of hate.|It was a virulent strain of flu.|C
+vociferous|a|Loud and forceful in opinion.|He was a vociferous critic of the plan.|C
+whet|v|To sharpen or increase an appetite.|The smell will whet your appetite.|D
+winnow|v|To sort out what is worth keeping.|We must winnow 200 entries to ten.|Q
+wrangle|v|To argue long and noisily.|They wrangle over every bill.|R
+abridge|v|To shorten a piece of writing.|They had to abridge the novel for radio.|N
+affront|n|An open insult.|He took the joke as an affront.|C
+assail|v|To attack strongly.|Doubts began to assail her at night.|C
+avow|v|To state openly.|He would avow his love to anyone.|L
+bask|v|To enjoy warmth or praise.|Lizards bask on the garden wall.|A
+bluster|n|Loud talk with little behind it.|His threats were all bluster.|W
+bristle|v|To react with anger.|She would bristle at any mention of him.|C
+cadence|n|The rhythm of speech or music.|I love the cadence of her voice.|L
+chasm|n|A deep gap.|A chasm grew between the two sides.|J
+cloying|a|Too sweet or sentimental.|The perfume was cloying.|L
+cower|v|To crouch in fear.|The cats cower during thunder.|M
+dank|a|Unpleasantly damp and cold.|The cellar was dark and dank.|J
+decry|v|To condemn openly.|Teachers decry the cuts.|C
+diverge|v|To go in different directions.|Our views diverge on this point.|X
+dote|v|To show too much love.|They dote on their only grandson.|P
+eschew|v|To avoid on purpose.|I eschew elevators when I can.|N
+fervor|n|Strong and sincere feeling.|She spoke with real fervor.|D
+fleeting|a|Lasting only a moment.|I caught a fleeting glimpse of a fox.|K
+glean|v|To gather bit by bit.|I could glean little from his letter.|Q
+gossamer|a|Very light and thin.|A gossamer curtain moved in the breeze.|K
+grandiose|a|Too grand to be sensible.|He had grandiose plans for the shed.|W
+hallowed|a|Holy or deeply respected.|They played on hallowed ground.|E
+hone|v|To sharpen or perfect.|She moved to Paris to hone her skills.|Q
+immerse|v|To put fully into.|He likes to immerse himself in maps.|G
+inkling|n|A slight idea.|I had no inkling she was unhappy.|K
+jolt|n|A sudden shock.|The news came as a jolt.|X
+kindred|a|Alike in nature.|They were kindred spirits.|P
+maelstrom|n|A whirlpool, or a violent confusion.|She was caught in a maelstrom of gossip.|I
+mire|n|Deep mud, or a tangle of problems.|The firm sank into a mire of debt.|O
+nimbus|n|A bright cloud or halo.|The lamp threw a nimbus on the wall.|A
+ossify|v|To become rigid and unable to change.|Without new blood, clubs ossify.|N
+plummet|v|To fall very fast.|Prices may plummet after the holidays.|I
+quash|v|To put an end to.|The mayor tried to quash the story.|R
+rebuff|v|To refuse rudely.|He would rebuff any offer of help.|R
+rouse|v|To wake or excite.|Nothing could rouse him before ten.|A
+seep|v|To flow slowly through small gaps.|Water began to seep under the door.|G
+slake|v|To satisfy a thirst.|They stopped to slake their thirst.|G
+smolder|v|To burn slowly without flame.|We let the fire smolder overnight.|D
+spate|n|A large number coming quickly.|There was a spate of break-ins.|C
+tact|n|Skill in not giving offense.|Breaking the news took tact.|P
+taut|a|Pulled tight.|Keep the rope taut.|Q
+unravel|v|To come apart or be solved.|The plan began to unravel.|T
+veneer|n|A thin, attractive surface.|Under a veneer of charm he was cold.|E
+verve|n|Energy and enthusiasm.|She plays the piano with verve.|B
+waver|v|To hesitate or become unsteady.|His courage did not waver.|K
+wield|v|To hold and use power or a tool.|Few people wield such influence.|U
+yoke|n|A heavy burden or control.|They threw off the yoke of debt.|R

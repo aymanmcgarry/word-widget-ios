@@ -1,0 +1,121 @@
+affable|a|Friendly and easy to talk to.|The affable barber knew everyone.|A
+garrulous|a|Talking too much about small things.|A garrulous neighbor kept me an hour.|B
+gregarious|a|Fond of company.|She is too gregarious to live alone.|B
+taciturn|a|Saying very little.|His taciturn father only nodded.|N
+petulant|a|Childishly bad-tempered.|He gave a petulant stamp of the foot.|C
+magnanimous|a|Generous and forgiving.|She was magnanimous toward her rival.|E
+capricious|a|Changing mood without warning.|Our capricious cat bit the vet.|K
+diffident|a|Shy from lack of confidence.|The diffident boy sang beautifully.|P
+irascible|a|Easily made angry.|An irascible chef threw the pan.|C
+jocular|a|Fond of joking.|He was in a jocular mood at lunch.|B
+loquacious|a|Very talkative.|Wine makes her loquacious.|B
+reticent|a|Unwilling to share thoughts.|He is reticent about his past.|J
+sanguine|a|Hopeful and confident.|She is sanguine about her chances.|A
+stoic|a|Bearing pain without complaint.|He was stoic about the broken arm.|N
+vivacious|a|Lively and full of spirit.|Their vivacious aunt led the singing.|L
+wily|a|Clever and full of tricks.|The wily fox undid the latch.|J
+indolent|a|Lazy.|An indolent waiter pointed at the menu.|K
+intrepid|a|Fearless.|Three intrepid hikers set off in snow.|U
+imperious|a|Expecting to be obeyed.|She gave an imperious wave of the hand.|W
+impetuous|a|Acting fast and without thought.|It was an impetuous proposal.|D
+charlatan|n|One who fakes special knowledge.|The healer was a charlatan.|T
+connoisseur|n|An expert judge of taste.|He is a connoisseur of cheap diners.|W
+iconoclast|n|One who attacks accepted beliefs.|The architect was a lifelong iconoclast.|X
+sycophant|n|A person who flatters the powerful.|Every king attracts a sycophant.|O
+maverick|n|An independent person who ignores rules.|A maverick coach changed the sport.|X
+philanthropist|n|One who gives money to help others.|A philanthropist paid for the pool.|E
+ascetic|n|One who lives without comforts.|The ascetic ate one meal a day.|N
+altruist|n|One who puts others first.|Only an altruist would take that shift.|P
+callow|a|Young and inexperienced.|He was a callow youth of 17.|F
+demure|a|Quiet, modest and shy.|She gave a demure smile.|P
+dour|a|Stern and gloomy.|A dour guard checked our bags.|M
+feckless|a|Careless and without purpose.|Her feckless brother lost the keys again.|T
+fastidious|a|Very careful about cleanliness and detail.|He is fastidious about his shoes.|N
+flippant|a|Not serious when you should be.|His flippant answer annoyed the judge.|B
+insolent|a|Rude and disrespectful.|The insolent clerk rolled her eyes.|C
+impudent|a|Boldly rude.|What an impudent question!|C
+incorrigible|a|Impossible to correct or reform.|He is an incorrigible flirt.|L
+pedantic|a|Too concerned with small rules.|My pedantic friend corrects menus.|N
+precocious|a|Advanced for one's age.|The precocious child read Homer.|F
+truculent|a|Quick to argue or fight.|A truculent cabbie refused the fare.|C
+mercurial|a|Changing mood quickly.|The singer was brilliant but mercurial.|X
+assiduous|a|Showing steady, careful effort.|She is an assiduous note taker.|V
+convivial|a|Fond of good company and food.|We spent a convivial evening there.|A
+effusive|a|Showing feeling very freely.|He was effusive in his thanks.|L
+erudite|a|Having great learning.|The guide was erudite and funny.|I
+debonair|a|Stylish, charming and confident.|He looked debonair in a white jacket.|W
+urbane|a|Polite and smooth in manner.|Our urbane host spoke five languages.|W
+suave|a|Smoothly charming.|The suave dealer poured us tea.|J
+gauche|a|Socially awkward.|It felt gauche to ask the price.|T
+boorish|a|Rough and rude.|His boorish jokes emptied the table.|O
+churlish|a|Rude in a mean-spirited way.|It would be churlish to refuse cake.|R
+obsequious|a|Too eager to please.|An obsequious waiter kept bowing.|O
+phlegmatic|a|Calm and hard to excite.|The phlegmatic pilot yawned.|G
+staid|a|Serious, dull and old-fashioned.|The staid bank held a disco.|N
+surly|a|Bad-tempered and unfriendly.|A surly teenager sold us tickets.|C
+winsome|a|Charming in a fresh, innocent way.|She has a winsome grin.|P
+genial|a|Warm and cheerful.|The genial doctor told awful puns.|A
+gruff|a|Rough in voice or manner.|He is gruff but very kind.|O
+vain|a|Too proud of how you look.|He was too vain to wear glasses.|W
+raconteur|n|A skilled teller of stories.|Every party needs a raconteur.|A
+curmudgeon|n|A bad-tempered older person.|The old curmudgeon loved his roses.|R
+miser|n|One who hates spending money.|The miser reused his tea bags.|E
+prodigy|n|A young person of great talent.|The piano prodigy was only six.|X
+protege|n|One guided by an experienced person.|Her protege won the prize.|F
+confidant|n|A person trusted with secrets.|His barber was his confidant.|P
+stickler|n|One who insists on something exactly.|She is a stickler for clean hands.|N
+optimist|n|One who expects the best.|Only an optimist plants in March.|A
+extrovert|n|An outgoing person.|The extrovert hosted every party.|B
+introvert|n|One who needs quiet to recharge.|An introvert may leave early.|I
+narcissist|n|One in love with himself or herself.|The narcissist talked only of his hair.|W
+hedonist|n|One who lives for pleasure.|A hedonist never skips dessert.|L
+cynic|n|One who doubts people's motives.|A cynic would ask who paid for it.|M
+zealot|n|A person with extreme beliefs.|He is a zealot about recycling.|D
+martinet|n|A very strict person.|The head nurse was a martinet.|R
+braggart|n|One who boasts all the time.|The braggart could not swim after all.|W
+buffoon|n|A foolish, clownish person.|He played the buffoon to hide his nerves.|B
+scoundrel|n|A dishonest person.|That scoundrel sold us a broken boat.|J
+rascal|n|A mischievous person.|The little rascal ate the icing.|B
+vagabond|n|One who wanders with no home.|He lived as a vagabond until 30.|O
+hermit|n|One who lives alone, away from others.|A hermit kept bees on the hill.|J
+matriarch|n|A woman who heads a family.|The matriarch sat at the end of the table.|W
+patriarch|n|A man who heads a family.|The patriarch carved the turkey.|W
+kin|n|Your relatives.|All her kin came to the wedding.|P
+sibling|n|A brother or sister.|I shared a room with one sibling.|P
+spouse|n|A husband or wife.|Each guest may bring a spouse.|L
+octogenarian|n|A person in his or her eighties.|An octogenarian won the race.|E
+adolescent|n|A person between child and adult.|The adolescent slept until noon.|F
+crony|n|A close friend, often a shady one.|He gave the job to a crony.|J
+acquaintance|n|One you know, but not well.|An acquaintance lent me the van.|N
+comrade|n|A companion who shares your work.|He wrote to an old army comrade.|D
+nemesis|n|A rival you cannot beat.|Long division was my nemesis.|C
+benefactor|n|One who gives help or money.|A secret benefactor paid her fees.|E
+virtuoso|n|A performer of outstanding skill.|She is a virtuoso on the violin.|W
+pundit|n|An expert who gives opinions in public.|One pundit got every guess wrong.|N
+layman|n|A person without expert knowledge.|He explained it in terms a layman could follow.|N
+savant|n|A person of great learning or rare skill.|The math savant never used paper.|Q
+pariah|n|A person rejected by everyone.|After the leak he became a pariah.|M
+upstart|n|A newly successful, arrogant person.|The upstart challenged the champion.|B
+novitiate|n|The trial period of a new member.|She spent her novitiate in silence.|I
+busybody|n|One who meddles in others' affairs.|A busybody reported our barbecue.|T
+daredevil|n|One who enjoys taking risks.|The daredevil jumped nine buses.|D
+troubadour|n|A traveling singer of love songs.|A troubadour played in the square.|L
+aficionado|n|A keen and knowing fan.|He is a tango aficionado.|D
+bohemian|a|Artistic and free of convention.|They led a bohemian life in one room.|T
+charisma|n|A power to charm and inspire.|The mayor had charisma and no plan.|L
+temperament|n|A person's usual mood and nature.|The horse has a calm temperament.|G
+rectitude|n|Moral correctness.|He was a man of stern rectitude.|I
+bonhomie|n|Cheerful friendliness.|The pub was full of bonhomie.|A
+gumption|n|Courage and common sense.|It took gumption to call the boss.|U
+moxie|n|Courage and determination.|The rookie has moxie.|U
+naivete|n|Innocence from lack of experience.|His naivete cost him the deposit.|P
+panache|n|Confident style.|She served soup with panache.|W
+savoir-faire|n|Knowing how to act in any situation.|He handled the ambassador with savoir-faire.|W
+self-effacing|a|Modest and avoiding attention.|The self-effacing winner thanked the team.|P
+standoffish|a|Cold and unfriendly.|Cats can seem standoffish.|N
+unflappable|a|Calm in a crisis.|Our unflappable guide made tea.|G
+headstrong|a|Determined to have your own way.|She was a headstrong toddler.|R
+levelheaded|a|Calm and sensible.|A levelheaded passenger called for help.|I
+uncouth|a|Lacking good manners.|He made an uncouth noise at dinner.|O
+sagacious|a|Wise and with good judgment.|Her sagacious aunt said to wait.|E
+happy-go-lucky|a|Cheerful and unconcerned.|He is too happy-go-lucky to plan ahead.|A

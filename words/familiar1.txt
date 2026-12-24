@@ -1,0 +1,138 @@
+abrupt|a|Sudden and unexpected.|The meeting came to an abrupt end.|C
+absurd|a|So unreasonable that it is laughable.|He asked an absurd price for the car.|T
+abundant|a|More than enough.|Berries were abundant that summer.|F
+accolade|n|An award or expression of high praise.|The film won every accolade that year.|E
+acclaim|n|Loud public praise.|Her first novel met with acclaim.|E
+adamant|a|Refusing to change your mind.|She was adamant that the door was locked.|R
+adept|a|Very skilled at something.|He is adept at calming angry callers.|Q
+adhere|v|To stick firmly to something.|Please adhere to the safety rules.|N
+adjacent|a|Next to something.|They booked two adjacent rooms.|N
+adverse|a|Harmful or unfavorable.|The flight left despite adverse weather.|C
+agile|a|Able to move quickly and easily.|The agile goat hopped up the cliff.|Q
+ajar|a|Slightly open.|Someone had left the gate ajar.|J
+allege|v|To claim without giving proof.|They allege that the money was stolen.|N
+allure|n|The power to attract.|He never lost the allure of the sea.|L
+aloof|a|Distant and not friendly.|She seemed aloof but was only shy.|N
+amass|v|To gather a large amount over time.|He managed to amass 9,000 records.|E
+ambiguous|a|Having more than one possible meaning.|Her reply was ambiguous on purpose.|J
+amend|v|To change something to improve it.|They voted to amend the contract.|N
+amiable|a|Friendly and easy to like.|Our amiable driver sang the whole way.|P
+ample|a|Enough, with some to spare.|There is ample room for your bags.|F
+animosity|n|Strong dislike or hostility.|There was no animosity after the match.|C
+apathy|n|A lack of interest or concern.|Voter apathy decided the election.|N
+appease|v|To calm someone by giving what they want.|A biscuit will not appease the baby.|P
+apprehensive|a|Worried about what may happen.|I was apprehensive about the exam.|M
+apt|a|Suited to the purpose or likely to do.|It was an apt gift for a gardener.|H
+arduous|a|Difficult and tiring.|The climb was arduous but worth it.|R
+arid|a|Very dry, with little rain.|Little grows in that arid valley.|D
+ascend|v|To go up.|We watched the balloon ascend slowly.|H
+assert|v|To state something firmly.|She had to assert her right to speak.|U
+astute|a|Quick to see what matters.|An astute buyer checked the roof first.|Q
+atone|v|To make up for doing wrong.|He tried to atone for years of neglect.|M
+audacity|n|Boldness that ignores risk or manners.|He had the audacity to ask for a raise.|U
+avid|a|Very eager and keen.|She is an avid reader of old maps.|B
+awry|d|Away from the planned course.|Our plans went awry at the airport.|T
+baffle|v|To confuse completely.|The last clue continues to baffle us.|J
+balmy|a|Pleasantly warm.|We ate outside on a balmy evening.|A
+banter|n|Playful, teasing talk.|Their banter kept the shift lively.|B
+barren|a|Unable to grow plants.|The island was barren and windy.|O
+barter|v|To trade goods without using money.|They barter eggs for firewood.|E
+beacon|n|A light or signal that guides.|The tower was a beacon for ships.|A
+beckon|v|To call someone closer with a gesture.|I saw her beckon from the doorway.|K
+belated|a|Later than it should have been.|He sent a belated birthday card.|K
+belligerent|a|Eager to fight or argue.|One belligerent fan was asked to leave.|C
+benevolent|a|Kind and wanting to help others.|A benevolent neighbor paid the bill.|P
+benign|a|Harmless or gentle.|The growth turned out to be benign.|G
+bewilder|v|To confuse deeply.|The city's signs bewilder visitors.|T
+bleak|a|Cold, empty and without hope.|The forecast for sales looks bleak.|M
+blemish|n|A small mark that spoils something.|There was one blemish on the apple.|R
+blunder|n|A careless or embarrassing mistake.|Sending it to everyone was a blunder.|C
+blunt|a|Honest in a way that may offend.|He gave a blunt answer and sat down.|R
+boisterous|a|Noisy, lively and full of energy.|A boisterous crowd filled the pub.|B
+bolster|v|To support or make stronger.|Good reviews will bolster her case.|U
+brash|a|Confident in a loud, rude way.|The brash young chef ignored advice.|C
+brazen|a|Bold and without shame.|It was a brazen lie, told with a smile.|C
+brevity|n|The quality of being short.|Everyone thanked him for his brevity.|N
+brink|n|The very edge of something.|The firm was on the brink of closing.|M
+brisk|a|Quick and full of energy.|We took a brisk walk before breakfast.|Q
+brittle|a|Hard but easily broken.|Old plastic turns brittle in the sun.|N
+buoyant|a|Able to float, or cheerful.|He was in a buoyant mood all week.|G
+burly|a|Large and strong.|Two burly men carried the piano up.|O
+caliber|n|The level of quality or ability.|We rarely see players of her caliber.|E
+callous|a|Not caring about others' pain.|His callous joke silenced the table.|R
+candid|a|Honest and direct, with nothing hidden.|Thank you for a candid answer.|H
+candor|n|Honesty in speech.|The mayor spoke with unusual candor.|H
+caress|v|To touch in a loving way.|She bent down to caress the old dog.|P
+catalyst|n|Something that causes a change.|The strike was a catalyst for reform.|X
+cherish|v|To hold something dear.|I cherish the letters he sent me.|P
+chide|v|To scold gently.|She would chide him for being late.|P
+chronic|a|Lasting a long time or always returning.|He lives with chronic back pain.|M
+clamor|n|A loud, confused noise.|We could hear the clamor of the market.|B
+clarity|n|The quality of being clear.|She explained the tax with clarity.|H
+coax|v|To persuade gently and patiently.|It took an hour to coax the cat down.|P
+coerce|v|To force someone by using threats.|No one may coerce you into signing.|R
+cohesive|a|Holding together as one.|Good teams feel cohesive and calm.|I
+coincide|v|To happen at the same time.|Our holidays coincide this year.|X
+colossal|a|Extremely large.|A colossal wave hit the sea wall.|I
+commend|v|To praise formally.|I commend you for your patience.|E
+compel|v|To force or drive someone to act.|Hunger will compel them to come back.|R
+competent|a|Able to do something well enough.|You need a competent electrician.|N
+complacent|a|Too satisfied to see danger or try harder.|One win made the team complacent.|K
+composure|n|Calm control of your feelings.|She kept her composure on live radio.|I
+concede|v|To admit something is true, or give in.|I concede that you were right.|N
+concise|a|Short and clear.|Keep your answers concise.|N
+condone|v|To accept behavior that is wrong.|The school does not condone cheating.|R
+confide|v|To tell someone a secret.|She could confide in her older sister.|P
+conform|v|To follow rules or what others do.|He was never one to conform.|N
+congenial|a|Pleasant and friendly.|The office has a congenial mood.|P
+consensus|n|General agreement.|We reached a consensus by noon.|I
+conspicuous|a|Easy to notice.|His yellow hat was conspicuous.|U
+contempt|n|The feeling that someone deserves no respect.|She looked at the offer with contempt.|C
+converge|v|To come together at one point.|The three trails converge at the lake.|X
+convey|v|To carry or communicate.|Words cannot convey how cold it was.|Q
+cordial|a|Polite and friendly.|The two rivals kept a cordial tone.|P
+counterfeit|a|Made to look real in order to trick.|The shop refused a counterfeit bill.|T
+covert|a|Secret or hidden.|They ran a covert search for a new boss.|J
+covet|v|To want badly what someone else has.|Collectors covet that first edition.|L
+credible|a|Able to be believed.|The witness gave a credible account.|H
+cringe|v|To shrink back in fear or embarrassment.|Old photos of me make me cringe.|M
+cryptic|a|Having a hidden or puzzling meaning.|He left a cryptic note on the fridge.|J
+culminate|v|To reach a final or highest point.|The tour will culminate in Lisbon.|W
+cumbersome|a|Heavy, awkward or slow to use.|The old form was long and cumbersome.|O
+curb|v|To control or limit.|I am trying to curb my spending.|R
+curt|a|Rudely short.|He gave a curt nod and walked on.|N
+cynical|a|Believing people are mostly selfish.|Years in politics made her cynical.|M
+dainty|a|Small, pretty and delicate.|She served tea in dainty cups.|P
+daunt|v|To make someone feel afraid to try.|Do not let the long list daunt you.|M
+dawdle|v|To move slowly and waste time.|Don't dawdle, or we'll miss the bus.|K
+debris|n|Broken pieces left behind.|Crews cleared debris from the road.|O
+deem|v|To consider or judge.|Do what you deem necessary.|N
+defiant|a|Boldly refusing to obey.|The child gave a defiant shake of the head.|C
+deft|a|Quick and skillful.|With one deft cut she freed the rope.|Q
+dejected|a|Sad and without hope.|The dejected players left the field.|M
+delve|v|To search or study deeply.|The book will delve into her childhood.|J
+demeanor|n|The way a person looks and behaves.|His calm demeanor put us at ease.|I
+demise|n|The end or death of something.|Few mourned the demise of the fax.|M
+denounce|v|To criticize strongly in public.|Leaders rushed to denounce the attack.|C
+depict|v|To show in a picture or in words.|The murals depict life on the docks.|V
+deplete|v|To use up most of something.|Long droughts deplete the reservoir.|O
+derelict|a|Abandoned and falling apart.|They restored a derelict mill.|O
+despise|v|To hate and look down on.|I despise being lied to.|C
+deter|v|To discourage someone from acting.|A bright light may deter thieves.|R
+devious|a|Dishonest in a clever way.|He had a devious plan to skip class.|J
+devour|v|To eat or read hungrily.|She could devour a novel in one night.|D
+dexterity|n|Skill in using your hands.|Watch repair calls for dexterity.|V
+diligent|a|Careful and hardworking.|A diligent clerk spotted the error.|V
+discreet|a|Careful not to attract attention.|She made a discreet exit before the toast.|J
+disdain|n|A feeling that someone is beneath you.|He spoke of fast food with disdain.|W
+dismal|a|Gloomy or very poor.|It was a dismal, rainy Monday.|M
+dispel|v|To make a doubt or fear disappear.|The report should dispel the rumors.|H
+disperse|v|To spread out in many directions.|The crowd began to disperse at dusk.|K
+distort|v|To twist out of its true shape.|Old mirrors distort your face.|T
+divulge|v|To make a secret known.|He would not divulge the recipe.|J
+docile|a|Calm and easy to control.|The horse was docile with children.|G
+dormant|a|Inactive for now.|The volcano has been dormant for ages.|J
+drastic|a|Extreme and sudden.|They made drastic cuts to the budget.|C
+dreary|a|Dull and depressing.|We drove past dreary gray blocks.|M
+dubious|a|Doubtful or not to be trusted.|He made some dubious claims.|J
+dwindle|v|To shrink little by little.|We watched our savings dwindle.|K
