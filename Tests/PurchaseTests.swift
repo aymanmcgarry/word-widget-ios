@@ -58,6 +58,11 @@ final class PurchaseTests: XCTestCase {
         XCTAssertGreaterThan(try XCTUnwrap(shop.status.end), end)
         let latest = try XCTUnwrap(store.allTransactions().max { $0.purchaseDate < $1.purchaseDate })
         try store.refundTransaction(identifier: latest.identifier)
+        // The renewal came early here, so the first month is still running. Then that one is refunded too.
+        await wait(shop) { shop.status.end == end }
+        XCTAssertEqual(shop.status.end, end)
+        let first = try XCTUnwrap(store.allTransactions().min { $0.purchaseDate < $1.purchaseDate })
+        try store.refundTransaction(identifier: first.identifier)
         await wait(shop) { shop.status.plan == nil }
         XCTAssertNil(shop.status.plan)
         XCTAssertLessThanOrEqual(try XCTUnwrap(shop.status.end), .now)
@@ -99,6 +104,10 @@ final class PurchaseTests: XCTestCase {
         _ = await shop.buy(.yearly)
         _ = await shop.buy(.monthly)
         await wait(shop) { shop.status.next == .monthly }
+        for sale in store.allTransactions() {
+            print("STORE \(sale.productIdentifier) bought \(sale.purchaseDate) ends \(sale.expirationDate.map { "\($0)" } ?? "-") renews \(sale.autoRenewingEnabled) state \(sale.state.rawValue)")
+        }
+        print("STORE says \(shop.status)")
         XCTAssertEqual(shop.status.plan, .yearly)
         XCTAssertEqual(shop.status.next, .monthly)
         try store.forceRenewalOfSubscription(productIdentifier: PlusStatus.Plan.yearly.id)
@@ -253,7 +262,8 @@ final class ModelTests: XCTestCase {
         AppModel(store: DiaryStore(defaults: defaults)).choose(level: .rare)
         let again = AppModel(store: DiaryStore(defaults: defaults))
         XCTAssertTrue(again.isSettingUp)
-        XCTAssertEqual(again.path, [.firstWord])
+        XCTAssertTrue(again.isResuming)
+        XCTAssertEqual(again.path, [])
         XCTAssertEqual(again.current?.word, "susurrus")
     }
 

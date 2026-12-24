@@ -28,7 +28,7 @@ struct PlusScreen: View {
                         Spacer(minLength: 0)
                         Button { dismiss() } label: {
                             Image(systemName: "xmark").font(.system(size: 16, weight: .semibold))
-                                .frame(width: 42, height: 42).background(.white.opacity(0.18), in: .circle)
+                                .frame(width: 44, height: 44).background(.white.opacity(0.18), in: .circle)
                         }
                         .buttonStyle(.plain).accessibilityLabel("Close")
                     }
@@ -47,12 +47,12 @@ struct PlusScreen: View {
                     VStack(spacing: 12) {
                         buyButton
                         Text(terms).font(.sora(12.5)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-                        HStack(spacing: 28) {
+                        HStack(spacing: 8) {
                             Button("Restore", action: restore).disabled(isBusy)
                             Link("Terms", destination: AppInfo.terms)
                             Button("Privacy") { showsPrivacy = true }
                         }
-                        .font(.sora(13)).buttonStyle(.plain).frame(minHeight: 36)
+                        .buttonStyle(FootButton())
                     }
                     .padding(.horizontal, 28)
                 }
@@ -62,6 +62,7 @@ struct PlusScreen: View {
         }
         .foregroundStyle(.white)
         .background { GlowView(glow: .mood("A"), shaded: true).ignoresSafeArea() }
+        .accessibilityHidden(showsNotCharged)
         .overlay { if showsNotCharged { notCharged } }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .task { await shop.loadPrices() }
@@ -183,6 +184,14 @@ private struct DarkButton: ButtonStyle {
         configuration.label.font(.sora(18, .bold)).foregroundStyle(.white)
             .frame(maxWidth: .infinity, minHeight: 54).background(Color(hex: 0x1A0B4A), in: .capsule)
             .contentShape(.capsule).scaleEffect(configuration.isPressed ? 0.97 : 1)
+    }
+}
+
+/// Small text, but as easy to hit as any other button.
+private struct FootButton: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.font(.sora(13)).padding(.horizontal, 10).frame(minWidth: 44, minHeight: 44).contentShape(.rect)
+            .opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
 

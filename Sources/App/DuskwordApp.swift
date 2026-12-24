@@ -42,7 +42,9 @@ struct RootView: View {
     var body: some View {
         @Bindable var model = model
         NavigationStack(path: $model.path) {
-            Group { if model.isSettingUp { WelcomeScreen() } else { TodayScreen() } }
+            Group {
+                if !model.isSettingUp { TodayScreen() } else if model.isResuming { FirstWordScreen() } else { WelcomeScreen() }
+            }
                 .navigationDestination(for: Route.self) { $0.screen }
         }
         .fullScreenCover(isPresented: $model.showsPaywall) { PlusScreen() }

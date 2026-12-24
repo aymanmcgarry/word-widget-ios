@@ -45,6 +45,9 @@ for name, colors in GLOWS.items():
         'small word': (contrast(small[50:86, 16:144]).min(), 3),
         'small text': (contrast(small[86:146, 16:144]).min(), 4.5),
     }
+    if name == 'night':
+        rows = draw(colors, 390, 844, True) * (1 - CARD) + 255 * CARD
+        found['rows'] = (contrast(rows[110:, 20:370]).min(), 4.5) # Settings
     low = {k: round(float(v), 2) for k, (v, need) in found.items() if v < need}
     bad += len(low)
     print(name, 'ok' if not low else low)

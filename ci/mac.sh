@@ -17,6 +17,7 @@ wants() { [[ " $STEPS " == *" all "* || " $STEPS " == *" $1 "* ]]; }
 phone() {
   ID=$(xcrun simctl create "$1" "$2" "com.apple.CoreSimulator.SimRuntime.iOS-$3") || { FAILED+=("no $2 on iOS $3"); return 1; }
   xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID" -b > /dev/null
+  xcrun simctl status_bar "$ID" override --time 9:41 --batteryState discharging --batteryLevel 100 > /dev/null 2>&1
   echo "== $1: $2, iOS $3"
 }
 
@@ -24,7 +25,6 @@ phone() {
 shoot() {
   local front=$1; shift
   xcrun simctl install "$ID" "$APP"
-  xcrun simctl status_bar "$ID" override --time 9:41 --batteryState charged --batteryLevel 100 > /dev/null 2>&1
   for screen in "$@"; do
     xcrun simctl launch --terminate-running-process "$ID" app.duskword.daily -demo "$screen" ${LOCALE:-} > /dev/null; sleep 3
     xcrun simctl io "$ID" screenshot --type=png "results/pictures/$front-$screen.png" 2> /dev/null || FAILED+=("picture $front-$screen")
@@ -38,8 +38,13 @@ tests() {
   local args=(); for t in "$@"; do args+=("-only-testing:$t"); done
   xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination "id=$ID" -derivedDataPath build -parallel-testing-enabled NO \
     "${args[@]}" -resultBundlePath "$name.xcresult" > "results/$name.log" 2>&1 || FAILED+=("tests $name")
-  grep -E "error:|Test Case.*(passed|failed|skipped)|^AUDIT|^TIMED" "results/$name.log"
+  grep -E "error:|Test Case.*(passed|failed|skipped)|^AUDIT|^TIMED|^STORE" "results/$name.log"
   xcrun xcresulttool export attachments --path "$name.xcresult" --output-path "results/$name-pictures" > /dev/null 2>&1
+  # GitHub takes no file over 100 MB, and one of them would cost all the results.
+  find "results/$name-pictures" -name "*.mp4" | while read -r film; do
+    avconvert -p Preset640x480 -s "$film" -o "${film%.mp4}-small.m4v" < /dev/null > /dev/null 2>&1; rm "$film"
+  done
+  find results -size +40M -delete
 }
 
 done_with() { xcrun simctl shutdown "$ID" > /dev/null 2>&1; }
@@ -61,6 +66,12 @@ if wants tests && phone main "iPhone 17" $NOW; then
     tests store DuskwordTests/PurchaseTests DuskwordUITests/BuyingTests
   fi
   done_with
+fi
+
+# The app's own screens for the App Store pictures, at the size Apple asks for.
+if wants store && phone store "iPhone 17" $NOW; then
+  sleep 90 # a new iPhone shows notices of its own at first
+  shoot store today pastPlus level topicsOn; done_with
 fi
 
 if [ "$MAC" = 26 ]; then

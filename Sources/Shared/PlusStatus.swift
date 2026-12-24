@@ -19,18 +19,22 @@ struct PlusStatus: Equatable, Sendable {
 
     /// Both plans are in one group at Apple, so only one of them can be on at a time.
     static func current(now: Date = Clock.now) async -> PlusStatus {
-        var over = PlusStatus()
+        var over = PlusStatus(), on: [(plan: Plan, latest: Transaction)] = []
         for plan in Plan.allCases {
             guard case .verified(let latest)? = await Transaction.latest(for: plan.id) else { continue }
             if case .verified? = await Transaction.currentEntitlement(for: plan.id), latest.revocationDate == nil, !latest.isUpgraded {
-                return await status(of: latest, plan: plan, now: now)
+                on.append((plan, latest))
+                continue
             }
             // Swapped for the other plan, which has the real dates.
             if latest.isUpgraded { continue }
             let end = latest.revocationDate ?? latest.expirationDate
             if (end ?? .distantPast) > (over.end ?? .distantPast) { over = PlusStatus(start: latest.purchaseDate, end: end) }
         }
-        return over
+        // A plan that was picked for later may be there already. The one that has started counts.
+        let first = on.filter { $0.latest.purchaseDate <= now }.max { $0.latest.purchaseDate < $1.latest.purchaseDate } ?? on.first
+        guard let first else { return over }
+        return await status(of: first.latest, plan: first.plan, now: now)
     }
 
     private static func status(of latest: Transaction, plan: Plan, now: Date) async -> PlusStatus {

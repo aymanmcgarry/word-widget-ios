@@ -92,7 +92,7 @@ to hear it said or to find one they liked last week.
 
 `xcodegen generate`, then open `Duskword.xcodeproj`. There is no Mac here, so checks run on GitHub's Mac:
 change `ci/mac-run.txt` and push to main. Its first line picks the Macs (`26`, `27` or both), the second the steps
-(`all`, or any of `tests old small big duo pad taps release`), and the third, if there is one, single tests.
+(`all`, or any of `tests store old small big duo pad taps release`), and the third, if there is one, single tests.
 `ci/mac.sh` says what each step does. Macs are scarce, so run only what a change needs. The words, the schedule and the
 save file are tested on Linux on every push (`swift test`).
 

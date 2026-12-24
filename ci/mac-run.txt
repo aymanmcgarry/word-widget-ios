@@ -1,2 +1,3 @@
 26
-tests old small big pad taps release
+tests store small
+DuskwordTests DuskwordUITests/AuditTests DuskwordUITests/WalkthroughTests/testSetupCarriesOnWhereItStopped DuskwordUITests/WalkthroughTests/testWidgetOnTheHomeScreen DuskwordUITests/WalkthroughTests/testWidgetAsksInTheEvening DuskwordUITests/WalkthroughTests/testWidgetOnTheLockScreen

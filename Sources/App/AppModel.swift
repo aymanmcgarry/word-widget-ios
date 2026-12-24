@@ -16,6 +16,8 @@ final class AppModel {
     private(set) var current: Diary.Entry?
     /// True from the first open until the guides are done, so the screens behind don't change under the reader.
     var isSettingUp: Bool
+    /// Setup was left halfway last time: it carries on from the first word, without asking for the level again.
+    let isResuming: Bool
     var path: [Route] = []
     var showsPaywall = false {
         didSet { if showsPaywall { sawPrices() } }
@@ -50,8 +52,7 @@ final class AppModel {
         diary = saved
         asksInTheEvening = store.asksInTheEvening
         isSettingUp = saved == nil || store.defaults.bool(forKey: "setupUnfinished")
-        // Closed halfway: carry on from the first word, without asking for the level again.
-        if saved != nil && isSettingUp { path = [.firstWord] }
+        isResuming = saved != nil && store.defaults.bool(forKey: "setupUnfinished")
         showsPlusEnded = store.defaults.bool(forKey: "plusEndedNotice")
         hasSeenPrices = store.defaults.bool(forKey: "seenPrices")
         seenTopic = store.defaults.string(forKey: "seenTopic")
