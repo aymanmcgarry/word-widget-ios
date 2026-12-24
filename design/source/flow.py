@@ -65,7 +65,7 @@ def past(plus=False):
 def row(l,v='',lk=False,first=False): return D('display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 16px 0 18px;'+('' if first else 'border-top:1px solid rgba(255,255,255,.2)'),tx(l,16.5,500),D(f'display:flex;align-items:center;gap:8px;{SO}font-size:14.500px;font-weight:{600 if lk else 500};color:{"#FFD59E" if lk else "#fff"}',v,ic('lock' if lk else 'chev',17)))
 def settings(plus=False):
     def sec(t,*r): return D('margin-bottom:20px',tx(t,14.5,600,ex='margin:0 0 9px 18px'),D(f'{GL}border-radius:24px;overflow:hidden',*r))
-    return phone(top('Settings')+at(20,122,350,sec('My words',row('Level','Sharp',first=True),row('Topics','3 on' if plus else 'Plus',not plus),row('Words a day','4' if plus else '1, or 4 with Plus',not plus)),sec('Widgets',row('Add to Lock Screen',first=True),row('Add to Home Screen'),row('Widget not showing?')),sec(APPN,row('Plus','On, renews Dec 25' if plus else 'See what it adds',first=True),row('Restore purchase'),row('About the words'))),NIGHT)
+    return phone(top('Settings')+at(20,122,350,sec('My words',row('Level','Sharp',first=True),row('Topics','3 on' if plus else 'Plus',not plus),row('Words a day','4' if plus else '1, or 4 with Plus',not plus)),sec('Widgets',row('Add to Lock Screen',first=True),row('Add to Home Screen'),row('Widget not showing?')),sec(APPN,row('Plus','On, renews Jan 25' if plus else 'See what it adds',first=True),row('Restore purchase'),row('About the words'))),NIGHT)
 TP=[('Work',('#FF8A3D','#D6336C','#3B1BD6','#2A0B6B'),1),('People',('#D99A1E','#D9542E','#A0207F','#5A0F4A'),0),('Feelings',('#FF6FA8','#C22E9E','#6A2BE0','#4A1296'),0),('Debate',W2['terse'][4],0),('Food',W2['piquant'][4],1),('Nature',W2['verdant'][4],1),('Arts',W2['ephemeral'][4],0),('Exams',W2['lofty'][4],0)]
 def topics(on=False):
     g=''.join(D(f'position:relative;height:94px;border-radius:24px;background:{glow(*b)};box-shadow:'+('0 0 0 3px #fff' if on and s else 'inset 0 0 0 1px rgba(255,255,255,.28)'),at(18,0,0,D(f'{SO}font-size:23px;line-height:94px;font-weight:400;letter-spacing:-.04em;color:#fff',n)),D('position:absolute;right:14px;top:14px;color:#fff',(ic('check',22,w=3) if s else '') if on else ic('lock',18))) for n,b,s in TP)
@@ -75,17 +75,24 @@ def topicpeek():
     ws=[('piquant','Pleasantly sharp or spicy.'),('succulent','Juicy, tender and good to eat.'),('al dente','Cooked but still firm to bite.')]
     return phone(top()+at(28,130,334,big('Food',72,200,1.1))+at(20,250,350,D(f'{GL}border-radius:30px;padding:6px 22px;box-sizing:border-box',*[D('padding:17px 0 18px;'+('border-top:1px solid rgba(255,255,255,.28)' if i else ''),big(w,32,300,1.15),tx(d,16,500,ex='margin-top:6px')) for i,(w,d) in enumerate(ws)]))+at(28,682,334,tx('120 food words come with Plus.',16,600),D('margin-top:16px',B2('See Plus'))),gl('piquant'))
 def paid(): return l2()[4]
+def monthly():
+    def t(n,b,new=False): return D(f'position:relative;height:94px;border-radius:24px;background:{glow(*b)};box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);display:flex;flex-direction:column;justify-content:center;padding-left:18px;box-sizing:border-box',D(f'{SO}font-size:23px;letter-spacing:-.04em;color:#fff',n),tx('New this month',13,600) if new else '')
+    old=[(n,b) for n,b,s in TP][4:]
+    g=lambda x:D('display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px',x)
+    return phone(at(28,112,334,g(''.join(t(n,b) for n,b in old)),D('height:26px'),big('A new topic every month',20,700),D('height:14px'),g(t('Romance',('#F0368C','#C81E5A','#8A1FB0','#5A0A5A'),True)+t('Money',('#C4860A','#C05A14','#9A2A5E','#4A1038'))),D('height:14px'),D(f'{GL}border-radius:24px;padding:4px 20px;box-sizing:border-box',D('padding:9px 0',tx('Coming',14.5,600)),*[D('display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.28);padding:10px 0',tx(n,17,600),tx(m,15.5,500)) for n,m in(('Weather','March'),('Travel','April'),('Law','May'),('Sea','June'))]))+top('Topics')+at(28,738,334,B2('Done')),NIGHT)
+def newcard():
+    return phone(head('Friday, February 12')+at(28,196,350,big('lofty',88,200,1.1),say('lofty'))+at(28,392,334,tx(W2['lofty'][2],23,600,lh=1.3),tx(W2['lofty'][3],16.5,500,ex='margin-top:10px'))+at(16,590,358,D(f'background:#fff;color:{INK};border-radius:30px;padding:22px;box-sizing:border-box',tx('New this month: Romance',19,700,INK),tx('30 new words. Add it to your topics?',15.5,500,INK,ex='margin-top:8px'),D('display:flex;gap:10px;margin-top:16px',btn('Add it','#5B1FD0','#fff',font=SO,h=50),btn('Not now','#EADFFF',INK,font=SO,h=50)))),gl('lofty'))
 def over(sheet):
     s=paid();i=s.rindex('<div style="position:absolute;left:0;right:0;top:0;height:54px');return s[:i]+sheet+s[i:]
 def pay():
-    return over(D('position:absolute;inset:0;background:rgba(10,0,30,.55);z-index:7')+D(f'position:absolute;left:8px;right:8px;bottom:8px;height:392px;border-radius:44px;background:#F7F7FA;color:#15131d;z-index:8;{SYS};padding:24px;box-sizing:border-box',D('display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700','<span>App Store</span>',ic('close',24,'#55555f')),D('display:flex;gap:14px;align-items:center;margin-top:22px',logo(LG,62),D('',D('font-size:17px;font-weight:700',APPN+' Plus'),D('font-size:15px;color:#55555f;margin-top:3px','Yearly subscription'))),D('background:#fff;border-radius:18px;padding:16px;margin-top:20px',D('font-size:17px;font-weight:600','$14.99 per year'),D('font-size:14px;line-height:1.4;color:#55555f;margin-top:5px','Starting today. Renews until canceled.')),D('margin-top:30px;text-align:center;font-size:17px;font-weight:600','Confirm with Side Button'),D('margin:16px auto 0;width:46px;height:46px;border-radius:14px;border:3px solid #1673FF;box-sizing:border-box;color:#1673FF;display:flex;align-items:center;justify-content:center',ic('check',26,w=3))))
+    return over(D('position:absolute;inset:0;background:rgba(10,0,30,.55);z-index:7')+D(f'position:absolute;left:8px;right:8px;bottom:8px;height:392px;border-radius:44px;background:#F7F7FA;color:#15131d;z-index:8;{SYS};padding:24px;box-sizing:border-box',D('display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700','<span>App Store</span>',ic('close',24,'#55555f')),D('display:flex;gap:14px;align-items:center;margin-top:22px',logo(LG,62),D('',D('font-size:17px;font-weight:700',APPN+' Plus'),D('font-size:15px;color:#55555f;margin-top:3px','Monthly subscription'))),D('background:#fff;border-radius:18px;padding:16px;margin-top:20px',D('font-size:17px;font-weight:600','$4.99 per month'),D('font-size:14px;line-height:1.4;color:#55555f;margin-top:5px','Starting today. Renews until canceled.')),D('margin-top:30px;text-align:center;font-size:17px;font-weight:600','Confirm with Side Button'),D('margin:16px auto 0;width:46px;height:46px;border-radius:14px;border:3px solid #1673FF;box-sizing:border-box;color:#1673FF;display:flex;align-items:center;justify-content:center',ic('check',26,w=3))))
 def nocharge():
     return over(D('position:absolute;inset:0;background:rgba(16,2,40,.7);z-index:7')+D(f'position:absolute;left:28px;right:28px;top:300px;border-radius:30px;background:#fff;color:{INK};z-index:8;padding:26px;box-sizing:border-box',big('Nothing was charged',27,400).replace('color:#fff','color:'+INK),tx('The App Store did not complete the payment. Your free word a day carries on.',16,500,INK,1.45,'margin-top:12px'),D('margin-top:20px',btn('Try again','#5B1FD0','#fff',font=SO,h=52)),D(f'{SO}text-align:center;font-size:16px;font-weight:600;margin-top:18px','Not now')))
 def fourday():
     r=[D('display:flex;gap:14px;align-items:center',D(f'{SYS}width:52px;font-size:15px;font-weight:700;color:#fff;text-align:right',t),card(w,272,146,40)) for t,w in(('7 AM','ebullient'),('11 AM','nexus'),('3 PM','piquant'),('7 PM','verdant'))]
     return phone(at(18,72,356,D('display:flex;flex-direction:column;gap:20px',*r))+at(18,752,356,D(f'{SYS}text-align:center;font-size:15px;font-weight:600;color:#fff','One widget, seen at four times of day')),'linear-gradient(170deg,#2B2F6B,#3E3A8C 50%,#1A1746)')
 def ended():
-    return phone(head('Saturday, December 25')+at(28,196,350,big('lofty',88,200,1.1),say('lofty'))+at(28,392,334,tx(W2['lofty'][2],23,600,lh=1.3),tx(W2['lofty'][3],16.5,500,ex='margin-top:10px'))+at(16,560,358,D(f'background:#fff;color:{INK};border-radius:30px;padding:22px;box-sizing:border-box',tx('Your Plus year has ended',19,700,INK),tx('You are back to one free word a day. Your topics and past words are saved if you return.',15.5,500,INK,ex='margin-top:8px'),D('display:flex;gap:10px;margin-top:16px',btn('Got it','#5B1FD0','#fff',font=SO,h=50),btn('See Plus','#EADFFF',INK,font=SO,h=50)))),gl('lofty'))
+    return phone(head('Saturday, December 25')+at(28,196,350,big('lofty',88,200,1.1),say('lofty'))+at(28,392,334,tx(W2['lofty'][2],23,600,lh=1.3),tx(W2['lofty'][3],16.5,500,ex='margin-top:10px'))+at(16,560,358,D(f'background:#fff;color:{INK};border-radius:30px;padding:22px;box-sizing:border-box',tx('Plus has ended',19,700,INK),tx('You are back to one free word a day. Your topics and past words are saved if you return.',15.5,500,INK,ex='margin-top:8px'),D('display:flex;gap:10px;margin-top:16px',btn('Got it','#5B1FD0','#fff',font=SO,h=50),btn('See Plus','#EADFFF',INK,font=SO,h=50)))),gl('lofty'))
 def about():
     it=lambda i,h,t:D('padding:14px 0 16px;'+('border-top:1px solid rgba(255,255,255,.28)' if i else ''),tx(h,17.5,700),tx(t,15,500,ex='margin-top:4px'))
     its=[('No made-up words','Every word is in Open English WordNet, a public dictionary database.'),('Written plainly','We rewrite each meaning in short, clear English and write every example.'),('Said aloud','Your iPhone’s own voice reads the word, even with no internet.'),('Credits','Open English WordNet (CC BY 4.0), Princeton WordNet, CMU Pronouncing Dictionary.')]
@@ -110,7 +117,7 @@ S_=[
  ('Tap the widget',word,'Opens the full word: how to say it, what it means, one example.'),
  ('Past words',past,'The last 7 days are free. Tap any word to reopen it.'),
  ('Settings',settings,'Paid items show a lock before the tap, never after.'),
- ('Topics',topics,'All 8 topics are visible. Locked ones can still be opened.'),
+ ('Topics',topics,'All 8 topics are visible, and the monthly ones are listed below them. Locked ones can still be opened.'),
  ('Look inside a topic',topicpeek,'Three real words from the topic, before any talk of paying.')]),
 ('Buying Plus',[
  ('Plus',paid,'Four lights cross the sky, one for each word of the day. Both prices are in plain sight.'),
@@ -120,13 +127,17 @@ S_=[
  ('Four words a day',fourday,'The same widget changes at 7 AM, 11 AM, 3 PM and 7 PM.')]),
 ('Later on',[
  ('Every past word',lambda:past(True),'With Plus, nothing drops off the end of the list.'),
- ('Settings with Plus',lambda:settings(True),'Shows what is on and when it renews.'),
+ ('Settings with Plus',lambda:settings(True),'Shows what is on and when it renews. Apple’s own page switches between monthly and yearly.'),
  ('If the widget is stuck',helpw,'Fixes for the most common widget complaints.'),
  ('About the words',about,'Where the words come from, the credits, and a way to report a mistake.'),
- ('When Plus ends',ended,'Back to one free word a day. Nothing is deleted.')])]
+ ('When Plus ends',ended,'Back to one free word a day. Nothing is deleted.')]),
+('New every month',[
+ ('The monthly topics',monthly,'What is new this month, and what is coming. One new topic of 30 words a month, with Plus.'),
+ ('When one opens',newcard,'People with Plus see this once a month, on the first day they open the app.')])]
 def flow(B,cell,board):
-    n=0;y=0;W=60*2+5*412+4*56;H=60*2+52+866+110
+    n=0;y=0;H=60*2+52+866+110
     for i,(t,ps) in enumerate(S_):
+        W=60*2+len(ps)*412+(len(ps)-1)*56
         cs=[]
         for a,f,sub in ps: n+=1;cs.append(cell(a,f(),sub,n))
         B[f'Flow{i+1}.dc.html']=(f'{n-len(ps)+1} to {n}: {t}',W,H,board(W,H,D('display:flex;gap:56px',*cs)),'flow',y);y+=H+140
