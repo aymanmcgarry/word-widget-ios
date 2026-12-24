@@ -28,8 +28,9 @@ struct PlusStatus: Equatable, Sendable {
             }
             // Swapped for the other plan, which has the real dates.
             if latest.isUpgraded { continue }
-            let end = latest.revocationDate ?? latest.expirationDate
-            if (end ?? .distantPast) > (over.end ?? .distantPast) { over = PlusStatus(start: latest.purchaseDate, end: end) }
+            // Apple can say that a plan is over before its date has changed.
+            let end = min(latest.revocationDate ?? latest.expirationDate ?? .distantPast, now)
+            if end > (over.end ?? .distantPast) { over = PlusStatus(start: latest.purchaseDate, end: end) }
         }
         // A plan that was picked for later may be there already. The one that has started counts.
         let first = on.filter { $0.latest.purchaseDate <= now }.max { $0.latest.purchaseDate < $1.latest.purchaseDate } ?? on.first

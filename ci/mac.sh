@@ -17,7 +17,7 @@ wants() { [[ " $STEPS " == *" all "* || " $STEPS " == *" $1 "* ]]; }
 phone() {
   ID=$(xcrun simctl create "$1" "$2" "com.apple.CoreSimulator.SimRuntime.iOS-$3") || { FAILED+=("no $2 on iOS $3"); return 1; }
   xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID" -b > /dev/null
-  xcrun simctl status_bar "$ID" override --time 9:41 --batteryState discharging --batteryLevel 100 > /dev/null 2>&1
+  xcrun simctl status_bar "$ID" override --time 9:41 --batteryState discharging --batteryLevel 100 --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 > /dev/null 2>&1
   echo "== $1: $2, iOS $3"
 }
 
@@ -38,7 +38,7 @@ tests() {
   local args=(); for t in "$@"; do args+=("-only-testing:$t"); done
   xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination "id=$ID" -derivedDataPath build -parallel-testing-enabled NO \
     "${args[@]}" -resultBundlePath "$name.xcresult" > "results/$name.log" 2>&1 || FAILED+=("tests $name")
-  grep -E "error:|Test Case.*(passed|failed|skipped)|^AUDIT|^TIMED|^STORE" "results/$name.log"
+  grep -E "error:|Test Case.*(passed|failed|skipped)|^AUDIT|^TIMED" "results/$name.log"
   xcrun xcresulttool export attachments --path "$name.xcresult" --output-path "results/$name-pictures" > /dev/null 2>&1
   # GitHub takes no file over 100 MB, and one of them would cost all the results.
   find "results/$name-pictures" -name "*.mp4" | while read -r film; do

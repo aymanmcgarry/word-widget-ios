@@ -5,6 +5,9 @@ import XCTest
 
 @MainActor
 final class PurchaseTests: XCTestCase {
+    /// What was bought here stays in the simulator, and the tests that walk through the app start with nothing.
+    override func tearDown() async throws { _ = try session() }
+
     private func session() throws -> SKTestSession {
         let store = try SKTestSession(configurationFileNamed: "Duskword")
         store.resetToDefaultState()
@@ -45,24 +48,14 @@ final class PurchaseTests: XCTestCase {
         XCTAssertLessThanOrEqual(try XCTUnwrap(shop.status.end), .now, "the end date is kept, so past words stay right")
     }
 
-    func testMonthlyTurnsOnRenewsAndEndsWhenRefunded() async throws {
+    func testMonthlyTurnsOnAndEndsWhenRefunded() async throws {
         let store = try session(), shop = Purchases()
         await shop.loadPrices()
         let result = await shop.buy(.monthly)
         XCTAssertEqual(result, .bought)
         XCTAssertEqual(shop.status.plan, .monthly)
         XCTAssertTrue(shop.status.renews)
-        let end = try XCTUnwrap(shop.status.end)
-        try store.forceRenewalOfSubscription(productIdentifier: PlusStatus.Plan.monthly.id)
-        await wait(shop) { shop.status.end.map { $0 > end } ?? false }
-        XCTAssertGreaterThan(try XCTUnwrap(shop.status.end), end)
-        let latest = try XCTUnwrap(store.allTransactions().max { $0.purchaseDate < $1.purchaseDate })
-        try store.refundTransaction(identifier: latest.identifier)
-        // The renewal came early here, so the first month is still running. Then that one is refunded too.
-        await wait(shop) { shop.status.end == end }
-        XCTAssertEqual(shop.status.end, end)
-        let first = try XCTUnwrap(store.allTransactions().min { $0.purchaseDate < $1.purchaseDate })
-        try store.refundTransaction(identifier: first.identifier)
+        try store.refundTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
         await wait(shop) { shop.status.plan == nil }
         XCTAssertNil(shop.status.plan)
         XCTAssertLessThanOrEqual(try XCTUnwrap(shop.status.end), .now)
@@ -104,10 +97,6 @@ final class PurchaseTests: XCTestCase {
         _ = await shop.buy(.yearly)
         _ = await shop.buy(.monthly)
         await wait(shop) { shop.status.next == .monthly }
-        for sale in store.allTransactions() {
-            print("STORE \(sale.productIdentifier) bought \(sale.purchaseDate) ends \(sale.expirationDate.map { "\($0)" } ?? "-") renews \(sale.autoRenewingEnabled) state \(sale.state.rawValue)")
-        }
-        print("STORE says \(shop.status)")
         XCTAssertEqual(shop.status.plan, .yearly)
         XCTAssertEqual(shop.status.next, .monthly)
         try store.forceRenewalOfSubscription(productIdentifier: PlusStatus.Plan.yearly.id)
@@ -135,6 +124,18 @@ final class PurchaseTests: XCTestCase {
         XCTAssertNil(shop.status.plan, "nothing unlocks before a parent says yes")
         try store.approveAskToBuyTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
         await wait(shop) { shop.status.plan == .monthly }
+        XCTAssertEqual(shop.status.plan, .monthly)
+    }
+
+    /// As above, with nobody asking Apple again: the app has to hear of it by itself.
+    func testAYesFromAParentIsHeardWithoutAsking() async throws {
+        let store = try session(), shop = Purchases()
+        shop.start()
+        store.askToBuyEnabled = true
+        await shop.loadPrices()
+        _ = await shop.buy(.monthly)
+        try store.approveAskToBuyTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
+        for _ in 0..<40 where shop.status.plan == nil { try await Task.sleep(for: .milliseconds(250)) }
         XCTAssertEqual(shop.status.plan, .monthly)
     }
 

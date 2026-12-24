@@ -5,6 +5,7 @@ import SwiftUI
 struct PlusScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var plan = PlusStatus.Plan.monthly
     @State private var isBusy = false
     @State private var message: LocalizedStringResource?
@@ -37,8 +38,8 @@ struct PlusScreen: View {
                     Sky(height: isShort ? 130 : 200)
                     Spacer(minLength: 0)
                     VStack(spacing: 8) {
-                        Text("Meet 4 words a day, 3 of them from\ntopics you pick, and keep every one").font(.sora(16.5)).lineSpacing(4)
-                        Text("And a new topic of 30 words\nin every monthly update").font(.sora(16.5, .bold)).lineSpacing(4)
+                        Lines("Meet 4 words a day, 3 of them from\ntopics you pick, and keep every one").font(.sora(16.5)).lineSpacing(4)
+                        Lines("And a new topic of 30 words\nin every monthly update").font(.sora(16.5, .bold)).lineSpacing(4)
                     }
                     .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 28)
                     Spacer(minLength: isShort ? 10 : 18)
@@ -60,9 +61,9 @@ struct PlusScreen: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
+        .accessibilityHidden(showsNotCharged)
         .foregroundStyle(.white)
         .background { GlowView(glow: .mood("A"), shaded: true).ignoresSafeArea() }
-        .accessibilityHidden(showsNotCharged)
         .overlay { if showsNotCharged { notCharged } }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .task { await shop.loadPrices() }
@@ -82,18 +83,20 @@ struct PlusScreen: View {
     }
 
     private func price(_ name: LocalizedStringResource, _ period: LocalizedStringResource, _ item: PlusStatus.Plan) -> some View {
-        let isOn = plan == item
+        let isOn = plan == item, isLarge = textSize.isAccessibilitySize
+        // Side by side, or below each other when the text is very large. The price always shows whole.
+        let layout = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout())
         return Button { plan = item } label: {
-            HStack {
+            layout {
                 Text(name)
-                Spacer()
+                if !isLarge { Spacer() }
                 HStack(alignment: .firstTextBaseline, spacing: 5) {
-                    Text(shop.prices[item] ?? "…").font(.sora(25, .bold)).tracking(-0.6)
+                    Text(shop.prices[item] ?? "…").font(.sora(25, .bold)).tracking(-0.6).lineLimit(1).minimumScaleFactor(0.6).layoutPriority(1)
                     Text(period).font(.sora(14.5))
                 }
             }
             .font(.sora(17, isOn ? .bold : .semibold))
-            .padding(.horizontal, 20).frame(minHeight: 58)
+            .padding(.horizontal, 20).padding(.vertical, isLarge ? 8 : 0).frame(maxWidth: .infinity, minHeight: 58, alignment: .leading)
             .foregroundStyle(isOn ? Color.ink : .white)
             .background { if isOn { RoundedRectangle(cornerRadius: 23).fill(.white) } }
             .contentShape(.rect)
@@ -261,7 +264,8 @@ struct PlusStatusScreen: View {
                     ForEach(parts, id: \.self) { line in
                         HStack(alignment: .firstTextBaseline, spacing: 12) {
                             Image(systemName: "checkmark").font(.system(size: 15, weight: .bold)).accessibilityHidden(true)
-                            Text(line).font(.sora(17)).fixedSize(horizontal: false, vertical: true)
+                            // "3 PM" stays on one line.
+                            Text(line.replacingOccurrences(of: " AM", with: "\u{A0}AM").replacingOccurrences(of: " PM", with: "\u{A0}PM")).font(.sora(17)).fixedSize(horizontal: false, vertical: true)
                         }
                     }
                 }

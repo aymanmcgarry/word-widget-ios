@@ -52,6 +52,19 @@ struct QuietButton: ButtonStyle {
     }
 }
 
+/// Text with line breaks that suit normal sizes. With very large text it breaks where it has to.
+struct Lines: View {
+    let text: LocalizedStringResource
+    @Environment(\.dynamicTypeSize) private var size
+
+    init(_ text: LocalizedStringResource) { self.text = text }
+
+    var body: some View {
+        let words = String(localized: text)
+        Text(verbatim: size.isAccessibilitySize ? words.replacingOccurrences(of: "\n", with: " ") : words)
+    }
+}
+
 struct Heading: View {
     let text: LocalizedStringResource
     var size: CGFloat = 32
@@ -60,7 +73,7 @@ struct Heading: View {
     init(_ text: LocalizedStringResource, size: CGFloat = 32, weight: Font.Sora = .light) { self.text = text; self.size = size; self.weight = weight }
 
     var body: some View {
-        Text(text).font(.sora(size, weight)).tight(0.045 * size).lineSpacing(-0.04 * size)
+        Lines(text).font(.sora(size, weight)).tight(0.045 * size).lineSpacing(-0.04 * size)
             .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
     }
 }
@@ -82,15 +95,18 @@ struct Page<Content: View, Bottom: View>: View {
     @ViewBuilder var bottom: Bottom
 
     var body: some View {
-        GeometryReader { space in
-            ScrollView {
-                content
-                    .frame(maxWidth: .infinity, minHeight: space.size.height, alignment: .topLeading)
+        VStack(spacing: 0) {
+            GeometryReader { space in
+                ScrollView {
+                    content
+                        .frame(maxWidth: .infinity, minHeight: space.size.height, alignment: .topLeading)
+                }
+                .scrollBounceBehavior(.basedOnSize)
             }
-            .scrollBounceBehavior(.basedOnSize)
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            VStack(spacing: 4) { bottom }.padding(.horizontal, 28).padding(.top, 10).padding(.bottom, 12)
+            // On a small iPhone the content stops above the buttons, so that no text ends up on top of other text.
+            if Bottom.self != EmptyView.self {
+                VStack(spacing: 4) { bottom }.padding(.horizontal, 28).padding(.top, 10).padding(.bottom, 12)
+            }
         }
         .foregroundStyle(.white)
         .background { GlowView(glow: glow, shaded: true).ignoresSafeArea() }
