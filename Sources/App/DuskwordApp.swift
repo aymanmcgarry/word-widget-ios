@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 @main
 struct DuskwordApp: App {
@@ -9,8 +10,9 @@ struct DuskwordApp: App {
         if UserDefaults.standard.bool(forKey: "reset") {
             UserDefaults(suiteName: AppInfo.group)?.removePersistentDomain(forName: AppInfo.group)
         }
-        // For the picture of the widget in the evening. A simulator can't change its clock.
-        UserDefaults(suiteName: AppInfo.group)?.set(UserDefaults.standard.bool(forKey: "pictureAtNight"), forKey: "pictureAtNight")
+        // For pictures of the widget by "day" or by "night". A simulator can't change its clock.
+        UserDefaults(suiteName: AppInfo.group)?.set(UserDefaults.standard.string(forKey: "pictureTime"), forKey: "pictureTime")
+        WidgetCenter.shared.reloadAllTimelines()
         let model = AppModel()
         Demo.prepare(model)
         _model = State(initialValue: model)

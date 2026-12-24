@@ -71,7 +71,17 @@ fi
 # The app's own screens for the App Store pictures, at the size Apple asks for.
 if wants store && phone store "iPhone 17" $NOW; then
   sleep 90 # a new iPhone shows notices of its own at first
-  shoot store today pastPlus level topicsOn; done_with
+  shoot store today pastPlus level topicsOn
+  # The large widget on the Home Screen, by day and in the evening, without the test's own icon beside it.
+  tests large DuskwordUITests/WalkthroughTests/testLargeWidgetForTheStore
+  xcrun simctl uninstall "$ID" app.duskword.DuskwordUITests.xctrunner
+  for time in day night; do
+    [ $time = night ] && xcrun simctl status_bar "$ID" override --time 8:30
+    xcrun simctl launch --terminate-running-process "$ID" app.duskword.daily -pictureTime $time > /dev/null; sleep 6
+    xcrun simctl terminate "$ID" app.duskword.daily; sleep 8
+    xcrun simctl io "$ID" screenshot --type=png "results/pictures/store-widget-$time.png" 2> /dev/null || FAILED+=("picture of the widget by $time")
+  done
+  done_with
 fi
 
 if [ "$MAC" = 26 ]; then
@@ -108,7 +118,7 @@ else
     xcodebuild build -project Duskword.xcodeproj -scheme Duskword -configuration Release -destination "generic/platform=iOS" -derivedDataPath release \
       CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > results/release.log 2>&1 || FAILED+=("release build")
     MADE=release/Build/Products/Release-iphoneos/Duskword.app
-    for leftover in topicsOn settingsPlus plusYearly daysAhead pictureAtNight; do
+    for leftover in topicsOn settingsPlus plusYearly daysAhead pictureTime; do
       if strings -a "$MADE/Duskword" | grep -q "$leftover"; then FAILED+=("test leftovers in the release: $leftover"); fi
     done
     find "$MADE" -type f | sed "s#$MADE/##" | sort > results/release-files.txt

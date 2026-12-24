@@ -181,15 +181,24 @@ final class WalkthroughTests: AppCase {
     }
 
     /// The Home Screen belongs to iOS and its menus move between versions, so this one is for pictures.
-    func testWidgetOnTheHomeScreen() throws { try addWidget(expecting: "Giving off soft", pictures: "home") }
+    func testWidgetOnTheHomeScreen() throws {
+        app.launchArguments += ["-pictureTime", "day"]
+        try addWidget(expecting: "Giving off soft", pictures: "home")
+    }
+
+    /// The large one, left on the Home Screen for the App Store pictures.
+    func testLargeWidgetForTheStore() throws {
+        app.launchArguments += ["-pictureTime", "day"]
+        try addWidget(expecting: "Giving off soft", pictures: "large", size: 2)
+    }
 
     /// The same widget after 8 PM.
     func testWidgetAsksInTheEvening() throws {
-        app.launchArguments += ["-pictureAtNight", "YES"]
+        app.launchArguments += ["-pictureTime", "night"]
         try addWidget(expecting: "What does it mean?", pictures: "night")
     }
 
-    private func addWidget(expecting text: String, pictures: String) throws {
+    private func addWidget(expecting text: String, pictures: String, size: Int = 1) throws {
         let began = Date()
         setUpApp()
         XCUIDevice.shared.press(.home)
@@ -214,8 +223,7 @@ final class WalkthroughTests: AppCase {
         row.tap()
         sleep(3)
         keep("\(pictures)-3")
-        home.swipeLeft()
-        sleep(2)
+        for _ in 0..<size { home.swipeLeft(); sleep(2) }
         keep("\(pictures)-4")
         let add = home.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget'")).firstMatch
         guard add.waitForExistence(timeout: 5) else { throw XCTSkip("no Add Widget button in the gallery") }

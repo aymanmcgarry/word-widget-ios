@@ -1,6 +1,6 @@
 // The App Store pictures: `node store/make.js <folder>`. Each is 1206 x 2622, the size Apple requires, without transparency.
 // In captions.json, * marks the larger words and | a new line.
-// Put a real capture in shots/<language>/<home|evening|word|lock|past|level|topics>.png and it takes the place of the drawing.
+// Put a real capture in shots/<language>/<home|evening|word|lock|past|level|topics>.jpg and it takes the place of the drawing.
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const captions = JSON.parse(fs.readFileSync(path.join(__dirname, 'captions.json'))), out = process.argv[2] || 'store-pictures';
 const names = ['home', 'evening', 'word', 'lock', 'past', 'level', 'topics'], paid = ['past', 'topics'];
@@ -15,9 +15,9 @@ const fonts = ['ExtraLight:200', 'Light:300', 'Medium:500', 'SemiBold:600', 'Bol
     fs.mkdirSync(path.join(out, language), { recursive: true });
     for (const [i, name] of names.entries()) {
       // The UK, Canada and Australia use the same captures as the US.
-      const shot = path.join(__dirname, 'shots', language === 'en-GB' ? 'en-US' : language, name + '.png'), real = fs.existsSync(shot), [back, ink] = paper[name];
+      const shot = path.join(__dirname, 'shots', language === 'en-GB' ? 'en-US' : language, name + '.jpg'), real = fs.existsSync(shot), [back, ink] = paper[name];
       if (!real) drawn.push(`${language}/${name}`);
-      const inside = real ? `<img style="width:402px;height:874px;display:block" src="data:image/png;base64,${fs.readFileSync(shot).toString('base64')}">` : screens[name];
+      const inside = real ? `<img style="width:402px;height:874px;display:block" src="data:image/jpeg;base64,${fs.readFileSync(shot).toString('base64')}">` : screens[name];
       const caption = captions[language][i].replace(/\*(.+?)\*/, '<b>$1</b>').replaceAll('|', '<br>');
       await page.setContent(`<style>${fonts}*{box-sizing:content-box}body{margin:0}h1{margin:0;font:600 27px/1.16 Sora;letter-spacing:-.035em}h1 b{font-size:38px;font-weight:700;line-height:1.08}</style>
         <div style="position:relative;width:402px;height:874px;overflow:hidden;background:${back};color:${ink};text-align:center">
