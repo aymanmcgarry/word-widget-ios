@@ -28,7 +28,7 @@ struct TopicsScreen: View {
     @State private var picked: Set<Topic>?
 
     private var on: Set<Topic> { picked ?? model.topics }
-    private var note: String {
+    private var note: LocalizedStringResource {
         if !model.isPlus { return "Tap a topic to see 3 of its words first." }
         return on.isEmpty ? "With no topic picked, the other 3 words come from all of them."
             : "Your level word still comes every morning. The other 3 come from these topics."
@@ -95,6 +95,15 @@ struct TopicsScreen: View {
         picked = nil
     }
 
+    private func label(_ topic: Topic, isNew: Bool) -> Text {
+        switch (isNew, model.isPlus) {
+        case (false, true): Text(topic.name)
+        case (true, true): Text("\(topic.name), new this month")
+        case (false, false): Text("\(topic.name), comes with Plus")
+        case (true, false): Text("\(topic.name), new this month, comes with Plus")
+        }
+    }
+
     private func tile(_ topic: Topic) -> some View {
         let isOn = model.isPlus && on.contains(topic), isNew = topic == Topic.new(at: now)
         return Button {
@@ -116,7 +125,7 @@ struct TopicsScreen: View {
                 .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(.white.opacity(isOn ? 1 : 0.28), lineWidth: isOn ? 3 : 1) }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(topic.name + (isNew ? ", new this month" : "") + (model.isPlus ? "" : ", comes with Plus"))
+        .accessibilityLabel(label(topic, isNew: isNew))
         .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
     }
 }
@@ -147,7 +156,7 @@ struct TopicScreen: View {
             }
             .padding(.horizontal, 20).padding(.vertical, 12)
         } bottom: {
-            Text("\(words.count) \(topic == .exams ? "exam" : topic.rawValue) words come with Plus.").font(.sora(16, .semibold))
+            Text("\(words.count) \(topic.inSentence) words come with Plus.").font(.sora(16, .semibold))
                 .frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 12)
             Button("See Plus") { model.showsPaywall = true }.buttonStyle(PillButton())
         }

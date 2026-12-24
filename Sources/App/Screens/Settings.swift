@@ -3,17 +3,18 @@ import SwiftUI
 struct SettingsScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
-    @State private var message: String?
+    @State private var message: LocalizedStringResource?
     @State private var isRestoring = false
 
-    private var plusValue: String {
+    private var plusValue: LocalizedStringResource {
         let status = model.purchases.status
         guard model.isPlus else { return "See what it adds" }
         guard let end = status.end else { return "On" }
-        return "On, \(status.renews ? "renews" : "ends") \(end.formatted(.dateTime.month(.abbreviated).day()))"
+        let day = end.formatted(.dateTime.month(.abbreviated).day())
+        return status.renews ? "On, renews \(day)" : "On, ends \(day)"
     }
 
-    private var topicsValue: String {
+    private var topicsValue: LocalizedStringResource {
         guard model.isPlus else { return "Plus" }
         return model.topics.isEmpty ? "All" : "\(model.topics.count) on"
     }
@@ -22,7 +23,7 @@ struct SettingsScreen: View {
         Page(title: "Settings") {
             VStack(spacing: 20) {
                 section("My words") {
-                    row("Level", model.level.name) { model.path.append(.level) }
+                    row("Level", "\(model.level.name)") { model.path.append(.level) }
                     row("Topics", topicsValue, isLocked: !model.isPlus) { model.path.append(.topics) }
                     row("Words a day", model.isPlus ? "4" : "1, or 4 with Plus", isLocked: !model.isPlus) { openPlus() }
                 }
@@ -31,9 +32,9 @@ struct SettingsScreen: View {
                     row("Add to Home Screen") { model.path.append(.homeGuide) }
                     row("Widget not showing?") { model.path.append(.help) }
                 }
-                section(AppInfo.name) {
+                section("\(AppInfo.name)") {
                     row("Plus", plusValue) { openPlus() }
-                    row("Restore purchase", isRestoring ? "Checking" : "") { restore() }
+                    row("Restore purchase", isRestoring ? "Checking" : nil) { restore() }
                     row("About the words") { model.path.append(.about) }
                     row("Help and contact") { openURL(AppInfo.support) }
                     row("Privacy") { model.path.append(.privacy) }
@@ -57,7 +58,7 @@ struct SettingsScreen: View {
         }
     }
 
-    private func section(_ title: String, @ViewBuilder rows: () -> some View) -> some View {
+    private func section(_ title: LocalizedStringResource, @ViewBuilder rows: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 9) {
             Text(title).font(.sora(14.5, .semibold)).padding(.leading, 18).accessibilityAddTraits(.isHeader)
             VStack(spacing: 1) { rows() }
@@ -66,14 +67,16 @@ struct SettingsScreen: View {
         }
     }
 
-    private func row(_ title: String, _ value: String = "", isLocked: Bool = false, action: @escaping () -> Void) -> some View {
+    private func row(_ title: LocalizedStringResource, _ value: LocalizedStringResource? = nil, isLocked: Bool = false, action: @escaping () -> Void) -> some View {
         let gold = Color(hex: 0xFFD59E)
         return Button(action: action) {
             HStack(spacing: 8) {
                 Text(title).font(.sora(16.5))
                 Spacer(minLength: 8)
-                Text(value).font(.sora(14.5, isLocked ? .semibold : .medium)).multilineTextAlignment(.trailing)
-                    .foregroundStyle(isLocked ? gold : .white)
+                if let value {
+                    Text(value).font(.sora(14.5, isLocked ? .semibold : .medium)).multilineTextAlignment(.trailing)
+                        .foregroundStyle(isLocked ? gold : .white)
+                }
                 Image(systemName: isLocked ? "lock.fill" : "chevron.right").font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(isLocked ? gold : .white).accessibilityHidden(true)
             }
@@ -83,14 +86,14 @@ struct SettingsScreen: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
-        .accessibilityIdentifier(title)
+        .accessibilityIdentifier(title.key)
     }
 }
 
 struct HelpScreen: View {
     @Environment(AppModel.self) private var model
-    @State private var message: String?
-    private let fixes = [
+    @State private var message: LocalizedStringResource?
+    private let fixes: [(LocalizedStringResource, LocalizedStringResource)] = [
         ("Open \(AppInfo.name) once", "A new widget needs the app to have been opened first."),
         ("Not in the list of apps?", "Restart your iPhone, then look for \(AppInfo.name) again."),
         ("Yesterday’s word still there?", "Changes can run a few minutes late. Open the app to refresh it now."),
@@ -127,7 +130,7 @@ struct HelpScreen: View {
 
 struct AboutScreen: View {
     @Environment(AppModel.self) private var model
-    private let facts = [
+    private let facts: [(LocalizedStringResource, LocalizedStringResource)] = [
         ("No made-up words", "Every word is in Open English WordNet, a public dictionary database."),
         ("Written plainly", "We rewrite each meaning in short, clear English and write every example."),
         ("Said aloud", "Your iPhone’s own voice reads the word, even with no internet."),
@@ -149,7 +152,7 @@ struct AboutScreen: View {
 }
 
 struct FactCard: View {
-    let facts: [(String, String)]
+    let facts: [(LocalizedStringResource, LocalizedStringResource)]
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(Array(facts.enumerated()), id: \.offset) { index, fact in
@@ -171,7 +174,7 @@ struct FactCard: View {
 struct PrivacyScreen: View {
     var isSheet = false
     @Environment(\.dismiss) private var dismiss
-    private let facts = [
+    private let facts: [(LocalizedStringResource, LocalizedStringResource)] = [
         ("Nothing is collected", "\(AppInfo.name) has no server, no account, no ads and no tracking."),
         ("What stays on your iPhone", "Your level, your topics and the words you have met. Deleting the app deletes them."),
         ("Payments", "Apple handles them. The app only learns whether Plus is on. It never sees your name or card."),

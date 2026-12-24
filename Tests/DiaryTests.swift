@@ -20,7 +20,7 @@ final class DiaryTests: XCTestCase {
         for level in Level.allCases { XCTAssertEqual(words.levels[level]?.count, 366) }
         for topic in Topic.lasting { XCTAssertEqual(words.topics[topic]?.count, 120) }
         // 30 words is what Plus promises for every month.
-        for month in Topic.months { XCTAssertGreaterThanOrEqual(words.topics[month.topic]?.count ?? 0, 30, month.topic.name) }
+        for month in Topic.months { XCTAssertGreaterThanOrEqual(words.topics[month.topic]?.count ?? 0, 30, month.topic.rawValue) }
         XCTAssertEqual(Set(Topic.lasting + Topic.months.map(\.topic)), Set(Topic.allCases))
         for word in words.all {
             XCTAssertFalse(word.say.isEmpty || word.meaning.isEmpty || word.example.isEmpty, word.text)
@@ -114,7 +114,7 @@ final class DiaryTests: XCTestCase {
         for month in Topic.months {
             let topic = month.topic, opens = month.opens
             let days = plus.past.filter { $0.topic == topic }.map(\.at.day)
-            XCTAssertGreaterThanOrEqual(days.min() ?? 0, opens.day, topic.name)
+            XCTAssertGreaterThanOrEqual(days.min() ?? 0, opens.day, topic.rawValue)
             XCTAssertLessThan(days.min() ?? .max, opens.day + 7, "a new topic shows up in its first week")
         }
     }

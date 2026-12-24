@@ -100,7 +100,7 @@ struct GuideScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
 
-    private var steps: [String] {
+    private var steps: [LocalizedStringResource] {
         place == .lock
             ? ["Touch and hold your Lock Screen, then tap Customize", "Tap Add Widgets, then \(AppInfo.name)", "Tap the word, then Done"]
             : ["Touch and hold an empty spot, tap Edit, then Add Widget", "Search for \(AppInfo.name)", "Pick a size, then tap Add Widget"]

@@ -29,6 +29,12 @@ The app is built and in testing. Sending it to the App Store needs its own go-ah
   ones at least two months before the last one opens. The promise on the paid screen disappears if they run out.
 - `design/`: the approved screens and the code that draws them.
 
+## Languages
+
+English only for now, but every text people read goes through Apple's translation system: views take
+`LocalizedStringResource`, names are in `Sources/Shared/Names.swift`, and sentences are never glued together from parts.
+A new language needs a string catalog (`xcodebuild -exportLocalizations` lists the texts) and its own word meanings.
+
 ## Building
 
 `xcodegen generate`, then open `Aptword.xcodeproj`. There is no Mac here, so checks run on GitHub's Mac:

@@ -4,15 +4,6 @@ import Foundation
 struct Word: Codable, Equatable, Identifiable, Hashable, Sendable {
     enum Part: String, Codable, Sendable {
         case adjective = "a", noun = "n", verb = "v", adverb = "d"
-
-        var name: String {
-            switch self {
-            case .adjective: "adjective"
-            case .noun: "noun"
-            case .verb: "verb"
-            case .adverb: "adverb"
-            }
-        }
     }
 
     let text: String, part: Part, say: String, meaning: String, example: String, mood: String
@@ -28,15 +19,6 @@ enum Level: String, Codable, CaseIterable, Identifiable, Sendable {
     case familiar, sharp, rare
 
     var id: String { rawValue }
-    var name: String { rawValue.capitalized }
-
-    var about: String {
-        switch self {
-        case .familiar: "Words you half know"
-        case .sharp: "Words worth using more"
-        case .rare: "Words few people use"
-        }
-    }
 
     /// Where the daily word comes from once this level is used up.
     var next: [Level] {
@@ -78,7 +60,6 @@ enum Topic: String, Codable, CaseIterable, Identifiable, Sendable {
     static func coming(after moment: Moment) -> [Opening] { months.filter { $0.opens > moment } }
 
     var id: String { rawValue }
-    var name: String { rawValue.capitalized }
 }
 
 /// All the words, in the order they are handed out.

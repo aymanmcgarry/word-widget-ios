@@ -53,11 +53,11 @@ struct QuietButton: ButtonStyle {
 }
 
 struct Heading: View {
-    let text: String
+    let text: LocalizedStringResource
     var size: CGFloat = 32
     var weight: Font.Sora = .light
 
-    init(_ text: String, size: CGFloat = 32, weight: Font.Sora = .light) { self.text = text; self.size = size; self.weight = weight }
+    init(_ text: LocalizedStringResource, size: CGFloat = 32, weight: Font.Sora = .light) { self.text = text; self.size = size; self.weight = weight }
 
     var body: some View {
         Text(text).font(.sora(size, weight)).tracking(-0.045 * size).lineSpacing(-0.04 * size)
@@ -77,7 +77,7 @@ struct NumberDot: View {
 /// A screen: colored light behind, content that scrolls only when it has to, buttons held at the bottom.
 struct Page<Content: View, Bottom: View>: View {
     var glow: Glow = .night
-    var title = ""
+    var title: LocalizedStringResource?
     @ViewBuilder var content: Content
     @ViewBuilder var bottom: Bottom
 
@@ -96,7 +96,7 @@ struct Page<Content: View, Bottom: View>: View {
         .background { GlowView(glow: glow, shaded: true).ignoresSafeArea() }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if !title.isEmpty {
+            if let title {
                 ToolbarItem(placement: .principal) { Text(title).font(.sora(18, .semibold)).accessibilityAddTraits(.isHeader) }
             }
         }
@@ -106,7 +106,7 @@ struct Page<Content: View, Bottom: View>: View {
 }
 
 extension Page where Bottom == EmptyView {
-    init(glow: Glow = .night, title: String = "", @ViewBuilder content: () -> Content) {
+    init(glow: Glow = .night, title: LocalizedStringResource? = nil, @ViewBuilder content: () -> Content) {
         self.init(glow: glow, title: title, content: content, bottom: { EmptyView() })
     }
 }
@@ -160,8 +160,8 @@ extension Moment {
 }
 
 extension View {
-    func message(_ text: Binding<String?>) -> some View {
-        alert(text.wrappedValue ?? "", isPresented: Binding(get: { text.wrappedValue != nil }, set: { if !$0 { text.wrappedValue = nil } })) {
+    func message(_ text: Binding<LocalizedStringResource?>) -> some View {
+        alert(Text(text.wrappedValue ?? ""), isPresented: Binding(get: { text.wrappedValue != nil }, set: { if !$0 { text.wrappedValue = nil } })) {
             Button("OK", role: .cancel) {}
         }
     }

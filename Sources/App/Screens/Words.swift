@@ -78,7 +78,7 @@ struct PastWordScreen: View {
 
     var body: some View {
         if let word = model.word(entry) {
-            Page(glow: .mood(word.mood), title: entry.at.longDay) { WordBody(word: word) }
+            Page(glow: .mood(word.mood), title: "\(entry.at.longDay)") { WordBody(word: word) }
         }
     }
 }
@@ -128,7 +128,7 @@ struct PastScreen: View {
     /// "Today", "Thu 24", and the hour when a day has more than one word.
     private func when(_ entry: Diary.Entry, isBusyDay: Bool) -> String {
         let date = entry.at.date(), today = Moment(Clock.now).day
-        let day = entry.at.day == today ? "Today"
+        let day = entry.at.day == today ? String(localized: "Today")
             : entry.at.day > today - 7 ? "\(date.formatted(.dateTime.weekday(.abbreviated))) \(date.formatted(.dateTime.day()))"
             : date.formatted(.dateTime.month(.abbreviated).day())
         return isBusyDay && entry.at.minute > 0 ? "\(day), \(date.formatted(.dateTime.hour()))" : day

@@ -7,7 +7,7 @@ struct PlusScreen: View {
     @Environment(\.dismiss) private var dismiss
     @State private var plan = PlusStatus.Plan.monthly
     @State private var isBusy = false
-    @State private var message: String?
+    @State private var message: LocalizedStringResource?
     @State private var showsNotCharged: Bool
     @State private var showsPrivacy = false
 
@@ -80,7 +80,7 @@ struct PlusScreen: View {
         .padding(8).glass()
     }
 
-    private func price(_ name: String, _ period: String, _ item: PlusStatus.Plan) -> some View {
+    private func price(_ name: LocalizedStringResource, _ period: LocalizedStringResource, _ item: PlusStatus.Plan) -> some View {
         let isOn = plan == item
         return Button { plan = item } label: {
             HStack {
@@ -117,14 +117,15 @@ struct PlusScreen: View {
         }
     }
 
-    private var terms: String {
+    private var terms: LocalizedStringResource {
         if shop.shelf != .ready { return "Your free word a day carries on either way." }
         let price = shop.prices[plan] ?? ""
-        return "\(price) charged today. Renews every \(plan == .monthly ? "month" : "year") at \(price) until you cancel, any time, in Settings."
+        return plan == .monthly ? "\(price) charged today. Renews every month at \(price) until you cancel, any time, in Settings."
+            : "\(price) charged today. Renews every year at \(price) until you cancel, any time, in Settings."
     }
 
     /// What each month adds. Said only while there is a next topic inside the app.
-    private var monthly: String? {
+    private var monthly: LocalizedStringResource? {
         let now = Moment(Clock.now), next = Topic.coming(after: now).first
         if let new = Topic.new(at: now) { return "And a new topic of 30 words\nevery month. This month: \(new.name)" }
         return next.map { "And a new topic of 30 words\nevery month. Next: \($0.topic.name), in \($0.opens.month)" }
@@ -189,7 +190,7 @@ private struct DarkButton: ButtonStyle {
 /// Four lights on an arc, from 7 in the morning to 7 at night.
 private struct Sky: View {
     let height: CGFloat
-    private let lights = [(48.0, "7 AM", "nascent"), (144, "11 AM", "incisive"), (246, "3 PM", "languid"), (342, "7 PM", "halcyon")]
+    private let lights: [(Double, LocalizedStringResource, String)] = [(48, "7 AM", "nascent"), (144, "11 AM", "incisive"), (246, "3 PM", "languid"), (342, "7 PM", "halcyon")]
 
     var body: some View {
         GeometryReader { space in
@@ -199,7 +200,7 @@ private struct Sky: View {
                 path.addQuadCurve(to: CGPoint(x: 410 * wide, y: 150 * tall), control: CGPoint(x: 195 * wide, y: -50 * tall))
             }
             .stroke(.white.opacity(0.55), lineWidth: 1.5)
-            ForEach(lights, id: \.1) { x, time, word in
+            ForEach(lights, id: \.0) { x, time, word in
                 let t = (x + 20) / 430, y = ((1 - t) * (1 - t) + t * t) * 150 - 2 * t * (1 - t) * 50
                 Circle().fill(.white).frame(width: 18, height: 18)
                     .background { Circle().fill(.white.opacity(0.25)).frame(width: 34, height: 34) }
@@ -225,16 +226,23 @@ struct PlusStatusScreen: View {
 
     private var status: PlusStatus { model.purchases.status }
 
-    private var about: String {
-        let until = status.end?.formatted(.dateTime.month(.wide).day().year()) ?? "", name = status.plan?.rawValue ?? ""
-        if let next = status.next { return "Your \(name) plan changes to \(next.rawValue) on \(until)." }
-        return status.renews ? "Your \(name) plan renews on \(until)." : "Your \(name) plan is canceled. Plus stays on until \(until)."
+    private var about: LocalizedStringResource {
+        let until = status.end?.formatted(.dateTime.month(.wide).day().year()) ?? ""
+        // Whole sentences, because other languages order the words differently.
+        switch (status.plan, status.next, status.renews) {
+        case (.monthly, .yearly, _): return "Your monthly plan changes to yearly on \(until)."
+        case (.yearly, .monthly, _): return "Your yearly plan changes to monthly on \(until)."
+        case (.yearly, _, true): return "Your yearly plan renews on \(until)."
+        case (.yearly, _, false): return "Your yearly plan is canceled. Plus stays on until \(until)."
+        case (_, _, true): return "Your monthly plan renews on \(until)."
+        case (_, _, false): return "Your monthly plan is canceled. Plus stays on until \(until)."
+        }
     }
 
     private var parts: [String] {
-        ["New words at 7 AM, 11 AM, 3 PM and 7 PM", "8 topics to pick from"]
-            + (Topic.new(at: Moment(Clock.now)).map { ["A new topic every month. This month: \($0.name)"] } ?? [])
-            + ["Every past word, kept"]
+        [String(localized: "New words at 7 AM, 11 AM, 3 PM and 7 PM"), String(localized: "8 topics to pick from")]
+            + (Topic.new(at: Moment(Clock.now)).map { [String(localized: "A new topic every month. This month: \($0.name)")] } ?? [])
+            + [String(localized: "Every past word, kept")]
     }
 
     var body: some View {
