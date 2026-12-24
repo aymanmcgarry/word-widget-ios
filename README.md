@@ -34,9 +34,46 @@ seconds (`mayOfferPlus` in `AppModel`). Otherwise they open only when a Plus ite
 
 ## Languages
 
-English only for now, but every text people read goes through Apple's translation system: views take
-`LocalizedStringResource`, names are in `Sources/Shared/Names.swift`, and sentences are never glued together from parts.
-A new language needs a string catalog (`xcodebuild -exportLocalizations` lists the texts) and its own word meanings.
+The first release is English only. Spanish (Mexico), Portuguese (Brazil) and Japanese are written and switched off:
+
+- `languages/app.txt` has every text in the app. `languages/meanings/` says what each word means in each language.
+  The words and their example sentences stay in English, because these versions are for people learning advanced English.
+- `languages/sounds.json` has phonetic signs, /ˈlumɪnəs/, which those versions show instead of LOO-min-us.
+  `scripts/build_sounds.py` makes it.
+- `python3 scripts/languages.py` finds texts in the code that have no translation, and lines that are missing, too long or
+  in the wrong alphabet. It runs on every push, so a new text in the app needs its three translations in the same change.
+- To switch them on: `python3 scripts/languages.py --write`, then `xcodegen generate --spec project-languages.yml`.
+  Before that goes to the App Store, a fluent reader has to check the payment texts, the store page and 100 words in each language.
+
+Views take `LocalizedStringResource`, names are in `Sources/Shared/Names.swift`, and sentences are never glued together
+from parts.
+
+## What is saved
+
+One save, `Diary`, in the space the app and its widgets share. It carries a version number (`Diary.version`).
+
+- An update must open every older save: `testSavesFromEveryVersionOpen` has one from each version.
+- A part that can't be read costs only that part. A save that can't be read at all is put aside, not overwritten.
+- A word that has been handed out never leaves `Resources/words.json`, because saves point to it by name.
+- Past words can be exported and deleted in Settings, also on free and after Plus has ended.
+
+## Why people come back
+
+There is a new word on their Lock Screen every day, so they meet it each time they pick up the phone, and they open the app
+to hear it said or to find one they liked last week.
+
+## Interruptions
+
+| What happens | What the app does | Tested by |
+|---|---|---|
+| No internet | Everything works except buying. The paid screen says that prices didn't load and offers to try again | `testStoreOutOfReach` |
+| A phone call while a word is read aloud | The voice stops. Nothing else was going on. Tap to hear it again | By hand, on a real iPhone |
+| The app is closed halfway through setup | It opens again on the first word, with the level kept | `testSetupCarriesOnWhereItStopped`, `testSetupLeftHalfwayCarriesOn` |
+| The app is closed halfway through paying | Apple finishes the payment, and Plus turns on by itself, once | `testInterruptedPurchaseFinishesLaterAndOnce` |
+| A permission is taken away later | It never asks for one | Nothing to test |
+| The iPhone is full | Saves can fail, but the words are worked out from the last save, so the app and the widget go on alike | `testAFullPhoneLosesNothingThatShows` |
+| Plus ends | Back to one word a day, with a notice. Topics and all past words stay saved | `testPlusEndingGoesBackToOneWordAndKeepsEverything` |
+| Low Power Mode, an old iPhone | The widget has 14 days of words ready, and the app keeps time by the clock. No camera, location or background work | Simulators don't show speed or heat: needs a real iPhone |
 
 ## Building
 

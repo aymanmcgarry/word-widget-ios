@@ -13,11 +13,27 @@ struct Diary: Codable, Equatable, Sendable {
         let word: String
         /// The topic an extra word was picked for.
         var topic: Topic?
+
+        init(at: Moment, slot: Int, word: String, topic: Topic? = nil) { (self.at, self.slot, self.word, self.topic) = (at, slot, word, topic) }
+
+        /// A topic this version doesn't know costs the topic, not the word.
+        init(from decoder: Decoder) throws {
+            let saved = try decoder.container(keyedBy: CodingKeys.self)
+            at = try saved.decode(Moment.self, forKey: .at)
+            slot = try saved.decode(Int.self, forKey: .slot)
+            word = try saved.decode(String.self, forKey: .word)
+            topic = try? saved.decode(Topic.self, forKey: .topic)
+        }
     }
 
     /// 7 AM, 11 AM, 3 PM and 7 PM. The free word comes at midnight instead.
     static let plusMinutes = [7 * 60, 11 * 60, 15 * 60, 19 * 60]
     static let freeDays = 7
+
+    /// Goes up when what is saved changes its meaning. Then `init(from:)` turns the older ones into the new kind, and a
+    /// save written by the version before joins `testSavesFromEveryVersionOpen`. Saves without a number are from before 1.
+    static let version = 1
+    private(set) var version = Diary.version
 
     private(set) var level: Level
     private(set) var topics: Set<Topic> = [.work, .food, .nature]
@@ -64,7 +80,27 @@ struct Diary: Codable, Equatable, Sendable {
         return copy.past
     }
 
+    /// Every word shown so far, oldest first, as a table for Numbers or Excel. Also for people on free: it is their own list.
+    func table(columns: [String], at date: Date, in zone: TimeZone = .current, words: WordList) -> String {
+        let now = Moment(date, in: zone)
+        let rows = past.filter { $0.at <= now }.compactMap { entry -> [String]? in
+            guard let word = words.word(entry.word) else { return nil }
+            let day = ISO8601DateFormatter.string(from: Moment(day: entry.at.day).date(in: .gmt), timeZone: .gmt, formatOptions: [.withFullDate])
+            return [day, String(format: "%02d:%02d", entry.at.minute / 60, entry.at.minute % 60), word.text, word.meaning, word.example]
+        }
+        // The first sign tells Excel that the file has accents in it.
+        return "\u{FEFF}" + ([columns] + rows).map { row in
+            row.map { "\"" + $0.replacingOccurrences(of: "\"", with: "\"\"") + "\"" }.joined(separator: ",") + "\r\n"
+        }.joined()
+    }
+
     // MARK: Changing
+
+    /// Deletes every word shown so far. Words start again from the first one; the level, topics and Plus stay.
+    mutating func forgetWords(at date: Date, in zone: TimeZone = .current, words: WordList) {
+        past = []
+        catchUp(to: date, in: zone, words: words)
+    }
 
     /// Writes down every word that has come due since the last time.
     mutating func catchUp(to date: Date, in zone: TimeZone = .current, words: WordList) {

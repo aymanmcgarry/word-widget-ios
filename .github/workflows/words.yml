@@ -12,6 +12,7 @@ jobs:
           mkdir ../out; set -o pipefail
           swift --version && swift test 2>&1 | tee ../out/linux.log
       - run: python3 scripts/check_glows.py | tee ../out/glows.log
+      - run: python3 scripts/languages.py | tee ../out/languages.log
       - if: always()
         run: |
           cd ../out && git init -q -b check-results-linux && git add -A

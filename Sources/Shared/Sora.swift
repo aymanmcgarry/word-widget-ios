@@ -24,6 +24,20 @@ extension Font {
     static func soraFixed(_ size: CGFloat, _ weight: Sora = .medium) -> Font { .custom(weight.shown.rawValue, fixedSize: size) }
 }
 
+extension View {
+    /// Pulls large letters closer together. Japanese signs need their own space, so they keep it.
+    func tight(_ amount: CGFloat) -> some View { tracking(Bundle.main.preferredLocalizations.first == "ja" ? 0 : -amount) }
+}
+
+extension Word {
+    /// "LOO-min-us · adjective". Sora has no phonetic signs, so /ˈlumɪnəs/ takes the iPhone's own letters.
+    func sound(size: CGFloat, fixed: Bool = false) -> some View {
+        let isPhonetic = say.hasPrefix("/")
+        return Text("\(say) · \(part.name)")
+            .font(isPhonetic ? fixed ? .system(size: size + 1, weight: .medium) : .system(.body, weight: .medium) : fixed ? .soraFixed(size, .medium) : .sora(size, .medium))
+    }
+}
+
 /// A word in large thin letters. Long words shrink to stay on one line.
 struct BigWord: View {
     let text: String, size: CGFloat

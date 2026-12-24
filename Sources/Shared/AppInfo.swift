@@ -9,7 +9,9 @@ enum AppInfo {
     /// The app's own Privacy screen says the same. Change both together.
     static let privacy = URL(string: "https://jobcatcherapp.com/privacy/aptword")!
     static let support = URL(string: "https://jobcatcherapp.com/support/aptword")!
-    static let reportMistake = URL(string: "mailto:inquiries@jobcatcherapp.com?subject=Mistake%20in%20an%20Aptword%20word")!
+    static let email = "inquiries@jobcatcherapp.com"
+    static let reportMistake = URL(string: "mailto:\(email)?subject=Mistake%20in%20an%20Aptword%20word")!
+    static let feedback = URL(string: "mailto:\(email)?subject=Aptword%20feedback")!
 
     /// What a widget opens: the word it was showing, which may be older than the app's if the iPhone was slow to change it.
     static func link(to entry: Diary.Entry?) -> URL {

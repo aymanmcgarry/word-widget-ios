@@ -35,11 +35,86 @@ final class LastingTests: XCTestCase {
         XCTAssertNoThrow(try JSONDecoder().decode(Diary.self, from: JSONSerialization.data(withJSONObject: json)))
     }
 
+    /// Saves written by each version, word for word. Never change one: add the new version's below it.
+    func testSavesFromEveryVersionOpen() throws {
+        let saves = [
+            // Before saves had a number.
+            #"{"level":"rare","topics":["food","money"],"plusEnds":835000000,"past":[{"at":{"day":9500,"minute":0},"slot":0,"word":"susurrus"},{"at":{"day":9500,"minute":660},"slot":1,"word":"piquant","topic":"food"}]}"#,
+            #"{"version":1,"level":"rare","topics":["food","money"],"plusEnds":835000000,"past":[{"at":{"day":9500,"minute":0},"slot":0,"word":"susurrus"},{"at":{"day":9500,"minute":660},"slot":1,"word":"piquant","topic":"food"}]}"#,
+        ]
+        XCTAssertEqual(saves.count, Diary.version + 1, "add a save written by the newest version")
+        for save in saves {
+            let diary = try JSONDecoder().decode(Diary.self, from: Data(save.utf8))
+            XCTAssertEqual(diary.version, Diary.version)
+            XCTAssertEqual(diary.level, .rare)
+            XCTAssertEqual(diary.topics, [.food, .money])
+            XCTAssertEqual(diary.plusEnds, Date(timeIntervalSinceReferenceDate: 835_000_000))
+            XCTAssertEqual(diary.past, [Diary.Entry(at: Moment(day: 9500), slot: 0, word: "susurrus"),
+                                        Diary.Entry(at: Moment(day: 9500, minute: 660), slot: 1, word: "piquant", topic: .food)])
+            for entry in diary.past { XCTAssertNotNil(words.word(entry.word), "a word that has been handed out never leaves the list") }
+            let written = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(diary)) as? [String: Any])
+            XCTAssertEqual(written["version"] as? Int, Diary.version)
+        }
+        // A save from a later version, say after going back to an older one, keeps all its words.
+        let later = #"{"version":9,"level":"rare","mood":"new","past":[{"at":{"day":9500,"minute":0},"slot":1,"word":"susurrus","topic":"space"}]}"#
+        XCTAssertEqual(try JSONDecoder().decode(Diary.self, from: Data(later.utf8)).past, [Diary.Entry(at: Moment(day: 9500), slot: 1, word: "susurrus")])
+    }
+
+    func testExportHasEveryWordAlsoOnFree() {
+        var diary = Diary(level: .sharp)
+        for day in 100..<110 { diary.catchUp(to: Moment(day: day, minute: 540).date(in: zone), in: zone, words: words) }
+        let now = Moment(day: 109, minute: 540).date(in: zone)
+        XCTAssertEqual(diary.history(at: now, in: zone).count, 7)
+        let lines = diary.table(columns: ["Date", "Time", "Word", "Meaning", "Example"], at: now, in: zone, words: words).components(separatedBy: "\r\n")
+        XCTAssertEqual(lines.count, 12, "the names, ten words, and nothing after the last line")
+        XCTAssertEqual(lines[0], "\u{FEFF}\"Date\",\"Time\",\"Word\",\"Meaning\",\"Example\"")
+        XCTAssertTrue(lines[1].hasPrefix("\"2001-04-11\",\"00:00\",\"luminous\",\"Giving off soft, steady light.\","), lines[1])
+    }
+
+    func testDeletingWordsStartsThemAgainAndKeepsTheChoices() {
+        let now = Moment(day: 109, minute: 1000).date(in: zone)
+        var diary = Diary(level: .rare)
+        diary.setPlus(from: now.addingTimeInterval(-9 * 86_400), to: .distantFuture, at: now.addingTimeInterval(-9 * 86_400), in: zone, words: words)
+        diary.setTopics([.food], at: now, in: zone, words: words)
+        XCTAssertGreaterThan(diary.past.count, 30)
+        diary.forgetWords(at: now, in: zone, words: words)
+        XCTAssertEqual(diary.past.map(\.word).first, "susurrus")
+        XCTAssertEqual(Set(diary.past.map(\.at.day)), [109])
+        XCTAssertEqual(diary.level, .rare)
+        XCTAssertEqual(diary.topics, [.food])
+        XCTAssertTrue(diary.isPlus(at: now))
+    }
+
+    /// Three days of failed saves, then a save that works again: the same words as if nothing had happened.
+    func testAFullPhoneLosesNothingThatShows() {
+        func day(_ number: Int) -> Date { Moment(day: number, minute: 540).date(in: zone) }
+        var saved = Diary(level: .familiar)
+        saved.catchUp(to: day(200), in: zone, words: words)
+        var running = saved
+        for number in 201...203 { running.catchUp(to: day(number), in: zone, words: words) }
+        saved.catchUp(to: day(203), in: zone, words: words)
+        XCTAssertEqual(saved, running)
+    }
+
+    func testLearnersGetTheirOwnMeaningsAndSounds() throws {
+        let json = Data(#"{"sharp":[{"w":"terse","p":"a","s":"turs","m":"Using few words.","e":"A terse reply.","g":"A"},{"w":"quell","p":"v","s":"kwel","m":"To calm.","e":"Quell a riot.","g":"B"}]}"#.utf8)
+        let list = try WordList(json: json, meanings: ["terse": "Breve."], sounds: ["terse": "/tɝs/"])
+        XCTAssertEqual(list.word("terse"), Word(text: "terse", part: .adjective, say: "/tɝs/", meaning: "Breve.", example: "A terse reply.", mood: "A"))
+        XCTAssertEqual(list.word("quell")?.meaning, "To calm.", "a missing translation falls back to English")
+    }
+
     func testRubbishInTheSaveStartsAfresh() {
         let defaults = UserDefaults(suiteName: "rubbish")!
         defer { defaults.removePersistentDomain(forName: "rubbish") }
         defaults.set(Data("{\"level\":\"ra".utf8), forKey: "diary")
-        XCTAssertNil(DiaryStore(defaults: defaults).load())
+        let store = DiaryStore(defaults: defaults)
+        XCTAssertNil(store.load())
+        store.keepUnreadable()
+        store.save(Diary(level: .rare))
+        store.keepUnreadable()
+        XCTAssertEqual(defaults.data(forKey: "diaryUnreadable"), Data("{\"level\":\"ra".utf8), "what can't be read is put aside, not lost")
+        store.forgetUnreadable()
+        XCTAssertNil(defaults.data(forKey: "diaryUnreadable"))
     }
 
     /// Ten years of Plus is far more than anybody will have.

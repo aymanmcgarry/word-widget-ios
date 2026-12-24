@@ -45,9 +45,11 @@ class AppCase: XCTestCase {
 
     func setUpApp() {
         app.launch()
+        let opened = Date()
         tap("Choose a level")
         tap("Show my first word")
         sees("luminous")
+        XCTAssertLessThan(Date().timeIntervalSince(opened), 30, "the first word should come quickly")
         tap("Put it on my iPhone")
         tap("I’ve added it")
         sees("Search for Aptword")
@@ -119,6 +121,27 @@ final class WalkthroughTests: AppCase {
         sees("Hear luminous")
     }
 
+    func testPeopleCanWriteToUsAndTakeOrDeleteTheirWords() {
+        setUpApp()
+        tap("Settings")
+        tap("Send feedback")
+        // A simulator has no mail app, like some people's iPhones.
+        sees("Write to")
+        tap("OK")
+        tap("Export my words")
+        sees("Aptword")
+        keep("export")
+        let close = app.buttons["Close"].firstMatch
+        if close.waitForExistence(timeout: 5) { close.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap() }
+        tap("Delete past words")
+        keep("delete")
+        tap("Cancel")
+        tap("Delete past words")
+        tap("Delete")
+        back()
+        sees("luminous")
+    }
+
     /// The level is asked once, also when setup is left halfway.
     func testSetupCarriesOnWhereItStopped() {
         app.launch()
@@ -138,6 +161,7 @@ final class WalkthroughTests: AppCase {
 
     /// The Home Screen belongs to iOS and its menus move between versions, so this one is for pictures.
     func testWidgetOnTheHomeScreen() throws {
+        let began = Date()
         setUpApp()
         XCUIDevice.shared.press(.home)
         let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -173,6 +197,9 @@ final class WalkthroughTests: AppCase {
         keep("home-5")
         let widget = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'luminous'")).firstMatch
         XCTAssertTrue(widget.waitForExistence(timeout: 20), "the widget should show the app's word")
+        let seconds = Int(Date().timeIntervalSince(began))
+        print("TIMED \(seconds) seconds from first open to a widget with the word on it")
+        XCTAssertLessThan(seconds, 120)
         widget.tap()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
     }

@@ -12,8 +12,7 @@ struct HomeFace: View {
             BigWord(text: word.text, size: size == .small ? 29 : size == .medium ? 46 : 56, weight: size == .large ? .extraLight : .light, fixed: true)
                 .widgetAccentable()
             if size == .large {
-                Text("\(word.say) · \(word.part.name)")
-                    .font(.soraFixed(14, .medium)).lineLimit(1).minimumScaleFactor(0.7)
+                word.sound(size: 14, fixed: true).lineLimit(1).minimumScaleFactor(0.7)
                     .padding(.top, 6)
             }
             Text(word.meaning)

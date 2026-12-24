@@ -31,6 +31,7 @@ final class AppModel {
 
     init(store: DiaryStore = .shared) {
         self.store = store
+        store.keepUnreadable()
         let saved = store.load()
         diary = saved
         isSettingUp = saved == nil || store.defaults.bool(forKey: "setupUnfinished")
@@ -76,6 +77,12 @@ final class AppModel {
     }
 
     func choose(topics: Set<Topic>) { change { $0.setTopics(topics, at: Clock.now, words: words) } }
+
+    /// Everything this app has written down about somebody, apart from their choices.
+    func deleteWords() {
+        change { $0.forgetWords(at: Clock.now, words: words) }
+        if !isPretending { store.forgetUnreadable() }
+    }
 
     private func sawPrices() {
         hasSeenPrices = true

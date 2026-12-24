@@ -60,7 +60,7 @@ struct Heading: View {
     init(_ text: LocalizedStringResource, size: CGFloat = 32, weight: Font.Sora = .light) { self.text = text; self.size = size; self.weight = weight }
 
     var body: some View {
-        Text(text).font(.sora(size, weight)).tracking(-0.045 * size).lineSpacing(-0.04 * size)
+        Text(text).font(.sora(size, weight)).tight(0.045 * size).lineSpacing(-0.04 * size)
             .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
     }
 }
@@ -122,7 +122,7 @@ struct SayRow: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Hear \(word.text)")
-            Text("\(word.say) · \(word.part.name)").font(.sora(17, .medium)).minimumScaleFactor(0.8)
+            word.sound(size: 17).minimumScaleFactor(0.8)
                 .accessibilityLabel(word.part.name)
         }
     }
@@ -137,7 +137,7 @@ struct WordBody: View {
             BigWord(text: word.text, size: 74).padding(.leading, 8).accessibilityAddTraits(.isHeader)
             SayRow(word: word).padding(.leading, 8).padding(.top, 14)
             VStack(alignment: .leading, spacing: 12) {
-                Text(word.meaning).font(.sora(24, .semibold)).tracking(-0.4)
+                Text(word.meaning).font(.sora(24, .semibold)).tight(0.4)
                 Text(word.example).font(.sora(16.5, .medium)).lineSpacing(4)
             }
             .fixedSize(horizontal: false, vertical: true)

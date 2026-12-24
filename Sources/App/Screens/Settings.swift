@@ -1,10 +1,12 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct SettingsScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     @State private var message: LocalizedStringResource?
     @State private var isRestoring = false
+    @State private var isDeleting = false
 
     private var plusValue: LocalizedStringResource {
         let status = model.purchases.status
@@ -32,17 +34,29 @@ struct SettingsScreen: View {
                     row("Add to Home Screen") { model.path.append(.homeGuide) }
                     row("Widget not showing?") { model.path.append(.help) }
                 }
+                section("My data") {
+                    ShareLink(item: WordsFile(model: model), preview: SharePreview(Text("My words"))) { label("Export my words") }
+                        .buttonStyle(.plain).accessibilityIdentifier("Export my words")
+                    row("Delete past words") { isDeleting = true }
+                }
                 section("\(AppInfo.name)") {
                     row("Plus", plusValue) { openPlus() }
                     row("Restore purchase", isRestoring ? "Checking" : nil) { restore() }
                     row("About the words") { model.path.append(.about) }
                     row("Help and contact") { openURL(AppInfo.support) }
+                    row("Send feedback") { openURL(AppInfo.feedback) { if !$0 { message = .noMail } } }
                     row("Privacy") { model.path.append(.privacy) }
                 }
             }
             .padding(.horizontal, 20).padding(.vertical, 12)
         }
         .message($message)
+        .alert("Delete past words?", isPresented: $isDeleting) {
+            Button("Delete", role: .destructive) { model.deleteWords() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("They can’t be brought back, and your words start again from the first one. Your level, topics and Plus stay as they are.")
+        }
     }
 
     private func openPlus() {
@@ -68,25 +82,46 @@ struct SettingsScreen: View {
     }
 
     private func row(_ title: LocalizedStringResource, _ value: LocalizedStringResource? = nil, isLocked: Bool = false, action: @escaping () -> Void) -> some View {
+        Button(action: action) { label(title, value, isLocked: isLocked) }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier(title.key)
+    }
+
+    private func label(_ title: LocalizedStringResource, _ value: LocalizedStringResource? = nil, isLocked: Bool = false) -> some View {
         let gold = Color(hex: 0xFFD59E)
-        return Button(action: action) {
-            HStack(spacing: 8) {
-                Text(title).font(.sora(16.5))
-                Spacer(minLength: 8)
-                if let value {
-                    Text(value).font(.sora(14.5, isLocked ? .semibold : .medium)).multilineTextAlignment(.trailing)
-                        .foregroundStyle(isLocked ? gold : .white)
-                }
-                Image(systemName: isLocked ? "lock.fill" : "chevron.right").font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(isLocked ? gold : .white).accessibilityHidden(true)
+        return HStack(spacing: 8) {
+            Text(title).font(.sora(16.5))
+            Spacer(minLength: 8)
+            if let value {
+                Text(value).font(.sora(14.5, isLocked ? .semibold : .medium)).multilineTextAlignment(.trailing)
+                    .foregroundStyle(isLocked ? gold : .white)
             }
-            .padding(.horizontal, 18).padding(.vertical, 8).frame(minHeight: 54)
-            .background(.white.opacity(0.14))
-            .contentShape(.rect)
+            Image(systemName: isLocked ? "lock.fill" : "chevron.right").font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(isLocked ? gold : .white).accessibilityHidden(true)
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier(title.key)
+        .padding(.horizontal, 18).padding(.vertical, 8).frame(minHeight: 54)
+        .background(.white.opacity(0.14))
+        .contentShape(.rect)
+    }
+}
+
+private extension LocalizedStringResource {
+    static var noMail: Self { "This iPhone has no mail app set up. Write to \(AppInfo.email) instead." }
+}
+
+/// The words somebody has met, written out when they pick where to send them.
+private struct WordsFile: Transferable {
+    let diary: Diary?, words: WordList
+
+    @MainActor init(model: AppModel) { (diary, words) = (model.diary, model.words) }
+
+    static var transferRepresentation: some TransferRepresentation {
+        DataRepresentation(exportedContentType: .commaSeparatedText) { file in
+            let columns = [String(localized: "Date"), String(localized: "Time"), String(localized: "Word"), String(localized: "Meaning"), String(localized: "Example")]
+            return Data((file.diary?.table(columns: columns, at: Clock.now, words: file.words) ?? "").utf8)
+        }
+        .suggestedFileName("Aptword.csv")
     }
 }
 
@@ -130,6 +165,8 @@ struct HelpScreen: View {
 
 struct AboutScreen: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
+    @State private var message: LocalizedStringResource?
     private let facts: [(LocalizedStringResource, LocalizedStringResource)] = [
         ("No made-up words", "Every word is in Open English WordNet, a public dictionary database."),
         ("Written plainly", "We rewrite each meaning in short, clear English and write every example."),
@@ -145,9 +182,10 @@ struct AboutScreen: View {
             }
             .padding(.horizontal, 20).padding(.vertical, 12)
         } bottom: {
-            Link("Report a mistake", destination: AppInfo.reportMistake).buttonStyle(PillButton())
+            Button("Report a mistake") { openURL(AppInfo.reportMistake) { if !$0 { message = .noMail } } }.buttonStyle(PillButton())
             Button("Read the licenses") { model.path.append(.licenses) }.buttonStyle(QuietButton())
         }
+        .message($message)
     }
 }
 
@@ -176,7 +214,7 @@ struct PrivacyScreen: View {
     @Environment(\.dismiss) private var dismiss
     private let facts: [(LocalizedStringResource, LocalizedStringResource)] = [
         ("Nothing is collected", "\(AppInfo.name) has no server, no account, no ads and no tracking."),
-        ("What stays on your iPhone", "Your level, your topics and the words you have met. Deleting the app deletes them."),
+        ("What stays on your iPhone", "Your level, your topics and the words you have met. You can export or delete them in Settings, and deleting the app deletes them too."),
         ("Payments", "Apple handles them. The app only learns whether Plus is on. It never sees your name or card."),
     ]
 

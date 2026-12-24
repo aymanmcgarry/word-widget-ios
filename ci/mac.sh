@@ -38,7 +38,7 @@ tests() {
   local args=(); for t in "$@"; do args+=("-only-testing:$t"); done
   xcodebuild test-without-building -project Aptword.xcodeproj -scheme Aptword -destination "id=$ID" -derivedDataPath build -parallel-testing-enabled NO \
     "${args[@]}" -resultBundlePath "$name.xcresult" > "results/$name.log" 2>&1 || FAILED+=("tests $name")
-  grep -E "error:|Test Case.*(passed|failed|skipped)|^AUDIT" "results/$name.log"
+  grep -E "error:|Test Case.*(passed|failed|skipped)|^AUDIT|^TIMED" "results/$name.log"
   xcrun xcresulttool export attachments --path "$name.xcresult" --output-path "results/$name-pictures" > /dev/null 2>&1
 }
 

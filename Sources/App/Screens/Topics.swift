@@ -110,7 +110,7 @@ struct TopicsScreen: View {
             if model.isPlus { picked = on.symmetricDifference([topic]) } else { model.path.append(.topic(topic)) }
         } label: {
             VStack(alignment: .leading, spacing: 2) {
-                Text(topic.name).font(.sora(23, .medium)).tracking(-0.8).lineLimit(1).minimumScaleFactor(0.6)
+                Text(topic.name).font(.sora(23, .medium)).tight(0.8).lineLimit(1).minimumScaleFactor(0.6)
                 if isNew { Text("New this month").font(.sora(13, .semibold)) }
             }
                 .padding(.horizontal, 18).frame(maxWidth: .infinity, minHeight: 94, alignment: .leading)

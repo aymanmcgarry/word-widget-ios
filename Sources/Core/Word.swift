@@ -73,8 +73,12 @@ struct WordList: Sendable {
         byID = Dictionary((Array(levels.values.joined()) + Array(topics.values.joined())).map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
-    init(json: Data) throws {
-        let lists = try JSONDecoder().decode([String: [Word]].self, from: json)
+    /// `meanings` and `sounds` are for people learning English: what each word means in their language, and how to say
+    /// it in the signs their dictionaries use. The word and its example stay in English.
+    init(json: Data, meanings: [String: String] = [:], sounds: [String: String] = [:]) throws {
+        let lists = try JSONDecoder().decode([String: [Word]].self, from: json).mapValues { list in
+            list.map { Word(text: $0.text, part: $0.part, say: sounds[$0.text] ?? $0.say, meaning: meanings[$0.text] ?? $0.meaning, example: $0.example, mood: $0.mood) }
+        }
         self.init(levels: Dictionary(uniqueKeysWithValues: Level.allCases.map { ($0, lists[$0.rawValue] ?? []) }),
                   topics: Dictionary(uniqueKeysWithValues: Topic.allCases.map { ($0, lists[$0.rawValue] ?? []) }))
     }
@@ -92,8 +96,12 @@ struct WordList: Sendable {
         #else
         let bundle = Bundle.main
         #endif
-        guard let url = bundle.url(forResource: "words", withExtension: "json"),
-              let data = try? Data(contentsOf: url), let list = try? WordList(json: data) else {
+        func read(_ name: String) -> Data? { bundle.url(forResource: name, withExtension: "json").flatMap { try? Data(contentsOf: $0) } }
+        func pairs(_ name: String) -> [String: String]? { read(name).flatMap { try? JSONDecoder().decode([String: String].self, from: $0) } }
+        // In English, and in any version that ships without other languages, there is no such file.
+        let meanings = pairs("meanings-\(bundle.preferredLocalizations.first ?? "en")")
+        guard let data = read("words"),
+              let list = try? WordList(json: data, meanings: meanings ?? [:], sounds: meanings == nil ? [:] : pairs("sounds") ?? [:]) else {
             fatalError("words.json is missing or damaged")
         }
         return list

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LANGUAGES = ["es-MX", "pt-BR", "ja"]
 LONGEST = {"es-MX": 50, "pt-BR": 50, "ja": 23}
 # In the code but not for translating: sample words, a file ending and a picture name.
-NOT_TEXT = {"nascent", "incisive", "languid", "halcyon", "candid", "luminous", "susurrus", "txt", "chevron.right"}
+NOT_TEXT = {"nascent", "incisive", "languid", "halcyon", "candid", "luminous", "susurrus", "txt", "chevron.right", "Aptword.csv"}
 ALLOWED_SAME = {"OK", "Plus", "Widgets", "Debate", "Romance"}
 HOLE = re.compile(r"%(?:(\d)\$)?(@|lld)")
 

@@ -587,10 +587,10 @@ Lo que se queda en tu iPhone
 O que fica no seu iPhone
 iPhoneに保存されるもの
 
-Your level, your topics and the words you have met. Deleting the app deletes them.
-Tu nivel, tus temas y las palabras que has conocido. Si eliminas la app, se borran.
-Seu nível, seus temas e as palavras que você já conheceu. Ao apagar o app, tudo é apagado.
-レベル、テーマ、これまでに出会った単語。アプリを削除すると消えます。
+Your level, your topics and the words you have met. You can export or delete them in Settings, and deleting the app deletes them too.
+Tu nivel, tus temas y las palabras que has conocido. Puedes exportarlas o eliminarlas en Configuración; si eliminas la app, también se borran.
+Seu nível, seus temas e as palavras que você já conheceu. Você pode exportar ou apagar em Ajustes; ao apagar o app, tudo também é apagado.
+レベル、テーマ、これまでに出会った単語。「設定」から書き出しや削除ができます。アプリを削除した場合も消えます。
 
 Payments
 Pagos
@@ -821,3 +821,73 @@ Today
 Hoy
 Hoje
 今日
+
+My data
+Mis datos
+Meus dados
+データ
+
+Export my words
+Exportar mis palabras
+Exportar minhas palavras
+単語を書き出す
+
+Delete past words
+Eliminar palabras anteriores
+Apagar palavras anteriores
+これまでの単語を削除
+
+Delete past words?
+¿Eliminar las palabras anteriores?
+Apagar as palavras anteriores?
+これまでの単語を削除しますか?
+
+Delete
+Eliminar
+Apagar
+削除
+
+Cancel
+Cancelar
+Cancelar
+キャンセル
+
+They can’t be brought back, and your words start again from the first one. Your level, topics and Plus stay as they are.
+No se pueden recuperar, y tus palabras empiezan otra vez desde la primera. Tu nivel, tus temas y Plus quedan igual.
+Não dá para recuperar, e suas palavras recomeçam da primeira. Seu nível, seus temas e o Plus continuam como estão.
+削除すると元に戻せません。単語は最初の1語からやり直しになります。レベル、テーマ、Plusはそのままです。
+
+Send feedback
+Enviar comentarios
+Enviar feedback
+ご意見を送る
+
+This iPhone has no mail app set up. Write to %@ instead.
+Este iPhone no tiene una app de correo configurada. Escribe a %@.
+Este iPhone não tem um app de e-mail configurado. Escreva para %@.
+このiPhoneではメールアプリが設定されていません。%@までお送りください。
+
+Date
+Fecha
+Data
+日付
+
+Time
+Hora
+Hora
+時刻
+
+Word
+Palabra
+Palavra
+単語
+
+Meaning
+Significado
+Significado
+意味
+
+Example
+Ejemplo
+Exemplo
+例文
