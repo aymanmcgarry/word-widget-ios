@@ -1,0 +1,130 @@
+import Observation
+import SwiftUI
+import WidgetKit
+
+enum Route: Hashable {
+    case level, firstWord, lockGuide, homeGuide, past, word(Diary.Entry), settings, topics, topic(Topic), help, about, licenses, privacy, plusStatus
+}
+
+@MainActor
+@Observable
+final class AppModel {
+    let words = WordList.bundled
+    let purchases = Purchases()
+    private(set) var diary: Diary?
+    /// The word on show. The widgets show the same one.
+    private(set) var current: Diary.Entry?
+    /// True from the first open until the guides are done, so the screens behind don't change under the reader.
+    var isSettingUp: Bool
+    var path: [Route] = []
+    var showsPaywall = false
+    private(set) var showsPlusEnded = false
+
+    @ObservationIgnored private let store: DiaryStore
+    @ObservationIgnored private var isPretending = false
+
+    init(store: DiaryStore = .shared) {
+        self.store = store
+        let saved = store.load()
+        diary = saved
+        isSettingUp = saved == nil
+        showsPlusEnded = store.defaults.bool(forKey: "plusEndedNotice")
+        purchases.onChange = { [weak self] in self?.apply($0) }
+        catchUp()
+    }
+
+    // MARK: Reading
+
+    var isPlus: Bool { diary?.isPlus(at: Clock.now) ?? false }
+    var level: Level { diary?.level ?? .sharp }
+    var topics: Set<Topic> { diary?.topics ?? [] }
+    var history: [Diary.Entry] { diary?.history(at: Clock.now) ?? [] }
+    func word(_ entry: Diary.Entry) -> Word? { words.word(entry.word) }
+
+    // MARK: Changing
+
+    func choose(level: Level) {
+        if diary == nil { diary = Diary(level: level) }
+        change { $0.setLevel(level, at: Clock.now, words: words) }
+        // Somebody who already owns Plus on another phone gets it here too.
+        if purchases.status.end != nil { apply(purchases.status) }
+    }
+
+    func choose(topics: Set<Topic>) { change { $0.setTopics(topics, at: Clock.now, words: words) } }
+
+    func finishSetup() {
+        isSettingUp = false
+        path = []
+    }
+
+    func dismissPlusEnded() {
+        showsPlusEnded = false
+        store.defaults.set(false, forKey: "plusEndedNotice")
+    }
+
+    /// On opening the app, at midnight, and when the next word is due.
+    func catchUp() { change { $0.catchUp(to: Clock.now, words: words) } }
+
+    func opened() async {
+        catchUp()
+        guard !isPretending else { return }
+        purchases.start()
+        await purchases.refresh()
+    }
+
+    /// Waits for each new word while the app is open.
+    func keepUp() async {
+        while !Task.isCancelled {
+            guard let diary, let current else { try? await Task.sleep(for: .seconds(1)); continue }
+            let ahead = diary.entries(through: Clock.now.addingTimeInterval(2 * 86_400), words: words)
+            let wait = ahead.first { $0.at > Moment(Clock.now) && $0 != current }.map { $0.at.date().timeIntervalSince(Clock.now) } ?? 3600
+            try? await Task.sleep(for: .seconds(min(max(wait, 0) + 1, 600)))
+            catchUp()
+        }
+    }
+
+    func open(_ url: URL) {
+        guard url.scheme == AppInfo.home.scheme, !isSettingUp else { return }
+        showsPaywall = false
+        path = []
+        catchUp()
+    }
+
+    func refreshWidgets() {
+        catchUp()
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    private func apply(_ status: PlusStatus) {
+        let had = store.defaults.bool(forKey: "hadPlus"), has = status.plan != nil
+        if had != has { store.defaults.set(has, forKey: "hadPlus") }
+        if had && !has {
+            showsPlusEnded = true
+            store.defaults.set(true, forKey: "plusEndedNotice")
+        } else if has { dismissPlusEnded() }
+        change { $0.setPlus(from: status.start, to: status.end, at: Clock.now, words: words) }
+    }
+
+    private func change(_ edit: (inout Diary) -> Void) {
+        guard var new = diary else { return }
+        edit(&new)
+        diary = new
+        if !isPretending, new != store.load() {
+            store.save(new)
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+        let showing = Diary.showing(new.past, at: Moment(Clock.now))
+        if showing != current { current = showing }
+    }
+
+    #if DEBUG
+    func pretend(_ diary: Diary?, status: PlusStatus = PlusStatus(), ended: Bool = false) {
+        isPretending = true
+        self.diary = diary
+        isSettingUp = diary == nil
+        showsPlusEnded = ended
+        purchases.pretend(status)
+        catchUp()
+    }
+    #endif
+}

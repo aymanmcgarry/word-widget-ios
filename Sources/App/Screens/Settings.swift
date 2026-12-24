@@ -1,0 +1,197 @@
+import SwiftUI
+
+struct SettingsScreen: View {
+    @Environment(AppModel.self) private var model
+    @State private var message: String?
+    @State private var isRestoring = false
+
+    private var plusValue: String {
+        let status = model.purchases.status
+        guard model.isPlus else { return "See what it adds" }
+        guard status.plan == .yearly, let end = status.end else { return status.paysTwice ? "On, see note" : "On, for good" }
+        return "On, \(status.renews ? "renews" : "ends") \(end.formatted(.dateTime.month(.abbreviated).day()))"
+    }
+
+    private var topicsValue: String {
+        guard model.isPlus else { return "Plus" }
+        return model.topics.isEmpty ? "All" : "\(model.topics.count) on"
+    }
+
+    var body: some View {
+        Page(title: "Settings") {
+            VStack(spacing: 20) {
+                section("My words") {
+                    row("Level", model.level.name) { model.path.append(.level) }
+                    row("Topics", topicsValue, isLocked: !model.isPlus) { model.path.append(.topics) }
+                    row("Words a day", model.isPlus ? "4" : "1, or 4 with Plus", isLocked: !model.isPlus) { openPlus() }
+                }
+                section("Widgets") {
+                    row("Add to Lock Screen") { model.path.append(.lockGuide) }
+                    row("Add to Home Screen") { model.path.append(.homeGuide) }
+                    row("Widget not showing?") { model.path.append(.help) }
+                }
+                section(AppInfo.name) {
+                    row("Plus", plusValue) { openPlus() }
+                    row("Restore purchase", isRestoring ? "Checking" : "") { restore() }
+                    row("About the words") { model.path.append(.about) }
+                    row("Privacy") { model.path.append(.privacy) }
+                }
+            }
+            .padding(.horizontal, 20).padding(.vertical, 12)
+        }
+        .message($message)
+    }
+
+    private func openPlus() {
+        if model.isPlus { model.path.append(.plusStatus) } else { model.showsPaywall = true }
+    }
+
+    private func restore() {
+        guard !isRestoring else { return }
+        isRestoring = true
+        Task {
+            message = await model.purchases.restore() ? "Plus is on." : "No purchase was found for this Apple Account."
+            isRestoring = false
+        }
+    }
+
+    private func section(_ title: String, @ViewBuilder rows: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 9) {
+            Text(title).font(.sora(14.5, .semibold)).padding(.leading, 18).accessibilityAddTraits(.isHeader)
+            VStack(spacing: 1) { rows() }
+                .clipShape(.rect(cornerRadius: 24))
+                .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(.white.opacity(0.28), lineWidth: 1) }
+        }
+    }
+
+    private func row(_ title: String, _ value: String = "", isLocked: Bool = false, action: @escaping () -> Void) -> some View {
+        let gold = Color(hex: 0xFFD59E)
+        return Button(action: action) {
+            HStack(spacing: 8) {
+                Text(title).font(.sora(16.5))
+                Spacer(minLength: 8)
+                Text(value).font(.sora(14.5, isLocked ? .semibold : .medium)).multilineTextAlignment(.trailing)
+                    .foregroundStyle(isLocked ? gold : .white)
+                Image(systemName: isLocked ? "lock.fill" : "chevron.right").font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(isLocked ? gold : .white).accessibilityHidden(true)
+            }
+            .padding(.horizontal, 18).padding(.vertical, 8).frame(minHeight: 54)
+            .background(.white.opacity(0.14))
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier(title)
+    }
+}
+
+struct HelpScreen: View {
+    @Environment(AppModel.self) private var model
+    @State private var message: String?
+    private let fixes = [
+        ("Open \(AppInfo.name) once", "A new widget needs the app to have been opened first."),
+        ("Not in the list of apps?", "Restart your iPhone, then look for \(AppInfo.name) again."),
+        ("Yesterday’s word still there?", "Changes can run a few minutes late. Open the app to refresh it now."),
+    ]
+
+    var body: some View {
+        Page(title: "Widget not showing?") {
+            VStack(alignment: .leading, spacing: 22) {
+                Heading("Three quick fixes", size: 33).padding(.bottom, 6)
+                ForEach(Array(fixes.enumerated()), id: \.offset) { index, fix in
+                    HStack(alignment: .top, spacing: 14) {
+                        NumberDot(number: index + 1)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(fix.0).font(.sora(18, .bold)).padding(.top, 4)
+                            Text(fix.1).font(.sora(15.5)).lineSpacing(3)
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            .padding(.horizontal, 28).padding(.vertical, 12)
+        } bottom: {
+            Button("Refresh my widgets") {
+                model.refreshWidgets()
+                message = "Done. Your widgets will show today’s word in a moment."
+            }
+            .buttonStyle(PillButton()).padding(.bottom, 8)
+            Button("Show me how to add one") { model.path.append(.lockGuide) }.buttonStyle(PillButton(kind: .outline))
+        }
+        .message($message)
+    }
+}
+
+struct AboutScreen: View {
+    @Environment(AppModel.self) private var model
+    private let facts = [
+        ("No made-up words", "Every word is in Open English WordNet, a public dictionary database."),
+        ("Written plainly", "We rewrite each meaning in short, clear English and write every example."),
+        ("Said aloud", "Your iPhone’s own voice reads the word, even with no internet."),
+        ("Credits", "Open English WordNet (CC BY 4.0), Princeton WordNet, CMU Pronouncing Dictionary."),
+    ]
+
+    var body: some View {
+        Page(title: "About the words") {
+            VStack(alignment: .leading, spacing: 22) {
+                Heading("\(model.words.count.formatted()) real words,\neach one checked", size: 31).padding(.horizontal, 8)
+                FactCard(facts: facts)
+            }
+            .padding(.horizontal, 20).padding(.vertical, 12)
+        } bottom: {
+            if let email = AppInfo.supportEmail, let url = URL(string: "mailto:\(email)?subject=Mistake%20in%20a%20word") {
+                Link("Report a mistake", destination: url).buttonStyle(PillButton())
+            }
+            Button("Read the licenses") { model.path.append(.licenses) }.buttonStyle(QuietButton())
+        }
+    }
+}
+
+struct FactCard: View {
+    let facts: [(String, String)]
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(facts.enumerated()), id: \.offset) { index, fact in
+                if index > 0 { Rectangle().fill(.white.opacity(0.28)).frame(height: 1) }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(fact.0).font(.sora(17.5, .bold))
+                    Text(fact.1).font(.sora(15)).lineSpacing(3)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.vertical, 15)
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .padding(.horizontal, 22).padding(.vertical, 6).frame(maxWidth: .infinity, alignment: .leading)
+        .glass()
+    }
+}
+
+struct PrivacyScreen: View {
+    var isSheet = false
+    @Environment(\.dismiss) private var dismiss
+    private let facts = [
+        ("Nothing is collected", "\(AppInfo.name) has no server, no account, no ads and no tracking."),
+        ("What stays on your iPhone", "Your level, your topics and the words you have met. Deleting the app deletes them."),
+        ("Payments", "Apple handles them. The app only learns whether Plus is on. It never sees your name or card."),
+    ]
+
+    var body: some View {
+        Page(title: "Privacy") {
+            FactCard(facts: facts).padding(.horizontal, 20).padding(.vertical, 12)
+        } bottom: {
+            if isSheet { Button("Done") { dismiss() }.buttonStyle(PillButton()) }
+        }
+    }
+}
+
+struct LicensesScreen: View {
+    private let text = Bundle.main.url(forResource: "Licenses", withExtension: "txt").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+
+    var body: some View {
+        Page(title: "Licenses") {
+            Text(text).font(.system(size: 14)).textSelection(.enabled).padding(.horizontal, 28).padding(.vertical, 12)
+        }
+    }
+}

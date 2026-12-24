@@ -1,0 +1,117 @@
+import SwiftUI
+
+struct TodayScreen: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if let entry = model.current, let word = model.word(entry) {
+            Page(glow: .mood(word.mood)) {
+                WordBody(word: word)
+            } bottom: {
+                if model.showsPlusEnded { ended }
+            }
+            .animation(.easeInOut(duration: 0.4), value: word)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Text(entry.at.longDay).font(.sora(15, .semibold)).fixedSize()
+                }
+                .plain()
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button { model.path.append(.past) } label: { Image(systemName: "clock.arrow.circlepath") }
+                        .accessibilityLabel("Past words")
+                    Button { model.path.append(.settings) } label: { Image(systemName: "gearshape") }
+                        .accessibilityLabel("Settings")
+                }
+            }
+        }
+    }
+
+    private var ended: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Your Plus year has ended").font(.sora(19, .bold))
+            Text("You are back to one free word a day. Your topics and past words are saved if you return.")
+                .font(.sora(15.5)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 10) {
+                Button("Got it") { withAnimation { model.dismissPlusEnded() } }.buttonStyle(PillButton(kind: .violet, height: 50))
+                Button("See Plus") { model.showsPaywall = true }.buttonStyle(PillButton(kind: .lilac, height: 50))
+            }
+            .padding(.top, 8)
+        }
+        .foregroundStyle(Color.ink)
+        .padding(22).background(.white, in: .rect(cornerRadius: 30))
+        .padding(.horizontal, -12)
+    }
+}
+
+private extension ToolbarContent {
+    /// Newer iPhones put a glass shape behind bar items. The date is only text, so it goes without.
+    @ToolbarContentBuilder func plain() -> some ToolbarContent {
+        #if compiler(>=6.2)
+        if #available(iOS 26, *) { sharedBackgroundVisibility(.hidden) } else { self }
+        #else
+        self
+        #endif
+    }
+}
+
+struct PastWordScreen: View {
+    let entry: Diary.Entry
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if let word = model.word(entry) {
+            Page(glow: .mood(word.mood), title: entry.at.longDay) { WordBody(word: word) }
+        }
+    }
+}
+
+struct PastScreen: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Page(title: "Past words") {
+            LazyVStack(spacing: 0) {
+                ForEach(model.history, id: \.self) { row($0) }
+            }
+            .padding(.top, 8)
+        } bottom: {
+            if !model.isPlus {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Your last 7 days stay free.").font(.sora(17, .bold))
+                    Text("Plus keeps every word you have met.").font(.sora(15.5))
+                    Button("See Plus") { model.showsPaywall = true }.buttonStyle(PillButton(height: 54)).padding(.top, 12)
+                }
+                .padding(.vertical, 8)
+            }
+        }
+    }
+
+    private func row(_ entry: Diary.Entry) -> some View {
+        let word = model.word(entry), glow = Glow.mood(word?.mood ?? "")
+        return Button { model.path.append(.word(entry)) } label: {
+            HStack(spacing: 12) {
+                BigWord(text: word?.text ?? "", size: 31, weight: .light)
+                Spacer(minLength: 0)
+                Text(when(entry)).font(.sora(14.5, .semibold)).fixedSize()
+            }
+            .padding(.horizontal, 28).frame(minHeight: 68)
+            .background {
+                LinearGradient(stops: [.init(color: Color(hex: glow.top), location: 0), .init(color: Color(hex: glow.side), location: 0.52), .init(color: Color(hex: glow.base), location: 1)],
+                               startPoint: .leading, endPoint: .trailing)
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+    }
+
+    /// "Today", "Thu 24", and the hour when a day has more than one word.
+    private func when(_ entry: Diary.Entry) -> String {
+        let date = entry.at.date(), today = Moment(Clock.now).day
+        let day = entry.at.day == today ? "Today"
+            : entry.at.day > today - 7 ? "\(date.formatted(.dateTime.weekday(.abbreviated))) \(date.formatted(.dateTime.day()))"
+            : date.formatted(.dateTime.month(.abbreviated).day())
+        let hasOthers = model.history.contains { $0.at.day == entry.at.day && $0 != entry }
+        return hasOthers && entry.at.minute > 0 ? "\(day), \(date.formatted(.dateTime.hour()))" : day
+    }
+}

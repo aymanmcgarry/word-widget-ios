@@ -1,0 +1,72 @@
+#if DEBUG
+import SwiftUI
+
+/// Opens straight on one screen with made-up history, for pictures: launch with `-demo past`.
+/// `-reset` starts the real app as if it had just been installed.
+struct Demo: View {
+    static var step: String? { UserDefaults.standard.string(forKey: "demo") }
+    let step: String
+    @Environment(AppModel.self) private var model
+
+    static func prepare(_ model: AppModel) {
+        guard let step else { return }
+        let plus = ["topicsOn", "pastPlus", "settingsPlus", "plusStatus", "twice", "four"].contains(step)
+        let start = Moment(day: 9489, minute: 420).date() // Friday, December 25, 2026
+        Clock.pinned = start.addingTimeInterval(plus ? 12.1 * 3600 : 180)
+        if step == "welcome" { return model.pretend(nil) }
+        if step == "first" { Clock.pinned = start.addingTimeInterval(-6 * 86_400) }
+        var diary = Diary(level: .sharp)
+        for back in (0...6).reversed() where step != "first" || back == 6 {
+            let day = start.addingTimeInterval(Double(-back) * 86_400 + 60)
+            if plus && back == 2 { diary.setPlus(from: day, to: .distantFuture, at: day, words: model.words) }
+            diary.catchUp(to: day, words: model.words)
+        }
+        var status = PlusStatus()
+        if plus { status = PlusStatus(plan: step == "twice" ? .once : .yearly, start: start, end: start.addingTimeInterval(364 * 86_400), renews: true, paysTwice: step == "twice") }
+        model.pretend(diary, status: status, ended: step == "ended")
+        if ["first", "level", "lock", "home"].contains(step) { model.isSettingUp = true }
+        let routes: [String: Route] = [
+            "level": .level, "first": .firstWord, "lock": .lockGuide, "home": .homeGuide, "past": .past, "pastPlus": .past,
+            "settings": .settings, "settingsPlus": .settings, "topics": .topics, "topicsOn": .topics, "topic": .topic(.food),
+            "help": .help, "about": .about, "licenses": .licenses, "privacy": .privacy, "plusStatus": .plusStatus, "twice": .plusStatus,
+        ]
+        if let route = routes[step] { model.path = [route] }
+    }
+
+    var body: some View {
+        switch step {
+        case "plus": PlusScreen()
+        case "failed": PlusScreen(showsNotCharged: true)
+        case "faces": faces
+        case "glows": glows
+        default: RootView()
+        }
+    }
+
+    private var faces: some View {
+        let words = ["luminous", "flibbertigibbet", "al dente", "prestidigitation"].compactMap(model.words.word)
+        return ScrollView {
+            VStack(spacing: 14) {
+                card(words[0], .large).frame(width: 338, height: 354)
+                HStack(spacing: 22) { card(words[0], .small); card(words[1], .small) }.frame(height: 158)
+                card(words[3], .medium).frame(width: 338, height: 158)
+                LockFace(word: words[1]).frame(width: 160, height: 72)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .background(Color(hex: 0x8E9BFF))
+    }
+
+    private func card(_ word: Word, _ size: HomeFace.Size) -> some View {
+        HomeFace(word: word, size: size).padding(16).background { GlowView(glow: .mood(word.mood)) }.clipShape(.rect(cornerRadius: 22))
+    }
+
+    private var glows: some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 5), spacing: 4) {
+            ForEach(Glow.moods.keys.sorted(), id: \.self) { letter in
+                GlowView(glow: .mood(letter)).aspectRatio(0.5, contentMode: .fit).overlay { Text(letter) }
+            }
+        }
+    }
+}
+#endif

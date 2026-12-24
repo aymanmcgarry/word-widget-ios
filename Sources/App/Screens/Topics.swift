@@ -1,0 +1,110 @@
+import SwiftUI
+
+extension Topic {
+    var glow: Glow {
+        switch self {
+        case .work: .mood("X")
+        case .people: Glow(0xD99A1E, 0xD9542E, 0xA0207F, 0x5A0F4A)
+        case .feelings: Glow(0xF0609A, 0xC22E9E, 0x6A2BE0, 0x4A1296)
+        case .debate: .mood("C")
+        case .food: .mood("D")
+        case .nature: .mood("F")
+        case .arts: .mood("K")
+        case .exams: .mood("H")
+        }
+    }
+}
+
+struct TopicsScreen: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var picked: Set<Topic>?
+
+    private var on: Set<Topic> { picked ?? model.topics }
+    private var note: String {
+        if !model.isPlus { return "Tap a topic to see 3 of its words first." }
+        return on.isEmpty ? "With no topic picked, the other 3 words come from all of them."
+            : "Your level word still comes every morning. The other 3 come from these topics."
+    }
+
+    var body: some View {
+        Page(title: "Topics") {
+            VStack(alignment: .leading, spacing: 20) {
+                Heading(model.isPlus ? "Pick your topics" : "Choose what your\nwords are about", size: 31)
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible())], spacing: 14) {
+                    ForEach(Topic.allCases) { tile($0) }
+                }
+            }
+            .padding(.horizontal, 28).padding(.vertical, 12)
+        } bottom: {
+            Text(note).font(.sora(15.5)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 10)
+            if model.isPlus {
+                Button("Done") { save(); dismiss() }.buttonStyle(PillButton())
+            } else {
+                Button("See Plus") { model.showsPaywall = true }.buttonStyle(PillButton())
+            }
+        }
+        .onDisappear(perform: save)
+    }
+
+    private func save() {
+        if let picked, model.isPlus { model.choose(topics: picked) }
+        picked = nil
+    }
+
+    private func tile(_ topic: Topic) -> some View {
+        let isOn = model.isPlus && on.contains(topic)
+        return Button {
+            if model.isPlus { picked = on.symmetricDifference([topic]) } else { model.path.append(.topic(topic)) }
+        } label: {
+            Text(topic.name).font(.sora(23, .medium)).tracking(-0.8).lineLimit(1).minimumScaleFactor(0.6)
+                .padding(.horizontal, 18).frame(maxWidth: .infinity, minHeight: 94, alignment: .leading)
+                .background { GlowView(glow: topic.glow) }
+                .overlay(alignment: .topTrailing) {
+                    if isOn || !model.isPlus {
+                        Image(systemName: isOn ? "checkmark" : "lock.fill").font(.system(size: isOn ? 17 : 14, weight: .bold)).padding(14)
+                    }
+                }
+                .clipShape(.rect(cornerRadius: 24))
+                .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(.white.opacity(isOn ? 1 : 0.28), lineWidth: isOn ? 3 : 1) }
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(model.isPlus ? topic.name : "\(topic.name), comes with Plus")
+        .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
+    }
+}
+
+/// Three real words from a topic, before any talk of paying.
+struct TopicScreen: View {
+    let topic: Topic
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let words = model.words.topics[topic] ?? []
+        Page(glow: topic.glow) {
+            VStack(alignment: .leading, spacing: 28) {
+                BigWord(text: topic.name, size: 72).padding(.leading, 8).accessibilityAddTraits(.isHeader)
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(words.prefix(3).enumerated()), id: \.element) { index, word in
+                        if index > 0 { Rectangle().fill(.white.opacity(0.28)).frame(height: 1) }
+                        VStack(alignment: .leading, spacing: 6) {
+                            BigWord(text: word.text, size: 32, weight: .light)
+                            Text(word.meaning).font(.sora(16)).fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(.vertical, 18)
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                .padding(.horizontal, 22).padding(.vertical, 6).frame(maxWidth: .infinity, alignment: .leading)
+                .glass()
+            }
+            .padding(.horizontal, 20).padding(.vertical, 12)
+        } bottom: {
+            Text("\(words.count) \(topic == .exams ? "exam" : topic.rawValue) words come with Plus.").font(.sora(16, .semibold))
+                .frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 12)
+            Button("See Plus") { model.showsPaywall = true }.buttonStyle(PillButton())
+        }
+    }
+}

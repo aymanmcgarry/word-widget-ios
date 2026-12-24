@@ -17,6 +17,12 @@ VOWELS = {"AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY", "OW"
 ONSETS = {tuple(x.split()) for x in (
     "P R|P L|B R|B L|T R|T W|D R|D W|K R|K L|K W|G R|G L|G W|F R|F L|TH R|TH W|SH R|S P|S T|S K|S M|S N|S W|S L|S F|"
     "S P R|S P L|S T R|S K R|S K W|P Y|B Y|K Y|F Y|M Y|V Y|HH Y|G Y|S P Y|S K Y").split("|")}
+# The first words a new person meets. The rest of each list is shuffled.
+FIRST = {
+    "familiar": ["candid"], "rare": ["susurrus"],
+    "sharp": ["luminous", "ebullient", "lofty", "terse", "ephemeral", "meander", "quell"],
+    "work": ["nexus"], "food": ["piquant", "succulent", "al dente"], "nature": ["verdant"],
+}
 CONS = {"HH": "h", "JH": "j", "DH": "th", "TH": "th", "NG": "ng", "SH": "sh", "ZH": "zh", "CH": "ch"}
 
 
@@ -164,6 +170,8 @@ def main():
     for k, v in lists.items():
         rng = random.Random("aptword " + k)
         rng.shuffle(v)
+        first = FIRST.get(k, [])
+        v.sort(key=lambda d: first.index(d["w"]) if d["w"] in first else len(first))
         v = v[:PER_LEVEL if k in LEVELS else PER_TOPIC]
         for d in v:
             d["m"] = d["m"].replace("'", "’")

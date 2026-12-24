@@ -1,0 +1,165 @@
+import SwiftUI
+
+/// The dark-edged glass panel that text sits on.
+struct Glass: ViewModifier {
+    var radius: CGFloat = 30
+    func body(content: Content) -> some View {
+        content
+            .background(.white.opacity(0.14), in: .rect(cornerRadius: radius))
+            .overlay { RoundedRectangle(cornerRadius: radius).strokeBorder(.white.opacity(0.28), lineWidth: 1) }
+    }
+}
+
+extension View {
+    func glass(_ radius: CGFloat = 30) -> some View { modifier(Glass(radius: radius)) }
+}
+
+struct PillButton: ButtonStyle {
+    enum Kind { case white, outline, violet, lilac }
+    var kind: Kind = .white
+    var height: CGFloat = 56
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.sora(18, .bold)).multilineTextAlignment(.center)
+            .padding(.horizontal, 16)
+            .frame(maxWidth: .infinity, minHeight: height)
+            .foregroundStyle(kind == .white || kind == .lilac ? Color.ink : .white)
+            .background(back, in: .capsule)
+            .overlay { if kind == .outline { Capsule().strokeBorder(.white.opacity(0.4), lineWidth: 1) } }
+            .contentShape(.capsule)
+            .opacity(isEnabled ? 1 : 0.6)
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+    }
+
+    private var back: Color {
+        switch kind {
+        case .white: .white
+        case .outline: .white.opacity(0.14)
+        case .violet: Color(hex: 0x5B1FD0)
+        case .lilac: Color(hex: 0xEADFFF)
+        }
+    }
+}
+
+/// A plain text button with a full-size touch area.
+struct QuietButton: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.font(.sora(16, .semibold)).frame(maxWidth: .infinity, minHeight: 44).contentShape(.rect)
+            .opacity(configuration.isPressed ? 0.6 : 1)
+    }
+}
+
+struct Heading: View {
+    let text: String
+    var size: CGFloat = 32
+    var weight: Font.Sora = .light
+
+    init(_ text: String, size: CGFloat = 32, weight: Font.Sora = .light) { self.text = text; self.size = size; self.weight = weight }
+
+    var body: some View {
+        Text(text).font(.sora(size, weight)).tracking(-0.045 * size).lineSpacing(-0.04 * size)
+            .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// White number in a circle, then the step.
+struct NumberDot: View {
+    let number: Int
+    var body: some View {
+        Text("\(number)").font(.soraFixed(16, .bold)).foregroundStyle(Color.ink)
+            .frame(width: 32, height: 32).background(.white, in: .circle)
+    }
+}
+
+/// A screen: colored light behind, content that scrolls only when it has to, buttons held at the bottom.
+struct Page<Content: View, Bottom: View>: View {
+    var glow: Glow = .night
+    var title = ""
+    @ViewBuilder var content: Content
+    @ViewBuilder var bottom: Bottom
+
+    var body: some View {
+        GeometryReader { space in
+            ScrollView {
+                content
+                    .frame(maxWidth: .infinity, minHeight: space.size.height, alignment: .topLeading)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 4) { bottom }.padding(.horizontal, 28).padding(.top, 10).padding(.bottom, 12)
+        }
+        .foregroundStyle(.white)
+        .background { GlowView(glow: glow, shaded: true).ignoresSafeArea() }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if !title.isEmpty {
+                ToolbarItem(placement: .principal) { Text(title).font(.sora(18, .semibold)).accessibilityAddTraits(.isHeader) }
+            }
+        }
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+    }
+}
+
+extension Page where Bottom == EmptyView {
+    init(glow: Glow = .night, title: String = "", @ViewBuilder content: () -> Content) {
+        self.init(glow: glow, title: title, content: content, bottom: { EmptyView() })
+    }
+}
+
+/// "LOO-min-us · adjective" with the speaker in front.
+struct SayRow: View {
+    let word: Word
+    var body: some View {
+        HStack(spacing: 10) {
+            Button { Speaker.shared.say(word.text) } label: {
+                Image(systemName: "speaker.wave.2.fill").font(.system(size: 17, weight: .semibold))
+                    .frame(width: 44, height: 44).background(.white.opacity(0.2), in: .circle)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Hear \(word.text)")
+            Text("\(word.say) · \(word.part.name)").font(.sora(17, .medium)).minimumScaleFactor(0.8)
+                .accessibilityLabel(word.part.name)
+        }
+    }
+}
+
+/// The big word, how to say it, and what it means.
+struct WordBody: View {
+    let word: Word
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Spacer(minLength: 24)
+            BigWord(text: word.text, size: 74).padding(.leading, 8).accessibilityAddTraits(.isHeader)
+            SayRow(word: word).padding(.leading, 8).padding(.top, 14)
+            VStack(alignment: .leading, spacing: 12) {
+                Text(word.meaning).font(.sora(24, .semibold)).tracking(-0.4)
+                Text(word.example).font(.sora(16.5, .medium)).lineSpacing(4)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(24).frame(maxWidth: .infinity, alignment: .leading)
+            .glass()
+            .padding(.top, 64)
+            Spacer(minLength: 16).frame(maxHeight: 90)
+        }
+        .padding(.horizontal, 20)
+        .textSelection(.enabled)
+    }
+}
+
+extension Moment {
+    /// "Friday, December 25"
+    var longDay: String { date().formatted(.dateTime.weekday(.wide).month(.wide).day()) }
+}
+
+extension View {
+    func message(_ text: Binding<String?>) -> some View {
+        alert(text.wrappedValue ?? "", isPresented: Binding(get: { text.wrappedValue != nil }, set: { if !$0 { text.wrappedValue = nil } })) {
+            Button("OK", role: .cancel) {}
+        }
+    }
+}

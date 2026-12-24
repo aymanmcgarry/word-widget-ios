@@ -1,0 +1,69 @@
+import SwiftUI
+import WidgetKit
+
+@main
+struct WordWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "word", provider: WordProvider()) { WordWidgetView(entry: $0) }
+            .configurationDisplayName("Word and meaning")
+            .description("A new word every day.")
+            .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryInline])
+    }
+}
+
+struct WordProvider: TimelineProvider {
+    /// Enough to keep going when the iPhone puts off refreshing for a while.
+    private static let daysAhead = 14
+
+    func placeholder(in context: Context) -> WordTime { WordTime(date: .now, word: Self.sample) }
+
+    func getSnapshot(in context: Context, completion: @escaping @Sendable (WordTime) -> Void) {
+        let preview = context.isPreview
+        Task {
+            let now = await Self.times(from: .now, days: 0).first
+            completion(now?.word == nil && preview ? WordTime(date: .now, word: Self.sample) : now ?? WordTime(date: .now, word: nil))
+        }
+    }
+
+    func getTimeline(in context: Context, completion: @escaping @Sendable (Timeline<WordTime>) -> Void) {
+        Task {
+            let times = await Self.times(from: .now, days: Self.daysAhead)
+            // Asking again within a day picks up a plan that renewed or ended.
+            completion(Timeline(entries: times, policy: .after(.now.addingTimeInterval(20 * 3600))))
+        }
+    }
+
+    static var sample: Word { WordList.bundled.word("luminous") ?? WordList.bundled.levels[.sharp]![0] }
+
+    static func times(from now: Date, days: Double) async -> [WordTime] {
+        guard var diary = DiaryStore.shared.load() else { return [WordTime(date: now, word: nil)] }
+        let plus = await PlusStatus.current(now: now)
+        diary.setPlus(from: plus.start, to: plus.end, at: now, words: .bundled)
+        return WordTime.list(diary, from: now, days: days, words: .bundled)
+    }
+}
+
+struct WordWidgetView: View {
+    @Environment(\.widgetFamily) private var family
+    let entry: WordTime
+
+    var body: some View {
+        content
+            .containerBackground(for: .widget) { GlowView(glow: Glow.mood(entry.word?.mood ?? "")) }
+            .widgetURL(AppInfo.home)
+    }
+
+    @ViewBuilder private var content: some View {
+        if let word = entry.word {
+            switch family {
+            case .accessoryInline: Text("\(word.text): \(word.meaning)")
+            case .accessoryRectangular: LockFace(word: word)
+            case .systemSmall: HomeFace(word: word, size: .small)
+            case .systemLarge: HomeFace(word: word, size: .large)
+            default: HomeFace(word: word, size: .medium)
+            }
+        } else {
+            Text("Open \(AppInfo.name) to pick your level").font(.soraFixed(15, .semibold)).foregroundStyle(.white)
+        }
+    }
+}

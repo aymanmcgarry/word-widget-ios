@@ -1,0 +1,74 @@
+import SwiftUI
+
+@main
+struct AptwordApp: App {
+    @State private var model: AppModel
+
+    init() {
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "reset") {
+            UserDefaults(suiteName: AppInfo.group)?.removePersistentDomain(forName: AppInfo.group)
+        }
+        let model = AppModel()
+        Demo.prepare(model)
+        _model = State(initialValue: model)
+        #else
+        _model = State(initialValue: AppModel())
+        #endif
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            Group {
+                #if DEBUG
+                if let step = Demo.step { Demo(step: step) } else { RootView() }
+                #else
+                RootView()
+                #endif
+            }
+            .environment(model)
+            .preferredColorScheme(.dark)
+            .tint(.white)
+        }
+    }
+}
+
+struct RootView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        @Bindable var model = model
+        NavigationStack(path: $model.path) {
+            Group { if model.isSettingUp { WelcomeScreen() } else { TodayScreen() } }
+                .navigationDestination(for: Route.self) { $0.screen }
+        }
+        .fullScreenCover(isPresented: $model.showsPaywall) { PlusScreen() }
+        .task { await model.opened() }
+        .task { await model.keepUp() }
+        .onChange(of: phase) { _, new in if new == .active { Task { await model.opened() } } }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in model.catchUp() }
+        .onOpenURL { model.open($0) }
+    }
+}
+
+extension Route {
+    @MainActor @ViewBuilder var screen: some View {
+        switch self {
+        case .level: LevelScreen()
+        case .firstWord: FirstWordScreen()
+        case .lockGuide: GuideScreen(place: .lock)
+        case .homeGuide: GuideScreen(place: .home)
+        case .past: PastScreen()
+        case .word(let entry): PastWordScreen(entry: entry)
+        case .settings: SettingsScreen()
+        case .topics: TopicsScreen()
+        case .topic(let topic): TopicScreen(topic: topic)
+        case .help: HelpScreen()
+        case .about: AboutScreen()
+        case .licenses: LicensesScreen()
+        case .privacy: PrivacyScreen()
+        case .plusStatus: PlusStatusScreen()
+        }
+    }
+}

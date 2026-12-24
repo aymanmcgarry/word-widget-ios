@@ -1,0 +1,74 @@
+# Mac minutes are free only up to a monthly limit shared by all the apps, so this never runs by itself:
+# start it from the Actions tab, or push a change to ci/mac-run.txt (its first line says what to run).
+name: Check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [ci/mac-run.txt]
+concurrency: { group: check, cancel-in-progress: true }
+permissions: { contents: write } # only to save the results on their own branch
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read what to run
+        run: |
+          # build, or test, or pictures, or all; then optional test names
+          read -r WHAT ONLY < ci/mac-run.txt
+          { echo "WHAT=$WHAT"; echo "ONLY=$ONLY"; } >> "$GITHUB_ENV"
+          [ -d /Applications/Xcode_26.2.app ] && sudo xcode-select -s /Applications/Xcode_26.2.app
+          xcodebuild -version
+      - name: Make the project
+        run: brew install xcodegen --quiet && xcodegen generate
+      - name: Pick an iPhone
+        run: |
+          # Test purchases work on the iOS 26.2 simulator and are broken in 26.3 to 26.5.
+          SIM=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          r=sorted((k for k in d if 'iOS-' in k and d[k]), key=lambda k:('iOS-26-2' in k,k))
+          print([x['udid'] for k in r for x in d[k] if x['name']=='iPhone 17'][-1])")
+          echo "SIM=$SIM" >> "$GITHUB_ENV"
+          xcrun simctl list devices | grep "$SIM"
+          xcrun simctl boot "$SIM" || true
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project Aptword.xcodeproj -scheme Aptword -destination "id=$SIM" -derivedDataPath build \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO 2>&1 | tee build.log | grep -E "error:|warning: .*Sources|\*\*" || (grep -E "error" build.log | head -60; exit 1)
+      - name: Pictures of every screen
+        if: env.WHAT == 'pictures' || env.WHAT == 'all'
+        run: |
+          mkdir -p pictures
+          xcrun simctl bootstatus "$SIM" -b > /dev/null
+          xcrun simctl install "$SIM" build/Build/Products/Debug-iphonesimulator/Aptword.app
+          xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          for s in welcome level first lock home today past settings topics topic plus failed topicsOn pastPlus settingsPlus help about ended plusStatus twice privacy licenses faces glows; do
+            xcrun simctl launch --terminate-running-process "$SIM" app.aptword.daily -demo $s > /dev/null
+            sleep 2.5
+            xcrun simctl io "$SIM" screenshot --type=png pictures/$s.png 2> /dev/null
+          done
+          xcrun simctl terminate "$SIM" app.aptword.daily || true
+      - name: Test
+        if: env.WHAT == 'test' || env.WHAT == 'all'
+        run: |
+          set -o pipefail
+          TESTS=(); for t in $ONLY; do TESTS+=("-only-testing:$t"); done
+          xcodebuild test-without-building -project Aptword.xcodeproj -scheme Aptword -destination "id=$SIM" -derivedDataPath build \
+            -parallel-testing-enabled NO ${TESTS[@]+"${TESTS[@]}"} -resultBundlePath out.xcresult 2>&1 | tee test.log | grep -E "error:|Test Case|\*\*|measured|skipped"
+      - name: Take out the test pictures
+        if: always() && (env.WHAT == 'test' || env.WHAT == 'all')
+        run: xcrun xcresulttool export attachments --path out.xcresult --output-path test-pictures || true
+      - name: Save logs and pictures on the check-results branch
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/r"
+          for d in pictures test-pictures; do [ -d $d ] && cp -r $d "$RUNNER_TEMP/r/"; done
+          tail -c 3000000 build.log > "$RUNNER_TEMP/r/build.log" || true
+          cp test.log "$RUNNER_TEMP/r/" 2>/dev/null || true
+          cd "$RUNNER_TEMP/r" && git init -q -b check-results && git add -A
+          git -c user.name=check -c user.email=check@users.noreply.github.com commit -qm "Results of ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" check-results

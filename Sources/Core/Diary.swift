@@ -1,0 +1,152 @@
+import Foundation
+
+/// Which word shows when.
+///
+/// `past` holds what has really been shown. Everything after that is worked out from the choices
+/// below, and always comes out the same, so the app and the widgets agree without talking to each
+/// other. Only the app writes `past`.
+struct Diary: Codable, Equatable, Sendable {
+    struct Entry: Codable, Equatable, Hashable, Sendable {
+        let at: Moment
+        /// 0 is the level word. 1 to 3 are the extra Plus words.
+        let slot: Int
+        let word: String
+        /// The topic an extra word was picked for.
+        var topic: Topic?
+    }
+
+    /// 7 AM, 11 AM, 3 PM and 7 PM. The free word comes at midnight instead.
+    static let plusMinutes = [7 * 60, 11 * 60, 15 * 60, 19 * 60]
+    static let freeDays = 7
+
+    private(set) var level: Level
+    private(set) var topics: Set<Topic> = [.work, .food, .nature]
+    /// Plus words stop at this time. Nil means never had Plus, `distantFuture` means paid once.
+    private(set) var plusEnds: Date?
+    private(set) var past: [Entry] = []
+
+    init(level: Level) { self.level = level }
+
+    // MARK: Reading
+
+    func isPlus(at date: Date) -> Bool { plusEnds.map { date < $0 } ?? false }
+
+    /// The entry on show at a moment. Before the first word's time comes, that is the first word.
+    static func showing(_ entries: [Entry], at moment: Moment) -> Entry? {
+        entries.last { $0.at <= moment } ?? entries.first
+    }
+
+    /// Everything shown up to now, newest first. Free keeps the last 7 days in view.
+    func history(at date: Date, in zone: TimeZone = .current) -> [Entry] {
+        let now = Moment(date, in: zone), all = past.reversed().filter { $0.at <= now }
+        return isPlus(at: date) ? Array(all) : all.filter { $0.at.day > now.day - Self.freeDays }
+    }
+
+    /// What has been shown and what comes next, up to a date. This is what the widgets read.
+    func entries(through date: Date, in zone: TimeZone = .current, words: WordList) -> [Entry] {
+        var copy = self
+        copy.catchUp(to: date, in: zone, words: words)
+        return copy.past
+    }
+
+    // MARK: Changing
+
+    /// Writes down every word that has come due since the last time.
+    mutating func catchUp(to date: Date, in zone: TimeZone = .current, words: WordList) {
+        let now = Moment(date, in: zone)
+        var picker = Picker(diary: self, words: words)
+        // Days before the last one written down are closed.
+        for day in (past.last?.at.day ?? now.day)...max(now.day, past.last?.at.day ?? now.day) {
+            let today = past.filter { $0.at.day == day }
+            for slot in 0..<Self.plusMinutes.count where !today.contains(where: { $0.slot == slot }) {
+                var at = Moment(day: day, minute: Self.plusMinutes[slot])
+                let hasPlus = isPlus(at: at.date(in: zone))
+                if slot == 0 {
+                    if !hasPlus || past.isEmpty { at.minute = 0 }
+                } else if !hasPlus { continue }
+                guard at <= now, let entry = picker.pick(at: at, slot: slot) else { continue }
+                past.append(entry)
+            }
+        }
+        past.sort { ($0.at, $0.slot) < ($1.at, $1.slot) }
+    }
+
+    /// A new level changes today's word right away.
+    mutating func setLevel(_ new: Level, at date: Date, in zone: TimeZone = .current, words: WordList) {
+        catchUp(to: date, in: zone, words: words)
+        guard new != level else { return }
+        level = new
+        replaceToday(at: date, in: zone, words: words) { $0.slot == 0 }
+    }
+
+    /// Words already shown today stay if their topic is still on.
+    mutating func setTopics(_ new: Set<Topic>, at date: Date, in zone: TimeZone = .current, words: WordList) {
+        catchUp(to: date, in: zone, words: words)
+        guard new != topics else { return }
+        topics = new
+        replaceToday(at: date, in: zone, words: words) { entry in
+            entry.slot > 0 && !new.isEmpty && !(entry.topic.map(new.contains) ?? false)
+        }
+    }
+
+    /// `start` is when the paid time began. If it follows straight on from the old end date, the plan
+    /// simply renewed. Otherwise the days up to now were shown under the old end date.
+    mutating func setPlus(from start: Date?, to end: Date?, at date: Date, in zone: TimeZone = .current, words: WordList) {
+        guard end != plusEnds else { return catchUp(to: date, in: zone, words: words) }
+        let renewed = plusEnds.map { old in start.map { $0 <= old.addingTimeInterval(3600) } ?? false } ?? false
+        if !renewed { catchUp(to: date, in: zone, words: words) }
+        plusEnds = end
+        catchUp(to: date, in: zone, words: words)
+    }
+
+    private mutating func replaceToday(at date: Date, in zone: TimeZone, words: WordList, where changes: (Entry) -> Bool) {
+        let today = Moment(date, in: zone).day
+        let old = past.filter { $0.at.day == today && changes($0) }
+        past.removeAll { $0.at.day == today && changes($0) }
+        var picker = Picker(diary: self, words: words)
+        for entry in old {
+            if let new = picker.pick(at: entry.at, slot: entry.slot) { past.append(new) }
+        }
+        past.sort { ($0.at, $0.slot) < ($1.at, $1.slot) }
+    }
+}
+
+/// Hands out words so that none comes back before every other word has been used.
+private struct Picker {
+    let level: Level, topics: [Topic], words: WordList
+    private var uses: [String: Int] = [:]
+    private var usedUp = 0
+    private var fewest = 0
+
+    init(diary: Diary, words: WordList) {
+        level = diary.level
+        topics = Topic.allCases.filter { diary.topics.isEmpty || diary.topics.contains($0) }
+        self.words = words
+        for entry in diary.past where words.word(entry.word) != nil { uses[entry.word, default: 0] += 1 }
+        fewest = uses.count < words.count ? 0 : (uses.values.min() ?? 0)
+        usedUp = uses.values.filter { $0 > fewest }.count
+    }
+
+    mutating func pick(at: Moment, slot: Int) -> Diary.Entry? {
+        let words = words
+        let levelLists = ([level] + level.next).map { (nil as Topic?, words.levels[$0] ?? []) }
+        func topicLists(_ topics: [Topic]) -> [(Topic?, [Word])] { topics.map { ($0, words.topics[$0] ?? []) } }
+        var lists: [(Topic?, [Word])]
+        if slot == 0 {
+            lists = levelLists + topicLists(Topic.allCases)
+        } else {
+            // Three words a day, taking turns through the chosen topics.
+            let first = (at.day * 3 + slot - 1) % topics.count
+            lists = topicLists(Array(topics[first...] + topics[..<first]))
+            lists += topicLists(Topic.allCases.filter { !topics.contains($0) }) + levelLists
+        }
+        for (topic, list) in lists {
+            guard let word = list.first(where: { uses[$0.id, default: 0] == fewest }) else { continue }
+            uses[word.id, default: 0] += 1
+            usedUp += 1
+            if usedUp == words.count { fewest += 1; usedUp = 0 }
+            return Diary.Entry(at: at, slot: slot, word: word.id, topic: topic)
+        }
+        return nil
+    }
+}

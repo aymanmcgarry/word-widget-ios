@@ -1,3 +1,6 @@
+*.xcodeproj
+Support/
+build/
 .DS_Store
 __pycache__/
 xcuserdata/
