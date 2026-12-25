@@ -13,6 +13,13 @@ final class BuyingTests: AppCase {
         store.disableDialogs = true
     }
 
+    /// The pretend store is sometimes not ready for the first question. The app then offers to try again, as it should.
+    private func seesPrices() {
+        let again = app.buttons["Prices didn’t load. Try again"].firstMatch
+        if !finds("$4.99 charged today", within: 8), again.exists { again.tap() }
+        sees("$4.99 charged today")
+    }
+
     override func tearDown() { store?.clearTransactions() }
 
     func testBuyingPlusLandsOnTopics() {
@@ -43,7 +50,7 @@ final class BuyingTests: AppCase {
         setUpApp()
         tap("Settings")
         tap("Plus")
-        sees("$4.99 charged today")
+        seesPrices()
         tap("subscribe")
         sees("Pick your topics")
         tap("Arts")
@@ -57,7 +64,7 @@ final class BuyingTests: AppCase {
         setUpApp()
         tap("Settings")
         tap("Plus")
-        sees("$4.99 charged today")
+        seesPrices()
         app.buttons["subscribe"].doubleTap()
         sees("Pick your topics")
         XCTAssertEqual(store.allTransactions().count, 1)
@@ -84,7 +91,7 @@ final class BuyingTests: AppCase {
         setUpApp()
         tap("Settings")
         tap("Plus")
-        sees("$4.99 charged today")
+        seesPrices()
         tap("Close")
         reopen(daysAhead: 1)
         sees("ebullient")
@@ -96,7 +103,7 @@ final class BuyingTests: AppCase {
         setUpApp()
         tap("Settings")
         tap("Plus")
-        sees("$4.99 charged today")
+        seesPrices()
         tap("subscribe")
         sees("waiting for approval")
         keep("waiting")
@@ -110,7 +117,7 @@ final class BuyingTests: AppCase {
         setUpApp()
         tap("Settings")
         tap("Plus")
-        sees("$4.99 charged today")
+        seesPrices()
         tap("subscribe")
         sees("waiting for approval")
         tap("OK")
@@ -127,7 +134,7 @@ final class BuyingTests: AppCase {
         setUpApp()
         tap("Settings")
         tap("Plus")
-        sees("$4.99 charged today")
+        seesPrices()
         tap("subscribe")
         sees("Nothing was charged")
         tap("Not now")

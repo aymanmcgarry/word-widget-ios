@@ -24,7 +24,18 @@ class AppCase: XCTestCase {
     func tap(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons[says(name)].firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 10), "no button \(name)", file: file, line: line)
+        bringIntoView(button)
         button.tap()
+    }
+
+    /// Scrolls to a button and waits until the page stands still. A tap on a page that is still moving only stops it.
+    private func bringIntoView(_ button: XCUIElement) {
+        if button.isHittable { return }
+        sleep(1)
+        for _ in 0..<8 where !button.isHittable {
+            if button.frame.midY < app.frame.midY { app.swipeDown(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
+            sleep(1)
+        }
     }
 
     func finds(_ text: String, within seconds: TimeInterval = 10) -> Bool {
