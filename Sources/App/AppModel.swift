@@ -19,6 +19,8 @@ final class AppModel {
     /// Setup was left halfway last time: it carries on from the first word, without asking for the level again.
     let isResuming: Bool
     var path: [Route] = []
+    /// Opens a screen once, also when the button gets two quick taps.
+    func go(to route: Route) { if path.last != route { path.append(route) } }
     var showsPaywall = false {
         didSet { if showsPaywall { sawPrices() } }
     }

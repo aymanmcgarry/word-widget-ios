@@ -38,7 +38,7 @@ struct LevelScreen: View {
         } bottom: {
             Button(model.isSettingUp ? "Show my first word" : "Use this level") {
                 model.choose(level: level)
-                if model.isSettingUp { model.path.append(.firstWord) } else { dismiss() }
+                if model.isSettingUp { model.go(to: .firstWord) } else { dismiss() }
             }
             .buttonStyle(PillButton())
         }
@@ -93,7 +93,7 @@ struct FirstWordScreen: View {
             Page(glow: .mood(word.mood), title: "Your first word") {
                 WordBody(word: word)
             } bottom: {
-                Button("Put it on my iPhone") { model.path.append(.lockGuide) }.buttonStyle(PillButton())
+                Button("Put it on my iPhone") { model.go(to: .lockGuide) }.buttonStyle(PillButton())
                 Button("Not now") { model.finishSetup() }.buttonStyle(QuietButton())
             }
         }
@@ -125,7 +125,7 @@ struct GuideScreen: View {
     }
 
     private func next() {
-        if !model.isSettingUp { dismiss() } else if place == .lock { model.path.append(.homeGuide) } else { model.finishSetup() }
+        if !model.isSettingUp { dismiss() } else if place == .lock { model.go(to: .homeGuide) } else { model.finishSetup() }
     }
 }
 

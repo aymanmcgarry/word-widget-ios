@@ -1,2 +1,2 @@
 26 27
-tests@26 old small lock store big duo pad release
+tests@26 old small lock store duo pad big release

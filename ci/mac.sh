@@ -29,7 +29,7 @@ shoot() {
   xcrun simctl install "$ID" "$APP"
   for screen in "$@"; do
     xcrun simctl launch --terminate-running-process "$ID" app.duskword.daily -demo "$screen" ${LOCALE:-} > /dev/null; sleep 3
-    xcrun simctl io "$ID" screenshot --type=png "results/pictures/$front-$screen.png" 2> /dev/null || FAILED+=("picture $front-$screen")
+    xcrun simctl io "$ID" screenshot --type=png "results/pictures/$front-$screen.png" 2>> results/pictures.log || FAILED+=("picture $front-$screen")
   done
   xcrun simctl terminate "$ID" app.duskword.daily 2> /dev/null
 }
@@ -39,6 +39,7 @@ tests() {
   local name=$1; shift
   local args=(); for t in "$@"; do args+=("-only-testing:$t"); done
   xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination "id=$ID" -derivedDataPath "${BUILD:-build}" -parallel-testing-enabled NO \
+    -test-timeouts-enabled YES -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1200 \
     "${args[@]}" -resultBundlePath "$name.xcresult" > "results/$name.log" 2>&1 || FAILED+=("tests $name")
   grep -E "error:|Test Case.*(passed|failed|skipped)|^AUDIT|^TIMED" "results/$name.log"
   xcrun xcresulttool export attachments --path "$name.xcresult" --output-path "results/$name-pictures" > /dev/null 2>&1
@@ -105,7 +106,10 @@ if [ "$MAC" = 26 ]; then
   fi
 else
   if wants big && phone big "iPhone 18 Pro Max" $NOW; then shoot big $SCREENS; done_with; fi
-  if wants duo && { phone duo "iPhone Duo" 27-2 || phone duo "iPhone Duo" 27-1; }; then shoot duo $SCREENS; done_with; fi
+  # Pictures from outside fail on the iPhone Duo, which comes with iOS 27.1, so a test takes them.
+  if wants duo && phone duo "iPhone Duo" 27-1; then
+    TEST_RUNNER_PICTURES=1 tests duo DuskwordUITests/AuditTests/testPicturesOfEveryScreen $(for w in $WALKS; do echo "DuskwordUITests/$w"; done); done_with
+  fi
   if wants pad && phone pad "iPad (A16)" $NOW; then
     tests pad $(for w in $WALKS; do echo "DuskwordUITests/$w"; done)
     shoot pad welcome today plus topics settings; done_with
@@ -138,7 +142,7 @@ else
 fi
 
 # Only when asked for by name: the version with other languages in it, which is not the one that goes out first. Last, because it changes the project.
-if [[ " $STEPS " == *" arabic "* ]]; then
+if named arabic; then
   python3 scripts/languages.py --write && xcodegen generate --quiet --spec project-languages.yml || FAILED+=("languages")
   export BUILD=arabic TEST_RUNNER_ARABIC=1
   APP=arabic/Build/Products/Debug-iphonesimulator/Duskword.app

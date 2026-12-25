@@ -73,7 +73,7 @@ struct TopicsScreen: View {
     private func tile(_ topic: Topic) -> some View {
         let isOn = model.isPlus && on.contains(topic), isNew = topic == model.newestTopic
         return Button {
-            if model.isPlus { picked = on.symmetricDifference([topic]) } else { model.path.append(.topic(topic)) }
+            if model.isPlus { picked = on.symmetricDifference([topic]) } else { model.go(to: .topic(topic)) }
         } label: {
             VStack(alignment: .leading, spacing: 2) {
                 Text(topic.name).font(.sora(23, .medium)).tight(0.8).lineLimit(1).minimumScaleFactor(0.6)

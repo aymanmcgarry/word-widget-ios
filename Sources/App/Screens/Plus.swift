@@ -177,7 +177,7 @@ struct PlusScreen: View {
     /// Straight on to picking topics, now unlocked.
     private func finish() {
         if case .topic = model.path.last { model.path.removeLast() }
-        if model.path.last != .topics { model.path.append(.topics) }
+        model.go(to: .topics)
         dismiss()
     }
 }

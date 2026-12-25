@@ -25,9 +25,9 @@ struct TodayScreen: View {
                 }
                 .plain()
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button { model.path.append(.past) } label: { Image(systemName: "clock.arrow.circlepath") }
+                    Button { model.go(to: .past) } label: { Image(systemName: "clock.arrow.circlepath") }
                         .accessibilityLabel("Past words")
-                    Button { model.path.append(.settings) } label: { Image(systemName: "gearshape") }
+                    Button { model.go(to: .settings) } label: { Image(systemName: "gearshape") }
                         .accessibilityLabel("Settings")
                 }
             }
@@ -144,7 +144,7 @@ struct FavoritesScreen: View {
             } else {
                 LazyVStack(spacing: 0) {
                     ForEach(model.favorites) { word in
-                        Button { model.path.append(.favorite(word)) } label: { GlowRow(word: word) }
+                        Button { model.go(to: .favorite(word)) } label: { GlowRow(word: word) }
                             .buttonStyle(.plain).accessibilityElement(children: .combine)
                     }
                 }
@@ -177,13 +177,13 @@ struct PastScreen: View {
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button { model.path.append(.favorites) } label: { Image(systemName: "heart") }.accessibilityLabel("Favorites")
+                Button { model.go(to: .favorites) } label: { Image(systemName: "heart") }.accessibilityLabel("Favorites")
             }
         }
     }
 
     private func row(_ entry: Diary.Entry, isBusyDay: Bool) -> some View {
-        Button { model.path.append(.word(entry)) } label: {
+        Button { model.go(to: .word(entry)) } label: {
             GlowRow(word: model.word(entry), note: when(entry, isBusyDay: isBusyDay))
         }
         .buttonStyle(.plain)

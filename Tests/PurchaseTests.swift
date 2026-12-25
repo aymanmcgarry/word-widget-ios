@@ -268,6 +268,12 @@ final class ModelTests: XCTestCase {
         XCTAssertEqual(again.current?.word, "susurrus")
     }
 
+    func testTwoQuickTapsOpenAScreenOnce() {
+        let model = AppModel(store: DiaryStore(defaults: defaults))
+        model.go(to: .lockGuide); model.go(to: .homeGuide); model.go(to: .homeGuide)
+        XCTAssertEqual(model.path, [.lockGuide, .homeGuide])
+    }
+
     func testAWidgetTapOpensTheWordItShowed() throws {
         defer { Clock.pinned = nil }
         Clock.pinned = Moment(day: 9500, minute: 600).date()

@@ -56,6 +56,7 @@ class AppCase: XCTestCase {
         tap("Put it on my iPhone")
         tap("I’ve added it")
         sees("Search for Duskword")
+        sleep(1) // the page before has the same button and takes a moment to slide away
         tap("I’ve added it")
         XCTAssertTrue(app.buttons[says("Settings")].waitForExistence(timeout: 10))
         sees("luminous")

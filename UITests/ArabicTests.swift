@@ -135,6 +135,7 @@ final class ArabicTests: AppCase {
         tapContaining("إضافتها إلى")
         tap("I’ve added it")
         sees("Search for Duskword")
+        sleep(1)
         tap("I’ve added it")
         XCTAssertTrue(app.buttons["الإعدادات"].waitForExistence(timeout: 10))
     }

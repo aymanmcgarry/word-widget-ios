@@ -30,4 +30,16 @@ final class AuditTests: AppCase {
         report.forEach { print($0) }
         XCTAssertEqual(report, [], "see the AUDIT lines in the log")
     }
+
+    /// A picture of every screen, for iPhones whose pictures the Mac cannot take from outside, such as the iPhone Duo.
+    func testPicturesOfEveryScreen() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["PICTURES"] != nil, "only where ci/mac.sh asks for it")
+        for screen in Self.screens + ["faces", "facesEvening"] {
+            app.terminate()
+            app.launchArguments = ["-demo", screen]
+            app.launch()
+            sleep(2)
+            keep("screen-\(screen)")
+        }
+    }
 }

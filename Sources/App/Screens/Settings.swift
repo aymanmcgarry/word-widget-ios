@@ -25,16 +25,16 @@ struct SettingsScreen: View {
         Page(title: "Settings") {
             VStack(spacing: 20) {
                 section("My words") {
-                    row("Level", "\(model.level.name)") { model.path.append(.level) }
-                    row("Topics", topicsValue, isLocked: !model.isPlus) { model.path.append(.topics) }
+                    row("Level", "\(model.level.name)") { model.go(to: .level) }
+                    row("Topics", topicsValue, isLocked: !model.isPlus) { model.go(to: .topics) }
                     row("Words a day", model.isPlus ? "4" : "1, or 4 with Plus", isLocked: !model.isPlus) { openPlus() }
-                    row("Favorites", model.favorites.isEmpty ? nil : "\(model.favorites.count.formatted())") { model.path.append(.favorites) }
+                    row("Favorites", model.favorites.isEmpty ? nil : "\(model.favorites.count.formatted())") { model.go(to: .favorites) }
                 }
                 section("Widgets") {
-                    row("Evening question", model.asksInTheEvening ? "On" : "Off") { model.path.append(.evening) }
-                    row("Add to Lock Screen") { model.path.append(.lockGuide) }
-                    row("Add to Home Screen") { model.path.append(.homeGuide) }
-                    row("Widget not showing?") { model.path.append(.help) }
+                    row("Evening question", model.asksInTheEvening ? "On" : "Off") { model.go(to: .evening) }
+                    row("Add to Lock Screen") { model.go(to: .lockGuide) }
+                    row("Add to Home Screen") { model.go(to: .homeGuide) }
+                    row("Widget not showing?") { model.go(to: .help) }
                 }
                 section("My data") {
                     ShareLink(item: WordsFile(model: model), preview: SharePreview(Text("My words"))) { label("Export my words") }
@@ -44,10 +44,10 @@ struct SettingsScreen: View {
                 section("\(AppInfo.name)") {
                     row("Plus", plusValue) { openPlus() }
                     row("Restore purchase", isRestoring ? "Checking" : nil) { restore() }
-                    row("About the words") { model.path.append(.about) }
+                    row("About the words") { model.go(to: .about) }
                     row("Help and contact") { openURL(AppInfo.support) }
                     row("Send feedback") { openURL(AppInfo.feedback) { if !$0 { message = .noMail } } }
-                    row("Privacy") { model.path.append(.privacy) }
+                    row("Privacy") { model.go(to: .privacy) }
                 }
             }
             .padding(.horizontal, 20).padding(.vertical, 12)
@@ -62,7 +62,7 @@ struct SettingsScreen: View {
     }
 
     private func openPlus() {
-        if model.isPlus { model.path.append(.plusStatus) } else { model.showsPaywall = true }
+        if model.isPlus { model.go(to: .plusStatus) } else { model.showsPaywall = true }
     }
 
     private func restore() {
@@ -159,7 +159,7 @@ struct HelpScreen: View {
                 message = "Done. Your widgets will show today’s word in a moment."
             }
             .buttonStyle(PillButton()).padding(.bottom, 8)
-            Button("Show me how to add one") { model.path.append(.lockGuide) }.buttonStyle(PillButton(kind: .outline))
+            Button("Show me how to add one") { model.go(to: .lockGuide) }.buttonStyle(PillButton(kind: .outline))
         }
         .message($message)
     }
@@ -185,7 +185,7 @@ struct AboutScreen: View {
             .padding(.horizontal, 20).padding(.vertical, 12)
         } bottom: {
             Button("Report a mistake") { openURL(AppInfo.reportMistake) { if !$0 { message = .noMail } } }.buttonStyle(PillButton())
-            Button("Read the licenses") { model.path.append(.licenses) }.buttonStyle(QuietButton())
+            Button("Read the licenses") { model.go(to: .licenses) }.buttonStyle(QuietButton())
         }
         .message($message)
     }
