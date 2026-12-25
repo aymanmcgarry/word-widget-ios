@@ -159,7 +159,8 @@ final class WalkthroughTests: AppCase {
         sees("Giving off soft, steady light.")
         let question = app.switches["Ask me in the evening"].firstMatch
         XCTAssertEqual(question.value as? String, "1", "on from the start")
-        question.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        // The switch itself sits at the end of the row, which is much longer on an iPad.
+        question.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5)).withOffset(CGVector(dx: -30, dy: 0)).tap()
         XCTAssertEqual(question.value as? String, "0")
         back()
         sees("Off")
