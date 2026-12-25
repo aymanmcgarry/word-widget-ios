@@ -1,3 +1,2 @@
-27
-store tests release
-
+26 27
+tests old small store big duo pad release

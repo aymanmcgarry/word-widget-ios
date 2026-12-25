@@ -71,7 +71,7 @@ if wants tests && phone main "iPhone 17" $NOW; then
 fi
 
 # The app's own screens for the App Store pictures, at the size Apple asks for.
-if wants store && phone store "iPhone 17" $NOW; then
+if [ "$MAC" = 27 ] && wants store && phone store "iPhone 17" $NOW; then
   sleep 90 # a new iPhone shows notices of its own at first
   shoot store today pastPlus level topicsOn
   # The large widget on the Home Screen, by day and in the evening, without the test's own icon beside it.
