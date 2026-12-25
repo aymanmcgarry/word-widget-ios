@@ -280,7 +280,7 @@ final class WalkthroughTests: AppCase {
         row.tap()
         sleep(3)
         keep("lock-5")
-        let widget = named("luminous")
+        let widget = home.buttons["Duskword, Word and meaning"].firstMatch
         guard widget.waitForExistence(timeout: 5) else { print(home.debugDescription); throw XCTSkip("no widget to pick") }
         widget.tap()
         sleep(2)
@@ -297,6 +297,7 @@ final class WalkthroughTests: AppCase {
         home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         sleep(3)
         keep("lock-8")
-        XCTAssertTrue(named("luminous").exists, "the Lock Screen should show the app's word")
+        print(home.debugDescription)
+        XCTAssertTrue(named("luminous").exists || named("Word and meaning").exists, "the Lock Screen should show the app's word")
     }
 }

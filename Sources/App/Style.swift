@@ -55,12 +55,12 @@ struct QuietButton: ButtonStyle {
 /// Two buttons in a row, or one above the other when large text needs the room.
 struct SideBySide<Buttons: View>: View {
     @ViewBuilder let buttons: Buttons
+    @Environment(\.dynamicTypeSize) private var size
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 10) { buttons }
-            VStack(spacing: 10) { buttons }
-        }
+        // The buttons share the width equally, so a long word can be cut off although both would fit.
+        let layout = size.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+        layout { buttons }
     }
 }
 
