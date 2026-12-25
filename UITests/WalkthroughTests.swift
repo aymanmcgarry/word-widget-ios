@@ -262,12 +262,13 @@ final class WalkthroughTests: AppCase {
         keep("lock-1")
         guard home.buttons["Customize"].waitForExistence(timeout: 4) else { throw XCTSkip("no Customize button") }
         home.buttons["Customize"].firstMatch.tap()
-        sleep(3)
+        // The boxes for widgets take a few seconds to show. This one sits at the bottom of an empty Lock Screen since iOS 26.
+        let box = home.buttons["grouped-widgets-reticle-view"].firstMatch
+        guard box.waitForExistence(timeout: 20) else { print(home.debugDescription); throw XCTSkip("no box for widgets") }
+        sleep(2)
         keep("lock-2")
-        // The box sits at the bottom of an empty Lock Screen since iOS 26.
-        let box = named("Add Widgets")
-        if box.exists, box.isHittable { box.tap() } else { home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.787)).tap() }
-        sleep(3)
+        box.tap()
+        sleep(4)
         keep("lock-3")
         let row = named("Duskword")
         for _ in 0..<4 where !(row.exists && row.isHittable) {

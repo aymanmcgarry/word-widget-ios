@@ -1,6 +1,6 @@
 #!/bin/bash
 # Everything the robots check, on one Mac: `bash ci/mac.sh 26` or `bash ci/mac.sh 27`.
-# The second line of ci/mac-run.txt picks the steps ("all" for every one but "arabic"), and the third, if there is one, single tests.
+# The second line of ci/mac-run.txt picks the steps ("all" for every one but "arabic", "lock" and "shop"), and the third, if there is one, single tests.
 set -uo pipefail
 MAC=$1
 STEPS=$(sed -n 2p ci/mac-run.txt)
@@ -11,7 +11,9 @@ SCREENS="welcome level first lock home today ended past pastPlus favorites noFav
 WALKS="WalkthroughTests/testFreeFromFirstOpen WalkthroughTests/testEveryButtonLeadsSomewhere WalkthroughTests/testSetupCarriesOnWhereItStopped"
 mkdir -p results/pictures
 
-wants() { [[ " $STEPS " == *" all "* || " $STEPS " == *" $1 "* ]]; }
+# A step can be for one Mac only, such as "tests@26".
+named() { [[ " $STEPS " == *" $1 "* || " $STEPS " == *" $1@$MAC "* ]]; }
+wants() { [[ " $STEPS " == *" all "* ]] || named "$1"; }
 
 # phone <short name> <device> <iOS, such as 26-2>: makes a simulator, starts it and leaves its id in $ID.
 phone() {
@@ -64,8 +66,6 @@ if wants tests && phone main "iPhone 17" $NOW; then
   elif [ "$MAC" = 26 ]; then tests main DuskwordTests DuskwordUITests/WalkthroughTests DuskwordUITests/BuyingTests DuskwordUITests/AuditTests
   else
     tests main DuskwordTests/DiaryTests DuskwordTests/LastingTests DuskwordTests/ModelTests DuskwordTests/WidgetLookTests DuskwordUITests/WalkthroughTests DuskwordUITests/AuditTests
-    # Apple's pretend store broke after iOS 26.2. This finds out whether it works again.
-    tests store DuskwordTests/PurchaseTests DuskwordUITests/BuyingTests
   fi
   done_with
 fi
@@ -115,6 +115,10 @@ else
     tests taps DuskwordUITests/RandomTaps
     kill $WATCH; done_with
   fi
+  if named lock && phone lock "iPhone 17" $NOW; then tests lock DuskwordUITests/WalkthroughTests/testWidgetOnTheLockScreen; done_with; fi
+  # Apple's pretend store hangs since iOS 26.2 (tried again on iOS 27.2 on December 25, 2026), so buying is tested on the other Mac.
+  # Only when named: finds out whether a newer Xcode works again.
+  if named shop && phone shop "iPhone 17" $NOW; then tests shop DuskwordTests/PurchaseTests DuskwordUITests/BuyingTests; done_with; fi
   if wants release; then
     # What customers get, unsigned. The screens made for tests must not be in it.
     xcodebuild build -project Duskword.xcodeproj -scheme Duskword -configuration Release -destination "generic/platform=iOS" -derivedDataPath release \
