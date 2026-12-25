@@ -52,6 +52,17 @@ struct QuietButton: ButtonStyle {
     }
 }
 
+extension View {
+    /// On an iPad the app can sit in a window, whose own buttons cover the top corner. Bars make room by themselves, other headers need this.
+    @ViewBuilder func clearOfWindowButtons() -> some View {
+        #if compiler(>=6.2)
+        if #available(iOS 26, *) { containerCornerOffset(.leading, sizeToFit: true) } else { self }
+        #else
+        self
+        #endif
+    }
+}
+
 /// Two buttons in a row, or one above the other when large text needs the room.
 struct SideBySide<Buttons: View>: View {
     @ViewBuilder let buttons: Buttons

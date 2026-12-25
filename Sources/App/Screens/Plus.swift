@@ -33,6 +33,7 @@ struct PlusScreen: View {
                         }
                         .buttonStyle(.plain).accessibilityLabel("Close")
                     }
+                    .clearOfWindowButtons()
                     .padding(.horizontal, 28).padding(.top, isShort ? 12 : 26)
                     Spacer(minLength: 0)
                     Sky(height: isShort ? 130 : 200)
