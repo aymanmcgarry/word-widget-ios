@@ -105,6 +105,23 @@ final class BuyingTests: AppCase {
         sees("Pick your topics")
     }
 
+    func testAskingAParentThenGettingANo() throws {
+        store.askToBuyEnabled = true
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        sees("$4.99 charged today")
+        tap("subscribe")
+        sees("waiting for approval")
+        tap("OK")
+        try store.declineAskToBuyTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
+        sleep(2)
+        reopen()
+        XCTAssertFalse(finds("Plus has ended", within: 3), "nothing had begun")
+        tap("Settings")
+        sees("1, or 4 with Plus")
+    }
+
     func testAFailedPaymentChangesNothing() {
         store.failTransactionsEnabled = true
         setUpApp()

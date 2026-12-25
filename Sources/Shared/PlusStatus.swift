@@ -22,6 +22,8 @@ struct PlusStatus: Equatable, Sendable {
         var over = PlusStatus(), on: [(plan: Plan, latest: Transaction)] = []
         for plan in Plan.allCases {
             guard case .verified(let latest)? = await Transaction.latest(for: plan.id) else { continue }
+            // On iOS 27 a purchase that a parent refused still looks paid. Only its state tells: 0, where real ones go from 1 to 5.
+            if await latest.subscriptionStatus?.state.rawValue == 0 { continue }
             if case .verified? = await Transaction.currentEntitlement(for: plan.id), latest.revocationDate == nil, !latest.isUpgraded {
                 on.append((plan, latest))
                 continue

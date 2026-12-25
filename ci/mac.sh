@@ -51,7 +51,7 @@ tests() {
   local name=$1; shift
   local args=(); for t in "$@"; do args+=("-only-testing:$t"); done
   xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination "id=$ID" -derivedDataPath "${BUILD:-build}" -parallel-testing-enabled NO \
-    -test-timeouts-enabled YES -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1200 \
+    -test-timeouts-enabled YES -default-test-execution-time-allowance ${ALLOW:-1200} -maximum-test-execution-time-allowance ${ALLOW:-1200} \
     "${args[@]}" -resultBundlePath "$name.xcresult" > "results/$name.log" 2>&1 || FAILED+=("tests $name")
   grep -E "error:|Test Case.*(passed|failed|skipped)|^AUDIT|^TIMED" "results/$name.log"
   xcrun xcresulttool export attachments --path "$name.xcresult" --output-path "results/$name-pictures" > /dev/null 2>&1
@@ -120,7 +120,8 @@ else
   if wants big && phone big "iPhone 18 Pro Max" $NOW; then shoot big $SCREENS; done_with; fi
   # Pictures from outside fail on the iPhone Duo, which comes with iOS 27.1, so a test takes them.
   if wants duo && phone duo "iPhone Duo" 27-1; then
-    TEST_RUNNER_PICTURES=1 tests duo DuskwordUITests/AuditTests/testPicturesOfEveryScreen $(for w in $WALKS; do echo "DuskwordUITests/$w"; done); done_with
+    tests duo $(for w in $WALKS; do echo "DuskwordUITests/$w"; done)
+    TEST_RUNNER_PICTURES=1 tests duo-screens DuskwordUITests/AuditTests/testPicturesOfEveryScreen; done_with
   fi
   if wants pad && phone pad "iPad (A16)" $NOW; then
     tests pad $(for w in $WALKS; do echo "DuskwordUITests/$w"; done)
@@ -132,9 +133,9 @@ else
     kill $WATCH; done_with
   fi
   if named lock && phone lock "iPhone 17" $NOW; then tests lock DuskwordUITests/WalkthroughTests/testWidgetOnTheLockScreen; done_with; fi
-  # Apple's pretend store hangs since iOS 26.2 (tried again on iOS 27.2 on December 25, 2026), so buying is tested on the other Mac.
-  # Only when named: finds out whether a newer Xcode works again.
-  if named shop && phone shop "iPhone 17" $NOW; then tests shop DuskwordTests/PurchaseTests DuskwordUITests/BuyingTests; done_with; fi
+  # Apple's pretend store hangs inside the app on iOS 27.2 (December 25, 2026), so PurchaseTests run on the other Mac only.
+  # Buying on the screen, as a person does, may still work.
+  if named shop && phone shop "iPhone 17" $NOW; then ALLOW=240 tests shop DuskwordUITests/BuyingTests; done_with; fi
   if wants release; then
     # What customers get, unsigned. The screens made for tests must not be in it.
     xcodebuild build -project Duskword.xcodeproj -scheme Duskword -configuration Release -destination "generic/platform=iOS" -derivedDataPath release \

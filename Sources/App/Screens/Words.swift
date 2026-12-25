@@ -125,6 +125,8 @@ private struct GlowRow: View {
             LinearGradient(stops: [.init(color: Color(hex: glow.top), location: 0), .init(color: Color(hex: glow.side), location: 0.52), .init(color: Color(hex: glow.base), location: 1)],
                            startPoint: .leading, endPoint: .trailing)
                 .turnsAround()
+                // On the iPhone Duo the clock sits at the side. The color goes on behind it, the words stay clear of it.
+                .ignoresSafeArea(edges: .horizontal)
         }
         .contentShape(.rect)
     }

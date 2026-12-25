@@ -35,7 +35,11 @@ class AppCase: XCTestCase {
         XCTAssertTrue(finds(text), "no text \(text)", file: file, line: line)
     }
 
-    func back() { app.navigationBars.buttons.firstMatch.tap() }
+    /// On the iPhone Duo the bar's buttons sit at the side, outside the bar.
+    func back() {
+        let button = app.buttons["BackButton"].firstMatch
+        if button.exists, button.isHittable { button.tap() } else { app.navigationBars.buttons.firstMatch.tap() }
+    }
 
     /// Closes the app for good and opens it again with everything it had saved.
     func reopen(daysAhead: Int = 0) {
