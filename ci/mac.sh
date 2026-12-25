@@ -23,13 +23,25 @@ phone() {
   echo "== $1: $2, iOS $3"
 }
 
+# picture <name>: waits until the screen stands still. A slow Mac may still show the plain opening screen, which makes a small file.
+picture() {
+  local file="results/pictures/$1.png" before= now=
+  for _ in $(seq 20); do
+    xcrun simctl io "$ID" screenshot --type=png "$file" 2>> results/pictures.log || { FAILED+=("picture $1"); return; }
+    now=$(md5 -q "$file")
+    [ "$now" = "$before" ] && [ "$(stat -f %z "$file")" -gt 150000 ] && return
+    before=$now; sleep 1
+  done
+  FAILED+=("picture $1 never stood still")
+}
+
 # shoot <name in front of the pictures> <screens...>
 shoot() {
   local front=$1; shift
   xcrun simctl install "$ID" "$APP"
   for screen in "$@"; do
     xcrun simctl launch --terminate-running-process "$ID" app.duskword.daily -demo "$screen" ${LOCALE:-} > /dev/null; sleep 3
-    xcrun simctl io "$ID" screenshot --type=png "results/pictures/$front-$screen.png" 2>> results/pictures.log || FAILED+=("picture $front-$screen")
+    picture "$front-$screen"
   done
   xcrun simctl terminate "$ID" app.duskword.daily 2> /dev/null
 }
