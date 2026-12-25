@@ -244,9 +244,11 @@ final class WalkthroughTests: AppCase {
 
     /// As above, for the Lock Screen.
     func testWidgetOnTheLockScreen() throws {
+        app.launchArguments += ["-pictureTime", "day"]
         setUpApp()
         let home = XCUIApplication(bundleIdentifier: "com.apple.springboard"), lock = NSSelectorFromString("pressLockButton")
         guard XCUIDevice.shared.responds(to: lock) else { throw XCTSkip("this Xcode cannot lock the phone") }
+        let named = { (text: String) in home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", text)).firstMatch }
         XCUIDevice.shared.perform(lock)
         sleep(2)
         XCUIDevice.shared.press(.home)
@@ -258,15 +260,38 @@ final class WalkthroughTests: AppCase {
         home.buttons["Customize"].firstMatch.tap()
         sleep(3)
         keep("lock-2")
-        home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.33)).tap()
+        // The box sits at the bottom of an empty Lock Screen since iOS 26.
+        let box = named("Add Widgets")
+        if box.exists, box.isHittable { box.tap() } else { home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.787)).tap() }
         sleep(3)
         keep("lock-3")
-        let row = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Duskword'")).firstMatch
-        for _ in 0..<3 where !row.isHittable { home.swipeUp(); sleep(1) }
+        let row = named("Duskword")
+        for _ in 0..<4 where !(row.exists && row.isHittable) {
+            home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85)).press(forDuration: 0.1, thenDragTo: home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55)))
+            sleep(1)
+        }
         keep("lock-4")
-        guard row.exists else { throw XCTSkip("not in the list") }
+        guard row.exists else { print(home.debugDescription); throw XCTSkip("not in the list") }
         row.tap()
         sleep(3)
         keep("lock-5")
+        let widget = named("luminous")
+        guard widget.waitForExistence(timeout: 5) else { print(home.debugDescription); throw XCTSkip("no widget to pick") }
+        widget.tap()
+        sleep(2)
+        keep("lock-6")
+        for _ in 0..<2 where !(home.buttons["Done"].exists && home.buttons["Done"].isHittable) {
+            let close = home.buttons.matching(NSPredicate(format: "label IN {'Close', 'close', 'xmark'}")).firstMatch
+            if close.exists { close.tap() } else { home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)).tap() }
+            sleep(2)
+        }
+        keep("lock-7")
+        guard home.buttons["Done"].exists else { print(home.debugDescription); throw XCTSkip("no Done button") }
+        home.buttons["Done"].firstMatch.tap()
+        sleep(3)
+        home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        sleep(3)
+        keep("lock-8")
+        XCTAssertTrue(named("luminous").exists, "the Lock Screen should show the app's word")
     }
 }
