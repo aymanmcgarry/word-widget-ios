@@ -35,7 +35,6 @@ final class AuditTests: AppCase {
     func testPicturesOfEveryScreen() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["PICTURES"] != nil, "only where ci/mac.sh asks for it")
         for screen in Self.screens + ["faces", "facesEvening"] {
-            app.terminate()
             app.launchArguments = ["-demo", screen]
             app.launch()
             sleep(2)

@@ -49,6 +49,9 @@ struct RootView: View {
             }
                 .navigationDestination(for: Route.self) { $0.screen }
         }
+        // A new stack once setup is done. Changing the first screen of a stack while it goes back to it can leave out the bar with
+        // the date and Settings on iOS 27.
+        .id(model.isSettingUp)
         .fullScreenCover(isPresented: $model.showsPaywall) { PlusScreen() }
         .task { await model.opened() }
         .task { await model.keepUp() }
