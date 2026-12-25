@@ -4,6 +4,9 @@ import XCTest
 /// What every walk through the app needs: a fresh install, and short ways to tap and look.
 class AppCase: XCTestCase {
     var app: XCUIApplication!
+    /// What buttons and texts say when the app is in Arabic. Empty in English.
+    var arabic: [String: String] = [:]
+    func says(_ english: String) -> String { arabic[english] ?? english }
 
     override func setUpWithError() throws {
         continueAfterFailure = false
@@ -19,13 +22,13 @@ class AppCase: XCTestCase {
     }
 
     func tap(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
-        let button = app.buttons[name].firstMatch
+        let button = app.buttons[says(name)].firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 10), "no button \(name)", file: file, line: line)
         button.tap()
     }
 
     func finds(_ text: String, within seconds: TimeInterval = 10) -> Bool {
-        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.waitForExistence(timeout: seconds)
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", says(text))).firstMatch.waitForExistence(timeout: seconds)
     }
 
     func sees(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
@@ -54,8 +57,53 @@ class AppCase: XCTestCase {
         tap("I’ve added it")
         sees("Search for Duskword")
         tap("I’ve added it")
-        XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons[says("Settings")].waitForExistence(timeout: 10))
         sees("luminous")
+    }
+
+    /// Adds the widget through Apple's own menus, and checks what it says.
+    func addWidget(expecting text: String, pictures: String, size: Int = 1, isSetUp: Bool = false) throws {
+        let began = Date()
+        if !isSetUp { setUpApp() }
+        XCUIDevice.shared.press(.home)
+        let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        sleep(2)
+        home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72)).press(forDuration: 3)
+        sleep(1)
+        keep("\(pictures)-1")
+        guard home.buttons[says("Edit")].waitForExistence(timeout: 5) else { throw XCTSkip("no Edit button") }
+        home.buttons[says("Edit")].tap()
+        guard home.buttons[says("Add Widget")].waitForExistence(timeout: 5) else { throw XCTSkip("no Add Widget button") }
+        home.buttons[says("Add Widget")].tap()
+        let search = home.searchFields.firstMatch
+        guard search.waitForExistence(timeout: 10) else { throw XCTSkip("no search field") }
+        search.tap()
+        search.typeText("Duskword")
+        sleep(2)
+        keep("\(pictures)-2")
+        let found = home.collectionViews.cells.matching(NSPredicate(format: "label CONTAINS 'Duskword'")).firstMatch
+        let row = found.exists ? found : home.staticTexts["Duskword"].firstMatch
+        guard row.waitForExistence(timeout: 5) else { throw XCTSkip("not in the list") }
+        row.tap()
+        sleep(3)
+        keep("\(pictures)-3")
+        for _ in 0..<size { if arabic.isEmpty { home.swipeLeft() } else { home.swipeRight() }; sleep(2) }
+        keep("\(pictures)-4")
+        let add = home.buttons.matching(NSPredicate(format: "label CONTAINS %@", says("Add Widget"))).firstMatch
+        guard add.waitForExistence(timeout: 5) else { throw XCTSkip("no Add Widget button in the gallery") }
+        add.tap()
+        sleep(2)
+        XCUIDevice.shared.press(.home)
+        sleep(4)
+        keep("\(pictures)-5")
+        let widget = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'luminous'")).firstMatch
+        XCTAssertTrue(widget.waitForExistence(timeout: 20), "the widget should show the app's word")
+        XCTAssertTrue(widget.label.contains(says(text)), widget.label)
+        let seconds = Int(Date().timeIntervalSince(began))
+        print("TIMED \(seconds) seconds from first open to a widget with the word on it")
+        XCTAssertLessThan(seconds, 120)
+        widget.tap()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
     }
 }
 
@@ -196,50 +244,6 @@ final class WalkthroughTests: AppCase {
     func testWidgetAsksInTheEvening() throws {
         app.launchArguments += ["-pictureTime", "night"]
         try addWidget(expecting: "What does it mean?", pictures: "night")
-    }
-
-    private func addWidget(expecting text: String, pictures: String, size: Int = 1) throws {
-        let began = Date()
-        setUpApp()
-        XCUIDevice.shared.press(.home)
-        let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        sleep(2)
-        home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72)).press(forDuration: 3)
-        sleep(1)
-        keep("\(pictures)-1")
-        guard home.buttons["Edit"].waitForExistence(timeout: 5) else { throw XCTSkip("no Edit button") }
-        home.buttons["Edit"].tap()
-        guard home.buttons["Add Widget"].waitForExistence(timeout: 5) else { throw XCTSkip("no Add Widget button") }
-        home.buttons["Add Widget"].tap()
-        let search = home.searchFields.firstMatch
-        guard search.waitForExistence(timeout: 10) else { throw XCTSkip("no search field") }
-        search.tap()
-        search.typeText("Duskword")
-        sleep(2)
-        keep("\(pictures)-2")
-        let found = home.collectionViews.cells.matching(NSPredicate(format: "label CONTAINS 'Duskword'")).firstMatch
-        let row = found.exists ? found : home.staticTexts["Duskword"].firstMatch
-        guard row.waitForExistence(timeout: 5) else { throw XCTSkip("not in the list") }
-        row.tap()
-        sleep(3)
-        keep("\(pictures)-3")
-        for _ in 0..<size { home.swipeLeft(); sleep(2) }
-        keep("\(pictures)-4")
-        let add = home.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget'")).firstMatch
-        guard add.waitForExistence(timeout: 5) else { throw XCTSkip("no Add Widget button in the gallery") }
-        add.tap()
-        sleep(2)
-        XCUIDevice.shared.press(.home)
-        sleep(4)
-        keep("\(pictures)-5")
-        let widget = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'luminous'")).firstMatch
-        XCTAssertTrue(widget.waitForExistence(timeout: 20), "the widget should show the app's word")
-        XCTAssertTrue(widget.label.contains(text), widget.label)
-        let seconds = Int(Date().timeIntervalSince(began))
-        print("TIMED \(seconds) seconds from first open to a widget with the word on it")
-        XCTAssertLessThan(seconds, 120)
-        widget.tap()
-        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
     }
 
     /// As above, for the Lock Screen.

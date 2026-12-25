@@ -91,7 +91,7 @@ struct PlusScreen: View {
                 Text(name)
                 if !isLarge { Spacer() }
                 HStack(alignment: .firstTextBaseline, spacing: 5) {
-                    Text(shop.prices[item] ?? "…").font(.sora(25, .bold)).tracking(-0.6).lineLimit(1).minimumScaleFactor(0.6).layoutPriority(1)
+                    Text(shop.prices[item] ?? "…").font(.sora(25, .bold)).tight(0.6).lineLimit(1).minimumScaleFactor(0.6).layoutPriority(1)
                     Text(period).font(.sora(14.5))
                 }
             }
@@ -201,6 +201,8 @@ private struct FootButton: ButtonStyle {
 /// Four lights on an arc, from 7 in the morning to 7 at night.
 private struct Sky: View {
     let height: CGFloat
+    /// The day starts on the right where people read from right to left.
+    @Environment(\.layoutDirection) private var direction
     private let lights: [(Double, LocalizedStringResource, String)] = [(48, "7 AM", "nascent"), (144, "11 AM", "incisive"), (246, "3 PM", "languid"), (342, "7 PM", "halcyon")]
 
     var body: some View {
@@ -211,19 +213,22 @@ private struct Sky: View {
                 path.addQuadCurve(to: CGPoint(x: 410 * wide, y: 150 * tall), control: CGPoint(x: 195 * wide, y: -50 * tall))
             }
             .stroke(.white.opacity(0.55), lineWidth: 1.5)
-            ForEach(lights, id: \.0) { x, time, word in
+            ForEach(lights, id: \.0) { place, time, word in
+                let x = direction == .rightToLeft ? 390 - place : place
                 let t = (x + 20) / 430, y = ((1 - t) * (1 - t) + t * t) * 150 - 2 * t * (1 - t) * 50
                 Circle().fill(.white).frame(width: 18, height: 18)
                     .background { Circle().fill(.white.opacity(0.25)).frame(width: 34, height: 34) }
                     .position(x: x * wide, y: y * tall)
                 VStack(spacing: 3) {
-                    Text(word).font(.soraFixed(17, .semibold))
+                    Text(word).font(.soraFixed(17, .semibold, english: true))
                     Text(time).font(.soraFixed(13))
                 }
                 .fixedSize()
                 .position(x: x * wide, y: y * tall + 46)
             }
         }
+        // The places above are counted from the left.
+        .english()
         .frame(height: height)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("A new word at 7 AM, 11 AM, 3 PM and 7 PM")

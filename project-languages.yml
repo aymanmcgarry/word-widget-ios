@@ -1,8 +1,13 @@
-# The app with Spanish (Mexico) and Portuguese (Brazil) in it. Not for the first release.
+# The app with Spanish (Mexico), Portuguese (Brazil) and Arabic in it. Not for the first release.
 # `python3 scripts/languages.py --write`, then `xcodegen generate --spec project-languages.yml`
 include: [project.yml]
 targets:
   Duskword:
-    sources: [languages/built]
+    sources: [languages/built, languages/fonts]
+    info: { properties: { UIAppFonts: &arabic [ReadexPro-ExtraLight.ttf, ReadexPro-Light.ttf, ReadexPro-Medium.ttf, ReadexPro-SemiBold.ttf, ReadexPro-Bold.ttf] } }
   DuskwordWidget:
-    sources: [languages/built]
+    sources: [languages/built, languages/fonts]
+    info: { properties: { UIAppFonts: *arabic } }
+  DuskwordUITests:
+    # So that the check for texts left in English knows the words.
+    sources: [{ path: Resources/words.json, buildPhase: resources }]

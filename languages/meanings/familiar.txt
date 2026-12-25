@@ -1,366 +1,366 @@
-candid|franco, que no oculta nada|franco, que não esconde nada|率直な、包み隠さない
-vulnerable|fácil de lastimar o atacar|fácil de ferir ou atacar|傷つきやすい、弱い
-mundane|común y aburrido|comum e sem graça|平凡でつまらない
-cringe|encogerse de miedo o de pena ajena|encolher-se de medo ou de vergonha|身がすくむ、恥ずかしくて縮こまる
-paltry|tan poco que casi no vale nada|tão pouco que quase não vale nada|ほんのわずかな、取るに足りない
-rebuke|reprender con dureza|repreender com dureza|厳しく叱る、非難する
-predicament|apuro, situación difícil|apuro, situação difícil|苦境、困った状況
-exquisite|bellísimo y muy bien hecho|belíssimo e muito bem feito|この上なく美しく精巧な
-confide|contarle un secreto a alguien|contar um segredo a alguém|秘密を打ち明ける
-brisk|rápido y lleno de energía|rápido e cheio de energia|きびきびした、活発な
-eccentric|raro de una forma interesante|estranho de um jeito interessante|風変わりな、一風変わった
-despise|odiar y mirar con desprecio|odiar e olhar com desprezo|ひどく嫌う、軽蔑する
-pacify|calmar, tranquilizar|acalmar, tranquilizar|なだめる、落ち着かせる
-devour|devorar, comer o leer con ansia|devorar, comer ou ler com avidez|むさぼり食う、むさぼり読む
-versatile|con muchos usos o habilidades|com muitos usos ou habilidades|用途の広い、多才な
-compel|obligar a alguien a actuar|obrigar alguém a agir|無理にさせる、駆り立てる
-exemplary|ejemplar, digno de imitarse|exemplar, digno de ser imitado|手本となる、模範的な
-blunt|directo hasta el punto de ofender|direto a ponto de ofender|ぶっきらぼうな、遠慮のない
-credible|creíble, que se puede creer|crível, em que se pode acreditar|信じられる、信用できる
-sinister|siniestro, que anuncia algo malo|sinistro, que sugere algo mau|不吉な、邪悪な感じの
-jargon|jerga que solo entienden los del medio|jargão que só entende quem é da área|専門用語、仲間内の言葉
-allege|afirmar algo sin dar pruebas|afirmar algo sem dar provas|証拠なしに主張する
-composure|calma y control de uno mismo|calma e controle de si mesmo|落ち着き、平静
-curb|frenar, limitar|frear, limitar|抑える、制限する
-falter|flaquear, perder fuerza o confianza|fraquejar, perder força ou confiança|勢いや自信を失う、ためらう
-appease|calmar a alguien cediendo a lo que pide|acalmar alguém cedendo ao que pede|要求をのんでなだめる
-enhance|mejorar, realzar|melhorar, realçar|高める、より良くする
-pragmatic|práctico más que idealista|mais prático que idealista|現実的な、実際的な
-vicious|cruel y violento|cruel e violento|残忍な、悪意のある
-grapple|luchar con alguien o con un problema|lutar com alguém ou com um problema|取っ組み合う、問題に取り組む
-steadfast|firme, que no cambia|firme, que não muda|揺るぎない、不動の
-discreet|discreto, que no llama la atención|discreto, que não chama atenção|控えめな、慎重で目立たない
-ramble|hablar o caminar sin rumbo claro|falar ou andar sem rumo certo|とりとめなく話す、ぶらぶら歩く
-poise|aplomo, seguridad serena|serenidade e autoconfiança|落ち着いた自信、身のこなし
-havoc|estragos, caos|estragos, caos|大混乱、大きな被害
-whimsical|juguetón y fantasioso|brincalhão e fantasioso|気まぐれで遊び心のある
-bleak|desolador, frío y sin esperanza|desolador, frio e sem esperança|荒涼とした、希望のない
-glum|triste y callado|triste e calado|ふさぎ込んだ、浮かない
-hostile|hostil, listo para pelear|hostil, pronto para brigar|敵意のある
-stern|serio y estricto|sério e rígido|厳格な、いかめしい
-covert|secreto, encubierto|secreto, disfarçado|ひそかな、隠れた
-disperse|dispersar o dispersarse|dispersar ou dispersar-se|散らばる、分散させる
-dreary|gris y deprimente|sem graça e deprimente|わびしい、退屈で気がめいる
-menace|amenaza, peligro|ameaça, perigo|脅威、危険なもの
-hoax|engaño que hace creer una mentira|farsa que faz acreditar numa mentira|でっち上げ、悪ふざけのうそ
-fester|empeorar con el tiempo, enconarse|piorar com o tempo, agravar-se|次第に悪化する、うずく
-embark|emprender algo nuevo|começar algo novo|新しいことに乗り出す
-strive|esforzarse mucho|esforçar-se muito|懸命に努力する
-outlandish|estrafalario, muy raro|muito estranho e fora do comum|奇抜な、とっぴな
-fluctuate|subir y bajar sin regularidad|subir e descer sem regularidade|変動する、上がり下がりする
-exuberant|lleno de energía y alegría|cheio de energia e alegria|元気にあふれた、喜びに満ちた
-assert|afirmar con firmeza|afirmar com firmeza|断言する、強く主張する
-remorse|remordimiento|remorso|深い後悔、自責の念
-diligent|aplicado, cuidadoso y trabajador|aplicado, cuidadoso e trabalhador|勤勉な、入念な
-vigilant|alerta ante el peligro|alerta ao perigo|油断のない、警戒した
-animosity|fuerte antipatía u hostilidad|forte antipatia ou hostilidade|強い敵意、反感
-persevere|perseverar a pesar de lo difícil|perseverar apesar da dificuldade|困難でも粘り強く続ける
-ample|más que suficiente|mais que suficiente|十分すぎるほどの
-spurn|rechazar con desprecio|rejeitar com desprezo|はねつける、鼻であしらう
-scoff|burlarse con incredulidad|zombar com descrença|あざ笑う、ばかにする
-rampant|que se extiende sin control|que se espalha sem controle|はびこる、手がつけられない
-ruthless|despiadado|impiedoso|無慈悲な、容赦ない
-plausible|verosímil, que parece cierto|plausível, que parece verdade|もっともらしい
-caress|acariciar con cariño|acariciar com carinho|優しくなでる
-ravenous|con muchísima hambre|morto de fome|飢えた、腹ぺこの
-quirk|manía o rasgo peculiar|mania ou traço peculiar|変わった癖、特徴
-recede|retroceder, alejarse|recuar, afastar-se|後退する、遠ざかる
-awry|mal, fuera de lo planeado|errado, fora do planejado|予定からそれて、狂って
-concise|breve y claro|breve e claro|簡潔な
-barter|hacer trueque, intercambiar sin dinero|fazer escambo, trocar sem dinheiro|物々交換する
-depict|representar en imagen o palabras|retratar em imagem ou palavras|描く、描写する
-peculiar|raro o muy particular|estranho ou muito particular|奇妙な、独特の
-restrain|contener, sujetar|conter, segurar|抑える、引き止める
-frivolous|frívolo, poco serio|frívolo, pouco sério|くだらない、軽薄な
-perceive|percibir, darse cuenta|perceber, notar|気づく、感じ取る
-strenuous|agotador, que exige gran esfuerzo|cansativo, que exige grande esforço|多大な努力を要する、激しい
-facet|faceta, un lado de algo|faceta, um lado de algo|一面、側面
-gallant|valiente y cortés|valente e cortês|勇敢で礼儀正しい
-defiant|desafiante, que se niega a obedecer|desafiador, que se recusa a obedecer|反抗的な、挑戦的な
-prosper|prosperar, irle bien a alguien|prosperar, ir bem|栄える、成功する
-earnest|serio y sincero|sério e sincero|真剣な、誠実な
-arduous|arduo, difícil y agotador|árduo, difícil e cansativo|困難で骨の折れる
-petty|mezquino o sin importancia|mesquinho ou sem importância|ささいな、心の狭い
-instill|inculcar poco a poco|incutir aos poucos|少しずつ教え込む
-innate|innato, de nacimiento|inato, de nascença|生まれつきの
-beckon|llamar a alguien con un gesto|chamar alguém com um gesto|手招きする
-rugged|escabroso, o muy resistente|acidentado, ou muito resistente|でこぼこの、頑丈な
-frugal|que cuida mucho el dinero|que cuida bem do dinheiro|倹約な、質素な
-flaunt|presumir, hacer alarde|ostentar, exibir-se|見せびらかす
-drastic|drástico, extremo y repentino|drástico, extremo e repentino|思い切った、極端な
-concede|admitir que es cierto, o ceder|admitir que é verdade, ou ceder|しぶしぶ認める、譲る
-nomad|nómada, que va de un lugar a otro|nômade, que vai de lugar em lugar|遊牧民、放浪者
-seethe|hervir de rabia en silencio|ferver de raiva em silêncio|内心激しく怒る
-impartial|imparcial|imparcial|公平な、偏りのない
-viable|viable, que puede funcionar|viável, que pode dar certo|実行可能な、うまくいく
-conspicuous|llamativo, fácil de notar|fácil de notar, que chama atenção|人目を引く、目立つ
-unwieldy|difícil de manejar por su tamaño|difícil de manejar pelo tamanho|大きくて扱いにくい
-pretext|pretexto, razón falsa|pretexto, razão falsa|口実、言い訳
-barren|estéril, donde nada crece|estéril, onde nada cresce|不毛の、作物が育たない
-feeble|débil|fraco|弱々しい
-jovial|alegre y amistoso|alegre e amigável|陽気で親しみやすい
-amass|acumular con el tiempo|acumular com o tempo|蓄積する、ため込む
-envision|imaginar, visualizar|imaginar, visualizar|心に思い描く
-belated|tardío, que llega tarde|atrasado, que chega tarde|遅れた、遅ればせの
-sway|mecerse, o influir|balançar, ou influenciar|揺れる、影響を与える
-prone|propenso a algo|propenso a algo|〜しがちな、なりやすい
-quench|calmar la sed o apagar un fuego|matar a sede ou apagar um fogo|渇きをいやす、火を消す
-parched|reseco o muerto de sed|ressecado ou morto de sede|乾ききった、のどがからからの
-volatile|inestable, que cambia de golpe|instável, que muda de repente|不安定な、急変しやすい
-cynical|que cree que todos son egoístas|que acha todo mundo egoísta|冷笑的な、人の善意を疑う
-tedious|largo, lento y aburrido|longo, lento e chato|長くて退屈な
-dejected|triste y desanimado|triste e desanimado|落胆した、しょげた
-impending|inminente, a menudo dicho de algo malo|prestes a vir, geralmente algo ruim|差し迫った
-loom|aparecer enorme y amenazante|surgir enorme e ameaçador|不気味に迫る、ぼんやり現れる
-tentative|provisional, no seguro|provisório, não definitivo|仮の、ためらいがちな
-famished|hambriento, con muchísima hambre|morto de fome|おなかがぺこぺこの
-flimsy|endeble o poco convincente|frágil ou pouco convincente|薄っぺらな、説得力のない
-covet|codiciar lo que otro tiene|cobiçar o que é do outro|人のものをひどく欲しがる
-gullible|crédulo, fácil de engañar|ingênuo, fácil de enganar|だまされやすい
-boisterous|bullicioso y lleno de energía|barulhento e cheio de energia|にぎやかで元気な
-facade|fachada, real o fingida|fachada, real ou falsa|建物の正面、見せかけ
-tangible|tangible, que se puede tocar o medir|tangível, que dá para tocar ou medir|触れられる、具体的な
-lush|exuberante, de vegetación espesa|exuberante, de vegetação densa|青々と茂った
-empathy|empatía|empatia|共感、感情移入
-convey|transmitir, comunicar o llevar|transmitir, comunicar ou levar|伝える、運ぶ
-sublime|sublime, tan bello que asombra|sublime, tão belo que assombra|崇高な、荘厳な
-naive|ingenuo, que confía demasiado|ingênuo, que confia demais|世間知らずな、うぶな
-cumbersome|pesado, incómodo o lento de usar|pesado, incômodo ou lento de usar|かさばって扱いにくい、煩雑な
-exert|ejercer, hacer un esfuerzo|exercer, fazer um esforço|力を使う、発揮する
-agile|ágil|ágil|機敏な、素早い
-subdue|someter, controlar|subjugar, controlar|制圧する、抑える
-transient|pasajero, que dura poco|passageiro, que dura pouco|つかの間の、一時的な
-ordeal|experiencia larga y dolorosa|experiência longa e dolorosa|苦しい試練、つらい体験
-dispel|disipar una duda o un miedo|dissipar uma dúvida ou um medo|疑いや不安を晴らす
-burly|corpulento y fuerte|grandalhão e forte|がっしりした、たくましい
-distort|distorsionar, deformar|distorcer, deformar|ゆがめる、曲げて伝える
-conform|ajustarse a las reglas o a los demás|adaptar-se às regras ou aos outros|規則や周囲に合わせる
-callous|insensible al dolor ajeno|insensível à dor dos outros|人の痛みに無関心な、冷淡な
-evoke|evocar, traer a la mente|evocar, trazer à mente|感情や記憶を呼び起こす
-subside|amainar, disminuir|diminuir, acalmar-se|静まる、弱まる
-entice|tentar con algo agradable|atrair com algo agradável|誘惑する、気を引く
-hamper|estorbar, dificultar el avance|atrapalhar, dificultar o avanço|妨げる、邪魔する
-ascend|ascender, subir|ascender, subir|上がる、登る
-lenient|indulgente, poco estricto|tolerante, pouco rígido|寛大な、甘い
-arid|árido, muy seco|árido, muito seco|乾燥した、雨の少ない
-turmoil|gran confusión, agitación|grande confusão, agitação|混乱、騒ぎ
-prevail|imponerse, o ser lo más común|prevalecer, ou ser o mais comum|打ち勝つ、広く行き渡る
-brittle|duro pero quebradizo|duro mas quebradiço|硬いがもろい
-imminent|inminente, a punto de pasar|iminente, prestes a acontecer|今にも起こりそうな
-wither|marchitarse|murchar|しおれる、枯れる
-tranquil|tranquilo, apacible|tranquilo, sereno|静かで穏やかな
-overt|abierto, sin disimulo|aberto, sem disfarce|公然の、あからさまな
-dormant|inactivo por ahora|inativo por enquanto|休眠中の、活動していない
-gusto|mucho entusiasmo y ganas|muito entusiasmo e vontade|大きな楽しみと熱意
-apathy|apatía, falta de interés|apatia, falta de interesse|無関心、無気力
-wary|cauteloso ante un posible peligro|cauteloso diante de um possível perigo|用心深い、警戒した
-sullen|callado y malhumorado|calado e mal-humorado|むっつりした、不機嫌な
-pungent|de olor o sabor fuerte y picante|de cheiro ou sabor forte e picante|鼻や舌をつく、刺激の強い
-profound|profundo, intenso|profundo, intenso|深い、深遠な
-avid|ávido, muy entusiasta|ávido, muito entusiasmado|熱心な、熱烈な
-commend|elogiar formalmente|elogiar formalmente|正式にほめる、称賛する
-consensus|consenso, acuerdo general|consenso, acordo geral|総意、合意
-jeopardy|riesgo de pérdida o daño|risco de perda ou dano|危険、危機
-momentous|trascendental, de gran importancia|de enorme importância e consequência|極めて重大な
-stagnant|estancado, sin crecer|estagnado, sem crescer|よどんだ、停滞した
-reluctant|reacio, sin ganas|relutante, sem vontade|気が進まない、渋々の
-seclude|apartar de los demás|afastar dos outros|隔離する、引きこもらせる
-ambiguous|ambiguo, con más de un sentido|ambíguo, com mais de um sentido|あいまいな、複数の意味にとれる
-curt|cortante, seco al hablar|seco e brusco ao falar|そっけない、ぶっきらぼうな
-nurture|cuidar y ayudar a crecer|cuidar e ajudar a crescer|大切に育てる
-insight|comprensión profunda y clara|compreensão profunda e clara|洞察、深い理解
-potent|potente, de efecto fuerte|potente, de efeito forte|強力な、効き目の強い
-ruse|ardid, truco para engañar|ardil, truque para enganar|策略、計略
-gracious|amable, cortés y generoso|gentil, cortês e generoso|親切で礼儀正しい、寛大な
-gist|lo esencial, la idea principal|o essencial, a ideia principal|要点、骨子
-immaculate|impecable, perfectamente limpio|impecável, perfeitamente limpo|汚れひとつない、完璧な
-balmy|de clima templado y agradable|de clima ameno e agradável|さわやかで暖かい
-nimble|ágil y ligero|ágil e leve|軽快な、すばしこい
-wane|menguar, debilitarse|minguar, enfraquecer|衰える、欠ける
-quaint|pintoresco, con encanto antiguo|pitoresco, com charme antigo|古風で趣のある
-spontaneous|espontáneo, sin planear|espontâneo, sem planejar|自然に起こる、自発的な
-thrive|prosperar, crecer con fuerza|prosperar, crescer com força|よく育つ、栄える
-deplete|agotar casi por completo|esgotar quase por completo|使い果たす、激減させる
-adjacent|contiguo, junto a algo|adjacente, ao lado de algo|隣接した
-counterfeit|falsificado para engañar|falsificado para enganar|偽造の、偽の
-subtle|sutil, poco evidente|sutil, pouco evidente|微妙な、かすかな
-swindle|estafar|dar um golpe, fraudar|だまし取る、詐欺を働く
-accolade|premio o gran elogio|prêmio ou grande elogio|称賛、栄誉
-intact|intacto, sin daño|intacto, sem dano|無傷の、損なわれていない
-hinder|obstaculizar, dificultar|atrapalhar, dificultar|妨げる、遅らせる
-evade|evadir con astucia|escapar com esperteza|巧みに避ける、逃れる
-feasible|factible, posible de hacer|viável, possível de fazer|実現可能な
-frenzy|frenesí, agitación descontrolada|frenesi, agitação descontrolada|熱狂、狂乱
-opaque|opaco, que no deja pasar la luz|opaco, que não deixa passar a luz|不透明な
-foster|fomentar, ayudar a crecer|fomentar, ajudar a crescer|育む、促進する
-fiasco|fracaso total y vergonzoso|fracasso total e vergonhoso|大失敗
-jubilant|eufórico por un triunfo|eufórico por uma vitória|歓喜に満ちた
-procrastinate|dejar todo para después|deixar tudo para depois|先延ばしにする
-retort|replicar rápido y con filo|retrucar rápido e com firmeza|鋭く言い返す
-solemn|solemne, serio y formal|solene, sério e formal|厳粛な、まじめな
-sleek|liso, brillante y elegante|liso, brilhante e elegante|つややかで洗練された
-monotonous|monótono|monótono|単調で退屈な
-superficial|superficial, sin profundidad|superficial, sem profundidade|表面的な、浅い
-painstaking|muy minucioso y cuidadoso|muito minucioso e cuidadoso|骨身を惜しまない、念入りな
-adept|muy hábil en algo|muito hábil em algo|熟練した、巧みな
-heed|hacer caso de un consejo|dar ouvidos a um conselho|忠告に耳を傾ける
-expedite|agilizar, acelerar|agilizar, acelerar|早める、迅速に進める
-adamant|inflexible, que no cambia de opinión|inflexível, que não muda de ideia|頑として譲らない
-lurk|acechar, esperar escondido|ficar à espreita, escondido|潜む、待ち伏せる
-dismal|sombrío o pésimo|sombrio ou péssimo|陰気な、ひどい
-vengeance|venganza|vingança|復讐、仕返し
-treacherous|traicionero, lleno de peligro oculto|traiçoeiro, cheio de perigo oculto|危険が潜む、裏切る
-converge|converger, unirse en un punto|convergir, unir-se num ponto|一点に集まる
-rowdy|escandaloso y revoltoso|barulhento e bagunceiro|騒々しい、乱暴な
-eradicate|erradicar, eliminar por completo|erradicar, eliminar por completo|根絶する
-elated|eufórico, felicísimo|eufórico, felicíssimo|大喜びの、有頂天の
-brash|atrevido y grosero|atrevido e grosseiro|厚かましい、生意気な
-foil|frustrar un plan|frustrar um plano|計画を阻止する
-haggle|regatear|pechinchar|値切る
-skeptical|escéptico, que duda|cético, que duvida|懐疑的な、疑い深い
-unscathed|ileso|ileso|無傷の
-quiver|temblar ligeramente|tremer de leve|小刻みに震える
-plunder|saquear|saquear|略奪する
-vibrant|lleno de vida y color|cheio de vida e cor|活気に満ちた、鮮やかな
-valiant|valiente y decidido|valente e decidido|勇敢な、雄々しい
-surpass|superar|superar|上回る、しのぐ
-hectic|ajetreado, con mucha prisa|agitado, muito corrido|てんてこ舞いの、慌ただしい
-cherish|atesorar, querer mucho|guardar com carinho, prezar muito|大切にする、慈しむ
-upbeat|alegre y optimista|alegre e otimista|明るい、楽観的な
-colossal|colosal, enorme|colossal, enorme|巨大な、途方もない
-allure|atractivo, encanto|atração, encanto|魅力、人を引きつける力
-harrowing|desgarrador, aterrador|angustiante, aterrorizante|痛ましい、恐ろしい
-grim|sombrío, sin esperanza|sombrio, sem esperança|厳しい、暗い見通しの
-mediocre|mediocre, del montón|medíocre, apenas mediano|並の、二流の
-abundant|abundante|abundante|豊富な、あり余る
-dainty|pequeño, bonito y delicado|pequeno, bonito e delicado|小さく上品な、可憐な
-haven|refugio, lugar seguro|refúgio, lugar seguro|安全な場所、避難所
-exhilarate|llenar de emoción y alegría|encher de emoção e alegria|うきうきさせる、高揚させる
-chronic|crónico, que dura o siempre vuelve|crônico, que dura ou sempre volta|慢性の、長引く
-chide|regañar suavemente|repreender de leve|やんわり叱る
-apt|apropiado, o propenso a algo|apropriado, ou propenso a algo|適切な、〜しがちな
-prolific|prolífico, que produce mucho|prolífico, que produz muito|多作の、多産の
-yield|ceder, o producir|ceder, ou produzir|譲る、産み出す
-scant|escaso, apenas suficiente|escasso, mal dá|乏しい、わずかな
-reconcile|reconciliarse|reconciliar-se|仲直りする、和解させる
-erratic|irregular, impredecible|irregular, imprevisível|不規則な、予測できない
-cordial|cordial, cortés y amable|cordial, educado e amável|礼儀正しく友好的な
-meager|escaso, muy poco|escasso, muito pouco|乏しい、貧弱な
-impulsive|impulsivo, que actúa sin pensar|impulsivo, que age sem pensar|衝動的な
-invigorate|llenar de vida y energía|encher de vida e energia|元気づける、活力を与える
-pry|fisgonear en asuntos ajenos|bisbilhotar a vida alheia|私事を詮索する
-humane|humano, compasivo|humano, compassivo|人道的な、思いやりのある
-deter|disuadir, desanimar a alguien|dissuadir, desencorajar alguém|思いとどまらせる
-smug|engreído, satisfecho de sí mismo|convencido, satisfeito consigo mesmo|得意げな、うぬぼれた
-lull|breve momento de calma|breve momento de calma|小休止、なぎ
-absurd|absurdo, tan ilógico que da risa|absurdo, tão ilógico que dá riso|ばかげた、不合理な
-atone|expiar, compensar un mal|reparar um erro cometido|罪を償う
-reprimand|reprender oficialmente|repreender oficialmente|公式に叱責する
-relentless|implacable, que no cede|implacável, que não cede|容赦ない、絶え間ない
-integrity|honradez y principios firmes|honestidade e princípios firmes|誠実さ、高潔さ
-lavish|espléndido, generoso y caro|luxuoso, generoso e caro|豪華な、惜しみない
-flourish|florecer, prosperar|florescer, prosperar|繁栄する、よく育つ
-ferocious|feroz, violento|feroz, violento|どう猛な、激しい
-caliber|calibre, nivel de calidad|calibre, nível de qualidade|力量、質の程度
-pompous|pomposo, que se da importancia|pomposo, que se acha importante|もったいぶった、尊大な
-zenith|cenit, el punto más alto|zênite, o ponto mais alto|頂点、天頂
-hypocrite|hipócrita, dice una cosa y hace otra|hipócrita, que diz uma coisa e faz outra|偽善者
-serene|sereno, tranquilo|sereno, tranquilo|穏やかな、澄み切った
-relinquish|renunciar a algo, soltarlo|abrir mão de algo|手放す、放棄する
-feud|enemistad larga y amarga|inimizade longa e amarga|長年の争い、確執
-vast|vasto, inmenso|vasto, imenso|広大な、莫大な
-rectify|rectificar, corregir|retificar, corrigir|正す、是正する
-novice|principiante|iniciante|初心者、新米
-grueling|agotador, extenuante|exaustivo, extenuante|へとへとになる、過酷な
-mellow|suave, maduro y relajado|suave, maduro e relaxado|まろやかな、穏やかな
-wrath|ira, gran enojo|ira, grande raiva|激怒、憤り
-morale|ánimo y confianza de un grupo|ânimo e confiança de um grupo|士気、やる気
-urgent|urgente|urgente|緊急の
-mimic|imitar cómo actúa o habla alguien|imitar como alguém age ou fala|まねる、模倣する
-leeway|margen de libertad para actuar|margem de liberdade para agir|裁量の余地、ゆとり
-brink|borde mismo de algo|beira, bem no limite de algo|瀬戸際、縁
-notorious|famoso por algo malo|famoso por algo ruim|悪名高い
-dawdle|perder el tiempo, ir lento|enrolar, andar devagar|ぐずぐずする、だらだら過ごす
-timid|tímido, que se asusta fácil|tímido, que se assusta fácil|臆病な、内気な
-bolster|reforzar, apoyar|reforçar, apoiar|支える、強化する
-coax|convencer con suavidad y paciencia|convencer com jeito e paciência|なだめて説得する
-scarce|escaso, difícil de encontrar|escasso, difícil de encontrar|乏しい、手に入りにくい
-pinnacle|cumbre, el punto más alto|auge, o ponto mais alto|頂点、絶頂
-ominous|de mal agüero|de mau agouro|不吉な、不穏な
-stark|austero, crudo o muy claro|duro, cru ou muito claro|殺風景な、際立った
-patronize|tratar a alguien como inferior|tratar alguém como inferior|見下した態度をとる
-extravagant|derrochador, excesivamente caro|esbanjador, caro demais|ぜいたくな、金遣いの荒い
-nostalgia|nostalgia, añoranza del pasado|nostalgia, saudade do passado|郷愁、昔を懐かしむ気持ち
-acclaim|aclamación, gran elogio público|aclamação, grande elogio público|絶賛、喝采
-ponder|reflexionar con calma|refletir com calma|じっくり考える
-negligent|negligente, descuidado|negligente, descuidado|怠慢な、不注意な
-tactful|con tacto, que evita ofender|com tato, que evita ofender|気配りのある、如才ない
-blemish|mancha o defecto pequeño|mancha ou defeito pequeno|傷、しみ、小さな欠点
-trivial|trivial, sin importancia|trivial, sem importância|ささいな、取るに足りない
-obsolete|obsoleto, ya en desuso|obsoleto, já em desuso|廃れた、時代遅れの
-yearn|anhelar, desear mucho|ansiar, desejar muito|切望する、恋い焦がれる
-ajar|entreabierto|entreaberto|少し開いた
-vigor|vigor, fuerza y energía|vigor, força e energia|活力、体力
-frail|frágil, débil|frágil, fraco|か弱い、虚弱な
-sanctuary|santuario, lugar seguro o sagrado|santuário, lugar seguro ou sagrado|聖域、安全な避難場所
-vague|vago, impreciso|vago, impreciso|漠然とした、ぼんやりした
-robust|robusto, fuerte y sano|robusto, forte e saudável|頑丈な、たくましい
-renowned|renombrado, famoso por algo bueno|renomado, famoso por algo bom|名高い、高名な
-inevitable|inevitable|inevitável|避けられない、必然の
-intrigue|despertar mucha curiosidad|despertar muita curiosidade|好奇心をかき立てる
-infamous|de mala fama|de má fama|悪名高い
-gloat|regodearse en el éxito propio|vangloriar-se do próprio sucesso|満足げに勝ち誇る
-hardy|resistente al frío y al hambre|resistente ao frio e à fome|丈夫な、寒さに強い
-sluggish|lento, sin energía|lento, sem energia|動きの鈍い、のろい
-dwindle|disminuir poco a poco|diminuir aos poucos|だんだん減る
-intuition|intuición, saber sin razonar|intuição, saber sem raciocinar|直感
-banter|bromas amistosas|brincadeiras amistosas na conversa|気軽な冗談、軽口
-amend|enmendar, corregir para mejorar|emendar, corrigir para melhorar|改正する、修正する
-baffle|desconcertar por completo|confundir por completo|当惑させる、困惑させる
-sparse|escaso, muy disperso|esparso, muito espalhado|まばらな、希薄な
-adverse|adverso, desfavorable|adverso, desfavorável|不利な、有害な
-bewilder|desconcertar, dejar perplejo|desnortear, deixar perplexo|ひどく戸惑わせる
-unanimous|unánime|unânime|満場一致の
-paramount|primordial, más importante que todo|primordial, o mais importante|最も重要な
-abrupt|abrupto, repentino|abrupto, repentino|突然の、不意の
-obscure|poco conocido o difícil de entender|pouco conhecido ou difícil de entender|無名の、わかりにくい
-endeavor|intento serio, empeño|tentativa séria, empenho|真剣な努力、試み
-redundant|redundante, que sobra|redundante, que sobra|余分な、重複した
-engross|absorber toda la atención|prender toda a atenção|夢中にさせる
-rapport|buena relación y entendimiento|boa relação e entendimento|信頼関係、心の通い合い
-frantic|frenético, desesperado|frenético, desesperado|半狂乱の、大慌ての
-murky|turbio, oscuro|turvo, escuro|濁った、薄暗い
-denounce|condenar en público|condenar em público|公然と非難する
-squander|derrochar, malgastar|desperdiçar, esbanjar|浪費する、無駄にする
-catalyst|catalizador, lo que provoca un cambio|catalisador, o que provoca uma mudança|変化のきっかけ、触媒
-clarity|claridad|clareza|明快さ、明瞭さ
-pessimist|pesimista, que espera lo peor|pessimista, que espera o pior|悲観的な人
-muster|reunir, como valor o gente|reunir, como coragem ou pessoas|勇気を奮い起こす、集める
-debris|escombros, restos|destroços, restos|がれき、破片
-linger|quedarse más de lo necesario|demorar-se mais que o necessário|いつまでも残る、長居する
-clamor|ruido fuerte y confuso|barulho alto e confuso|騒がしい音、叫び
-benign|benigno, inofensivo|benigno, inofensivo|無害な、穏やかな
-illicit|ilícito, no permitido|ilícito, não permitido|違法の、禁じられた
-scrutinize|examinar a fondo|examinar a fundo|綿密に調べる
-coincide|coincidir, ocurrir a la vez|coincidir, ocorrer ao mesmo tempo|同時に起こる、一致する
-sporadic|esporádico, de vez en cuando|esporádico, de vez em quando|散発的な、時々起こる
-forsake|abandonar por completo|abandonar por completo|見捨てる
-endorse|respaldar públicamente|apoiar publicamente|公に支持する、推薦する
-prowess|gran destreza|grande habilidade|優れた腕前
-fidelity|fidelidad, lealtad o exactitud|fidelidade, lealdade ou exatidão|忠実さ、正確さ
-apprehensive|inquieto por lo que pueda pasar|apreensivo com o que pode acontecer|先行きを不安に思う
-adhere|adherirse, apegarse a algo|aderir, manter-se fiel a algo|くっつく、固く守る
-scorn|desprecio abierto|desprezo aberto|軽蔑、さげすみ
-knack|don, habilidad natural|jeito, talento natural|こつ、生まれつきの才能
-blunder|error torpe o vergonzoso|erro grosseiro ou vergonhoso|大失態、不注意なミス
-resilient|que se recupera rápido|que se recupera rápido|立ち直りが早い、回復力のある
-beacon|faro, luz o señal que guía|farol, luz ou sinal que guia|道しるべの光、目印
-cryptic|enigmático, de sentido oculto|enigmático, de sentido oculto|謎めいた、暗号めいた
-radiant|radiante, luminoso|radiante, luminoso|光り輝く、晴れやかな
-deem|considerar, juzgar|considerar, julgar|〜とみなす、判断する
-exotic|exótico, de tierras lejanas|exótico, de terras distantes|異国風の、珍しい
-revere|venerar, respetar profundamente|reverenciar, respeitar profundamente|深く敬う、崇める
-cohesive|unido, que forma un todo|coeso, que forma um todo|まとまりのある、結束した
-perplex|dejar perplejo|deixar perplexo|当惑させる、悩ませる
-mishap|percance, accidente menor|contratempo, acidente leve|小さな事故、災難
-escalate|intensificarse rápidamente|intensificar-se rapidamente|急激に拡大する、深刻化する
+candid|franco, que no oculta nada|franco, que não esconde nada|率直な、包み隠さない|صريح لا يخفي شيئًا
+vulnerable|fácil de lastimar o atacar|fácil de ferir ou atacar|傷つきやすい、弱い|سهل الإيذاء أو المهاجمة
+mundane|común y aburrido|comum e sem graça|平凡でつまらない|عادي وممل
+cringe|encogerse de miedo o de pena ajena|encolher-se de medo ou de vergonha|身がすくむ、恥ずかしくて縮こまる|ينكمش خوفًا أو حرجًا
+paltry|tan poco que casi no vale nada|tão pouco que quase não vale nada|ほんのわずかな、取るに足りない|ضئيل يكاد يكون بلا قيمة
+rebuke|reprender con dureza|repreender com dureza|厳しく叱る、非難する|يوبّخ بشدة
+predicament|apuro, situación difícil|apuro, situação difícil|苦境、困った状況|مأزق، موقف صعب
+exquisite|bellísimo y muy bien hecho|belíssimo e muito bem feito|この上なく美しく精巧な|رائع الجمال ومتقن الصنع
+confide|contarle un secreto a alguien|contar um segredo a alguém|秘密を打ち明ける|يبوح بسرّ لشخص
+brisk|rápido y lleno de energía|rápido e cheio de energia|きびきびした、活発な|سريع ومفعم بالنشاط
+eccentric|raro de una forma interesante|estranho de um jeito interessante|風変わりな、一風変わった|غريب الأطوار بشكل طريف
+despise|odiar y mirar con desprecio|odiar e olhar com desprezo|ひどく嫌う、軽蔑する|يكره ويحتقر
+pacify|calmar, tranquilizar|acalmar, tranquilizar|なだめる、落ち着かせる|يهدّئ، يجعله مسالمًا
+devour|devorar, comer o leer con ansia|devorar, comer ou ler com avidez|むさぼり食う、むさぼり読む|يلتهم الطعام أو الكتب
+versatile|con muchos usos o habilidades|com muitos usos ou habilidades|用途の広い、多才な|متعدد الاستخدامات أو المهارات
+compel|obligar a alguien a actuar|obrigar alguém a agir|無理にさせる、駆り立てる|يجبر أو يدفع إلى الفعل
+exemplary|ejemplar, digno de imitarse|exemplar, digno de ser imitado|手本となる、模範的な|مثالي، يصلح قدوة للآخرين
+blunt|directo hasta el punto de ofender|direto a ponto de ofender|ぶっきらぼうな、遠慮のない|صريح إلى حدّ قد يجرح
+credible|creíble, que se puede creer|crível, em que se pode acreditar|信じられる、信用できる|جدير بالتصديق
+sinister|siniestro, que anuncia algo malo|sinistro, que sugere algo mau|不吉な、邪悪な感じの|ينذر بالشر أو الأذى
+jargon|jerga que solo entienden los del medio|jargão que só entende quem é da área|専門用語、仲間内の言葉|مصطلحات لا يفهمها غير أهلها
+allege|afirmar algo sin dar pruebas|afirmar algo sem dar provas|証拠なしに主張する|يزعم دون دليل
+composure|calma y control de uno mismo|calma e controle de si mesmo|落ち着き、平静|رباطة الجأش، هدوء الأعصاب
+curb|frenar, limitar|frear, limitar|抑える、制限する|يكبح، يحدّ من
+falter|flaquear, perder fuerza o confianza|fraquejar, perder força ou confiança|勢いや自信を失う、ためらう|يفقد قوته أو ثقته
+appease|calmar a alguien cediendo a lo que pide|acalmar alguém cedendo ao que pede|要求をのんでなだめる|يسترضي بتلبية المطالب
+enhance|mejorar, realzar|melhorar, realçar|高める、より良くする|يحسّن، يعزّز
+pragmatic|práctico más que idealista|mais prático que idealista|現実的な、実際的な|عملي لا مثالي
+vicious|cruel y violento|cruel e violento|残忍な、悪意のある|قاسٍ وعنيف
+grapple|luchar con alguien o con un problema|lutar com alguém ou com um problema|取っ組み合う、問題に取り組む|يتصارع مع شخص أو أمر
+steadfast|firme, que no cambia|firme, que não muda|揺るぎない、不動の|ثابت لا يتزعزع
+discreet|discreto, que no llama la atención|discreto, que não chama atenção|控えめな、慎重で目立たない|متكتّم، يتجنب لفت الأنظار
+ramble|hablar o caminar sin rumbo claro|falar ou andar sem rumo certo|とりとめなく話す、ぶらぶら歩く|يتكلم أو يمشي بلا هدف واضح
+poise|aplomo, seguridad serena|serenidade e autoconfiança|落ち着いた自信、身のこなし|ثقة هادئة واتزان
+havoc|estragos, caos|estragos, caos|大混乱、大きな被害|دمار أو فوضى كبيرة
+whimsical|juguetón y fantasioso|brincalhão e fantasioso|気まぐれで遊び心のある|مرح وخيالي
+bleak|desolador, frío y sin esperanza|desolador, frio e sem esperança|荒涼とした、希望のない|بارد وموحش وبلا أمل
+glum|triste y callado|triste e calado|ふさぎ込んだ、浮かない|حزين في صمت
+hostile|hostil, listo para pelear|hostil, pronto para brigar|敵意のある|عدائي ومستعد للشجار
+stern|serio y estricto|sério e rígido|厳格な、いかめしい|جادّ وصارم
+covert|secreto, encubierto|secreto, disfarçado|ひそかな、隠れた|سرّي، خفي
+disperse|dispersar o dispersarse|dispersar ou dispersar-se|散らばる、分散させる|ينتشر في اتجاهات كثيرة
+dreary|gris y deprimente|sem graça e deprimente|わびしい、退屈で気がめいる|كئيب وممل
+menace|amenaza, peligro|ameaça, perigo|脅威、危険なもの|خطر أو تهديد
+hoax|engaño que hace creer una mentira|farsa que faz acreditar numa mentira|でっち上げ、悪ふざけのうそ|خدعة تجعل الناس يصدقون كذبة
+fester|empeorar con el tiempo, enconarse|piorar com o tempo, agravar-se|次第に悪化する、うずく|يتفاقم مع الوقت
+embark|emprender algo nuevo|começar algo novo|新しいことに乗り出す|يشرع في أمر جديد
+strive|esforzarse mucho|esforçar-se muito|懸命に努力する|يسعى جاهدًا
+outlandish|estrafalario, muy raro|muito estranho e fora do comum|奇抜な、とっぴな|غريب وغير مألوف
+fluctuate|subir y bajar sin regularidad|subir e descer sem regularidade|変動する、上がり下がりする|يتقلب صعودًا وهبوطًا
+exuberant|lleno de energía y alegría|cheio de energia e alegria|元気にあふれた、喜びに満ちた|مفعم بالحيوية والبهجة
+assert|afirmar con firmeza|afirmar com firmeza|断言する、強く主張する|يؤكد بحزم
+remorse|remordimiento|remorso|深い後悔、自責の念|ندم شديد على خطأ
+diligent|aplicado, cuidadoso y trabajador|aplicado, cuidadoso e trabalhador|勤勉な、入念な|مجتهد ومتأنٍّ
+vigilant|alerta ante el peligro|alerta ao perigo|油断のない、警戒した|يقظ لأي خطر
+animosity|fuerte antipatía u hostilidad|forte antipatia ou hostilidade|強い敵意、反感|عداوة أو كره شديد
+persevere|perseverar a pesar de lo difícil|perseverar apesar da dificuldade|困難でも粘り強く続ける|يثابر رغم الصعوبات
+ample|más que suficiente|mais que suficiente|十分すぎるほどの|وافر، يكفي ويزيد
+spurn|rechazar con desprecio|rejeitar com desprezo|はねつける、鼻であしらう|يرفض باحتقار
+scoff|burlarse con incredulidad|zombar com descrença|あざ笑う、ばかにする|يسخر غير مصدّق
+rampant|que se extiende sin control|que se espalha sem controle|はびこる、手がつけられない|متفشٍّ بلا رادع
+ruthless|despiadado|impiedoso|無慈悲な、容赦ない|بلا رحمة
+plausible|verosímil, que parece cierto|plausível, que parece verdade|もっともらしい|معقول، يبدو صحيحًا
+caress|acariciar con cariño|acariciar com carinho|優しくなでる|يلمس بحنان
+ravenous|con muchísima hambre|morto de fome|飢えた、腹ぺこの|جائع جدًا
+quirk|manía o rasgo peculiar|mania ou traço peculiar|変わった癖、特徴|عادة أو سمة غريبة
+recede|retroceder, alejarse|recuar, afastar-se|後退する、遠ざかる|يتراجع أو يبتعد
+awry|mal, fuera de lo planeado|errado, fora do planejado|予定からそれて、狂って|على غير ما خُطّط له
+concise|breve y claro|breve e claro|簡潔な|موجز وواضح
+barter|hacer trueque, intercambiar sin dinero|fazer escambo, trocar sem dinheiro|物々交換する|يقايض السلع دون نقود
+depict|representar en imagen o palabras|retratar em imagem ou palavras|描く、描写する|يصوّر بالرسم أو الكلمات
+peculiar|raro o muy particular|estranho ou muito particular|奇妙な、独特の|غريب، أو يخص شيئًا بعينه
+restrain|contener, sujetar|conter, segurar|抑える、引き止める|يكبح، يمنع من الحركة
+frivolous|frívolo, poco serio|frívolo, pouco sério|くだらない、軽薄な|تافه، غير جادّ أو مفيد
+perceive|percibir, darse cuenta|perceber, notar|気づく、感じ取る|يلاحظ أو يدرك
+strenuous|agotador, que exige gran esfuerzo|cansativo, que exige grande esforço|多大な努力を要する、激しい|شاق، يتطلب جهدًا كبيرًا
+facet|faceta, un lado de algo|faceta, um lado de algo|一面、側面|جانب أو جزء من شيء
+gallant|valiente y cortés|valente e cortês|勇敢で礼儀正しい|شجاع ومهذب
+defiant|desafiante, que se niega a obedecer|desafiador, que se recusa a obedecer|反抗的な、挑戦的な|متحدٍّ يرفض الطاعة بجرأة
+prosper|prosperar, irle bien a alguien|prosperar, ir bem|栄える、成功する|يزدهر وينجح
+earnest|serio y sincero|sério e sincero|真剣な、誠実な|صادق وجادّ
+arduous|arduo, difícil y agotador|árduo, difícil e cansativo|困難で骨の折れる|صعب ومتعب
+petty|mezquino o sin importancia|mesquinho ou sem importância|ささいな、心の狭い|ضيّق الأفق أو تافه
+instill|inculcar poco a poco|incutir aos poucos|少しずつ教え込む|يغرس فكرة في الذهن تدريجيًا
+innate|innato, de nacimiento|inato, de nascença|生まれつきの|فطري، موجود منذ الولادة
+beckon|llamar a alguien con un gesto|chamar alguém com um gesto|手招きする|يدعو شخصًا للاقتراب بإشارة
+rugged|escabroso, o muy resistente|acidentado, ou muito resistente|でこぼこの、頑丈な|وعر، أو شديد التحمل
+frugal|que cuida mucho el dinero|que cuida bem do dinheiro|倹約な、質素な|مقتصد في الإنفاق
+flaunt|presumir, hacer alarde|ostentar, exibir-se|見せびらかす|يتباهى بإظهار ما لديه
+drastic|drástico, extremo y repentino|drástico, extremo e repentino|思い切った、極端な|جذري ومفاجئ
+concede|admitir que es cierto, o ceder|admitir que é verdade, ou ceder|しぶしぶ認める、譲る|يقرّ بصحة أمر، أو يستسلم
+nomad|nómada, que va de un lugar a otro|nômade, que vai de lugar em lugar|遊牧民、放浪者|بدوي متنقل من مكان إلى آخر
+seethe|hervir de rabia en silencio|ferver de raiva em silêncio|内心激しく怒る|يغلي غضبًا في صمت
+impartial|imparcial|imparcial|公平な、偏りのない|محايد لا ينحاز لأحد
+viable|viable, que puede funcionar|viável, que pode dar certo|実行可能な、うまくいく|قابل للنجاح أو التطبيق
+conspicuous|llamativo, fácil de notar|fácil de notar, que chama atenção|人目を引く、目立つ|لافت، تسهل ملاحظته
+unwieldy|difícil de manejar por su tamaño|difícil de manejar pelo tamanho|大きくて扱いにくい|يصعب تحريكه أو إدارته لضخامته
+pretext|pretexto, razón falsa|pretexto, razão falsa|口実、言い訳|ذريعة تخفي السبب الحقيقي
+barren|estéril, donde nada crece|estéril, onde nada cresce|不毛の、作物が育たない|قاحل لا ينبت فيه شيء
+feeble|débil|fraco|弱々しい|ضعيف
+jovial|alegre y amistoso|alegre e amigável|陽気で親しみやすい|مرح وودود
+amass|acumular con el tiempo|acumular com o tempo|蓄積する、ため込む|يجمع كمية كبيرة مع الوقت
+envision|imaginar, visualizar|imaginar, visualizar|心に思い描く|يتخيل في ذهنه
+belated|tardío, que llega tarde|atrasado, que chega tarde|遅れた、遅ればせの|متأخر عن موعده
+sway|mecerse, o influir|balançar, ou influenciar|揺れる、影響を与える|يتمايل، أو يؤثر في
+prone|propenso a algo|propenso a algo|〜しがちな、なりやすい|عرضة لأمر أو ميّال إليه
+quench|calmar la sed o apagar un fuego|matar a sede ou apagar um fogo|渇きをいやす、火を消す|يروي العطش أو يطفئ النار
+parched|reseco o muerto de sed|ressecado ou morto de sede|乾ききった、のどがからからの|جاف جدًا أو عطشان
+volatile|inestable, que cambia de golpe|instável, que muda de repente|不安定な、急変しやすい|سريع التقلب
+cynical|que cree que todos son egoístas|que acha todo mundo egoísta|冷笑的な、人の善意を疑う|يرى أن أغلب الناس أنانيون
+tedious|largo, lento y aburrido|longo, lento e chato|長くて退屈な|طويل وبطيء وممل
+dejected|triste y desanimado|triste e desanimado|落胆した、しょげた|حزين وبلا أمل
+impending|inminente, a menudo dicho de algo malo|prestes a vir, geralmente algo ruim|差し迫った|وشيك، وغالبًا غير مرغوب
+loom|aparecer enorme y amenazante|surgir enorme e ameaçador|不気味に迫る、ぼんやり現れる|يلوح ضخمًا ومهددًا
+tentative|provisional, no seguro|provisório, não definitivo|仮の、ためらいがちな|مبدئي، غير مؤكد أو نهائي
+famished|hambriento, con muchísima hambre|morto de fome|おなかがぺこぺこの|يتضور جوعًا
+flimsy|endeble o poco convincente|frágil ou pouco convincente|薄っぺらな、説得力のない|رقيق أو ضعيف أو غير مقنع
+covet|codiciar lo que otro tiene|cobiçar o que é do outro|人のものをひどく欲しがる|يشتهي ما عند غيره
+gullible|crédulo, fácil de engañar|ingênuo, fácil de enganar|だまされやすい|ساذج يسهل خداعه
+boisterous|bullicioso y lleno de energía|barulhento e cheio de energia|にぎやかで元気な|صاخب ومفعم بالحيوية
+facade|fachada, real o fingida|fachada, real ou falsa|建物の正面、見せかけ|واجهة مبنى، أو مظهر زائف
+tangible|tangible, que se puede tocar o medir|tangível, que dá para tocar ou medir|触れられる、具体的な|ملموس، يمكن لمسه أو قياسه
+lush|exuberante, de vegetación espesa|exuberante, de vegetação densa|青々と茂った|كثيف النبات وغزير
+empathy|empatía|empatia|共感、感情移入|القدرة على الإحساس بمشاعر الآخرين
+convey|transmitir, comunicar o llevar|transmitir, comunicar ou levar|伝える、運ぶ|ينقل أو يوصل فكرة
+sublime|sublime, tan bello que asombra|sublime, tão belo que assombra|崇高な、荘厳な|بديع إلى حدّ يثير الرهبة
+naive|ingenuo, que confía demasiado|ingênuo, que confia demais|世間知らずな、うぶな|ساذج لقلة خبرته
+cumbersome|pesado, incómodo o lento de usar|pesado, incômodo ou lento de usar|かさばって扱いにくい、煩雑な|ثقيل ومربك أو بطيء الاستخدام
+exert|ejercer, hacer un esfuerzo|exercer, fazer um esforço|力を使う、発揮する|يبذل جهدًا أو قوة
+agile|ágil|ágil|機敏な、素早い|رشيق، سريع الحركة بسهولة
+subdue|someter, controlar|subjugar, controlar|制圧する、抑える|يُخضع، يسيطر على
+transient|pasajero, que dura poco|passageiro, que dura pouco|つかの間の、一時的な|عابر لا يدوم طويلًا
+ordeal|experiencia larga y dolorosa|experiência longa e dolorosa|苦しい試練、つらい体験|محنة طويلة ومؤلمة
+dispel|disipar una duda o un miedo|dissipar uma dúvida ou um medo|疑いや不安を晴らす|يبدد شكًا أو خوفًا
+burly|corpulento y fuerte|grandalhão e forte|がっしりした、たくましい|ضخم وقوي البنية
+distort|distorsionar, deformar|distorcer, deformar|ゆがめる、曲げて伝える|يشوّه الشكل الحقيقي
+conform|ajustarse a las reglas o a los demás|adaptar-se às regras ou aos outros|規則や周囲に合わせる|يلتزم بالقواعد أو يساير الآخرين
+callous|insensible al dolor ajeno|insensível à dor dos outros|人の痛みに無関心な、冷淡な|قاسي القلب لا يبالي بألم غيره
+evoke|evocar, traer a la mente|evocar, trazer à mente|感情や記憶を呼び起こす|يستحضر شعورًا أو ذكرى
+subside|amainar, disminuir|diminuir, acalmar-se|静まる、弱まる|يخفّ، تقلّ شدته
+entice|tentar con algo agradable|atrair com algo agradável|誘惑する、気を引く|يغري بشيء ممتع
+hamper|estorbar, dificultar el avance|atrapalhar, dificultar o avanço|妨げる、邪魔する|يعيق التقدم
+ascend|ascender, subir|ascender, subir|上がる、登る|يصعد
+lenient|indulgente, poco estricto|tolerante, pouco rígido|寛大な、甘い|متساهل، غير صارم
+arid|árido, muy seco|árido, muito seco|乾燥した、雨の少ない|جاف جدًا وقليل المطر
+turmoil|gran confusión, agitación|grande confusão, agitação|混乱、騒ぎ|اضطراب شديد
+prevail|imponerse, o ser lo más común|prevalecer, ou ser o mais comum|打ち勝つ、広く行き渡る|ينتصر، أو يسود
+brittle|duro pero quebradizo|duro mas quebradiço|硬いがもろい|صلب لكنه سهل الكسر
+imminent|inminente, a punto de pasar|iminente, prestes a acontecer|今にも起こりそうな|على وشك الحدوث
+wither|marchitarse|murchar|しおれる、枯れる|يذبل ويموت
+tranquil|tranquilo, apacible|tranquilo, sereno|静かで穏やかな|هادئ مطمئن
+overt|abierto, sin disimulo|aberto, sem disfarce|公然の、あからさまな|علني
+dormant|inactivo por ahora|inativo por enquanto|休眠中の、活動していない|خامد في الوقت الحالي
+gusto|mucho entusiasmo y ganas|muito entusiasmo e vontade|大きな楽しみと熱意|استمتاع وحماس كبيران
+apathy|apatía, falta de interés|apatia, falta de interesse|無関心、無気力|لامبالاة، غياب الاهتمام
+wary|cauteloso ante un posible peligro|cauteloso diante de um possível perigo|用心深い、警戒した|حذر من خطر محتمل
+sullen|callado y malhumorado|calado e mal-humorado|むっつりした、不機嫌な|صامت ومتجهّم
+pungent|de olor o sabor fuerte y picante|de cheiro ou sabor forte e picante|鼻や舌をつく、刺激の強い|حادّ الرائحة أو الطعم
+profound|profundo, intenso|profundo, intenso|深い、深遠な|عميق جدًا أو شديد
+avid|ávido, muy entusiasta|ávido, muito entusiasmado|熱心な、熱烈な|شديد الشغف والحماس
+commend|elogiar formalmente|elogiar formalmente|正式にほめる、称賛する|يثني عليه رسميًا
+consensus|consenso, acuerdo general|consenso, acordo geral|総意、合意|اتفاق عام، إجماع
+jeopardy|riesgo de pérdida o daño|risco de perda ou dano|危険、危機|خطر الخسارة أو الضرر
+momentous|trascendental, de gran importancia|de enorme importância e consequência|極めて重大な|بالغ الأهمية لما له من أثر
+stagnant|estancado, sin crecer|estagnado, sem crescer|よどんだ、停滞した|راكد لا يتحرك أو ينمو
+reluctant|reacio, sin ganas|relutante, sem vontade|気が進まない、渋々の|متردد، غير راغب
+seclude|apartar de los demás|afastar dos outros|隔離する、引きこもらせる|يعزل عن الآخرين
+ambiguous|ambiguo, con más de un sentido|ambíguo, com mais de um sentido|あいまいな、複数の意味にとれる|غامض، له أكثر من معنى
+curt|cortante, seco al hablar|seco e brusco ao falar|そっけない、ぶっきらぼうな|مقتضب بفظاظة
+nurture|cuidar y ayudar a crecer|cuidar e ajudar a crescer|大切に育てる|يرعى ويساعد على النمو
+insight|comprensión profunda y clara|compreensão profunda e clara|洞察、深い理解|فهم عميق وواضح
+potent|potente, de efecto fuerte|potente, de efeito forte|強力な、効き目の強い|قوي المفعول
+ruse|ardid, truco para engañar|ardil, truque para enganar|策略、計略|حيلة للخداع
+gracious|amable, cortés y generoso|gentil, cortês e generoso|親切で礼儀正しい、寛大な|لطيف ومهذب وكريم
+gist|lo esencial, la idea principal|o essencial, a ideia principal|要点、骨子|خلاصة الكلام
+immaculate|impecable, perfectamente limpio|impecável, perfeitamente limpo|汚れひとつない、完璧な|نظيف تمامًا
+balmy|de clima templado y agradable|de clima ameno e agradável|さわやかで暖かい|دافئ بشكل لطيف
+nimble|ágil y ligero|ágil e leve|軽快な、すばしこい|سريع وخفيف الحركة
+wane|menguar, debilitarse|minguar, enfraquecer|衰える、欠ける|يتناقص أو يضعف
+quaint|pintoresco, con encanto antiguo|pitoresco, com charme antigo|古風で趣のある|جذاب بطابعه القديم
+spontaneous|espontáneo, sin planear|espontâneo, sem planejar|自然に起こる、自発的な|عفوي، دون تخطيط
+thrive|prosperar, crecer con fuerza|prosperar, crescer com força|よく育つ、栄える|ينمو بقوة ويزدهر
+deplete|agotar casi por completo|esgotar quase por completo|使い果たす、激減させる|يستنزف معظم الشيء
+adjacent|contiguo, junto a algo|adjacente, ao lado de algo|隣接した|مجاور
+counterfeit|falsificado para engañar|falsificado para enganar|偽造の、偽の|مزيّف بقصد الخداع
+subtle|sutil, poco evidente|sutil, pouco evidente|微妙な、かすかな|دقيق، غير واضح
+swindle|estafar|dar um golpe, fraudar|だまし取る、詐欺を働く|يحتال على شخص ليأخذ ماله
+accolade|premio o gran elogio|prêmio ou grande elogio|称賛、栄誉|جائزة أو تكريم رفيع
+intact|intacto, sin daño|intacto, sem dano|無傷の、損なわれていない|سليم لم يتضرر
+hinder|obstaculizar, dificultar|atrapalhar, dificultar|妨げる、遅らせる|يبطئ أو يعرقل
+evade|evadir con astucia|escapar com esperteza|巧みに避ける、逃れる|يتهرب بذكاء
+feasible|factible, posible de hacer|viável, possível de fazer|実現可能な|ممكن التنفيذ
+frenzy|frenesí, agitación descontrolada|frenesi, agitação descontrolada|熱狂、狂乱|هياج، حماس جامح
+opaque|opaco, que no deja pasar la luz|opaco, que não deixa passar a luz|不透明な|معتم لا ينفذ منه الضوء
+foster|fomentar, ayudar a crecer|fomentar, ajudar a crescer|育む、促進する|يرعى، يشجع على النمو
+fiasco|fracaso total y vergonzoso|fracasso total e vergonhoso|大失敗|فشل ذريع ومحرج
+jubilant|eufórico por un triunfo|eufórico por uma vitória|歓喜に満ちた|مبتهج بعد نجاح
+procrastinate|dejar todo para después|deixar tudo para depois|先延ばしにする|يماطل ويؤجل ما عليه فعله
+retort|replicar rápido y con filo|retrucar rápido e com firmeza|鋭く言い返す|يرد بسرعة وحدّة
+solemn|solemne, serio y formal|solene, sério e formal|厳粛な、まじめな|جادّ ورسمي
+sleek|liso, brillante y elegante|liso, brilhante e elegante|つややかで洗練された|أملس ولامع وأنيق
+monotonous|monótono|monótono|単調で退屈な|رتيب، ممل لأنه لا يتغير
+superficial|superficial, sin profundidad|superficial, sem profundidade|表面的な、浅い|سطحي
+painstaking|muy minucioso y cuidadoso|muito minucioso e cuidadoso|骨身を惜しまない、念入りな|يُنجز بعناية وجهد كبيرين
+adept|muy hábil en algo|muito hábil em algo|熟練した、巧みな|ماهر جدًا في أمر
+heed|hacer caso de un consejo|dar ouvidos a um conselho|忠告に耳を傾ける|يصغي إلى النصيحة
+expedite|agilizar, acelerar|agilizar, acelerar|早める、迅速に進める|يعجّل، يسرّع
+adamant|inflexible, que no cambia de opinión|inflexível, que não muda de ideia|頑として譲らない|متشبث برأيه
+lurk|acechar, esperar escondido|ficar à espreita, escondido|潜む、待ち伏せる|يتربص بعيدًا عن الأنظار
+dismal|sombrío o pésimo|sombrio ou péssimo|陰気な、ひどい|كئيب أو سيئ جدًا
+vengeance|venganza|vingança|復讐、仕返し|انتقام، رد الأذى بالأذى
+treacherous|traicionero, lleno de peligro oculto|traiçoeiro, cheio de perigo oculto|危険が潜む、裏切る|غادر، أو مليء بأخطار خفية
+converge|converger, unirse en un punto|convergir, unir-se num ponto|一点に集まる|يلتقي عند نقطة واحدة
+rowdy|escandaloso y revoltoso|barulhento e bagunceiro|騒々しい、乱暴な|صاخب ومشاغب
+eradicate|erradicar, eliminar por completo|erradicar, eliminar por completo|根絶する|يستأصل، يقضي عليه تمامًا
+elated|eufórico, felicísimo|eufórico, felicíssimo|大喜びの、有頂天の|في غاية السعادة
+brash|atrevido y grosero|atrevido e grosseiro|厚かましい、生意気な|واثق بنفسه بفظاظة وصخب
+foil|frustrar un plan|frustrar um plano|計画を阻止する|يُحبط خطة
+haggle|regatear|pechinchar|値切る|يساوم على السعر
+skeptical|escéptico, que duda|cético, que duvida|懐疑的な、疑い深い|متشكك في صحة أمر
+unscathed|ileso|ileso|無傷の|سالم لم يصبه أذى
+quiver|temblar ligeramente|tremer de leve|小刻みに震える|يرتجف بحركات صغيرة سريعة
+plunder|saquear|saquear|略奪する|ينهب بالقوة
+vibrant|lleno de vida y color|cheio de vida e cor|活気に満ちた、鮮やかな|نابض بالحياة والألوان
+valiant|valiente y decidido|valente e decidido|勇敢な、雄々しい|شجاع وعازم
+surpass|superar|superar|上回る、しのぐ|يتجاوز، يتفوق على
+hectic|ajetreado, con mucha prisa|agitado, muito corrido|てんてこ舞いの、慌ただしい|مزدحم جدًا ومتعجل
+cherish|atesorar, querer mucho|guardar com carinho, prezar muito|大切にする、慈しむ|يعتز به ويحبه
+upbeat|alegre y optimista|alegre e otimista|明るい、楽観的な|مرح ومتفائل
+colossal|colosal, enorme|colossal, enorme|巨大な、途方もない|هائل الحجم
+allure|atractivo, encanto|atração, encanto|魅力、人を引きつける力|سحر، جاذبية
+harrowing|desgarrador, aterrador|angustiante, aterrorizante|痛ましい、恐ろしい|مرعب أو مؤلم جدًا
+grim|sombrío, sin esperanza|sombrio, sem esperança|厳しい、暗い見通しの|متجهم وبلا أمل
+mediocre|mediocre, del montón|medíocre, apenas mediano|並の、二流の|متوسط، ليس جيدًا جدًا
+abundant|abundante|abundante|豊富な、あり余る|وفير، أكثر من الكافي
+dainty|pequeño, bonito y delicado|pequeno, bonito e delicado|小さく上品な、可憐な|صغير وجميل ورقيق
+haven|refugio, lugar seguro|refúgio, lugar seguro|安全な場所、避難所|ملاذ آمن
+exhilarate|llenar de emoción y alegría|encher de emoção e alegria|うきうきさせる、高揚させる|يملأ بالحماس والبهجة
+chronic|crónico, que dura o siempre vuelve|crônico, que dura ou sempre volta|慢性の、長引く|مزمن، يطول أو يتكرر دائمًا
+chide|regañar suavemente|repreender de leve|やんわり叱る|يوبّخ بلطف
+apt|apropiado, o propenso a algo|apropriado, ou propenso a algo|適切な、〜しがちな|مناسب للغرض، أو ميّال إلى
+prolific|prolífico, que produce mucho|prolífico, que produz muito|多作の、多産の|غزير الإنتاج
+yield|ceder, o producir|ceder, ou produzir|譲る、産み出す|يستسلم، أو ينتج
+scant|escaso, apenas suficiente|escasso, mal dá|乏しい、わずかな|يكاد لا يكفي
+reconcile|reconciliarse|reconciliar-se|仲直りする、和解させる|يتصالح بعد خصام
+erratic|irregular, impredecible|irregular, imprevisível|不規則な、予測できない|متقلب لا يمكن توقعه
+cordial|cordial, cortés y amable|cordial, educado e amável|礼儀正しく友好的な|مهذب وودود
+meager|escaso, muy poco|escasso, muito pouco|乏しい、貧弱な|ضئيل، أقل من اللازم
+impulsive|impulsivo, que actúa sin pensar|impulsivo, que age sem pensar|衝動的な|مندفع، يتصرف قبل أن يفكر
+invigorate|llenar de vida y energía|encher de vida e energia|元気づける、活力を与える|ينعش، يملأ بالنشاط
+pry|fisgonear en asuntos ajenos|bisbilhotar a vida alheia|私事を詮索する|يتطفل على أمور خاصة
+humane|humano, compasivo|humano, compassivo|人道的な、思いやりのある|رحيم، إنساني
+deter|disuadir, desanimar a alguien|dissuadir, desencorajar alguém|思いとどまらせる|يردع، يثني عن الفعل
+smug|engreído, satisfecho de sí mismo|convencido, satisfeito consigo mesmo|得意げな、うぬぼれた|معجب بنفسه أكثر من اللازم
+lull|breve momento de calma|breve momento de calma|小休止、なぎ|فترة هدوء قصيرة
+absurd|absurdo, tan ilógico que da risa|absurdo, tão ilógico que dá riso|ばかげた、不合理な|غير معقول إلى حدّ مضحك
+atone|expiar, compensar un mal|reparar um erro cometido|罪を償う|يكفّر عن خطأ
+reprimand|reprender oficialmente|repreender oficialmente|公式に叱責する|يوبّخ رسميًا
+relentless|implacable, que no cede|implacável, que não cede|容赦ない、絶え間ない|لا يهدأ ولا يستسلم
+integrity|honradez y principios firmes|honestidade e princípios firmes|誠実さ、高潔さ|نزاهة ومبادئ راسخة
+lavish|espléndido, generoso y caro|luxuoso, generoso e caro|豪華な、惜しみない|باذخ وسخي ومكلف
+flourish|florecer, prosperar|florescer, prosperar|繁栄する、よく育つ|يزدهر، ينجح كثيرًا
+ferocious|feroz, violento|feroz, violento|どう猛な、激しい|شرس وعنيف
+caliber|calibre, nivel de calidad|calibre, nível de qualidade|力量、質の程度|مستوى الجودة أو الكفاءة
+pompous|pomposo, que se da importancia|pomposo, que se acha importante|もったいぶった、尊大な|متغطرس، مغرور بأهميته
+zenith|cenit, el punto más alto|zênite, o ponto mais alto|頂点、天頂|الذروة، أعلى نقطة
+hypocrite|hipócrita, dice una cosa y hace otra|hipócrita, que diz uma coisa e faz outra|偽善者|منافق، يقول شيئًا ويفعل غيره
+serene|sereno, tranquilo|sereno, tranquilo|穏やかな、澄み切った|هادئ مطمئن البال
+relinquish|renunciar a algo, soltarlo|abrir mão de algo|手放す、放棄する|يتخلى عن شيء
+feud|enemistad larga y amarga|inimizade longa e amarga|長年の争い、確執|نزاع طويل ومرير
+vast|vasto, inmenso|vasto, imenso|広大な、莫大な|شاسع، هائل
+rectify|rectificar, corregir|retificar, corrigir|正す、是正する|يصحّح
+novice|principiante|iniciante|初心者、新米|مبتدئ
+grueling|agotador, extenuante|exaustivo, extenuante|へとへとになる、過酷な|مرهق للغاية
+mellow|suave, maduro y relajado|suave, maduro e relaxado|まろやかな、穏やかな|ناعم وغني ومريح
+wrath|ira, gran enojo|ira, grande raiva|激怒、憤り|غضب شديد
+morale|ánimo y confianza de un grupo|ânimo e confiança de um grupo|士気、やる気|الروح المعنوية للمجموعة
+urgent|urgente|urgente|緊急の|عاجل، يحتاج اهتمامًا فوريًا
+mimic|imitar cómo actúa o habla alguien|imitar como alguém age ou fala|まねる、模倣する|يقلّد تصرف شخص أو صوته
+leeway|margen de libertad para actuar|margem de liberdade para agir|裁量の余地、ゆとり|هامش من حرية التصرف
+brink|borde mismo de algo|beira, bem no limite de algo|瀬戸際、縁|الحافة، شفا الشيء
+notorious|famoso por algo malo|famoso por algo ruim|悪名高い|مشهور بأمر سيئ
+dawdle|perder el tiempo, ir lento|enrolar, andar devagar|ぐずぐずする、だらだら過ごす|يتباطأ ويضيع الوقت
+timid|tímido, que se asusta fácil|tímido, que se assusta fácil|臆病な、内気な|خجول وسريع الخوف
+bolster|reforzar, apoyar|reforçar, apoiar|支える、強化する|يدعم أو يقوّي
+coax|convencer con suavidad y paciencia|convencer com jeito e paciência|なだめて説得する|يقنع بلطف وصبر
+scarce|escaso, difícil de encontrar|escasso, difícil de encontrar|乏しい、手に入りにくい|نادر، يصعب العثور عليه لقلته
+pinnacle|cumbre, el punto más alto|auge, o ponto mais alto|頂点、絶頂|القمة، أعلى نقطة
+ominous|de mal agüero|de mau agouro|不吉な、不穏な|ينذر بحدوث أمر سيئ
+stark|austero, crudo o muy claro|duro, cru ou muito claro|殺風景な、際立った|مجرد أو قاسٍ أو واضح جدًا
+patronize|tratar a alguien como inferior|tratar alguém como inferior|見下した態度をとる|يعامل غيره كأنه أقل ذكاءً
+extravagant|derrochador, excesivamente caro|esbanjador, caro demais|ぜいたくな、金遣いの荒い|مسرف أو باهظ جدًا
+nostalgia|nostalgia, añoranza del pasado|nostalgia, saudade do passado|郷愁、昔を懐かしむ気持ち|حنين دافئ إلى الماضي
+acclaim|aclamación, gran elogio público|aclamação, grande elogio público|絶賛、喝采|إشادة علنية كبيرة
+ponder|reflexionar con calma|refletir com calma|じっくり考える|يفكر بتمعّن
+negligent|negligente, descuidado|negligente, descuidado|怠慢な、不注意な|مهمل، لا يعتني كما يجب
+tactful|con tacto, que evita ofender|com tato, que evita ofender|気配りのある、如才ない|لبق، يحرص ألا يجرح أحدًا
+blemish|mancha o defecto pequeño|mancha ou defeito pequeno|傷、しみ、小さな欠点|عيب صغير يفسد المظهر
+trivial|trivial, sin importancia|trivial, sem importância|ささいな、取るに足りない|تافه، قليل الأهمية
+obsolete|obsoleto, ya en desuso|obsoleto, já em desuso|廃れた、時代遅れの|مهجور، لم يعد مستخدمًا
+yearn|anhelar, desear mucho|ansiar, desejar muito|切望する、恋い焦がれる|يتوق بشدة
+ajar|entreabierto|entreaberto|少し開いた|مفتوح قليلًا
+vigor|vigor, fuerza y energía|vigor, força e energia|活力、体力|قوة ونشاط جسدي
+frail|frágil, débil|frágil, fraco|か弱い、虚弱な|ضعيف ورقيق
+sanctuary|santuario, lugar seguro o sagrado|santuário, lugar seguro ou sagrado|聖域、安全な避難場所|ملجأ آمن أو مكان مقدس
+vague|vago, impreciso|vago, impreciso|漠然とした、ぼんやりした|مبهم، غير واضح أو دقيق
+robust|robusto, fuerte y sano|robusto, forte e saudável|頑丈な、たくましい|قوي وسليم
+renowned|renombrado, famoso por algo bueno|renomado, famoso por algo bom|名高い、高名な|ذائع الصيت بأمر جيد
+inevitable|inevitable|inevitável|避けられない、必然の|حتمي، لا مفر منه
+intrigue|despertar mucha curiosidad|despertar muita curiosidade|好奇心をかき立てる|يثير فضولًا كبيرًا
+infamous|de mala fama|de má fama|悪名高い|سيئ السمعة
+gloat|regodearse en el éxito propio|vangloriar-se do próprio sucesso|満足げに勝ち誇る|يتباهى بنجاحه شامتًا
+hardy|resistente al frío y al hambre|resistente ao frio e à fome|丈夫な、寒さに強い|قوي يتحمل البرد أو الجوع
+sluggish|lento, sin energía|lento, sem energia|動きの鈍い、のろい|بطيء الحركة
+dwindle|disminuir poco a poco|diminuir aos poucos|だんだん減る|يتضاءل شيئًا فشيئًا
+intuition|intuición, saber sin razonar|intuição, saber sem raciocinar|直感|حدس، معرفة دون تفكير
+banter|bromas amistosas|brincadeiras amistosas na conversa|気軽な冗談、軽口|مزاح ومشاكسة مرحة
+amend|enmendar, corregir para mejorar|emendar, corrigir para melhorar|改正する、修正する|يعدّل للتحسين
+baffle|desconcertar por completo|confundir por completo|当惑させる、困惑させる|يحيّر تمامًا
+sparse|escaso, muy disperso|esparso, muito espalhado|まばらな、希薄な|متناثر وقليل الكثافة
+adverse|adverso, desfavorable|adverso, desfavorável|不利な、有害な|ضار أو غير ملائم
+bewilder|desconcertar, dejar perplejo|desnortear, deixar perplexo|ひどく戸惑わせる|يربك بشدة
+unanimous|unánime|unânime|満場一致の|بالإجماع، يوافق عليه الجميع
+paramount|primordial, más importante que todo|primordial, o mais importante|最も重要な|أهم من أي شيء آخر
+abrupt|abrupto, repentino|abrupto, repentino|突然の、不意の|مفاجئ وغير متوقع
+obscure|poco conocido o difícil de entender|pouco conhecido ou difícil de entender|無名の、わかりにくい|غير معروف أو صعب الفهم
+endeavor|intento serio, empeño|tentativa séria, empenho|真剣な努力、試み|محاولة جادة
+redundant|redundante, que sobra|redundante, que sobra|余分な、重複した|زائد عن الحاجة أو مكرر
+engross|absorber toda la atención|prender toda a atenção|夢中にさせる|يستحوذ على كل الانتباه
+rapport|buena relación y entendimiento|boa relação e entendimento|信頼関係、心の通い合い|تفاهم وودّ بين الناس
+frantic|frenético, desesperado|frenético, desesperado|半狂乱の、大慌ての|هائج من القلق أو العجلة
+murky|turbio, oscuro|turvo, escuro|濁った、薄暗い|معتم يصعب الرؤية خلاله
+denounce|condenar en público|condenar em público|公然と非難する|ينتقد بشدة علنًا
+squander|derrochar, malgastar|desperdiçar, esbanjar|浪費する、無駄にする|يبدد بحماقة
+catalyst|catalizador, lo que provoca un cambio|catalisador, o que provoca uma mudança|変化のきっかけ、触媒|محفّز، ما يسبب التغيير
+clarity|claridad|clareza|明快さ、明瞭さ|وضوح
+pessimist|pesimista, que espera lo peor|pessimista, que espera o pior|悲観的な人|متشائم، يتوقع الأسوأ
+muster|reunir, como valor o gente|reunir, como coragem ou pessoas|勇気を奮い起こす、集める|يستجمع الشجاعة أو يحشد الناس
+debris|escombros, restos|destroços, restos|がれき、破片|حطام، بقايا متكسرة
+linger|quedarse más de lo necesario|demorar-se mais que o necessário|いつまでも残る、長居する|يبقى أطول من اللازم
+clamor|ruido fuerte y confuso|barulho alto e confuso|騒がしい音、叫び|ضجيج عالٍ ومختلط
+benign|benigno, inofensivo|benigno, inofensivo|無害な、穏やかな|غير مؤذٍ أو لطيف
+illicit|ilícito, no permitido|ilícito, não permitido|違法の、禁じられた|محظور قانونًا أو عرفًا
+scrutinize|examinar a fondo|examinar a fundo|綿密に調べる|يفحص بدقة
+coincide|coincidir, ocurrir a la vez|coincidir, ocorrer ao mesmo tempo|同時に起こる、一致する|يتزامن
+sporadic|esporádico, de vez en cuando|esporádico, de vez em quando|散発的な、時々起こる|متفرق، يحدث بين حين وآخر
+forsake|abandonar por completo|abandonar por completo|見捨てる|يهجر تمامًا
+endorse|respaldar públicamente|apoiar publicamente|公に支持する、推薦する|يؤيد علنًا
+prowess|gran destreza|grande habilidade|優れた腕前|مهارة كبيرة
+fidelity|fidelidad, lealtad o exactitud|fidelidade, lealdade ou exatidão|忠実さ、正確さ|وفاء، أو دقة النسخة
+apprehensive|inquieto por lo que pueda pasar|apreensivo com o que pode acontecer|先行きを不安に思う|قلِق مما قد يحدث
+adhere|adherirse, apegarse a algo|aderir, manter-se fiel a algo|くっつく、固く守る|يلتصق أو يتمسك بشدة
+scorn|desprecio abierto|desprezo aberto|軽蔑、さげすみ|ازدراء، احتقار علني
+knack|don, habilidad natural|jeito, talento natural|こつ、生まれつきの才能|موهبة خاصة يصعب تعليمها
+blunder|error torpe o vergonzoso|erro grosseiro ou vergonhoso|大失態、不注意なミス|خطأ أحمق أو محرج
+resilient|que se recupera rápido|que se recupera rápido|立ち直りが早い、回復力のある|قادر على التعافي سريعًا
+beacon|faro, luz o señal que guía|farol, luz ou sinal que guia|道しるべの光、目印|منارة، ضوء أو إشارة ترشد
+cryptic|enigmático, de sentido oculto|enigmático, de sentido oculto|謎めいた、暗号めいた|ملغز، ذو معنى خفي أو محيّر
+radiant|radiante, luminoso|radiante, luminoso|光り輝く、晴れやかな|مشرق ومتوهج
+deem|considerar, juzgar|considerar, julgar|〜とみなす、判断する|يعتبر، يرى أن
+exotic|exótico, de tierras lejanas|exótico, de terras distantes|異国風の、珍しい|غريب لافت، وغالبًا من بلاد بعيدة
+revere|venerar, respetar profundamente|reverenciar, respeitar profundamente|深く敬う、崇める|يجلّ، يحترم بعمق
+cohesive|unido, que forma un todo|coeso, que forma um todo|まとまりのある、結束した|متماسك كوحدة واحدة
+perplex|dejar perplejo|deixar perplexo|当惑させる、悩ませる|يحيّر
+mishap|percance, accidente menor|contratempo, acidente leve|小さな事故、災難|حادث بسيط
+escalate|intensificarse rápidamente|intensificar-se rapidamente|急激に拡大する、深刻化する|يتصاعد بسرعة حجمًا أو خطورة

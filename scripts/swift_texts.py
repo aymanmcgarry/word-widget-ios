@@ -52,7 +52,7 @@ def texts():
         for at, text in literals(code):
             line = code[code.rfind("\n", 0, at) + 1:code.find("\n", at)]
             before = code[max(code.rfind("\n", 0, at) + 1, at - 60):at]
-            if "comment: " in before[-12:] or not re.search(r"[A-Za-z]", re.sub(r"\\\(.*\)", "", text)) or SKIP.search(before[-34:] + '"'):
+            if "comment: " in before[-12:] or not re.search(r"[A-Za-z]", re.sub(r"%(@|lld)", "", key(text))) or SKIP.search(before[-34:] + '"'):
                 continue
             found.setdefault(key(text), f"{Path(file).name}: {line.strip()[:90]}")
     return found

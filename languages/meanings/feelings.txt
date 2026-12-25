@@ -1,120 +1,120 @@
-zest|entusiasmo, ganas de vivir|entusiasmo, gosto pela vida|強い楽しみ、熱意
-dread|temor a lo que viene|pavor do que está por vir|これから来るものへの恐れ
-adoration|adoración, amor profundo|adoração, amor profundo|敬愛、深い愛
-umbrage|ofensa, resentimiento|ofensa, ressentimento|立腹、不快感
-disgust|asco, repugnancia|nojo, repugnância|嫌悪、むかつき
-antipathy|antipatía profunda|antipatia profunda|強い反感
-vulnerability|vulnerabilidad|vulnerabilidade|傷つきやすさ
-resentment|resentimiento, rencor|ressentimento, mágoa|恨み、憤り
-anguish|angustia, dolor intenso|angústia, dor intensa|激しい苦痛、苦悩
-fury|furia|fúria|激怒
-bliss|dicha total|felicidade total|至福
-mortified|muerto de vergüenza|morto de vergonha|恥ずかしくてたまらない
-exhilaration|euforia, emoción intensa|euforia, emoção intensa|高揚感、爽快感
-pang|punzada, dolor repentino|pontada, dor repentina|胸を刺すような急な痛み
-guilt|culpa|culpa|罪悪感
-numbness|entumecimiento, no sentir nada|dormência, não sentir nada|無感覚、しびれ
-exuberance|energía y alegría desbordantes|energia e alegria transbordantes|あふれる元気と喜び
-rapture|éxtasis, alegría extrema|êxtase, alegria extrema|有頂天、歓喜
-nerve|valor, o descaro|coragem, ou cara de pau|度胸、ずうずうしさ
-despondent|abatido, sin esperanza|abatido, sem esperança|意気消沈した
-joviality|jovialidad, buen humor|jovialidade, bom humor|陽気さ
-compassion|compasión|compaixão|思いやり、同情
-yen|fuerte deseo, antojo|forte desejo, vontade|強い願望
-crestfallen|cabizbajo, decepcionado|cabisbaixo, decepcionado|がっかりした、しょげた
-humiliation|humillación|humilhação|屈辱
-despondency|abatimiento, desesperanza|abatimento, desesperança|落胆、意気消沈
-swagger|aire de mucha seguridad|jeito cheio de confiança|自信満々の態度
-complacency|exceso de conformidad|excesso de comodismo|現状への安住、慢心
-livid|furioso, lívido de rabia|furioso, lívido de raiva|激怒した
-ecstatic|extasiado, felicísimo|extasiado, felicíssimo|有頂天の、狂喜した
-shame|vergüenza|vergonha|恥、羞恥心
-rueful|arrepentido, a menudo con humor|arrependido, muitas vezes com humor|苦笑まじりに悔やむ
-exasperation|exasperación|exasperação|激しいいら立ち
-sulk|estar callado y de malas|ficar emburrado|すねる、ふくれる
-weariness|gran cansancio|grande cansaço|疲労、うんざり
-gloom|tristeza, u oscuridad|tristeza, ou escuridão|憂うつ、暗がり
-revulsion|repulsión|repulsa|激しい嫌悪
-self-esteem|autoestima|autoestima|自尊心、自己肯定感
-wonder|asombro, admiración|encanto, admiração|驚嘆、感嘆
-sympathy|compasión por la pena de otro|solidariedade com a dor do outro|同情、哀悼の気持ち
-curiosity|curiosidad|curiosidade|好奇心
-doleful|muy triste|muito triste|悲しげな
-pity|lástima|pena, dó|哀れみ
-smugness|autosuficiencia, presunción|presunção, ar de superioridade|独りよがり、得意顔
-contentment|satisfacción tranquila|satisfação tranquila|静かな満足感
-infatuation|enamoramiento intenso y pasajero|paixão intensa e passageira|一時的なのぼせ上がり
-exultant|exultante, feliz por el triunfo|exultante, feliz pela vitória|勝ち誇って大喜びの
-contrite|arrepentido de verdad|arrependido de verdade|深く悔いている
-suspense|suspenso, espera tensa|suspense, espera tensa|はらはらする気持ち
-nettle|irritar|irritar|いら立たせる
-impatience|impaciencia|impaciência|待ちきれないいら立ち、短気
-longing|anhelo|anseio, saudade|切望、あこがれ
-euphoria|euforia|euforia|強い幸福感、多幸感
-bereavement|pérdida de un ser querido|perda de um ente querido|愛する人との死別
-vexation|fastidio, molestia|irritação, aborrecimento|いら立ち、腹立たしさ
-lovelorn|triste por amor|triste por amor|恋に悩む、失恋した
-smitten|prendado, enamorado de golpe|caído de amores|ひと目ぼれした、夢中の
-fatigue|fatiga|fadiga|ひどい疲れ
-restlessness|inquietud|inquietação|落ち着きのなさ
-consternation|consternación|consternação|突然の不安と動揺
-ardor|ardor, pasión|ardor, paixão|熱情、情熱
-regret|arrepentimiento, pesar|arrependimento, pesar|後悔
-languor|languidez, cansancio agradable|langor, cansaço gostoso|心地よいけだるさ
-bitterness|amargura|amargura|苦々しさ、恨み
-spite|rencor, ganas de herir|despeito, vontade de ferir|悪意、意地悪
-aversion|aversión|aversão|強い嫌悪
-indignant|indignado|indignado|不当なことに憤慨した
-tranquility|tranquilidad|tranquilidade|静けさ、平穏
-passion|pasión|paixão|情熱
-pique|despecho, orgullo herido|melindre, orgulho ferido|プライドを傷つけられた怒り
-relief|alivio|alívio|安心、安堵
-ennui|hastío, aburrimiento|tédio|退屈、倦怠感
-unease|inquietud leve|leve inquietação|かすかな不安
-embarrassment|vergüenza, pena|constrangimento, vergonha|気まずさ、恥ずかしさ
-estrangement|distanciamiento de alguien cercano|afastamento de alguém próximo|親しい人との疎遠
-foreboding|presentimiento de algo malo|pressentimento de algo ruim|悪いことが起こる予感
-tenderness|ternura|ternura|優しさ、いたわり
-pride|orgullo|orgulho|誇り
-reverie|ensueño|devaneio|心地よい空想
-hankering|antojo, ganas inquietas de algo|vontade insistente de algo|しきりに欲しがる気持ち
-anticipation|expectativa, espera con emoción|expectativa, espera animada|わくわくする期待
-jitters|nervios|nervosismo|緊張、神経過敏
-listless|apático, sin energía|apático, sem energia|気力のない、だるそうな
-indifference|indiferencia|indiferença|無関心
-trauma|trauma|trauma|心の傷、トラウマ
-nonplussed|desconcertado, sin saber qué hacer|desconcertado, sem saber como reagir|途方に暮れた、面食らった
-equanimity|ecuanimidad, serenidad|equanimidade, serenidade|心の落ち着き、平静
-woe|aflicción, gran pena|aflição, grande tristeza|深い悲しみ、災い
-amazement|asombro|espanto, assombro|驚嘆、仰天
-elation|júbilo|júbilo|大喜び、意気揚々
-sentimental|sentimental|sentimental|感傷的な
-sorrow|pena, tristeza profunda|tristeza profunda|深い悲しみ
-mirth|risas y alegría|risos e alegria|笑いさざめき、陽気さ
-isolation|aislamiento|isolamento|孤立
-gleeful|lleno de alegría|cheio de alegria|大喜びの
-angst|angustia, preocupación profunda|angústia, preocupação profunda|深い不安、苦悩
-overwrought|demasiado alterado|alterado demais|神経が高ぶった
-giddy|mareado o tonto de la emoción|tonto ou bobo de tanta emoção|めまいがする、浮かれた
-loneliness|soledad|solidão|孤独、寂しさ
-misgiving|recelo, duda|receio, dúvida|疑念、不安
-glee|regocijo|grande alegria|大喜び
-heartache|pena profunda, dolor emocional|sofrimento emocional, mágoa profunda|心の痛み、心痛
-astonishment|gran asombro|grande espanto|非常な驚き
-insecurity|inseguridad|insegurança|自信のなさ
-agony|agonía, dolor extremo|agonia, dor extrema|激しい苦痛
-jealousy|celos|ciúme|嫉妬、やきもち
-repugnance|repugnancia|repugnância|強い嫌悪感
-ire|ira|ira|怒り
-homesick|que extraña su casa|com saudade de casa|ホームシックの
-malaise|malestar indefinido|mal-estar indefinido|何となく不調な感じ
-serenity|serenidad|serenidade|静けさ、心の平穏
-panic|pánico|pânico|突然の激しい恐怖、パニック
-peeved|molesto|aborrecido|いらいらした
-qualm|escrúpulo, duda incómoda|escrúpulo, dúvida incômoda|気のとがめ、不安
-dismay|consternación, desaliento|desalento, desgosto|うろたえ、落胆
-awe|asombro con respeto|admiração com respeito|畏敬の念
-grudge|rencor|rancor|恨み、根に持つこと
-affection|afecto, cariño|afeto, carinho|愛情、好意
-chagrin|disgusto por haber fallado|desgosto por ter falhado|失敗の悔しさ
-melancholy|melancolía|melancolia|もの思いに沈む悲しみ
+zest|entusiasmo, ganas de vivir|entusiasmo, gosto pela vida|強い楽しみ、熱意|استمتاع وحماس
+dread|temor a lo que viene|pavor do que está por vir|これから来るものへの恐れ|رهبة شديدة مما سيأتي
+adoration|adoración, amor profundo|adoração, amor profundo|敬愛、深い愛|حب واحترام عميقان
+umbrage|ofensa, resentimiento|ofensa, ressentimento|立腹、不快感|استياء أو شعور بالإهانة
+disgust|asco, repugnancia|nojo, repugnância|嫌悪、むかつき|اشمئزاز
+antipathy|antipatía profunda|antipatia profunda|強い反感|نفور عميق
+vulnerability|vulnerabilidad|vulnerabilidade|傷つきやすさ|قابلية للتأذي
+resentment|resentimiento, rencor|ressentimento, mágoa|恨み、憤り|استياء مكبوت مع الوقت
+anguish|angustia, dolor intenso|angústia, dor intensa|激しい苦痛、苦悩|ألم أو حزن شديد
+fury|furia|fúria|激怒|غضب عارم
+bliss|dicha total|felicidade total|至福|سعادة تامة
+mortified|muerto de vergüenza|morto de vergonha|恥ずかしくてたまらない|يشعر بإحراج شديد
+exhilaration|euforia, emoción intensa|euforia, emoção intensa|高揚感、爽快感|نشوة الحماس
+pang|punzada, dolor repentino|pontada, dor repentina|胸を刺すような急な痛み|وخزة شعور مفاجئة وحادة
+guilt|culpa|culpa|罪悪感|شعور بالذنب
+numbness|entumecimiento, no sentir nada|dormência, não sentir nada|無感覚、しびれ|خدر، غياب الإحساس
+exuberance|energía y alegría desbordantes|energia e alegria transbordantes|あふれる元気と喜び|حيوية وبهجة فياضة
+rapture|éxtasis, alegría extrema|êxtase, alegria extrema|有頂天、歓喜|نشوة، فرح غامر
+nerve|valor, o descaro|coragem, ou cara de pau|度胸、ずうずうしさ|شجاعة، أو وقاحة
+despondent|abatido, sin esperanza|abatido, sem esperança|意気消沈した|يائس، بلا أمل
+joviality|jovialidad, buen humor|jovialidade, bom humor|陽気さ|مرح وخفة ظل
+compassion|compasión|compaixão|思いやり、同情|شفقة، اهتمام بمعاناة الآخرين
+yen|fuerte deseo, antojo|forte desejo, vontade|強い願望|رغبة شديدة
+crestfallen|cabizbajo, decepcionado|cabisbaixo, decepcionado|がっかりした、しょげた|حزين وخائب الأمل
+humiliation|humillación|humilhação|屈辱|إذلال، فقدان الكرامة
+despondency|abatimiento, desesperanza|abatimento, desesperança|落胆、意気消沈|إحباط وفقدان الأمل
+swagger|aire de mucha seguridad|jeito cheio de confiança|自信満々の態度|تبختر، ثقة زائدة
+complacency|exceso de conformidad|excesso de comodismo|現状への安住、慢心|رضا مفرط بالوضع القائم
+livid|furioso, lívido de rabia|furioso, lívido de raiva|激怒した|في قمة الغضب
+ecstatic|extasiado, felicísimo|extasiado, felicíssimo|有頂天の、狂喜した|في غاية السعادة
+shame|vergüenza|vergonha|恥、羞恥心|خزي، إحساس مؤلم بالخطأ
+rueful|arrepentido, a menudo con humor|arrependido, muitas vezes com humor|苦笑まじりに悔やむ|نادم، وغالبًا بروح مرحة
+exasperation|exasperación|exasperação|激しいいら立ち|انزعاج شديد
+sulk|estar callado y de malas|ficar emburrado|すねる、ふくれる|يعبس ويصمت غاضبًا
+weariness|gran cansancio|grande cansaço|疲労、うんざり|تعب شديد
+gloom|tristeza, u oscuridad|tristeza, ou escuridão|憂うつ、暗がり|كآبة، أو ظلمة
+revulsion|repulsión|repulsa|激しい嫌悪|شعور قوي بالاشمئزاز والهلع
+self-esteem|autoestima|autoestima|自尊心、自己肯定感|تقدير الذات
+wonder|asombro, admiración|encanto, admiração|驚嘆、感嘆|دهشة وإعجاب
+sympathy|compasión por la pena de otro|solidariedade com a dor do outro|同情、哀悼の気持ち|تعاطف مع حزن الآخر
+curiosity|curiosidad|curiosidade|好奇心|فضول، رغبة في المعرفة
+doleful|muy triste|muito triste|悲しげな|حزين جدًا
+pity|lástima|pena, dó|哀れみ|شفقة على مصاب شخص
+smugness|autosuficiencia, presunción|presunção, ar de superioridade|独りよがり、得意顔|رضا مفرط عن النفس
+contentment|satisfacción tranquila|satisfação tranquila|静かな満足感|سعادة هادئة، رضا
+infatuation|enamoramiento intenso y pasajero|paixão intensa e passageira|一時的なのぼせ上がり|افتتان قوي وقصير
+exultant|exultante, feliz por el triunfo|exultante, feliz pela vitória|勝ち誇って大喜びの|مبتهج بانتصاره
+contrite|arrepentido de verdad|arrependido de verdade|深く悔いている|نادم بصدق
+suspense|suspenso, espera tensa|suspense, espera tensa|はらはらする気持ち|ترقب مشوّق
+nettle|irritar|irritar|いら立たせる|يضايق
+impatience|impaciencia|impaciência|待ちきれないいら立ち、短気|ضيق من الانتظار
+longing|anhelo|anseio, saudade|切望、あこがれ|شوق شديد
+euphoria|euforia|euforia|強い幸福感、多幸感|شعور بسعادة غامرة
+bereavement|pérdida de un ser querido|perda de um ente querido|愛する人との死別|فقدان شخص عزيز
+vexation|fastidio, molestia|irritação, aborrecimento|いら立ち、腹立たしさ|انزعاج
+lovelorn|triste por amor|triste por amor|恋に悩む、失恋した|حزين بسبب الحب
+smitten|prendado, enamorado de golpe|caído de amores|ひと目ぼれした、夢中の|وقع في الحب فجأة
+fatigue|fatiga|fadiga|ひどい疲れ|إرهاق شديد
+restlessness|inquietud|inquietação|落ち着きのなさ|تململ، عدم القدرة على السكون
+consternation|consternación|consternação|突然の不安と動揺|قلق وارتباك مفاجئان
+ardor|ardor, pasión|ardor, paixão|熱情、情熱|حرارة المشاعر
+regret|arrepentimiento, pesar|arrependimento, pesar|後悔|أسف على ما كان أو لم يكن
+languor|languidez, cansancio agradable|langor, cansaço gostoso|心地よいけだるさ|تعب لذيذ
+bitterness|amargura|amargura|苦々しさ、恨み|مرارة، غضب من سوء المعاملة
+spite|rencor, ganas de herir|despeito, vontade de ferir|悪意、意地悪|رغبة في إيذاء شخص
+aversion|aversión|aversão|強い嫌悪|نفور شديد
+indignant|indignado|indignado|不当なことに憤慨した|غاضب من ظلم
+tranquility|tranquilidad|tranquilidade|静けさ、平穏|هدوء وسكينة
+passion|pasión|paixão|情熱|شغف، شعور قوي جدًا
+pique|despecho, orgullo herido|melindre, orgulho ferido|プライドを傷つけられた怒り|ضيق من جرح الكبرياء
+relief|alivio|alívio|安心、安堵|ارتياح بعد قلق أو ألم
+ennui|hastío, aburrimiento|tédio|退屈、倦怠感|ملل من الفراغ
+unease|inquietud leve|leve inquietação|かすかな不安|شعور بقلق خفيف
+embarrassment|vergüenza, pena|constrangimento, vergonha|気まずさ、恥ずかしさ|إحراج
+estrangement|distanciamiento de alguien cercano|afastamento de alguém próximo|親しい人との疎遠|جفاء بعد علاقة قريبة
+foreboding|presentimiento de algo malo|pressentimento de algo ruim|悪いことが起こる予感|إحساس بأن سوءًا سيقع
+tenderness|ternura|ternura|優しさ、いたわり|حنان ورقة
+pride|orgullo|orgulho|誇り|فخر بما أنجزت
+reverie|ensueño|devaneio|心地よい空想|شرود جميل، حلم يقظة
+hankering|antojo, ganas inquietas de algo|vontade insistente de algo|しきりに欲しがる気持ち|رغبة ملحّة في شيء
+anticipation|expectativa, espera con emoción|expectativa, espera animada|わくわくする期待|ترقب متحمس
+jitters|nervios|nervosismo|緊張、神経過敏|توتر الأعصاب
+listless|apático, sin energía|apático, sem energia|気力のない、だるそうな|فاتر بلا طاقة أو اهتمام
+indifference|indiferencia|indiferença|無関心|لامبالاة
+trauma|trauma|trauma|心の傷、トラウマ|صدمة نفسية عميقة
+nonplussed|desconcertado, sin saber qué hacer|desconcertado, sem saber como reagir|途方に暮れた、面食らった|مذهول لا يعرف كيف يتصرف
+equanimity|ecuanimidad, serenidad|equanimidade, serenidade|心の落ち着き、平静|رباطة جأش، سكينة النفس
+woe|aflicción, gran pena|aflição, grande tristeza|深い悲しみ、災い|حزن أو بلاء عظيم
+amazement|asombro|espanto, assombro|驚嘆、仰天|ذهول، دهشة شديدة
+elation|júbilo|júbilo|大喜び、意気揚々|سعادة وحماس كبيران
+sentimental|sentimental|sentimental|感傷的な|تؤثر فيه الذكريات الرقيقة
+sorrow|pena, tristeza profunda|tristeza profunda|深い悲しみ|حزن عميق
+mirth|risas y alegría|risos e alegria|笑いさざめき、陽気さ|ضحك ومرح
+isolation|aislamiento|isolamento|孤立|عزلة
+gleeful|lleno de alegría|cheio de alegria|大喜びの|مليء بالفرح
+angst|angustia, preocupación profunda|angústia, preocupação profunda|深い不安、苦悩|قلق عميق
+overwrought|demasiado alterado|alterado demais|神経が高ぶった|شديد الانفعال أو التوتر
+giddy|mareado o tonto de la emoción|tonto ou bobo de tanta emoção|めまいがする、浮かれた|دائخ أو طائش من الحماس
+loneliness|soledad|solidão|孤独、寂しさ|الشعور بالوحدة
+misgiving|recelo, duda|receio, dúvida|疑念、不安|توجّس، شعور بالشك
+glee|regocijo|grande alegria|大喜び|فرح كبير
+heartache|pena profunda, dolor emocional|sofrimento emocional, mágoa profunda|心の痛み、心痛|ألم القلب، وجع عاطفي
+astonishment|gran asombro|grande espanto|非常な驚き|دهشة بالغة
+insecurity|inseguridad|insegurança|自信のなさ|قلة الثقة بالنفس
+agony|agonía, dolor extremo|agonia, dor extrema|激しい苦痛|ألم مبرّح
+jealousy|celos|ciúme|嫉妬、やきもち|غيرة، خوف من فقدان الحب
+repugnance|repugnancia|repugnância|強い嫌悪感|اشمئزاز قوي
+ire|ira|ira|怒り|غضب
+homesick|que extraña su casa|com saudade de casa|ホームシックの|يشتاق إلى بيته
+malaise|malestar indefinido|mal-estar indefinido|何となく不調な感じ|شعور غامض بالتوعك أو الضيق
+serenity|serenidad|serenidade|静けさ、心の平穏|سكينة
+panic|pánico|pânico|突然の激しい恐怖、パニック|ذعر مفاجئ
+peeved|molesto|aborrecido|いらいらした|منزعج
+qualm|escrúpulo, duda incómoda|escrúpulo, dúvida incômoda|気のとがめ、不安|تردد، شعور مقلق بالشك
+dismay|consternación, desaliento|desalento, desgosto|うろたえ、落胆|قلق وخيبة أمل
+awe|asombro con respeto|admiração com respeito|畏敬の念|رهبة ممزوجة بالإعجاب
+grudge|rencor|rancor|恨み、根に持つこと|ضغينة، حقد مستمر
+affection|afecto, cariño|afeto, carinho|愛情、好意|مودة، حب لطيف
+chagrin|disgusto por haber fallado|desgosto por ter falhado|失敗の悔しさ|ضيق من الفشل
+melancholy|melancolía|melancolia|もの思いに沈む悲しみ|حزن عميق متأمل

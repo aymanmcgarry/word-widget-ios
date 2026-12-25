@@ -1,6 +1,6 @@
-money|Money|E|Dinero|Dinheiro|お金
-romance|Romance|L|Romance|Romance|恋愛
-weather|Weather|G|Clima|Clima|天気
-travel|Travel|O|Viajes|Viagem|旅行
-law|Law|N|Derecho|Direito|法律
-sea|Sea|I|Mar|Mar|海
+money|Money|E|Dinero|Dinheiro|お金|المال
+romance|Romance|L|Romance|Romance|恋愛|الحب
+weather|Weather|G|Clima|Clima|天気|الطقس
+travel|Travel|O|Viajes|Viagem|旅行|السفر
+law|Law|N|Derecho|Direito|法律|القانون
+sea|Sea|I|Mar|Mar|海|البحر

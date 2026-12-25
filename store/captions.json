@@ -3,5 +3,6 @@
   "en-GB": ["Learn a *new word*|every day", "In the evening,|it *asks you*", "*Hear it*, then|see it used", "On your|*Lock Screen* too", "Every word has|*its own colour*", "Pick *your level*", "4 words a day on|*your topics*"],
   "es-MX": ["Aprende una|*palabra nueva*|cada día", "En la noche,|*te pregunta*", "*Escúchala*|y mírala en uso", "También en tu|*pantalla|bloqueada*", "Cada palabra|tiene *su color*", "Elige *tu nivel*", "4 palabras al día|de *tus temas*"],
   "pt-BR": ["Aprenda uma|*palavra nova*|todo dia", "À noite,|ele *pergunta*", "*Ouça* e|veja em uso", "Também na|*Tela Bloqueada*", "Cada palavra|tem *sua cor*", "Escolha *seu nível*", "4 palavras por dia|dos *seus temas*"],
-  "plus": {"en-US": "With Duskword Plus", "en-GB": "With Duskword Plus", "es-MX": "Con Duskword Plus", "pt-BR": "Com o Duskword Plus"}
+  "ar": ["تعلّم *كلمة جديدة*|كل يوم", "وفي المساء|*تسألك*", "*اسمعها*، ثم|اقرأها في جملة", "وعلى|*شاشة القفل* أيضًا", "لكل كلمة|*لونها الخاص*", "اختر *مستواك*", "أربع كلمات كل يوم|من *مواضيعك*"],
+  "plus": {"en-US": "With Duskword Plus", "en-GB": "With Duskword Plus", "es-MX": "Con Duskword Plus", "pt-BR": "Com o Duskword Plus", "ar": "مع Duskword Plus"}
 }

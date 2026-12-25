@@ -124,6 +124,7 @@ private struct GlowRow: View {
         .background {
             LinearGradient(stops: [.init(color: Color(hex: glow.top), location: 0), .init(color: Color(hex: glow.side), location: 0.52), .init(color: Color(hex: glow.base), location: 1)],
                            startPoint: .leading, endPoint: .trailing)
+                .turnsAround()
         }
         .contentShape(.rect)
     }

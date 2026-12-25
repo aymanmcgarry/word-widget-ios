@@ -1,120 +1,120 @@
-ideology|ideología|ideologia|政治的な思想体系
-clincher|el argumento decisivo|o argumento decisivo|決め手
-sovereignty|soberanía|soberania|主権
-insinuate|insinuar algo malo|insinuar algo ruim|悪いことをほのめかす
-paradigm|paradigma, modelo de pensamiento|paradigma, modelo de pensamento|典型、考え方の枠組み
-detached|objetivo, sin emoción|imparcial, sem emoção|感情を交えない、客観的な
-analogy|analogía|analogia|たとえ、類推
-adversary|adversario|adversário|敵、対戦相手
-quibble|discutir por detalles menores|discutir por detalhes bobos|細かいことで言い争う
-accede|acceder a una petición|ceder a um pedido|要求に応じる
-bipartisan|apoyado por dos partidos rivales|apoiado por dois partidos rivais|二大政党の支持する、超党派の
-subjective|subjetivo|subjetivo|主観的な
-prejudice|prejuicio|preconceito|偏見
-irrelevant|irrelevante, que no viene al caso|irrelevante, fora do assunto|関係のない、的外れな
-contentious|polémico|polêmico|論争を招く
-vocal|que expresa su opinión sin reservas|que expressa sua opinião sem reservas|遠慮なく意見を言う
-allegiance|lealtad a un grupo o causa|lealdade a um grupo ou causa|忠誠
-hypothesis|hipótesis|hipótese|仮説
-incontrovertible|incontrovertible, indiscutible|incontroverso, indiscutível|議論の余地のない
-eloquence|elocuencia|eloquência|雄弁
-veto|veto, poder de rechazar|veto, poder de rejeitar|拒否権
-rationale|razones detrás de una decisión|razões por trás de uma decisão|根拠、理論的な理由
-caucus|reunión de miembros de un partido|reunião de membros de um partido|党員集会
-autocrat|autócrata, gobernante absoluto|autocrata, governante absoluto|独裁者
-propaganda|propaganda política tendenciosa|propaganda política tendenciosa|一方的な宣伝
-contention|argumento, o desacuerdo|argumento, ou desacordo|主張、争い
-allegation|acusación sin probar|acusação sem prova|証明されていない申し立て
-moderator|moderador|moderador|司会者、進行役
-dialectic|dialéctica|dialética|弁証法、対話による真理の探究
-stalemate|punto muerto, nadie puede ganar|impasse, ninguém consegue vencer|膠着状態、手詰まり
-axiom|axioma, verdad aceptada|axioma, verdade aceita|公理、自明の理
-discourse|discurso, discusión seria|discurso, discussão séria|談話、真剣な議論
-coalition|coalición|coalizão|連合、提携
-digression|digresión, desvío del tema|digressão, desvio do assunto|脱線、余談
-recant|retractarse en público|retratar-se em público|公に主張を撤回する
-compromise|acuerdo en que ambos ceden|acordo em que os dois lados cedem|妥協、歩み寄り
-squabble|riña por tonterías|briga por bobagem|つまらない口げんか
-verdict|veredicto|veredito|評決、判断
-concord|concordia, armonía|concórdia, harmonia|調和、一致
-discredit|desacreditar|desacreditar|信用を傷つける
-constituent|elector del distrito de un político|eleitor da região de um político|選挙区の有権者
-tyranny|tiranía|tirania|圧政、専制
-contravene|infringir una regla|infringir uma regra|規則に違反する
-cogent|convincente, claro y lógico|convincente, claro e lógico|理路整然とした、説得力のある
-dogmatic|dogmático|dogmático|独断的な
-manifesto|manifiesto|manifesto|声明書、宣言
-compelling|muy convincente o interesante|muito convincente ou interessante|説得力のある、引き込まれる
-democracy|democracia|democracia|民主主義
-proposition|propuesta o afirmación|proposta ou afirmação|提案、命題
-testimony|testimonio|depoimento, testemunho|証言
-bigotry|intolerancia, odio al diferente|intolerância, ódio ao diferente|偏狭さ、頑固な差別意識
-mediate|mediar|mediar|仲裁する、間に立つ
-orator|orador|orador|雄弁家、演説者
-inference|inferencia, conclusión|inferência, conclusão|推論
-premise|premisa|premissa|前提
-persuasive|persuasivo|persuasivo|説得力のある
-equivocate|responder con ambigüedades|responder com ambiguidades|言葉を濁す
-hypothetical|hipotético|hipotético|仮定の
-contradict|contradecir|contradizer|反対のことを言う、矛盾する
-debatable|debatible, discutible|discutível|議論の余地のある
-retract|retractarse de lo dicho|voltar atrás no que disse|発言を撤回する
-controvert|rebatir, negar que algo es cierto|contestar, negar que algo é verdade|反論する、真実性を争う
-empirical|empírico, basado en la observación|empírico, baseado na observação|経験や観察に基づく
-altercation|altercado|altercação, bate-boca|激しい口論
-impugn|impugnar, poner en duda|impugnar, pôr em dúvida|疑問を投げかける、非難する
-candidate|candidato|candidato|候補者
-skeptic|escéptico|cético|懐疑的な人
-equivocal|equívoco, ambiguo|equívoco, ambíguo|どちらにもとれる、あいまいな
-filibuster|discurso largo para frenar una votación|discurso longo para barrar uma votação|議事妨害の長演説
-liberty|libertad|liberdade|自由
-detractor|detractor|detrator|けなす人、批判者
-fallacy|falacia, error de lógica|falácia, erro de lógica|誤った考え、誤謬
-controversy|controversia, polémica|controvérsia, polêmica|論争
-polemic|ataque enérgico, escrito o hablado|ataque forte, escrito ou falado|激しい論難
-advocate|defender públicamente|defender publicamente|公に支持する、提唱する
-rhetoric|retórica, arte de persuadir|retórica, arte de persuadir|弁論術、修辞
-overrule|anular una decisión desde arriba|anular uma decisão usando autoridade superior|上の権限で却下する
-acquiesce|aceptar sin protestar|aceitar sem protestar|黙って従う
-demur|poner reparos con cortesía|fazer objeções com educação|異議を唱える、難色を示す
-litigious|que demanda por todo|que processa por tudo|すぐに訴訟を起こす
-assent|asentimiento, aprobación|assentimento, aprovação|同意、承認
-antagonist|antagonista|antagonista|敵対者
-syllogism|silogismo|silogismo|三段論法
-outspoken|que dice lo que piensa|que diz o que pensa|ずけずけ言う、率直な
-substantiate|probar con hechos|provar com fatos|事実で裏づける
-demagogue|demagogo|demagogo|扇動政治家
-faction|facción|facção|派閥
-conjecture|conjetura|conjectura|推測、憶測
-tenet|principio básico de un grupo|princípio básico de um grupo|信条、主義
-heretic|hereje|herege|異端者
-disputatious|discutidor|que adora discutir|議論好きな
-rebuttal|refutación, réplica|refutação, réplica|反論
-tenable|defendible|defensável|弁護できる、主張できる
-nitpick|buscar defectos mínimos|procurar defeitos mínimos|細かいあら探しをする
-anarchy|anarquía|anarquia|無政府状態
-diatribe|diatriba, ataque verbal|diatribe, ataque verbal|痛烈な非難
-bias|sesgo, parcialidad|viés, parcialidade|偏り、先入観
-imply|dar a entender|dar a entender|それとなく示す、含意する
-parley|negociación entre enemigos|negociação entre inimigos|敵同士の話し合い
-ultimatum|ultimátum|ultimato|最後通告
-assertion|afirmación segura|afirmação segura|断言、主張
-partisan|partidista|partidário|党派心の強い、一方に偏った
-dogma|dogma|dogma|教条、独断的な信念
-justice|justicia|justiça|正義、公正
-rebut|rebatir con pruebas|rebater com provas|証拠を挙げて反論する
-sophistry|sofismas, razonamiento falso|sofismas, raciocínio falso|詭弁、へりくつ
-moot|que ya no tiene caso discutir|que não vale mais discutir|もはや議論する意味のない
-casuistry|casuística, moral engañosa|casuística, moral enganosa|道徳上の詭弁
-irrefutable|irrefutable|irrefutável|反論できない
-polarize|polarizar|polarizar|二極化させる
-egalitarian|igualitario|igualitário|平等主義の
-dissent|disenso, desacuerdo|dissidência, discordância|反対意見、異議
-referendum|referéndum|referendo|国民投票、住民投票
-proponent|defensor de una idea|defensor de uma ideia|提唱者、支持者
-tangent|cambio repentino de tema|mudança repentina de assunto|話の急な脱線
-unequivocal|inequívoco|inequívoco|明白な、疑いのない
-corroborate|corroborar con pruebas|corroborar com provas|裏づける、確証する
-refrain|abstenerse|abster-se, conter-se|差し控える
-injustice|injusticia|injustiça|不正、不当な扱い
-concur|estar de acuerdo|concordar|同意する、意見が一致する
+ideology|ideología|ideologia|政治的な思想体系|منظومة أفكار سياسية
+clincher|el argumento decisivo|o argumento decisivo|決め手|الحجة التي تحسم الجدال
+sovereignty|soberanía|soberania|主権|سيادة، سلطة عليا على إقليم
+insinuate|insinuar algo malo|insinuar algo ruim|悪いことをほのめかす|يلمّح إلى أمر سيئ
+paradigm|paradigma, modelo de pensamiento|paradigma, modelo de pensamento|典型、考え方の枠組み|نموذج أو طريقة تفكير سائدة
+detached|objetivo, sin emoción|imparcial, sem emoção|感情を交えない、客観的な|غير منخرط عاطفيًا
+analogy|analogía|analogia|たとえ、類推|مقارنة تُستخدم للشرح
+adversary|adversario|adversário|敵、対戦相手|عدو أو خصم
+quibble|discutir por detalles menores|discutir por detalhes bobos|細かいことで言い争う|يجادل في أمور صغيرة
+accede|acceder a una petición|ceder a um pedido|要求に応じる|يوافق على مطلب
+bipartisan|apoyado por dos partidos rivales|apoiado por dois partidos rivais|二大政党の支持する、超党派の|مدعوم من حزبين متعارضين
+subjective|subjetivo|subjetivo|主観的な|ذاتي، مبني على مشاعر شخصية
+prejudice|prejuicio|preconceito|偏見|حكم مسبق دون معرفة
+irrelevant|irrelevante, que no viene al caso|irrelevante, fora do assunto|関係のない、的外れな|لا صلة له بالموضوع
+contentious|polémico|polêmico|論争を招く|مثير للجدل
+vocal|que expresa su opinión sin reservas|que expressa sua opinião sem reservas|遠慮なく意見を言う|يعبّر عن آرائه بحرية
+allegiance|lealtad a un grupo o causa|lealdade a um grupo ou causa|忠誠|ولاء لجماعة أو قضية
+hypothesis|hipótesis|hipótese|仮説|فرضية، فكرة تُختبر
+incontrovertible|incontrovertible, indiscutible|incontroverso, indiscutível|議論の余地のない|لا يقبل الجدل
+eloquence|elocuencia|eloquência|雄弁|بلاغة، كلام جميل ومؤثر
+veto|veto, poder de rechazar|veto, poder de rejeitar|拒否権|حق النقض
+rationale|razones detrás de una decisión|razões por trás de uma decisão|根拠、理論的な理由|الأسباب وراء قرار
+caucus|reunión de miembros de un partido|reunião de membros de um partido|党員集会|اجتماع أعضاء حزب
+autocrat|autócrata, gobernante absoluto|autocrata, governante absoluto|独裁者|حاكم مطلق السلطة
+propaganda|propaganda política tendenciosa|propaganda política tendenciosa|一方的な宣伝|دعاية، معلومات منحازة للإقناع
+contention|argumento, o desacuerdo|argumento, ou desacordo|主張、争い|رأي يُدافع عنه، أو خلاف
+allegation|acusación sin probar|acusação sem prova|証明されていない申し立て|ادعاء لم يثبت بعد
+moderator|moderador|moderador|司会者、進行役|من يدير النقاش بإنصاف
+dialectic|dialéctica|dialética|弁証法、対話による真理の探究|بلوغ الحقيقة بموازنة الآراء المتعارضة
+stalemate|punto muerto, nadie puede ganar|impasse, ninguém consegue vencer|膠着状態、手詰まり|جمود لا يفوز فيه أحد
+axiom|axioma, verdad aceptada|axioma, verdade aceita|公理、自明の理|بديهية، قول مسلَّم بصحته
+discourse|discurso, discusión seria|discurso, discussão séria|談話、真剣な議論|نقاش جادّ
+coalition|coalición|coalizão|連合、提携|ائتلاف لهدف واحد
+digression|digresión, desvío del tema|digressão, desvio do assunto|脱線、余談|خروج عن الموضوع
+recant|retractarse en público|retratar-se em público|公に主張を撤回する|يتراجع علنًا عن معتقده
+compromise|acuerdo en que ambos ceden|acordo em que os dois lados cedem|妥協、歩み寄り|حل وسط، تنازل من كل طرف
+squabble|riña por tonterías|briga por bobagem|つまらない口げんか|شجار على أمر تافه
+verdict|veredicto|veredito|評決、判断|حكم بعد النظر في الأمر
+concord|concordia, armonía|concórdia, harmonia|調和、一致|وئام واتفاق
+discredit|desacreditar|desacreditar|信用を傷つける|يُفقد شخصًا ثقة الناس
+constituent|elector del distrito de un político|eleitor da região de um político|選挙区の有権者|ناخب في دائرة سياسي
+tyranny|tiranía|tirania|圧政、専制|طغيان، حكم قاسٍ وظالم
+contravene|infringir una regla|infringir uma regra|規則に違反する|يخالف قاعدة
+cogent|convincente, claro y lógico|convincente, claro e lógico|理路整然とした、説得力のある|واضح ومنطقي ومقنع
+dogmatic|dogmático|dogmático|独断的な|يعرض آراءه كأنها حقائق
+manifesto|manifiesto|manifesto|声明書、宣言|بيان علني بالأهداف
+compelling|muy convincente o interesante|muito convincente ou interessante|説得力のある、引き込まれる|مقنع أو شائق جدًا
+democracy|democracia|democracia|民主主義|ديمقراطية، حكم الشعب
+proposition|propuesta o afirmación|proposta ou afirmação|提案、命題|طرح أو عرض للنظر فيه
+testimony|testimonio|depoimento, testemunho|証言|شهادة رسمية
+bigotry|intolerancia, odio al diferente|intolerância, ódio ao diferente|偏狭さ、頑固な差別意識|تعصب، كراهية المختلفين
+mediate|mediar|mediar|仲裁する、間に立つ|يتوسط بين طرفين
+orator|orador|orador|雄弁家、演説者|خطيب مفوّه
+inference|inferencia, conclusión|inferência, conclusão|推論|استنتاج من الأدلة
+premise|premisa|premissa|前提|مقدمة تُبنى عليها الحجة
+persuasive|persuasivo|persuasivo|説得力のある|قادر على الإقناع
+equivocate|responder con ambigüedades|responder com ambiguidades|言葉を濁す|يتهرب من الجواب الواضح
+hypothetical|hipotético|hipotético|仮定の|افتراضي لغرض النقاش
+contradict|contradecir|contradizer|反対のことを言う、矛盾する|يناقض، يقول العكس
+debatable|debatible, discutible|discutível|議論の余地のある|قابل للنقاش
+retract|retractarse de lo dicho|voltar atrás no que disse|発言を撤回する|يسحب قوله
+controvert|rebatir, negar que algo es cierto|contestar, negar que algo é verdade|反論する、真実性を争う|يجادل في صحة أمر
+empirical|empírico, basado en la observación|empírico, baseado na observação|経験や観察に基づく|تجريبي، مبني على الملاحظة
+altercation|altercado|altercação, bate-boca|激しい口論|مشادة كلامية صاخبة
+impugn|impugnar, poner en duda|impugnar, pôr em dúvida|疑問を投げかける、非難する|يشكك في
+candidate|candidato|candidato|候補者|مرشح لوظيفة أو منصب
+skeptic|escéptico|cético|懐疑的な人|متشكك
+equivocal|equívoco, ambiguo|equívoco, ambíguo|どちらにもとれる、あいまいな|يحتمل أكثر من تفسير
+filibuster|discurso largo para frenar una votación|discurso longo para barrar uma votação|議事妨害の長演説|خطاب طويل لتعطيل التصويت
+liberty|libertad|liberdade|自由|حرية
+detractor|detractor|detrator|けなす人、批判者|من ينتقد ويقلل من الشأن
+fallacy|falacia, error de lógica|falácia, erro de lógica|誤った考え、誤謬|مغالطة، اعتقاد أو حجة خاطئة
+controversy|controversia, polémica|controvérsia, polêmica|論争|جدل عام
+polemic|ataque enérgico, escrito o hablado|ataque forte, escrito ou falado|激しい論難|هجوم شديد بالكتابة أو الكلام
+advocate|defender públicamente|defender publicamente|公に支持する、提唱する|يناصر علنًا
+rhetoric|retórica, arte de persuadir|retórica, arte de persuadir|弁論術、修辞|فن الخطابة والإقناع
+overrule|anular una decisión desde arriba|anular uma decisão usando autoridade superior|上の権限で却下する|يلغي قرارًا بسلطة أعلى
+acquiesce|aceptar sin protestar|aceitar sem protestar|黙って従う|يقبل دون اعتراض
+demur|poner reparos con cortesía|fazer objeções com educação|異議を唱える、難色を示す|يعترض بأدب
+litigious|que demanda por todo|que processa por tudo|すぐに訴訟を起こす|سريع اللجوء إلى المحاكم
+assent|asentimiento, aprobación|assentimento, aprovação|同意、承認|موافقة رسمية أو طوعية
+antagonist|antagonista|antagonista|敵対者|خصم أو عدو
+syllogism|silogismo|silogismo|三段論法|قياس منطقي من مقدمتين ونتيجة
+outspoken|que dice lo que piensa|que diz o que pensa|ずけずけ言う、率直な|يقول رأيه بصراحة تامة
+substantiate|probar con hechos|provar com fatos|事実で裏づける|يثبت بالحقائق
+demagogue|demagogo|demagogo|扇動政治家|من يكسب السلطة بإثارة الغضب
+faction|facción|facção|派閥|فئة صغيرة منشقة
+conjecture|conjetura|conjectura|推測、憶測|تخمين بأدلة قليلة
+tenet|principio básico de un grupo|princípio básico de um grupo|信条、主義|مبدأ أساسي لجماعة
+heretic|hereje|herege|異端者|من يرفض المعتقدات السائدة
+disputatious|discutidor|que adora discutir|議論好きな|محب للجدال
+rebuttal|refutación, réplica|refutação, réplica|反論|رد يفنّد ادعاءً
+tenable|defendible|defensável|弁護できる、主張できる|يمكن الدفاع عنه
+nitpick|buscar defectos mínimos|procurar defeitos mínimos|細かいあら探しをする|يتصيد العيوب الصغيرة
+anarchy|anarquía|anarquia|無政府状態|فوضى، غياب الحكومة أو النظام
+diatribe|diatriba, ataque verbal|diatribe, ataque verbal|痛烈な非難|هجوم كلامي مرير
+bias|sesgo, parcialidad|viés, parcialidade|偏り、先入観|تحيز
+imply|dar a entender|dar a entender|それとなく示す、含意する|يلمّح دون تصريح
+parley|negociación entre enemigos|negociação entre inimigos|敵同士の話し合い|محادثات بين أعداء
+ultimatum|ultimátum|ultimato|最後通告|إنذار أخير
+assertion|afirmación segura|afirmação segura|断言、主張|تأكيد، قول واثق
+partisan|partidista|partidário|党派心の強い、一方に偏った|منحاز بشدة لطرف
+dogma|dogma|dogma|教条、独断的な信念|عقيدة لا تقبل النقاش
+justice|justicia|justiça|正義、公正|عدالة
+rebut|rebatir con pruebas|rebater com provas|証拠を挙げて反論する|يفنّد بالأدلة
+sophistry|sofismas, razonamiento falso|sofismas, raciocínio falso|詭弁、へりくつ|سفسطة، استدلال ذكي لكنه باطل
+moot|que ya no tiene caso discutir|que não vale mais discutir|もはや議論する意味のない|لم يعد يستحق البتّ فيه
+casuistry|casuística, moral engañosa|casuística, moral enganosa|道徳上の詭弁|تبرير أخلاقي ذكي ومضلل
+irrefutable|irrefutable|irrefutável|反論できない|لا يمكن دحضه
+polarize|polarizar|polarizar|二極化させる|يقسم إلى طرفين متعارضين
+egalitarian|igualitario|igualitário|平等主義の|يؤمن بالمساواة بين الناس
+dissent|disenso, desacuerdo|dissidência, discordância|反対意見、異議|مخالفة رأي الأغلبية
+referendum|referéndum|referendo|国民投票、住民投票|استفتاء شعبي على مسألة واحدة
+proponent|defensor de una idea|defensor de uma ideia|提唱者、支持者|مؤيد لفكرة
+tangent|cambio repentino de tema|mudança repentina de assunto|話の急な脱線|انتقال مفاجئ إلى موضوع آخر
+unequivocal|inequívoco|inequívoco|明白な、疑いのない|لا لبس فيه
+corroborate|corroborar con pruebas|corroborar com provas|裏づける、確証する|يدعم بالأدلة
+refrain|abstenerse|abster-se, conter-se|差し控える|يمتنع
+injustice|injusticia|injustiça|不正、不当な扱い|ظلم
+concur|estar de acuerdo|concordar|同意する、意見が一致する|يوافق الرأي

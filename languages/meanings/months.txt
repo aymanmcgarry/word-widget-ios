@@ -1,180 +1,180 @@
-windfall|ganancia grande e inesperada|dinheirão inesperado|思いがけない大金
-largesse|generosidad con el dinero|generosidade com dinheiro|気前のよい施し
-tycoon|magnate|magnata|大富豪の実業家
-penury|miseria, pobreza extrema|miséria, pobreza extrema|極貧
-inflation|inflación|inflação|物価の上昇
-thrift|ahorro, buen uso del dinero|economia, bom uso do dinheiro|倹約
-destitute|indigente, sin nada|desamparado, sem nada|極貧の、すべてを失った
-tightwad|tacaño, codo|pão-duro|けちん坊
-mogul|magnate poderoso|magnata poderoso|業界の大物
-nest egg|ahorros para el futuro|economias para o futuro|将来のための蓄え
-breadwinner|quien mantiene a la familia|quem sustenta a família|一家の稼ぎ手
-extort|extorsionar|extorquir|ゆすり取る
-spendthrift|derrochador|gastador, perdulário|浪費家
-creditor|acreedor|credor|債権者
-tariff|arancel|tarifa de importação|関税
-bequeath|heredar, dejar en testamento|deixar em testamento|遺言で残す
-lucre|lucro, ganancia mal vista|lucro, ganho malvisto|金もうけ、もうけ
-heirloom|reliquia familiar|relíquia de família|家宝
-pilfer|robar cosas pequeñas|furtar coisas pequenas|くすねる
-pauper|persona muy pobre|pessoa muito pobre|貧困者
-skinflint|avaro que odia gastar|avarento que odeia gastar|極端なけち
-surcharge|recargo|sobretaxa|追加料金
-bullion|oro o plata en lingotes|ouro ou prata em barras|金や銀の延べ棒
-splurge|darse un lujo|dar-se um luxo|奮発する
-solvency|solvencia, capacidad de pagar|solvência, capacidade de pagar|支払い能力
-bankrupt|en bancarrota|falido|破産した
-jackpot|premio gordo, gran éxito|bolada, grande sucesso|大当たり、大成功
-hoard|acaparar, acumular a escondidas|estocar, acumular às escondidas|ため込む
-austerity|austeridad, recortes de gasto|austeridade, corte de gastos|緊縮
-levy|imponer y cobrar, como un impuesto|impor e cobrar, como um imposto|税などを課す、徴収する
-besotted|perdidamente enamorado|perdidamente apaixonado|恋に夢中になった
-tryst|cita secreta de amantes|encontro secreto de amantes|恋人同士の密会
-swoon|desfallecer de amor o alegría|quase desmaiar de amor ou alegria|うっとりして気が遠くなる
-tantalize|tentar con algo inalcanzable|tentar com algo inalcançável|手の届かないものでじらす
-chivalry|caballerosidad|cavalheirismo|騎士道精神、礼節
-enchant|encantar, llenar de alegría|encantar, encher de alegria|うっとりさせる、魅了する
-suitor|pretendiente|pretendente|求婚者
-matrimony|matrimonio|matrimônio|結婚、婚姻
-enamored|encantado, enamorado|encantado, apaixonado|魅了された、恋している
-soul mate|alma gemela|alma gêmea|心がぴったり合う人
-betrothed|comprometido en matrimonio|noivo, prometido em casamento|婚約した
-amorous|amoroso, lleno de deseo|amoroso, cheio de desejo|恋心を示す、色っぽい
-smooch|besuquear|dar uma beijoca|キスする
-courtship|noviazgo, cortejo|namoro, corte|求愛、結婚前の交際
-infatuated|encaprichado, ciego de amor|cego de paixão|のぼせ上がった
-bashful|vergonzoso, tímido|envergonhado, tímido|恥ずかしがりの
-heartthrob|galán, ídolo de muchas|galã, ídolo de muitas|女性を魅了する男性、アイドル
-coquettish|coqueto|sedutor, cheio de charme|思わせぶりな
-sultry|bochornoso, o sensual|abafado, ou sensual|蒸し暑い、色気のある
-devotion|devoción, amor y lealtad|devoção, amor e lealdade|献身、深い愛情
-nuzzle|acariciar con la nariz|fazer carinho com o nariz|鼻をすり寄せる
-coy|tímido, o que se hace el tímido|tímido, ou que se faz de tímido|恥ずかしそうな、はにかんで見せる
-woo|cortejar, conquistar|cortejar, conquistar|求愛する、支持を求める
-jilt|dejar plantado a un amor|largar um amor de repente|恋人を突然捨てる
-nuptial|nupcial|nupcial|結婚の、婚礼の
-endearment|palabra o frase cariñosa|palavra ou frase carinhosa|愛情を込めた言葉
-beau|novio, en habla antigua|namorado, em fala antiga|古い言い方で恋人の男性
-heartbreak|corazón roto, pena de amor|coração partido, dor de amor|失恋などの深い悲しみ
-embrace|abrazar|abraçar|抱きしめる
-beloved|muy querido, amado|muito querido, amado|最愛の
-blustery|con viento fuerte y ruidoso|com vento forte e barulhento|風が激しく吹き荒れる
-cloudburst|chaparrón repentino|pancada de chuva repentina|突然の豪雨
-cirrus|cirro, nube alta y delgada|cirro, nuvem alta e fina|巻雲、すじ雲
-frigid|helado, muy frío|gélido, muito frio|極寒の
-blizzard|ventisca, tormenta de nieve|nevasca|猛吹雪
-icicle|carámbano|pingente de gelo|つらら
-gust|ráfaga|rajada de vento|突風
-slush|nieve medio derretida|neve meio derretida|半解けの雪
-thaw|descongelarse|descongelar|解ける
-drench|empapar|encharcar, ensopar|ずぶぬれにする
-typhoon|tifón|tufão|台風
-haze|neblina, bruma|névoa seca, bruma|もや、かすみ
-nippy|fresco, tirando a frío|friozinho|肌寒い
-forecast|pronóstico|previsão|予報、予測
-thunderclap|trueno|trovão, estrondo|雷鳴のひととどろき
-barometer|barómetro|barômetro|気圧計
-heat wave|ola de calor|onda de calor|熱波、猛暑続き
-muggy|bochornoso, húmedo y caluroso|abafado, quente e úmido|蒸し暑い
-sleet|aguanieve|chuva com neve|みぞれ
-temperate|templado, de clima suave|temperado, de clima ameno|温暖な、温和な
-soggy|empapado y blando|encharcado e mole|水っぽくふやけた
-humid|húmedo|úmido|湿度の高い
-snowdrift|montón de nieve hecho por el viento|monte de neve feito pelo vento|雪の吹きだまり
-torrent|torrente|torrente, enxurrada|激流
-sweltering|sofocante de calor|quente de sufocar|うだるように暑い
-sodden|empapado por completo|completamente encharcado|びしょぬれの
-breezy|con brisa, o alegre y relajado|com brisa, ou alegre e relaxado|そよ風の吹く、陽気な
-scorching|abrasador|escaldante|焼けつくように暑い
-updraft|corriente de aire que sube|corrente de ar que sobe|上昇気流
-cumulus|cúmulo, nube blanca y esponjosa|cúmulo, nuvem branca e fofa|積雲、綿雲
-odyssey|odisea, viaje lleno de aventuras|odisseia, viagem cheia de aventuras|冒険に満ちた長い旅
-saunter|pasear sin prisa|passear sem pressa|のんびり歩く
-wayfarer|caminante, viajero a pie|andarilho, viajante a pé|徒歩の旅人
-memento|recuerdo, objeto que hace recordar|lembrança, objeto que faz recordar|思い出の品
-roam|vagar sin rumbo fijo|vagar sem rumo fixo|歩き回る、放浪する
-amble|caminar tranquilamente|caminhar tranquilamente|ゆっくり歩く
-gangway|pasarela para abordar un barco|passarela para embarcar no navio|船のタラップ
-hostel|hostal, alojamiento barato|albergue, hospedagem barata|相部屋の安い宿
-voyage|viaje largo por mar o por el espacio|longa viagem por mar ou espaço|航海、宇宙の旅
-frontier|frontera, límite de lo conocido|fronteira, limite do conhecido|辺境、最前線
-thoroughfare|vía principal|via principal|大通り
-souvenir|recuerdo de un viaje|lembrancinha de viagem|旅のみやげ
-cosmopolitan|cosmopolita|cosmopolita|国際的な
-jet lag|cansancio por cambio de horario|cansaço pela mudança de fuso|時差ぼけ
-detour|desvío, camino más largo|desvio, caminho mais longo|回り道、迂回
-trek|caminata larga y pesada|caminhada longa e difícil|長く苦しい徒歩旅行
-jaunt|paseo corto y divertido|passeio curto e divertido|気軽な小旅行
-expedition|expedición|expedição|探検、遠征
-traverse|atravesar|atravessar|横断する
-stowaway|polizón|passageiro clandestino|密航者
-caravan|caravana|caravana|隊商
-landmark|punto de referencia fácil de ver|ponto de referência fácil de ver|目印となる建物や地形
-rove|recorrer sin plan fijo|perambular sem plano fixo|あてもなく広く旅する
-cartography|cartografía, hacer mapas|cartografia, fazer mapas|地図作り
-excursion|excursión|excursão|小旅行、遠足
-trudge|caminar con pasos pesados|andar com passos pesados|重い足取りで歩く
-outpost|puesto lejano|posto distante|辺境の小さな拠点
-pilgrimage|peregrinación|peregrinação|巡礼、聖地への旅
-concierge|conserje de hotel|concierge, atendente de hotel|ホテルの接客係
-layover|escala entre vuelos|escala entre voos|乗り継ぎの待ち時間
-alibi|coartada|álibi|アリバイ、現場不在証明
-loophole|laguna legal|brecha na lei|法の抜け穴
-acquit|absolver|absolver|無罪とする
-exculpatory|que ayuda a probar la inocencia|que ajuda a provar a inocência|無罪を示す
-precedent|precedente|precedente|判例、先例
-plaintiff|demandante|autor da ação|原告
-abet|ayudar a cometer un delito|ajudar a cometer um crime|悪事を手助けする
-statute|ley escrita|lei escrita|制定法、法令
-libel|difamación por escrito|difamação por escrito|文書による名誉毀損
-forgery|falsificación|falsificação|偽造、偽造品
-parole|libertad condicional|liberdade condicional|仮釈放
-jurisdiction|jurisdicción|jurisdição|管轄、司法権
-incriminate|incriminar|incriminar|有罪に見せる
-testify|testificar|depor, testemunhar|法廷で証言する
-culprit|culpable, autor de algo malo|culpado, autor de algo errado|犯人、張本人
-subpoena|citatorio judicial|intimação judicial|召喚状
-injunction|orden judicial de hacer o no hacer algo|ordem judicial de fazer ou não algo|裁判所の差し止め命令
-bail|fianza|fiança|保釈金
-affidavit|declaración jurada por escrito|declaração juramentada por escrito|宣誓供述書
-deposition|declaración bajo juramento antes del juicio|depoimento juramentado antes do julgamento|裁判前の宣誓証言
-arraign|llevar ante el juez para oír los cargos|levar ao juiz para ouvir a acusação|罪状認否のため出廷させる
-slander|calumnia hablada|calúnia falada|口頭による名誉毀損
-perjury|perjurio, mentir bajo juramento|perjúrio, mentir sob juramento|偽証
-accomplice|cómplice|cúmplice|共犯者
-misdemeanor|delito menor|delito leve|軽犯罪
-hearsay|testimonio de oídas|algo que se ouviu dizer|また聞き、伝聞
-tribunal|tribunal que resuelve una disputa|tribunal que julga uma disputa|裁定機関、審判所
-amnesty|amnistía|anistia|恩赦
-magistrate|juez de casos menores|juiz de casos menores|軽い事件を扱う判事
-larceny|robo, hurto|furto|窃盗
-maritime|marítimo|marítimo|海の、海運の
-undertow|corriente que jala mar adentro|corrente submarina que puxa para longe da praia|沖へ引く流れ、引き波
-adrift|a la deriva|à deriva|漂流している
-buccaneer|bucanero, pirata del Caribe|bucaneiro, pirata do Caribe|カリブ海の海賊
-hull|casco de un barco|casco de navio|船体
-billow|inflarse con el viento|inflar-se com o vento|風をはらんでふくらむ
-rudder|timón|leme|船のかじ
-whitecap|ola con espuma en la cresta|onda com espuma na crista|白波
-anchorage|fondeadero|ancoradouro|停泊地
-harbor|puerto|porto|港
-buoy|boya|boia|ブイ、浮標
-breakwater|rompeolas|quebra-mar|防波堤
-crustacean|crustáceo|crustáceo|甲殻類
-regatta|regata|regata|ボートレース大会
-leeward|a sotavento, protegido del viento|a sotavento, protegido do vento|風下の
-kelp|alga marina grande y parda|alga marinha grande e marrom|コンブなどの大型海藻
-castaway|náufrago|náufrago|難破して取り残された人
-mariner|marinero|marinheiro|船乗り
-landlubber|quien no sabe de barcos|quem não entende de barcos|海に不慣れな人
-wharf|muelle|cais|波止場、埠頭
-plankton|plancton|plâncton|プランクトン
-helm|timón, mando de un barco|timão, comando do navio|舵輪、かじを取る装置
-capsize|volcarse en el agua|virar na água|転覆する
-armada|gran flota de guerra|grande frota de guerra|大艦隊
-schooner|goleta, velero de dos o más mástiles|escuna, veleiro de dois ou mais mastros|2本以上の帆柱の帆船
-abyss|abismo|abismo|底知れぬ深い穴
-submerge|sumergir|submergir|水中に沈む、沈める
-keel|quilla|quilha|船の竜骨
-starboard|estribor, lado derecho de un barco|estibordo, lado direito do navio|船の右舷
-maroon|dejar varado a alguien|deixar alguém ilhado|置き去りにする
+windfall|ganancia grande e inesperada|dinheirão inesperado|思いがけない大金|مبلغ كبير غير متوقع
+largesse|generosidad con el dinero|generosidade com dinheiro|気前のよい施し|عطاء سخي، غالبًا بالمال
+tycoon|magnate|magnata|大富豪の実業家|من جمع ثروة من الأعمال
+penury|miseria, pobreza extrema|miséria, pobreza extrema|極貧|فقر مدقع
+inflation|inflación|inflação|物価の上昇|تضخم، ارتفاع عام في الأسعار
+thrift|ahorro, buen uso del dinero|economia, bom uso do dinheiro|倹約|اقتصاد، حرص في إنفاق المال
+destitute|indigente, sin nada|desamparado, sem nada|極貧の、すべてを失った|معدم بلا مال أو طعام أو مأوى
+tightwad|tacaño, codo|pão-duro|けちん坊|بخيل
+mogul|magnate poderoso|magnata poderoso|業界の大物|رجل أعمال ثري ونافذ
+nest egg|ahorros para el futuro|economias para o futuro|将来のための蓄え|مدخرات للمستقبل
+breadwinner|quien mantiene a la familia|quem sustenta a família|一家の稼ぎ手|معيل الأسرة
+extort|extorsionar|extorquir|ゆすり取る|يبتزّ المال بالتهديد
+spendthrift|derrochador|gastador, perdulário|浪費家|مبذّر
+creditor|acreedor|credor|債権者|دائن
+tariff|arancel|tarifa de importação|関税|رسم جمركي على بضائع مستوردة
+bequeath|heredar, dejar en testamento|deixar em testamento|遺言で残す|يورّث بوصية
+lucre|lucro, ganancia mal vista|lucro, ganho malvisto|金もうけ、もうけ|ربح يُنظر إليه بشيء من الازدراء
+heirloom|reliquia familiar|relíquia de família|家宝|إرث عائلي ثمين
+pilfer|robar cosas pequeñas|furtar coisas pequenas|くすねる|يسرق أشياء صغيرة
+pauper|persona muy pobre|pessoa muito pobre|貧困者|شخص شديد الفقر
+skinflint|avaro que odia gastar|avarento que odeia gastar|極端なけち|من يكره الإنفاق
+surcharge|recargo|sobretaxa|追加料金|رسم إضافي على السعر
+bullion|oro o plata en lingotes|ouro ou prata em barras|金や銀の延べ棒|سبائك ذهب أو فضة
+splurge|darse un lujo|dar-se um luxo|奮発する|ينفق بسخاء ليدلل نفسه
+solvency|solvencia, capacidad de pagar|solvência, capacidade de pagar|支払い能力|القدرة على سداد الديون
+bankrupt|en bancarrota|falido|破産した|مفلس
+jackpot|premio gordo, gran éxito|bolada, grande sucesso|大当たり、大成功|جائزة كبرى أو نجاح باهر
+hoard|acaparar, acumular a escondidas|estocar, acumular às escondidas|ため込む|يكتنز ويخبئ كمية كبيرة
+austerity|austeridad, recortes de gasto|austeridade, corte de gastos|緊縮|تقشف، فترة خفض للإنفاق
+levy|imponer y cobrar, como un impuesto|impor e cobrar, como um imposto|税などを課す、徴収する|يفرض ويجبي، كالضريبة
+besotted|perdidamente enamorado|perdidamente apaixonado|恋に夢中になった|متيّم إلى حدّ الحماقة
+tryst|cita secreta de amantes|encontro secreto de amantes|恋人同士の密会|لقاء سري بين حبيبين
+swoon|desfallecer de amor o alegría|quase desmaiar de amor ou alegria|うっとりして気が遠くなる|يكاد يغمى عليه حبًا أو فرحًا
+tantalize|tentar con algo inalcanzable|tentar com algo inalcançável|手の届かないものでじらす|يشوّق بشيء بعيد المنال
+chivalry|caballerosidad|cavalheirismo|騎士道精神、礼節|شهامة، شجاعة ونبل
+enchant|encantar, llenar de alegría|encantar, encher de alegria|うっとりさせる、魅了する|يملأ شخصًا بالبهجة
+suitor|pretendiente|pretendente|求婚者|خاطب، من يرجو الزواج
+matrimony|matrimonio|matrimônio|結婚、婚姻|زواج، حياة زوجية
+enamored|encantado, enamorado|encantado, apaixonado|魅了された、恋している|مفتون أو واقع في الحب
+soul mate|alma gemela|alma gêmea|心がぴったり合う人|توأم الروح
+betrothed|comprometido en matrimonio|noivo, prometido em casamento|婚約した|مخطوب
+amorous|amoroso, lleno de deseo|amoroso, cheio de desejo|恋心を示す、色っぽい|غرامي، يبدي رغبة عاطفية
+smooch|besuquear|dar uma beijoca|キスする|يقبّل
+courtship|noviazgo, cortejo|namoro, corte|求愛、結婚前の交際|فترة التعارف قبل الزواج
+infatuated|encaprichado, ciego de amor|cego de paixão|のぼせ上がった|منجرف في حب قصير وأحمق
+bashful|vergonzoso, tímido|envergonhado, tímido|恥ずかしがりの|سريع الخجل
+heartthrob|galán, ídolo de muchas|galã, ídolo de muitas|女性を魅了する男性、アイドル|رجل يفتن الكثيرين
+coquettish|coqueto|sedutor, cheio de charme|思わせぶりな|يغازل بدلال
+sultry|bochornoso, o sensual|abafado, ou sensual|蒸し暑い、色気のある|حارّ ورطب، أو مثير بهدوء
+devotion|devoción, amor y lealtad|devoção, amor e lealdade|献身、深い愛情|حب عميق وإخلاص
+nuzzle|acariciar con la nariz|fazer carinho com o nariz|鼻をすり寄せる|يلامس بأنفه بلطف
+coy|tímido, o que se hace el tímido|tímido, ou que se faz de tímido|恥ずかしそうな、はにかんで見せる|خجول أو يتظاهر بالخجل
+woo|cortejar, conquistar|cortejar, conquistar|求愛する、支持を求める|يسعى لكسب حب شخص أو تأييده
+jilt|dejar plantado a un amor|largar um amor de repente|恋人を突然捨てる|يهجر حبيبه فجأة
+nuptial|nupcial|nupcial|結婚の、婚礼の|زوجي، يتعلق بالزواج أو العرس
+endearment|palabra o frase cariñosa|palavra ou frase carinhosa|愛情を込めた言葉|كلمة حب أو تدليل
+beau|novio, en habla antigua|namorado, em fala antiga|古い言い方で恋人の男性|حبيب، بتعبير قديم
+heartbreak|corazón roto, pena de amor|coração partido, dor de amor|失恋などの深い悲しみ|انكسار القلب، غالبًا من فقدان الحب
+embrace|abrazar|abraçar|抱きしめる|يعانق
+beloved|muy querido, amado|muito querido, amado|最愛の|محبوب جدًا
+blustery|con viento fuerte y ruidoso|com vento forte e barulhento|風が激しく吹き荒れる|ذو ريح قوية وصاخبة
+cloudburst|chaparrón repentino|pancada de chuva repentina|突然の豪雨|هطول مفاجئ وغزير للمطر
+cirrus|cirro, nube alta y delgada|cirro, nuvem alta e fina|巻雲、すじ雲|سحاب رقيق عالٍ كالخيوط
+frigid|helado, muy frío|gélido, muito frio|極寒の|شديد البرودة
+blizzard|ventisca, tormenta de nieve|nevasca|猛吹雪|عاصفة ثلجية شديدة
+icicle|carámbano|pingente de gelo|つらら|كتلة جليد متدلية مدببة
+gust|ráfaga|rajada de vento|突風|هبّة ريح مفاجئة
+slush|nieve medio derretida|neve meio derretida|半解けの雪|ثلج نصف ذائب
+thaw|descongelarse|descongelar|解ける|يذوب بعد التجمد
+drench|empapar|encharcar, ensopar|ずぶぬれにする|يبلّل بالكامل
+typhoon|tifón|tufão|台風|تيفون، عاصفة عنيفة في المحيط الهادئ
+haze|neblina, bruma|névoa seca, bruma|もや、かすみ|غبار أو دخان يعكّر الهواء
+nippy|fresco, tirando a frío|friozinho|肌寒い|بارد قليلًا
+forecast|pronóstico|previsão|予報、予測|توقع لما سيأتي
+thunderclap|trueno|trovão, estrondo|雷鳴のひととどろき|قصف رعد مفرد
+barometer|barómetro|barômetro|気圧計|بارومتر، أداة لقياس ضغط الهواء
+heat wave|ola de calor|onda de calor|熱波、猛暑続き|موجة حرّ
+muggy|bochornoso, húmedo y caluroso|abafado, quente e úmido|蒸し暑い|حارّ ورطب بشكل مزعج
+sleet|aguanieve|chuva com neve|みぞれ|مطر نصف متجمد
+temperate|templado, de clima suave|temperado, de clima ameno|温暖な、温和な|معتدل، لا شديد الحر ولا البرد
+soggy|empapado y blando|encharcado e mole|水っぽくふやけた|مبلل ورخو بشكل مزعج
+humid|húmedo|úmido|湿度の高い|رطب، كثير بخار الماء
+snowdrift|montón de nieve hecho por el viento|monte de neve feito pelo vento|雪の吹きだまり|كومة ثلج جمعتها الريح
+torrent|torrente|torrente, enxurrada|激流|سيل قوي وسريع
+sweltering|sofocante de calor|quente de sufocar|うだるように暑い|شديد الحر بشكل مرهق
+sodden|empapado por completo|completamente encharcado|びしょぬれの|مشبع بالماء
+breezy|con brisa, o alegre y relajado|com brisa, ou alegre e relaxado|そよ風の吹く、陽気な|ذو نسيم لطيف، أو مرح ومسترخٍ
+scorching|abrasador|escaldante|焼けつくように暑い|حارّ إلى حدّ الاحتراق
+updraft|corriente de aire que sube|corrente de ar que sobe|上昇気流|تيار هواء صاعد
+cumulus|cúmulo, nube blanca y esponjosa|cúmulo, nuvem branca e fofa|積雲、綿雲|سحاب أبيض منتفخ مسطح القاعدة
+odyssey|odisea, viaje lleno de aventuras|odisseia, viagem cheia de aventuras|冒険に満ちた長い旅|رحلة طويلة مليئة بالمغامرات
+saunter|pasear sin prisa|passear sem pressa|のんびり歩く|يمشي ببطء واسترخاء
+wayfarer|caminante, viajero a pie|andarilho, viajante a pé|徒歩の旅人|عابر سبيل، مسافر سيرًا
+memento|recuerdo, objeto que hace recordar|lembrança, objeto que faz recordar|思い出の品|تذكار لشخص أو شيء
+roam|vagar sin rumbo fijo|vagar sem rumo fixo|歩き回る、放浪する|يتجول دون طريق محدد
+amble|caminar tranquilamente|caminhar tranquilamente|ゆっくり歩く|يمشي على مهل
+gangway|pasarela para abordar un barco|passarela para embarcar no navio|船のタラップ|جسر متحرك للصعود إلى سفينة
+hostel|hostal, alojamiento barato|albergue, hospedagem barata|相部屋の安い宿|نُزُل رخيص، غالبًا بغرف مشتركة
+voyage|viaje largo por mar o por el espacio|longa viagem por mar ou espaço|航海、宇宙の旅|رحلة طويلة في البحر أو الفضاء
+frontier|frontera, límite de lo conocido|fronteira, limite do conhecido|辺境、最前線|تخوم الأرض المأهولة أو المعروفة
+thoroughfare|vía principal|via principal|大通り|طريق رئيسي
+souvenir|recuerdo de un viaje|lembrancinha de viagem|旅のみやげ|تذكار من مكان
+cosmopolitan|cosmopolita|cosmopolita|国際的な|يألف الناس من بلدان كثيرة
+jet lag|cansancio por cambio de horario|cansaço pela mudança de fuso|時差ぼけ|إرهاق اختلاف التوقيت بعد السفر
+detour|desvío, camino más largo|desvio, caminho mais longo|回り道、迂回|طريق بديل أطول
+trek|caminata larga y pesada|caminhada longa e difícil|長く苦しい徒歩旅行|مسيرة طويلة وشاقة
+jaunt|paseo corto y divertido|passeio curto e divertido|気軽な小旅行|نزهة قصيرة وممتعة
+expedition|expedición|expedição|探検、遠征|رحلة طويلة منظمة لهدف
+traverse|atravesar|atravessar|横断する|يعبر منطقة
+stowaway|polizón|passageiro clandestino|密航者|من يختبئ في مركبة ليسافر مجانًا
+caravan|caravana|caravana|隊商|قافلة، غالبًا على الجمال
+landmark|punto de referencia fácil de ver|ponto de referência fácil de ver|目印となる建物や地形|معلم بارز تسهل ملاحظته
+rove|recorrer sin plan fijo|perambular sem plano fixo|あてもなく広く旅する|يرتحل كثيرًا دون خطة
+cartography|cartografía, hacer mapas|cartografia, fazer mapas|地図作り|رسم الخرائط
+excursion|excursión|excursão|小旅行、遠足|رحلة قصيرة للمتعة
+trudge|caminar con pasos pesados|andar com passos pesados|重い足取りで歩く|يمشي ببطء بخطى ثقيلة
+outpost|puesto lejano|posto distante|辺境の小さな拠点|موقع صغير بعيد عن غيره
+pilgrimage|peregrinación|peregrinação|巡礼、聖地への旅|رحلة إلى مكان مقدس أو خاص
+concierge|conserje de hotel|concierge, atendente de hotel|ホテルの接客係|موظف فندق يساعد النزلاء
+layover|escala entre vuelos|escala entre voos|乗り継ぎの待ち時間|انتظار بين رحلتين جويتين
+alibi|coartada|álibi|アリバイ、現場不在証明|دليل على الوجود بعيدًا وقت الجريمة
+loophole|laguna legal|brecha na lei|法の抜け穴|ثغرة للتهرب من قاعدة
+acquit|absolver|absolver|無罪とする|يحكم ببراءته
+exculpatory|que ayuda a probar la inocencia|que ajuda a provar a inocência|無罪を示す|يميل إلى تبرئة شخص
+precedent|precedente|precedente|判例、先例|سابقة قضائية
+plaintiff|demandante|autor da ação|原告|المدّعي في قضية
+abet|ayudar a cometer un delito|ajudar a cometer um crime|悪事を手助けする|يعين شخصًا على فعل خاطئ
+statute|ley escrita|lei escrita|制定法、法令|قانون مكتوب
+libel|difamación por escrito|difamação por escrito|文書による名誉毀損|تشهير كتابي كاذب
+forgery|falsificación|falsificação|偽造、偽造品|تزوير، أو نسخة مزورة
+parole|libertad condicional|liberdade condicional|仮釈放|إفراج مشروط مبكر
+jurisdiction|jurisdicción|jurisdição|管轄、司法権|نطاق اختصاص السلطة
+incriminate|incriminar|incriminar|有罪に見せる|يجعل شخصًا يبدو مذنبًا
+testify|testificar|depor, testemunhar|法廷で証言する|يشهد أمام المحكمة
+culprit|culpable, autor de algo malo|culpado, autor de algo errado|犯人、張本人|الجاني، من ارتكب الخطأ
+subpoena|citatorio judicial|intimação judicial|召喚状|أمر مكتوب بالحضور إلى المحكمة
+injunction|orden judicial de hacer o no hacer algo|ordem judicial de fazer ou não algo|裁判所の差し止め命令|أمر قضائي بفعل شيء أو وقفه
+bail|fianza|fiança|保釈金|كفالة لإطلاق سراح متهم
+affidavit|declaración jurada por escrito|declaração juramentada por escrito|宣誓供述書|إفادة مكتوبة تحت القسم
+deposition|declaración bajo juramento antes del juicio|depoimento juramentado antes do julgamento|裁判前の宣誓証言|شهادة تحت القسم قبل المحاكمة
+arraign|llevar ante el juez para oír los cargos|levar ao juiz para ouvir a acusação|罪状認否のため出廷させる|يحضر متهمًا ليسمع التهمة في المحكمة
+slander|calumnia hablada|calúnia falada|口頭による名誉毀損|افتراء شفهي يضر بشخص
+perjury|perjurio, mentir bajo juramento|perjúrio, mentir sob juramento|偽証|شهادة زور
+accomplice|cómplice|cúmplice|共犯者|شريك في جريمة
+misdemeanor|delito menor|delito leve|軽犯罪|جنحة، جريمة أقل خطورة
+hearsay|testimonio de oídas|algo que se ouviu dizer|また聞き、伝聞|كلام منقول، لا معرفة مباشرة
+tribunal|tribunal que resuelve una disputa|tribunal que julga uma disputa|裁定機関、審判所|هيئة للفصل في نزاع
+amnesty|amnistía|anistia|恩赦|عفو رسمي عن مجموعة
+magistrate|juez de casos menores|juiz de casos menores|軽い事件を扱う判事|قاضٍ ينظر في القضايا الصغيرة
+larceny|robo, hurto|furto|窃盗|جريمة سرقة ممتلكات الغير
+maritime|marítimo|marítimo|海の、海運の|بحري، يتعلق بالبحر أو الملاحة
+undertow|corriente que jala mar adentro|corrente submarina que puxa para longe da praia|沖へ引く流れ、引き波|تيار يسحب بعيدًا عن الشاطئ
+adrift|a la deriva|à deriva|漂流している|عائم بلا توجيه
+buccaneer|bucanero, pirata del Caribe|bucaneiro, pirata do Caribe|カリブ海の海賊|قرصان من البحر الكاريبي
+hull|casco de un barco|casco de navio|船体|بدن السفينة
+billow|inflarse con el viento|inflar-se com o vento|風をはらんでふくらむ|ينتفخ في الريح
+rudder|timón|leme|船のかじ|دفّة توجيه القارب
+whitecap|ola con espuma en la cresta|onda com espuma na crista|白波|موجة يعلوها الزبد
+anchorage|fondeadero|ancoradouro|停泊地|مرسى آمن للسفن
+harbor|puerto|porto|港|ميناء محمي للسفن
+buoy|boya|boia|ブイ、浮標|عوّامة مربوطة إلى القاع
+breakwater|rompeolas|quebra-mar|防波堤|حاجز يحمي الساحل من الأمواج
+crustacean|crustáceo|crustáceo|甲殻類|حيوان قشري كالسلطعون
+regatta|regata|regata|ボートレース大会|سلسلة سباقات قوارب
+leeward|a sotavento, protegido del viento|a sotavento, protegido do vento|風下の|في الجانب المحمي من الريح
+kelp|alga marina grande y parda|alga marinha grande e marrom|コンブなどの大型海藻|عشب بحري بني كبير
+castaway|náufrago|náufrago|難破して取り残された人|من تقطعت به السبل بعد غرق سفينة
+mariner|marinero|marinheiro|船乗り|بحّار
+landlubber|quien no sabe de barcos|quem não entende de barcos|海に不慣れな人|شخص غير معتاد على السفن
+wharf|muelle|cais|波止場、埠頭|رصيف تحميل السفن وتفريغها
+plankton|plancton|plâncton|プランクトン|عوالق، كائنات دقيقة في الماء
+helm|timón, mando de un barco|timão, comando do navio|舵輪、かじを取る装置|عجلة أو ذراع قيادة السفينة
+capsize|volcarse en el agua|virar na água|転覆する|ينقلب في الماء
+armada|gran flota de guerra|grande frota de guerra|大艦隊|أسطول حربي كبير
+schooner|goleta, velero de dos o más mástiles|escuna, veleiro de dois ou mais mastros|2本以上の帆柱の帆船|سفينة شراعية بصاريين أو أكثر
+abyss|abismo|abismo|底知れぬ深い穴|هاوية تبدو بلا قرار
+submerge|sumergir|submergir|水中に沈む、沈める|يغمر أو يغوص تحت الماء
+keel|quilla|quilha|船の竜骨|العارضة الطويلة أسفل السفينة
+starboard|estribor, lado derecho de un barco|estibordo, lado direito do navio|船の右舷|الجانب الأيمن من السفينة
+maroon|dejar varado a alguien|deixar alguém ilhado|置き去りにする|يترك شخصًا في مكان معزول

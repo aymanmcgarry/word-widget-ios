@@ -99,7 +99,7 @@ struct SettingsScreen: View {
                 Text(value).font(.sora(14.5, isLocked ? .semibold : .medium)).multilineTextAlignment(.trailing)
                     .foregroundStyle(isLocked ? gold : .white)
             }
-            Image(systemName: isLocked ? "lock.fill" : "chevron.right").font(.system(size: 13, weight: .semibold))
+            Image(systemName: isLocked ? "lock.fill" : "chevron.forward").font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(isLocked ? gold : .white).accessibilityHidden(true)
         }
         .padding(.horizontal, 18).padding(.vertical, 8).frame(minHeight: 54)
@@ -231,11 +231,14 @@ struct PrivacyScreen: View {
 }
 
 struct LicensesScreen: View {
-    private let text = Bundle.main.url(forResource: "Licenses", withExtension: "txt").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+    /// The second file comes with the version that has Arabic letters.
+    private let text = ["Licenses", "LicensesArabic"]
+        .compactMap { Bundle.main.url(forResource: $0, withExtension: "txt").flatMap { try? String(contentsOf: $0, encoding: .utf8) } }
+        .joined(separator: "\n\n")
 
     var body: some View {
         Page(title: "Licenses") {
-            Text(text).font(.system(size: 14)).textSelection(.enabled).padding(.horizontal, 28).padding(.vertical, 12)
+            Text(text).font(.system(size: 14)).textSelection(.enabled).english().padding(.horizontal, 28).padding(.vertical, 12)
         }
     }
 }

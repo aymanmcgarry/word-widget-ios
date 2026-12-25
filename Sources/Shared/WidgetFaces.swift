@@ -23,7 +23,7 @@ struct HomeFace: View {
                 .padding(.top, size == .large ? 22 : 5)
             if size == .large || asks {
                 Text(word.example)
-                    .font(.soraFixed(size == .small ? 13 : 15, .medium)).lineLimit(size == .small ? 3 : 2).minimumScaleFactor(0.75)
+                    .font(.soraFixed(size == .small ? 13 : 15, .medium, english: true)).lineLimit(size == .small ? 3 : 2).minimumScaleFactor(0.75).english()
                     .padding(.top, size == .large ? 8 : 3)
             }
         }
@@ -40,7 +40,7 @@ struct LockFace: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(word.text).font(.system(size: 19, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6).widgetAccentable()
+            Text(word.text).font(.system(size: 19, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6).english().widgetAccentable()
             Group { if asks { Text("What does it mean?") } else { Text(word.meaning) } }
                 .font(.system(size: 14, weight: .medium)).lineLimit(2).minimumScaleFactor(0.8)
         }

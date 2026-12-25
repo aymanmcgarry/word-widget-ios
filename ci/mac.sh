@@ -1,6 +1,6 @@
 #!/bin/bash
 # Everything the robots check, on one Mac: `bash ci/mac.sh 26` or `bash ci/mac.sh 27`.
-# The second line of ci/mac-run.txt picks the steps ("all" for every one), and the third, if there is one, single tests.
+# The second line of ci/mac-run.txt picks the steps ("all" for every one but "arabic"), and the third, if there is one, single tests.
 set -uo pipefail
 MAC=$1
 STEPS=$(sed -n 2p ci/mac-run.txt)
@@ -36,7 +36,7 @@ shoot() {
 tests() {
   local name=$1; shift
   local args=(); for t in "$@"; do args+=("-only-testing:$t"); done
-  xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination "id=$ID" -derivedDataPath build -parallel-testing-enabled NO \
+  xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination "id=$ID" -derivedDataPath "${BUILD:-build}" -parallel-testing-enabled NO \
     "${args[@]}" -resultBundlePath "$name.xcresult" > "results/$name.log" 2>&1 || FAILED+=("tests $name")
   grep -E "error:|Test Case.*(passed|failed|skipped)|^AUDIT|^TIMED" "results/$name.log"
   xcrun xcresulttool export attachments --path "$name.xcresult" --output-path "results/$name-pictures" > /dev/null 2>&1
@@ -49,11 +49,13 @@ tests() {
 
 done_with() { xcrun simctl shutdown "$ID" > /dev/null 2>&1; }
 
+if [ "$STEPS" != arabic ]; then
 xcodebuild build-for-testing -project Duskword.xcodeproj -scheme Duskword -destination "generic/platform=iOS Simulator" -derivedDataPath build \
   CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO > results/build.log 2>&1
 BUILT=$?
 grep -E "error:|warning: .*(Sources|Tests)|\*\*" results/build.log | sort -u | head -60
 [ $BUILT -eq 0 ] || exit 1
+fi
 
 if [ "$MAC" = 26 ]; then NOW=26-2; else NOW=27-2; fi
 
@@ -121,11 +123,48 @@ else
     for leftover in topicsOn settingsPlus plusYearly daysAhead pictureTime; do
       if strings -a "$MADE/Duskword" | grep -q "$leftover"; then FAILED+=("test leftovers in the release: $leftover"); fi
     done
+    # Version 1 is English only.
+    find "$MADE" \( -name "ar.lproj" -o -name "meanings-*" -o -name "ReadexPro*" \) | grep -q . && FAILED+=("another language in the release")
     find "$MADE" -type f | sed "s#$MADE/##" | sort > results/release-files.txt
     { strings -a "$MADE/Duskword"; strings -a "$MADE/PlugIns/DuskwordWidget.appex/DuskwordWidget"; } | grep -oE "(https?|mailto):[^ \"]+" | sort -u > results/release-links.txt
     while read -r link; do
       [[ $link == http* ]] && echo "$(curl -sL -o /dev/null -m 30 -w '%{http_code}' "$link") $link"
     done < results/release-links.txt | tee results/links-checked.txt
+  fi
+fi
+
+# Only when asked for by name: the version with other languages in it, which is not the one that goes out first. Last, because it changes the project.
+if [[ " $STEPS " == *" arabic "* ]]; then
+  python3 scripts/languages.py --write && xcodegen generate --quiet --spec project-languages.yml || FAILED+=("languages")
+  export BUILD=arabic TEST_RUNNER_ARABIC=1
+  APP=arabic/Build/Products/Debug-iphonesimulator/Duskword.app
+  xcodebuild build-for-testing -project Duskword.xcodeproj -scheme Duskword -destination "generic/platform=iOS Simulator" -derivedDataPath arabic \
+    CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO > results/arabic-build.log 2>&1 || FAILED+=("build with languages")
+  grep -E "error:|\*\*" results/arabic-build.log | sort -u | head -40
+  UI=DuskwordUITests/ArabicTests
+  IN_ARABIC="-AppleLanguages (ar) -AppleLocale ar_SA"
+  MAIN="welcome level lock today pastPlus settingsPlus topicsOn plus plusStatus evening about help"
+  if [ "$MAC" = 26 ]; then
+    if phone arabic "iPhone 17" 26-2; then
+      tests arabic DuskwordTests/ArabicTests $UI/testEveryScreenInSaudiArabia $UI/testMainScreensInTheEmirates $UI/testBuyingPlus
+      # A widget speaks the iPhone's language, not the app's.
+      xcrun simctl spawn "$ID" defaults write .GlobalPreferences AppleLanguages -array ar-SA en
+      xcrun simctl spawn "$ID" defaults write .GlobalPreferences AppleLocale ar_SA
+      xcrun simctl shutdown "$ID"; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b > /dev/null; sleep 60
+      tests arabic-widget $UI/testWidgetOnTheHomeScreen $UI/testWidgetAsksInTheEvening
+      done_with
+    fi
+    if phone arabic-small "iPhone SE (3rd generation)" 26-2; then
+      tests arabic-small $UI/testEveryScreenInSaudiArabia
+      xcrun simctl ui "$ID" content_size accessibility-extra-extra-extra-large
+      LOCALE=$IN_ARABIC shoot arabic-large $MAIN
+      done_with
+    fi
+    if phone arabic-old "iPhone 16" 18-6; then LOCALE=$IN_ARABIC shoot arabic-old today plus topics faces; done_with; fi
+  elif phone arabic-big "iPhone 18 Pro Max" $NOW; then
+    tests arabic-big $UI/testEveryScreenInSaudiArabia
+    LOCALE="-AppleLanguages (ar) -AppleLocale ar_SA@calendar=islamic-umalqura" shoot arabic-islamic today pastPlus plusStatus settingsPlus
+    done_with
   fi
 fi
 

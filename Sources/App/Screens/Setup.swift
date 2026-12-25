@@ -32,7 +32,7 @@ struct LevelScreen: View {
         Page {
             VStack(alignment: .leading, spacing: 16) {
                 Heading("Pick a level for\nyour words", size: 34).padding(.bottom, 10)
-                ForEach(Level.allCases) { card($0) }
+                ForEach(Level.allCases) { LevelCard(item: $0, isOn: $0 == level, picked: $picked) }
             }
             .padding(.horizontal, 28).padding(.vertical, 12)
         } bottom: {
@@ -43,9 +43,16 @@ struct LevelScreen: View {
             .buttonStyle(PillButton())
         }
     }
+}
 
-    private func card(_ item: Level) -> some View {
-        let isOn = item == level, sample = model.words.word(Self.samples[item]!)
+private struct LevelCard: View {
+    let item: Level, isOn: Bool
+    @Binding var picked: Level?
+    @Environment(AppModel.self) private var model
+    @Environment(\.pageHeight) private var height
+
+    var body: some View {
+        let sample = model.words.word(LevelScreen.samples[item]!), isShort = height < 560
         return Button { picked = item } label: {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(alignment: .top) {
@@ -61,11 +68,11 @@ struct LevelScreen: View {
                         Circle().strokeBorder(.white, lineWidth: 2).frame(width: 30, height: 30)
                     }
                 }
-                Spacer(minLength: 10)
-                BigWord(text: sample?.text ?? "", size: 40, weight: .light)
+                Spacer(minLength: isShort ? 4 : 10)
+                BigWord(text: sample?.text ?? "", size: isShort ? 32 : 40, weight: .light)
             }
             .multilineTextAlignment(.leading)
-            .padding(18).frame(maxWidth: .infinity, minHeight: 142, alignment: .leading)
+            .padding(.horizontal, 18).padding(.vertical, isShort ? 12 : 18).frame(maxWidth: .infinity, minHeight: isShort ? 116 : 142, alignment: .leading)
             .background { GlowView(glow: .mood(sample?.mood ?? "")) }
             .clipShape(.rect(cornerRadius: 28))
             .contentShape([.interaction, .accessibility], .rect(cornerRadius: 28))
@@ -108,23 +115,7 @@ struct GuideScreen: View {
 
     var body: some View {
         Page {
-            VStack(alignment: .leading, spacing: 24) {
-                Heading(place == .lock ? "Put it on your\nLock Screen" : "Add it to your\nHome Screen")
-                Group { if place == .lock { lockPicture } else { homePicture } }
-                    .frame(height: 222).frame(maxWidth: .infinity)
-                    .clipShape(.rect(cornerRadius: 26))
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 14) {
-                    ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
-                        HStack(alignment: .firstTextBaseline, spacing: 14) {
-                            NumberDot(number: index + 1)
-                            Text(step).font(.sora(17)).fixedSize(horizontal: false, vertical: true)
-                        }
-                        .accessibilityElement(children: .combine)
-                    }
-                }
-            }
-            .padding(.horizontal, 28).padding(.vertical, 12)
+            GuideBody(place: place, steps: steps)
         } bottom: {
             Button(model.isSettingUp ? "I’ve added it" : "Done") { next() }.buttonStyle(PillButton())
             if model.isSettingUp {
@@ -136,6 +127,33 @@ struct GuideScreen: View {
     private func next() {
         if !model.isSettingUp { dismiss() } else if place == .lock { model.path.append(.homeGuide) } else { model.finishSetup() }
     }
+}
+
+private struct GuideBody: View {
+    let place: GuideScreen.Place, steps: [LocalizedStringResource]
+    @Environment(AppModel.self) private var model
+    @Environment(\.pageHeight) private var height
+    private var scale: CGFloat { height < 500 ? 0.68 : 1 }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24 * scale) {
+            Heading(place == .lock ? "Put it on your\nLock Screen" : "Add it to your\nHome Screen")
+            Group { if place == .lock { lockPicture } else { homePicture } }
+                .frame(height: 222 * scale).frame(maxWidth: .infinity)
+                .clipShape(.rect(cornerRadius: 26))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 14) {
+                ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
+                    HStack(alignment: .firstTextBaseline, spacing: 14) {
+                        NumberDot(number: index + 1)
+                        Text(step).font(.sora(17)).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+        }
+        .padding(.horizontal, 28).padding(.vertical, 12)
+    }
 
     private var word: Word? { model.current.flatMap(model.word) }
 
@@ -144,12 +162,13 @@ struct GuideScreen: View {
             GlowView(glow: Glow(0x00B8A9, 0x1565FF, 0x7A2BE0, 0x0D2F9A))
             VStack(spacing: 0) {
                 Text(Clock.now.formatted(.dateTime.weekday(.wide).month(.wide).day())).font(.system(size: 14, weight: .semibold))
-                Text("9:41").font(.system(size: 62, weight: .semibold)).padding(.bottom, 6)
+                Text(Moment(day: 0, minute: 581).date(), format: .dateTime.hour(.defaultDigits(amPM: .omitted)).minute()).font(.system(size: 62, weight: .semibold)).padding(.bottom, 6)
                 if let word {
                     LockFace(word: word).padding(.horizontal, 10).padding(.vertical, 6).frame(width: 188, height: 74)
                         .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(.white, lineWidth: 3) }
                 }
             }
+            .scaleEffect(scale)
         }
     }
 
@@ -171,6 +190,7 @@ struct GuideScreen: View {
             }
             .padding(.horizontal, 16).padding(.top, 22)
             .frame(maxHeight: .infinity, alignment: .top)
+            .scaleEffect(scale, anchor: .top)
         }
     }
 }

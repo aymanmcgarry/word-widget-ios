@@ -1,377 +1,453 @@
-# Every text in the app: English, Spanish (Mexico), Portuguese (Brazil), Japanese, then an empty line.
+# Every text in the app: English, Spanish (Mexico), Portuguese (Brazil), Japanese, Arabic, then an empty line.
 # %@ is a filled-in text, %lld a number. When the order changes, number them: %1$@, %2$@.
 # scripts/languages.py checks this file and makes the app's string catalog from it.
+# Arabic has six forms for a counted text: zero: … | one: … | two: … | few: … | many: … | other: …
 
 Hear %@
 Escuchar %@
 Ouvir %@
 %@の発音を聞く
+استماع إلى %@
 
 OK
 OK
 OK
 OK
+حسنًا
 
 adjective
 adjetivo
 adjetivo
 形容詞
+صفة
 
 noun
 sustantivo
 substantivo
 名詞
+اسم
 
 verb
 verbo
 verbo
 動詞
+فعل
 
 adverb
 adverbio
 advérbio
 副詞
+ظرف
 
 Familiar
 Frecuente
 Frequente
 よく出る
+مألوف
 
 Sharp
 Preciso
 Preciso
 表現力
+معبّر
 
 Rare
 Raro
 Raro
 希少
+نادر
 
 Words you half know
 Palabras que verás seguido
 Palavras que você vai ver bastante
 記事や本でよく見る単語
+كلمات تعرفها إلى حد ما
 
 Words worth using more
 Palabras para expresarte mejor
 Palavras para se expressar melhor
 伝える力が上がる単語
+كلمات تستحق أن تستخدمها أكثر
 
 Words few people use
 Palabras que pocos usan
 Palavras que pouca gente usa
 使う人が少ない単語
+كلمات لا يستخدمها إلا قليلون
 
 Work
 Trabajo
 Trabalho
 仕事
+العمل
 
 People
 Personas
 Pessoas
 人物
+الناس
 
 Feelings
 Emociones
 Emoções
 感情
+المشاعر
 
 Debate
 Debate
 Debate
 議論
+النقاش
 
 Food
 Comida
 Comida
 食べ物
+الطعام
 
 Nature
 Naturaleza
 Natureza
 自然
+الطبيعة
 
 Arts
 Arte
 Arte
 芸術
+الفنون
 
 Exams
 Exámenes
 Provas
 試験
+الامتحانات
 
 exam
 exámenes
 provas
 試験
+الامتحانات
 
 Word and meaning
 Palabra y significado
 Palavra e significado
 単語と意味
+كلمة ومعناها
 
 A new word every day, and a question in the evening.
 Una palabra nueva cada día y una pregunta en la noche.
 Uma palavra nova por dia e uma pergunta à noite.
 毎日ひとつ新しい単語、夜にはひとつ質問。
+كلمة إنجليزية جديدة كل يوم، وسؤال عنها في المساء.
 
 What does it mean?
 ¿Qué significa?
 O que significa?
 意味は？
+ما معناها؟
 
 %@: what does it mean?
 %@: ¿qué significa?
 %@: o que significa?
 %@: 意味は？
+ما معنى %@؟
 
 Evening question
 Pregunta de la noche
 Pergunta da noite
 夜の質問
+سؤال المساء
 
 From %@ your widgets hide the meaning and ask if you remember it. At midnight it is back.
 Desde las %@, tus widgets ocultan el significado y te preguntan si lo recuerdas. A medianoche vuelve.
 A partir das %@, seus widgets escondem o significado e perguntam se você se lembra. À meia-noite ele volta.
 %@からウィジェットが意味を隠し、覚えているかたずねます。午前0時に元に戻ります。
+بدءًا من الساعة %@ تُخفي الأدوات المعنى وتسألك إن كنت تتذكره. ويعود المعنى عند منتصف الليل.
 
 Do you still\nknow it?
 ¿Todavía la\nrecuerdas?
 Você ainda\nse lembra?
 まだ覚えて\nいますか？
+هل ما زلت\nتتذكرها؟
 
 Try it: tap the widget for the answer.
 Pruébalo: toca el widget para ver la respuesta.
 Experimente: toque no widget para ver a resposta.
 お試しください。ウィジェットをタップすると答えが出ます。
+للتجربة: اضغط على الأداة لترى الجواب.
 
 On your iPhone, a tap on the widget opens the word here.
 En tu iPhone, al tocar el widget se abre la palabra aquí.
 No seu iPhone, um toque no widget abre a palavra aqui.
 iPhoneでは、ウィジェットをタップするとこのアプリで単語が開きます。
+على iPhone، يؤدي الضغط على الأداة إلى فتح الكلمة هنا.
 
 Ask me in the evening
 Preguntarme en la noche
 Perguntar à noite
 夜に質問する
+اسألني في المساء
 
 Off
 Desactivado
 Desativado
 無効
+متوقف
 
 Share %@
 Compartir %@
 Compartilhar %@
 %@を共有
+مشاركة %@
 
 Open %@ to pick your level
 Abre %@ para elegir tu nivel
 Abra o %@ para escolher seu nível
 %@を開いてレベルを選んでください
+افتح %@ لاختيار مستواك
 
 New words from\ndawn to dusk
 Palabras nuevas de\nla mañana a la noche
 Palavras novas de\nmanhã até a noite
 朝から晩まで\n新しい単語
+كلمات جديدة من\nالفجر إلى الغسق
 
 Close
 Cerrar
 Fechar
 閉じる
+إغلاق
 
 Meet 4 words a day, 3 of them from\ntopics you pick, and keep every one
 Conoce 4 palabras al día, 3 de ellas de\ntemas que tú eliges, y consérvalas todas
 Conheça 4 palavras por dia, 3 delas de\ntemas que você escolhe, e guarde todas
 1日4語。そのうち3語は選んだテーマから。\n出会った単語はすべて残ります
+أربع كلمات كل يوم، ثلاث منها من\nمواضيع تختارها، وتبقى كلها معك
 
 Restore
 Restaurar
 Restaurar
 復元
+استعادة
 
 Terms
 Términos
 Termos
 利用規約
+الشروط
 
 Privacy
 Privacidad
 Privacidade
 プライバシー
+الخصوصية
 
 Monthly
 Mensual
 Mensal
 月額
+شهري
 
 a month
 al mes
 por mês
 1か月
+في الشهر
 
 Yearly
 Anual
 Anual
 年額
+سنوي
 
 a year
 al año
 por ano
 1年
+في السنة
 
 Prices didn’t load. Try again
 No se cargaron los precios. Reintentar
 Os preços não carregaram. Tentar de novo
 価格を読み込めませんでした。再試行
+تعذّر تحميل الأسعار. إعادة المحاولة
 
 Subscribe
 Suscribirse
 Assinar
 登録する
+اشتراك
 
 Subscribe for %@ a month
 Suscribirse por %@ al mes
 Assinar por %@ por mês
 月額%@で登録する
+اشتراك مقابل %@ في الشهر
 
 Subscribe for %@ a year
 Suscribirse por %@ al año
 Assinar por %@ por ano
 年額%@で登録する
+اشتراك مقابل %@ في السنة
 
 Your free word a day carries on either way.
 Tu palabra gratis de cada día sigue de cualquier forma.
 Sua palavra grátis de cada dia continua de qualquer jeito.
 毎日1語の無料版は、このまま使えます。
+كلمتك اليومية المجانية مستمرة في كل الأحوال.
 
 %@ charged today. Renews every month at %@ until you cancel, any time, in Settings.
 Se cobran %@ hoy. Se renueva cada mes por %@ hasta que canceles, cuando quieras, en Configuración.
 %@ cobrados hoje. Renova todo mês por %@ até você cancelar, quando quiser, em Ajustes.
 本日%@が請求されます。解約するまで毎月%@で自動更新されます。解約は「設定」からいつでもできます。
+يُخصم %@ اليوم. يتجدد الاشتراك كل شهر مقابل %@ إلى أن تلغيه، ويمكنك إلغاؤه في أي وقت من الإعدادات.
 
 %@ charged today. Renews every year at %@ until you cancel, any time, in Settings.
 Se cobran %@ hoy. Se renueva cada año por %@ hasta que canceles, cuando quieras, en Configuración.
 %@ cobrados hoje. Renova todo ano por %@ até você cancelar, quando quiser, em Ajustes.
 本日%@が請求されます。解約するまで毎年%@で自動更新されます。解約は「設定」からいつでもできます。
+يُخصم %@ اليوم. يتجدد الاشتراك كل سنة مقابل %@ إلى أن تلغيه، ويمكنك إلغاؤه في أي وقت من الإعدادات.
 
 And a new topic of 30 words\nin every monthly update
 Y un tema nuevo de 30 palabras\nen cada actualización mensual
 E um tema novo de 30 palavras\nem cada atualização mensal
 さらに毎月のアップデートで、\n30語の新しいテーマを追加
+وموضوع جديد من ثلاثين كلمة\nفي كل تحديث شهري
 
 Nothing was charged
 No se cobró nada
 Nada foi cobrado
 請求は発生していません
+لم يُخصم أي مبلغ
 
 The App Store did not complete the payment. Your free word a day carries on.
 El App Store no completó el pago. Tu palabra gratis de cada día sigue igual.
 A App Store não concluiu o pagamento. Sua palavra grátis de cada dia continua.
 App Storeでの支払いが完了しませんでした。毎日1語の無料版はそのまま使えます。
+لم يُكمل App Store عملية الدفع. كلمتك اليومية المجانية مستمرة.
 
 Try again
 Reintentar
 Tentar de novo
 再試行
+إعادة المحاولة
 
 Not now
 Ahora no
 Agora não
 今はしない
+ليس الآن
 
 This is waiting for approval. Plus turns on by itself as soon as it’s approved.
 La compra espera aprobación. Plus se activa solo en cuanto la aprueben.
 A compra aguarda aprovação. O Plus é ativado sozinho assim que ela for aprovada.
 購入の承認を待っています。承認されると、Plusは自動的に有効になります。
+الطلب في انتظار الموافقة. سيبدأ Plus تلقائيًا فور الموافقة عليه.
 
 Apple couldn’t confirm this purchase, so Plus is not on yet. Tap Restore in a minute.
 Apple no pudo confirmar esta compra, así que Plus aún no está activo. Toca Restaurar en un minuto.
 A Apple não conseguiu confirmar esta compra, então o Plus ainda não está ativo. Toque em Restaurar em um minuto.
 Appleがこの購入を確認できなかったため、Plusはまだ有効になっていません。1分ほど待って「復元」をタップしてください。
+لم تتمكن Apple من تأكيد عملية الشراء هذه، لذلك لم يبدأ Plus بعد. اضغط على "استعادة" بعد دقيقة.
 
 No purchase was found for this Apple Account.
 No se encontró ninguna compra con esta cuenta de Apple.
 Nenhuma compra foi encontrada nesta Conta Apple.
 このApple Accountでの購入は見つかりませんでした。
+لم يُعثر على أي عملية شراء لحساب Apple هذا.
 
 7 AM
 7 a.m.
 7h
 7時
+السابعة صباحًا
 
 11 AM
 11 a.m.
 11h
 11時
+الحادية عشرة
 
 3 PM
 3 p.m.
 15h
 15時
+الثالثة
 
 7 PM
 7 p.m.
 19h
 19時
+السابعة مساءً
 
 A new word at 7 AM, 11 AM, 3 PM and 7 PM
 Una palabra nueva a las 7 a.m., 11 a.m., 3 p.m. y 7 p.m.
 Uma palavra nova às 7h, 11h, 15h e 19h
 7時、11時、15時、19時に新しい単語
+كلمة جديدة في السابعة والحادية عشرة صباحًا، وفي الثالثة والسابعة مساءً
 
 Your monthly plan changes to yearly on %@.
 Tu plan mensual cambia a anual el %@.
 Seu plano mensal muda para anual em %@.
 月額プランは%@に年額プランへ変わります。
+سيتحول اشتراكك الشهري إلى سنوي في %@.
 
 Your yearly plan changes to monthly on %@.
 Tu plan anual cambia a mensual el %@.
 Seu plano anual muda para mensal em %@.
 年額プランは%@に月額プランへ変わります。
+سيتحول اشتراكك السنوي إلى شهري في %@.
 
 Your yearly plan renews on %@.
 Tu plan anual se renueva el %@.
 Seu plano anual renova em %@.
 年額プランは%@に更新されます。
+يتجدد اشتراكك السنوي في %@.
 
 Your yearly plan is canceled. Plus stays on until %@.
 Tu plan anual está cancelado. Plus sigue activo hasta el %@.
 Seu plano anual foi cancelado. O Plus continua ativo até %@.
 年額プランは解約済みです。Plusは%@まで使えます。
+اشتراكك السنوي ملغى. يبقى Plus متاحًا حتى %@.
 
 Your monthly plan renews on %@.
 Tu plan mensual se renueva el %@.
 Seu plano mensal renova em %@.
 月額プランは%@に更新されます。
+يتجدد اشتراكك الشهري في %@.
 
 Your monthly plan is canceled. Plus stays on until %@.
 Tu plan mensual está cancelado. Plus sigue activo hasta el %@.
 Seu plano mensal foi cancelado. O Plus continua ativo até %@.
 月額プランは解約済みです。Plusは%@まで使えます。
+اشتراكك الشهري ملغى. يبقى Plus متاحًا حتى %@.
 
 New words at 7 AM, 11 AM, 3 PM and 7 PM
 Palabras nuevas a las 7 a.m., 11 a.m., 3 p.m. y 7 p.m.
 Palavras novas às 7h, 11h, 15h e 19h
 7時、11時、15時、19時に新しい単語
+كلمات جديدة في السابعة والحادية عشرة صباحًا، وفي الثالثة والسابعة مساءً
 
 %lld topics to pick from
 %lld temas para elegir
 %lld temas para escolher
 %lldのテーマから選べる
+zero: لا توجد مواضيع للاختيار | one: موضوع واحد للاختيار | two: موضوعان للاختيار | few: %lld مواضيع للاختيار | many: %lld موضوعًا للاختيار | other: %lld موضوع للاختيار
 
 A new topic in every monthly update
 Un tema nuevo en cada actualización mensual
 Um tema novo em cada atualização mensal
 毎月のアップデートで新しいテーマ
+موضوع جديد في كل تحديث شهري
 
 Every past word, kept
 Todas tus palabras anteriores, guardadas
 Todas as palavras anteriores, guardadas
 これまでの単語をすべて保存
+كل الكلمات السابقة محفوظة
 
+Plus
 Plus
 Plus
 Plus
@@ -381,558 +457,676 @@ Plus is on
 Plus está activo
 O Plus está ativo
 Plusは有効です
+Plus مفعّل
 
 Change or cancel
 Cambiar o cancelar
 Mudar ou cancelar
 変更または解約
+تغيير أو إلغاء
 
 See what it adds
 Ver qué incluye
 Ver o que inclui
 内容を見る
+ما الذي يضيفه
 
 On
 Activo
 Ativo
 有効
+مفعّل
 
 On, renews %@
 Activo, se renueva el %@
 Ativo, renova em %@
 有効(%@に更新)
+مفعّل، يتجدد في %@
 
 On, ends %@
 Activo, termina el %@
 Ativo, termina em %@
 有効(%@に終了)
+مفعّل، ينتهي في %@
 
 All
 Todos
 Todos
 すべて
+الكل
 
 %lld on
 Activos: %lld
 Ativos: %lld
 %lld件オン
+zero: لا شيء | one: موضوع واحد | two: موضوعان | few: %lld مواضيع | many: %lld موضوعًا | other: %lld موضوع
 
 Settings
 Configuración
 Ajustes
 設定
+الإعدادات
 
 My words
 Mis palabras
 Minhas palavras
 単語
+كلماتي
 
 Level
 Nivel
 Nível
 レベル
+المستوى
 
 Topics
 Temas
 Temas
 テーマ
+المواضيع
 
 Words a day
 Palabras al día
 Palavras por dia
 1日の単語数
+عدد الكلمات في اليوم
 
 1, or 4 with Plus
 1, o 4 con Plus
 1, ou 4 com o Plus
 1語(Plusなら4語)
+واحدة، أو أربع مع Plus
 
 Widgets
 Widgets
 Widgets
 ウィジェット
+الأدوات
 
 Add to Lock Screen
 Agregar a la pantalla bloqueada
 Adicionar à Tela Bloqueada
 ロック画面に追加
+إضافة إلى شاشة القفل
 
 Add to Home Screen
 Agregar a la pantalla de inicio
 Adicionar à Tela de Início
 ホーム画面に追加
+إضافة إلى الشاشة الرئيسية
 
 Widget not showing?
 ¿No aparece el widget?
 O widget não aparece?
 ウィジェットが表示されない場合
+ألا تظهر الأداة؟
 
 Restore purchase
 Restaurar compra
 Restaurar compra
 購入を復元
+استعادة الشراء
 
 Checking
 Verificando
 Verificando
 確認中
+جارٍ التحقق
 
 About the words
 Acerca de las palabras
 Sobre as palavras
 単語について
+حول الكلمات
 
 Help and contact
 Ayuda y contacto
 Ajuda e contato
 ヘルプとお問い合わせ
+المساعدة والتواصل
 
 Plus is on.
 Plus está activo.
 O Plus está ativo.
 Plusは有効です。
+Plus مفعّل.
 
 Open %@ once
 Abre %@ una vez
 Abra o %@ uma vez
 %@を一度開く
+افتح %@ مرة واحدة
 
 A new widget needs the app to have been opened first.
 Para usar el widget, primero hay que abrir la app.
 Para usar o widget, é preciso abrir o app antes.
 ウィジェットを使うには、先にアプリを開く必要があります。
+لا تعمل الأداة الجديدة إلا بعد فتح التطبيق أول مرة.
 
 Not in the list of apps?
 ¿No está en la lista de apps?
 Não está na lista de apps?
 アプリの一覧にない場合
+غير موجود في قائمة التطبيقات؟
 
 Restart your iPhone, then look for %@ again.
 Reinicia tu iPhone y busca %@ otra vez.
 Reinicie o iPhone e procure o %@ de novo.
 iPhoneを再起動してから、もう一度%@を探してください。
+أعد تشغيل iPhone، ثم ابحث عن %@ مرة أخرى.
 
 Yesterday’s word still there?
 ¿Sigue la palabra de ayer?
 A palavra de ontem ainda está lá?
 昨日の単語のままの場合
+هل ما زالت كلمة الأمس ظاهرة؟
 
 Changes can run a few minutes late. Open the app to refresh it now.
 El cambio puede tardar unos minutos. Abre la app para actualizarla ya.
 A troca pode atrasar alguns minutos. Abra o app para atualizar agora.
 切り替わりが数分遅れることがあります。アプリを開くとすぐに更新されます。
+قد يتأخر التغيير بضع دقائق. افتح التطبيق لتحديث الكلمة الآن.
 
 Three quick fixes
 Tres soluciones rápidas
 Três soluções rápidas
 すぐできる3つの対処法
+ثلاثة حلول سريعة
 
 Refresh my widgets
 Actualizar mis widgets
 Atualizar meus widgets
 ウィジェットを更新
+تحديث أدواتي
 
 Done. Your widgets will show today’s word in a moment.
 Listo. Tus widgets mostrarán la palabra de hoy en un momento.
 Pronto. Seus widgets vão mostrar a palavra de hoje em instantes.
 更新しました。まもなくウィジェットに今日の単語が表示されます。
+تم. ستعرض الأدوات كلمة اليوم بعد لحظات.
 
 Show me how to add one
 Ver cómo agregar uno
 Ver como adicionar um
 追加方法を見る
+طريقة إضافة أداة
 
 No made-up words
 Nada de palabras inventadas
 Nada de palavras inventadas
 すべて実在する単語
+لا كلمات مختلقة
 
 Every word is in Open English WordNet, a public dictionary database.
 Todas las palabras están en Open English WordNet, un diccionario público en inglés.
 Todas as palavras estão no Open English WordNet, um dicionário público de inglês.
 すべての単語は、公開英語辞書データベースOpen English WordNetに載っています。
+كل كلمة موجودة في Open English WordNet، وهي قاعدة بيانات معجمية عامة.
 
 Written plainly
 Explicadas con claridad
 Explicadas com clareza
 わかりやすい説明
+مكتوبة ببساطة
 
 We rewrite each meaning in short, clear English and write every example.
 Escribimos cada significado con pocas palabras y lo traducimos del inglés. Los ejemplos también son nuestros.
 Escrevemos cada significado em poucas palavras e traduzimos do inglês. Os exemplos também são nossos.
 意味は短くまとめ、英語から翻訳しています。例文もすべてオリジナルです。
+نكتب كل معنى بعبارة قصيرة وواضحة، ونكتب كل مثال بأنفسنا.
 
 Said aloud
 En voz alta
 Em voz alta
 音声で聞ける
+منطوقة بصوت مسموع
 
 Your iPhone’s own voice reads the word, even with no internet.
 La voz de tu iPhone lee la palabra, incluso sin internet.
 A voz do seu iPhone lê a palavra, mesmo sem internet.
 iPhoneの音声が単語を読み上げます。インターネットがなくても使えます。
+يقرأ صوت iPhone نفسه الكلمة، حتى دون إنترنت.
 
 Credits
 Créditos
 Créditos
 クレジット
+المصادر
 
 Open English WordNet (CC BY 4.0), Princeton WordNet, CMU Pronouncing Dictionary.
 Open English WordNet (CC BY 4.0), Princeton WordNet y CMU Pronouncing Dictionary. Significados reescritos y traducidos.
 Open English WordNet (CC BY 4.0), Princeton WordNet e CMU Pronouncing Dictionary. Significados reescritos e traduzidos.
 Open English WordNet(CC BY 4.0)、Princeton WordNet、CMU Pronouncing Dictionary。意味は書き直し、翻訳しています。
+Open English WordNet (CC BY 4.0) وPrinceton WordNet وCMU Pronouncing Dictionary.
 
 %@ real words,\neach one checked
 %@ palabras reales,\nrevisadas una por una
 %@ palavras reais,\nconferidas uma a uma
 実在する%@語を\n一つずつ確認
+كلمات حقيقية عددها %@،\nراجعناها واحدة واحدة
 
 Report a mistake
 Reportar un error
 Informar um erro
 間違いを報告
+الإبلاغ عن خطأ
 
 Read the licenses
 Leer las licencias
 Ler as licenças
 ライセンスを読む
+قراءة التراخيص
 
 Nothing is collected
 No se recopila nada
 Nada é coletado
 データは収集しません
+لا نجمع أي بيانات
 
 %@ has no server, no account, no ads and no tracking.
 %@ no tiene servidor, cuentas, anuncios ni rastreo.
 O %@ não tem servidor, conta, anúncios nem rastreamento.
 %@には、サーバーもアカウントも広告もトラッキングもありません。
+ليس لدى %@ خادم ولا حساب ولا إعلانات ولا تتبّع.
 
 What stays on your iPhone
 Lo que se queda en tu iPhone
 O que fica no seu iPhone
 iPhoneに保存されるもの
+ما يبقى على iPhone
 
 Your level, your topics, your favorites and the words you have met. You can export or delete them in Settings, and deleting the app deletes them too.
 Tu nivel, tus temas, tus favoritos y las palabras que has conocido. Puedes exportarlos o eliminarlos en Configuración; si eliminas la app, también se borran.
 Seu nível, seus temas, seus favoritos e as palavras que você já conheceu. Você pode exportar ou apagar em Ajustes; ao apagar o app, tudo também é apagado.
 レベル、テーマ、お気に入り、これまでに出会った単語。「設定」から書き出しや削除ができます。アプリを削除した場合も消えます。
+مستواك ومواضيعك ومفضلتك والكلمات التي مرّت بك. يمكنك تصديرها أو حذفها من الإعدادات، كما أن حذف التطبيق يحذفها.
 
 Payments
 Pagos
 Pagamentos
 支払い
+المدفوعات
 
 Apple handles them. The app only learns whether Plus is on. It never sees your name or card.
 Apple se encarga. La app solo sabe si Plus está activo. Nunca ve tu nombre ni tu tarjeta.
 A Apple cuida de tudo. O app só sabe se o Plus está ativo. Ele nunca vê seu nome nem seu cartão.
 Appleが処理します。アプリにわかるのはPlusが有効かどうかだけです。お名前やカード情報がアプリに伝わることはありません。
+تتولاها Apple. لا يعرف التطبيق إلا إن كان Plus مفعّلًا، ولا يرى اسمك أو بطاقتك أبدًا.
 
 Read the full policy
 Leer la política completa
 Ler a política completa
 プライバシーポリシーの全文を読む
+قراءة السياسة كاملة
 
 Done
 Listo
 OK
 完了
+تم
 
 Licenses
 Licencias
 Licenças
 ライセンス
+التراخيص
 
 A word\nto carry\ntoday
 Una palabra\npara llevar\nhoy
 Uma palavra\npara levar\nhoje
 今日を\n共にする\n一語
+كلمة\nترافقك\nاليوم
 
 One new word a day, lit in its own color. In the evening your widget asks if you still know it. Free, no ads, no account.
 Una palabra en inglés al día, iluminada con su propio color. En la noche, tu widget te pregunta si aún la sabes. Gratis, sin anuncios ni cuenta.
 Uma palavra em inglês por dia, iluminada com sua própria cor. À noite, seu widget pergunta se você ainda sabe o que ela significa. Grátis, sem anúncios nem conta.
 英単語を1日ひとつ、その言葉だけの色で。夜にはウィジェットが、まだ覚えているかをたずねます。無料、広告なし、アカウント不要。
+كلمة إنجليزية جديدة كل يوم، مضاءة بلونها الخاص. وفي المساء تسألك الأداة إن كنت ما زلت تتذكرها. مجانًا، دون إعلانات ودون حساب.
 
 Choose a level
 Elegir un nivel
 Escolher um nível
 レベルを選ぶ
+اختيار المستوى
 
 Pick a level for\nyour words
 Elige un nivel para\ntus palabras
 Escolha um nível para\nsuas palavras
 単語のレベルを\n選んでください
+اختر مستوى\nكلماتك
 
 Show my first word
 Ver mi primera palabra
 Ver minha primeira palavra
 最初の単語を見る
+عرض كلمتي الأولى
 
 Use this level
 Usar este nivel
 Usar este nível
 このレベルにする
+استخدام هذا المستوى
 
 Your first word
 Tu primera palabra
 Sua primeira palavra
 最初の単語
+كلمتك الأولى
 
 Put it on my iPhone
 Ponerla en mi iPhone
 Colocar no meu iPhone
 iPhoneに表示する
+إضافتها إلى iPhone
 
 Touch and hold your Lock Screen, then tap Customize
 Mantén presionada la pantalla bloqueada y toca Personalizar
 Mantenha a Tela Bloqueada pressionada e toque em Personalizar
 ロック画面を長押しして「カスタマイズ」をタップ
+المس شاشة القفل مع الاستمرار، ثم اضغط على "تخصيص"
 
 Tap Add Widgets, then %@
 Toca Agregar widgets y luego %@
 Toque em Adicionar Widgets e depois em %@
 「ウィジェットを追加」をタップし、%@を選択
+اضغط على "إضافة أدوات"، ثم على %@
 
 Tap the word, then Done
 Toca la palabra y luego Listo
 Toque na palavra e depois em OK
 単語をタップして「完了」をタップ
+اضغط على الكلمة، ثم على "تم"
 
 Touch and hold an empty spot, tap Edit, then Add Widget
 Mantén presionado un espacio vacío, toca Editar y luego Agregar widget
 Mantenha um espaço vazio pressionado, toque em Editar e depois em Adicionar Widget
 何もないところを長押しし、「編集」、「ウィジェットを追加」の順にタップ
+المس منطقة فارغة مع الاستمرار، واضغط على "تعديل"، ثم على "إضافة أداة"
 
 Search for %@
 Busca %@
 Busque %@
 %@を検索
+ابحث عن %@
 
 Pick a size, then tap Add Widget
 Elige un tamaño y toca Agregar widget
 Escolha um tamanho e toque em Adicionar Widget
 サイズを選んで「ウィジェットを追加」をタップ
+اختر حجمًا، ثم اضغط على "إضافة أداة"
 
 Put it on your\nLock Screen
 Ponla en tu\npantalla bloqueada
 Coloque na sua\nTela Bloqueada
 ロック画面に\n表示しましょう
+أضفها إلى\nشاشة القفل
 
 Add it to your\nHome Screen
 Agrégala a tu\npantalla de inicio
 Adicione à sua\nTela de Início
 ホーム画面に\n追加しましょう
+أضفها إلى\nالشاشة الرئيسية
 
 I’ve added it
 Ya la agregué
 Já adicionei
 追加しました
+أضفتها
 
 Skip to Home Screen
 Pasar a la pantalla de inicio
 Ir para a Tela de Início
 ホーム画面の手順へ進む
+الانتقال إلى الشاشة الرئيسية
 
 Tap a topic to see 3 of its words first.
 Toca un tema para ver antes 3 de sus palabras.
 Toque em um tema para ver antes 3 das palavras dele.
 テーマをタップすると、先に3語を見られます。
+اضغط على موضوع لترى ثلاثًا من كلماته أولًا.
 
 With no topic picked, the other 3 words come from all of them.
 Si no eliges ninguno, las otras 3 palabras salen de todos los temas.
 Se você não escolher nenhum, as outras 3 palavras vêm de todos os temas.
 テーマを選ばない場合、残りの3語はすべてのテーマから届きます。
+إن لم تختر موضوعًا، تأتي الكلمات الثلاث الأخرى من كل المواضيع.
 
 Your level word still comes every morning. The other 3 come from these topics.
 La palabra de tu nivel sigue llegando cada mañana. Las otras 3 salen de estos temas.
 A palavra do seu nível continua chegando toda manhã. As outras 3 vêm destes temas.
 毎朝の1語はこれまで通りレベルから、残りの3語は選んだテーマから届きます。
+كلمة مستواك تصلك كل صباح كالمعتاد. والكلمات الثلاث الأخرى من هذه المواضيع.
 
 Pick your topics
 Elige tus temas
 Escolha seus temas
 テーマを選ぶ
+اختر مواضيعك
 
 Choose what your\nwords are about
 Elige de qué tratan\ntus palabras
 Escolha os temas\ndas suas palavras
 好きなテーマの\n単語に出会う
+اختر مواضيع\nكلماتك
 
 See Plus
 Ver Plus
 Ver o Plus
 Plusを見る
+عرض Plus
 
 %@, new
 %@, nuevo
 %@, novo
 %@、新しいテーマ
+%@، جديد
 
 %@, comes with Plus
 %@, incluido en Plus
 %@, incluído no Plus
 %@、Plusで利用可能
+%@، متاح مع Plus
 
 %@, new, comes with Plus
 %@, nuevo, incluido en Plus
 %@, novo, incluído no Plus
 %@、新しいテーマ、Plusで利用可能
+%@، جديد، متاح مع Plus
 
 New
 Nuevo
 Novo
 新しいテーマ
+جديد
 
 %lld %@ words come with Plus.
 Plus incluye %lld palabras de %@.
 O Plus inclui %lld palavras de %@.
 Plusには「%2$@」の単語が%1$lld語あります。
+zero: لا توجد كلمات في موضوع %2$@ مع Plus. | one: كلمة واحدة في موضوع %2$@ مع Plus. | two: كلمتان في موضوع %2$@ مع Plus. | few: %1$lld كلمات في موضوع %2$@ مع Plus. | many: %1$lld كلمة في موضوع %2$@ مع Plus. | other: %1$lld كلمة في موضوع %2$@ مع Plus.
 
 Past words
 Palabras anteriores
 Palavras anteriores
 これまでの単語
+الكلمات السابقة
 
 New topic: %@
 Tema nuevo: %@
 Tema novo: %@
 新しいテーマ: %@
+موضوع جديد: %@
 
 %lld new words. Add it to your topics?
 %lld palabras nuevas. ¿Lo agregas a tus temas?
 %lld palavras novas. Adicionar aos seus temas?
 新しい単語が%lld語。テーマに追加しますか?
+zero: لا كلمات جديدة. هل تريد إضافته إلى مواضيعك؟ | one: كلمة جديدة واحدة. هل تريد إضافته إلى مواضيعك؟ | two: كلمتان جديدتان. هل تريد إضافته إلى مواضيعك؟ | few: %lld كلمات جديدة. هل تريد إضافته إلى مواضيعك؟ | many: %lld كلمة جديدة. هل تريد إضافته إلى مواضيعك؟ | other: %lld كلمة جديدة. هل تريد إضافته إلى مواضيعك؟
 
 Add it
 Agregar
 Adicionar
 追加する
+إضافة
 
 Plus has ended
 Plus terminó
 O Plus terminou
 Plusは終了しました
+انتهى Plus
 
 You are back to one free word a day. Your topics and past words are saved if you return.
 Vuelves a una palabra gratis al día. Tus temas y palabras anteriores quedan guardados por si regresas.
 Você voltou para uma palavra grátis por dia. Seus temas e palavras anteriores ficam guardados caso você volte.
 毎日1語の無料版に戻りました。テーマとこれまでの単語は保存されています。Plusに再登録すると、続きから使えます。
+عدت إلى كلمة مجانية واحدة في اليوم. مواضيعك وكلماتك السابقة محفوظة إن عدت إلى Plus.
 
 Got it
 Entendido
 Entendi
 わかりました
+حسنًا، فهمت
 
 Your last 7 days stay free.
 Las palabras de tus últimos 7 días siguen gratis.
 As palavras dos seus últimos 7 dias continuam grátis.
 直近7日分は無料で見られます。
+آخر سبعة أيام تبقى مجانية.
 
 Plus keeps every word you have met.
 Plus guarda todas las palabras que has conocido.
 O Plus guarda todas as palavras que você já conheceu.
 Plusなら、出会った単語がすべて残ります。
+يحتفظ Plus بكل كلمة مرّت بك.
 
 Today
 Hoy
 Hoje
 今日
+اليوم
 
 My data
 Mis datos
 Meus dados
 データ
+بياناتي
 
 Export my words
 Exportar mis palabras
 Exportar minhas palavras
 単語を書き出す
+تصدير كلماتي
 
 Delete my words
 Eliminar mis palabras
 Apagar minhas palavras
 単語の記録を削除
+حذف كلماتي
 
 Delete my words?
 ¿Eliminar tus palabras?
 Apagar suas palavras?
 単語の記録を削除しますか?
+هل تريد حذف كلماتك؟
 
 Delete
 Eliminar
 Apagar
 削除
+حذف
 
 Cancel
 Cancelar
 Cancelar
 キャンセル
+إلغاء
 
 Your past words and favorites can’t be brought back, and your words start again from the first one. Your level, topics and Plus stay as they are.
 Tus palabras anteriores y tus favoritos no se pueden recuperar, y tus palabras empiezan otra vez desde la primera. Tu nivel, tus temas y Plus quedan igual.
 Não dá para recuperar suas palavras anteriores e seus favoritos, e suas palavras recomeçam da primeira. Seu nível, seus temas e o Plus continuam como estão.
 これまでの単語とお気に入りは元に戻せません。単語は最初の1語からやり直しになります。レベル、テーマ、Plusはそのままです。
+لا يمكن استعادة كلماتك السابقة ومفضلتك، وستبدأ من الكلمة الأولى من جديد. يبقى مستواك ومواضيعك وPlus كما هي.
 
 Send feedback
 Enviar comentarios
 Enviar feedback
 ご意見を送る
+إرسال ملاحظات
 
 This iPhone has no mail app set up. Write to %@ instead.
 Este iPhone no tiene una app de correo configurada. Escribe a %@.
 Este iPhone não tem um app de e-mail configurado. Escreva para %@.
 このiPhoneではメールアプリが設定されていません。%@までお送りください。
+لم يُعَدّ أي تطبيق بريد على iPhone هذا. راسلنا على %@ بدلًا من ذلك.
 
 Date
 Fecha
 Data
 日付
+التاريخ
 
 Time
 Hora
 Hora
 時刻
+الوقت
 
 Word
 Palabra
 Palavra
 単語
+الكلمة
 
 Meaning
 Significado
 Significado
 意味
+المعنى
 
 Example
 Ejemplo
 Exemplo
 例文
+مثال
 
 Favorites
 Favoritos
 Favoritos
 お気に入り
+المفضلة
 
 Favorite
 Favorito
 Favorito
 お気に入り登録
+مفضلة
 
 No favorites yet
 Aún no hay favoritos
 Nenhum favorito ainda
 お気に入りはまだありません
+لا توجد مفضلات بعد
 
 Tap the heart on a word to keep it here.
 Toca el corazón de una palabra para guardarla aquí.
 Toque no coração de uma palavra para guardá-la aqui.
 単語のハートをタップすると、ここに保存されます。
+اضغط على القلب عند أي كلمة لتحفظها هنا.
 
 Add %@ to favorites
 Agregar %@ a favoritos
 Adicionar %@ aos favoritos
 %@をお気に入りに追加
+إضافة %@ إلى المفضلة
 
 Remove %@ from favorites
 Quitar %@ de favoritos
 Remover %@ dos favoritos
 %@をお気に入りから削除
+إزالة %@ من المفضلة
+
+%@. %@. For example, %@
+%@. %@. Por ejemplo, %@
+%@. %@. Por exemplo, %@
+%@。%@。例：%@
+%@. %@. مثال: %@

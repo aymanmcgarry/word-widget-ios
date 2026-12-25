@@ -40,15 +40,18 @@ for 120 days (`mayAskForRating`). Never in the same visit as the prices.
 
 ## Languages
 
-The first release is English only. Spanish (Mexico), Portuguese (Brazil) and Japanese are written and switched off:
+The first release is English only. Spanish (Mexico), Portuguese (Brazil), Japanese and Arabic are written and switched off:
 
 - `languages/app.txt` has every text in the app. `languages/meanings/` says what each word means in each language.
   The words and their example sentences stay in English, because these versions are for people learning advanced English.
 - `languages/sounds.json` has phonetic signs, /ˈlumɪnəs/, which those versions show instead of LOO-min-us.
   `scripts/build_sounds.py` makes it.
 - `python3 scripts/languages.py` finds texts in the code that have no translation, and lines that are missing, too long or
-  in the wrong alphabet. It runs on every push, so a new text in the app needs its three translations in the same change.
-- `READY` in that script says which ones go live first: Spanish and Portuguese.
+  in the wrong alphabet. It runs on every push, so a new text in the app needs its four translations in the same change.
+- `READY` in that script says which ones go live first: Spanish, Portuguese and Arabic.
+- Arabic reads from right to left; the English words and sentences in it don't (`english()` in `Sources/Shared/Sora.swift`).
+  It has its own letters, Readex Pro in `languages/fonts/`, and six forms for every counted text. Numbers are said in words,
+  because Saudi Arabia writes ٧ and the Emirates 7. `languages/fonts/` never goes into the English version.
 - To switch them on: `python3 scripts/languages.py --write`, then `xcodegen generate --spec project-languages.yml`.
   Before that goes to the App Store, a fluent reader has to check the payment texts, the store page and 100 words in each language.
 

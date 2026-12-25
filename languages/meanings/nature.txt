@@ -1,120 +1,120 @@
-verdant|verde y lleno de plantas|verde e cheio de plantas|青々とした、緑豊かな
-bluff|risco, orilla alta y empinada|barranco alto e íngreme|切り立った崖
-glade|claro del bosque|clareira|森の中の空き地
-canyon|cañón, valle profundo|cânion, vale profundo|峡谷
-tendril|zarcillo, tallo que se enrosca|gavinha, haste que se enrola|つる植物の巻きひげ
-undergrowth|maleza, sotobosque|vegetação rasteira da mata|下草、やぶ
-lunar|lunar, de la luna|lunar, da lua|月の
-vernal|primaveral|primaveril|春の
-equinox|equinoccio|equinócio|春分、秋分
-precipice|precipicio|precipício|断崖絶壁
-celestial|celeste, del cielo|celeste, do céu|空の、天体の
-canopy|dosel, techo de hojas del bosque|dossel, teto de folhas da floresta|森の上部を覆う枝葉
-aurora|aurora polar|aurora polar|オーロラ
-savanna|sabana|savana|サバンナ
-erosion|erosión|erosão|浸食
-plumage|plumaje|plumagem|鳥の羽毛
-surf|oleaje que rompe en la orilla|ondas que quebram na praia|岸に打ち寄せる波
-summit|cima, cumbre|cume, topo|山頂
-ecosystem|ecosistema|ecossistema|生態系
-predator|depredador|predador|捕食動物
-peninsula|península|península|半島
-tide|marea|maré|潮の満ち引き
-marsh|pantano, terreno bajo y húmedo|brejo, terreno baixo e úmido|湿地、沼地
-metamorphosis|metamorfosis|metamorfose|変態、変容
-nocturnal|nocturno, activo de noche|noturno, ativo à noite|夜行性の
-hoarfrost|escarcha|geada branca|白い霜
-ridge|cresta, filo de un monte|crista, espinhaço|尾根
-fossil|fósil|fóssil|化石
-drought|sequía|seca|干ばつ
-scavenger|carroñero|animal que come carniça|腐肉を食べる動物
-cascade|cascada pequeña|pequena cascata|小さな滝
-monsoon|monzón, temporada de lluvias|monção, época de chuvas|雨季、モンスーン
-diurnal|diurno, activo de día|diurno, ativo de dia|昼行性の
-brook|arroyo|riacho|小川
-wintry|invernal|invernal|冬のように寒い
-mirage|espejismo|miragem|蜃気楼
-pollen|polen|pólen|花粉
-floe|témpano plano de hielo|placa de gelo flutuante|浮氷
-meteor|meteoro, estrella fugaz|meteoro, estrela cadente|流星
-glacier|glaciar|geleira|氷河
-knoll|loma, colina pequeña|pequeno morro arredondado|小さな丘、塚
-foliage|follaje|folhagem|葉、枝葉
-heath|brezal, campo de arbustos bajos|charneca, campo de arbustos baixos|低木の茂る荒れ地
-permafrost|suelo siempre congelado|solo sempre congelado|永久凍土
-steppe|estepa|estepe|木のない大草原
-horizon|horizonte|horizonte|地平線、水平線
-moraine|morrena, rocas dejadas por un glaciar|morena, rochas deixadas por geleira|氷河が残した岩石、堆石
-idyllic|idílico|idílico|のどかで美しい
-archipelago|archipiélago|arquipélago|群島
-estuary|estuario|estuário|河口
-gale|vendaval|ventania|強風
-dew|rocío|orvalho|露
-squall|ráfaga violenta, turbonada|rajada repentina e violenta|突風、スコール
-isthmus|istmo|istmo|地峡
-pastoral|pastoril, del campo|pastoril, do campo|牧歌的な、田園の
-moss|musgo|musgo|コケ
-chrysalis|crisálida|crisálida|チョウのさなぎ
-arboreal|arborícola, que vive en los árboles|arborícola, que vive nas árvores|木の上で暮らす
-meadow|pradera|campina|草地、牧草地
-cove|cala, bahía pequeña|enseada|入り江
-copse|bosquecillo|pequeno bosque|小さな林、雑木林
-crevice|grieta en la roca|fenda na rocha|岩の割れ目
-hibernate|hibernar|hibernar|冬眠する
-cataract|catarata, cascada enorme|catarata, enorme queda-d'água|大きな滝
-sediment|sedimento|sedimento|沈殿物、堆積物
-wetland|humedal|área úmida, zona alagada|湿地
-feral|salvaje tras haber sido doméstico|selvagem depois de ter sido doméstico|野生化した
-deluge|diluvio|dilúvio|大洪水、豪雨
-dune|duna|duna|砂丘
-delta|delta de un río|delta de um rio|三角州
-rivulet|arroyuelo|regato, riacho pequenino|ごく小さな流れ
-tributary|afluente|afluente|支流
-bog|ciénaga, turbera|charco, turfeira|泥炭地、沼地
-habitat|hábitat|habitat|生息地
-pollinate|polinizar|polinizar|受粉させる
-deciduous|que pierde las hojas cada año|que perde as folhas todo ano|落葉性の
-thicket|matorral|moita densa|茂み、やぶ
-biodiversity|biodiversidad|biodiversidade|生物多様性
-overcast|nublado|encoberto, nublado|どんより曇った
-gorge|garganta, cañón estrecho|garganta, cânion estreito|川の流れる深い谷
-rime|escarcha|geada, camada de gelo|霧氷、霜
-arbor|pérgola con enredaderas|caramanchão|つる棚の木陰、あずまや
-grove|arboleda|arvoredo|木立、果樹園
-perennial|perenne, que vuelve cada año|perene, que volta todo ano|多年生の、長年続く
-crevasse|grieta profunda en el hielo|fenda profunda no gelo|氷河の深い割れ目
-atoll|atolón|atol|環礁
-ripple|onda pequeña en el agua|ondulação na água|さざ波
-frond|fronda, hoja de helecho o palma|fronde, folha de samambaia ou palmeira|シダなどの大きな葉
-silt|limo, tierra fina que deja el agua|silte, terra fina deixada pela água|水が運んだ細かい泥
-germinate|germinar|germinar|発芽する
-mesa|meseta de paredes empinadas|monte de topo plano e encostas íngremes|頂上が平らな台地
-moor|páramo|charneca alta e aberta|荒野、原野
-ravine|barranco|ravina, barranco|狭く深い谷
-symbiosis|simbiosis|simbiose|共生
-butte|cerro solitario de cima plana|morro isolado de topo plano|頂上が平らな孤立した丘
-bucolic|bucólico, de la vida del campo|bucólico, da vida no campo|田園の、牧歌的な
-coniferous|de las coníferas, como el pino|das coníferas, como o pinheiro|針葉樹の
-fjord|fiordo|fiorde|フィヨルド、峡湾
-fen|terreno bajo y pantanoso|terreno baixo e alagado|浅い水に覆われた湿原
-solstice|solsticio|solstício|夏至、冬至
-sapling|árbol joven|árvore jovem|若木
-eddy|remolino pequeño|pequeno redemoinho|小さな渦
-tempest|tempestad|tempestade|大嵐
-downpour|aguacero|aguaceiro|どしゃ降り
-dusk|anochecer|anoitecer|夕暮れ
-fauna|fauna|fauna|動物相
-promontory|promontorio|promontório|岬
-plateau|meseta, altiplano|planalto|高原、台地
-autumnal|otoñal|outonal|秋の
-constellation|constelación|constelação|星座
-tundra|tundra|tundra|ツンドラ
-humus|humus, tierra rica y oscura|húmus, matéria rica e escura do solo|腐植土
-lagoon|laguna junto al mar|laguna junto ao mar|潟、礁湖
-flora|flora|flora|植物相
-lichen|liquen|líquen|地衣類
-petal|pétalo|pétala|花びら
-migrate|migrar|migrar|渡る、移動する
-twilight|crepúsculo|crepúsculo|たそがれ、薄明かり
-loam|tierra fértil y suelta|terra fértil e solta|肥えた柔らかい土
-oasis|oasis|oásis|オアシス
+verdant|verde y lleno de plantas|verde e cheio de plantas|青々とした、緑豊かな|أخضر بنباتات نضرة
+bluff|risco, orilla alta y empinada|barranco alto e íngreme|切り立った崖|ضفة عالية شديدة الانحدار
+glade|claro del bosque|clareira|森の中の空き地|فسحة مفتوحة في غابة
+canyon|cañón, valle profundo|cânion, vale profundo|峡谷|وادٍ عميق شديد الانحدار
+tendril|zarcillo, tallo que se enrosca|gavinha, haste que se enrola|つる植物の巻きひげ|محلاق، ساق ملتفة لنبات متسلق
+undergrowth|maleza, sotobosque|vegetação rasteira da mata|下草、やぶ|شجيرات ونباتات تحت الأشجار
+lunar|lunar, de la luna|lunar, da lua|月の|قمري
+vernal|primaveral|primaveril|春の|ربيعي
+equinox|equinoccio|equinócio|春分、秋分|اعتدال، تساوي الليل والنهار
+precipice|precipicio|precipício|断崖絶壁|جرف شديد الانحدار
+celestial|celeste, del cielo|celeste, do céu|空の、天体の|سماوي
+canopy|dosel, techo de hojas del bosque|dossel, teto de folhas da floresta|森の上部を覆う枝葉|ظلة الغابة، طبقتها العليا المورقة
+aurora|aurora polar|aurora polar|オーロラ|شفق قطبي
+savanna|sabana|savana|サバンナ|سافانا، سهل عشبي قليل الأشجار
+erosion|erosión|erosão|浸食|تعرية، تآكل بطيء للأرض
+plumage|plumaje|plumagem|鳥の羽毛|ريش الطائر
+surf|oleaje que rompe en la orilla|ondas que quebram na praia|岸に打ち寄せる波|أمواج تتكسر على الشاطئ
+summit|cima, cumbre|cume, topo|山頂|قمة الجبل
+ecosystem|ecosistema|ecossistema|生態系|نظام بيئي
+predator|depredador|predador|捕食動物|حيوان مفترس
+peninsula|península|península|半島|شبه جزيرة
+tide|marea|maré|潮の満ち引き|مدّ وجزر
+marsh|pantano, terreno bajo y húmedo|brejo, terreno baixo e úmido|湿地、沼地|أرض منخفضة رطبة
+metamorphosis|metamorfosis|metamorfose|変態、変容|تحوّل كامل في الشكل
+nocturnal|nocturno, activo de noche|noturno, ativo à noite|夜行性の|ليلي، ينشط ليلًا
+hoarfrost|escarcha|geada branca|白い霜|صقيع أبيض كالريش
+ridge|cresta, filo de un monte|crista, espinhaço|尾根|حافة جبلية طويلة وضيقة
+fossil|fósil|fóssil|化石|أحفورة
+drought|sequía|seca|干ばつ|جفاف، انقطاع طويل للمطر
+scavenger|carroñero|animal que come carniça|腐肉を食べる動物|حيوان يأكل الجيف
+cascade|cascada pequeña|pequena cascata|小さな滝|شلال صغير
+monsoon|monzón, temporada de lluvias|monção, época de chuvas|雨季、モンスーン|موسم أمطار غزيرة
+diurnal|diurno, activo de día|diurno, ativo de dia|昼行性の|نهاري، ينشط نهارًا
+brook|arroyo|riacho|小川|جدول صغير
+wintry|invernal|invernal|冬のように寒い|شتوي بارد ومثلج
+mirage|espejismo|miragem|蜃気楼|سراب
+pollen|polen|pólen|花粉|حبوب اللقاح
+floe|témpano plano de hielo|placa de gelo flutuante|浮氷|طوف جليدي عائم
+meteor|meteoro, estrella fugaz|meteoro, estrela cadente|流星|شهاب
+glacier|glaciar|geleira|氷河|نهر جليدي
+knoll|loma, colina pequeña|pequeno morro arredondado|小さな丘、塚|تلة صغيرة مستديرة
+foliage|follaje|folhagem|葉、枝葉|أوراق النبات
+heath|brezal, campo de arbustos bajos|charneca, campo de arbustos baixos|低木の茂る荒れ地|أرض مفتوحة تغطيها شجيرات قصيرة
+permafrost|suelo siempre congelado|solo sempre congelado|永久凍土|تربة متجمدة طوال العام
+steppe|estepa|estepe|木のない大草原|سهوب، سهل عشبي شاسع بلا أشجار
+horizon|horizonte|horizonte|地平線、水平線|أفق
+moraine|morrena, rocas dejadas por un glaciar|morena, rochas deixadas por geleira|氷河が残した岩石、堆石|صخور خلّفها نهر جليدي
+idyllic|idílico|idílico|のどかで美しい|هادئ وجميل
+archipelago|archipiélago|arquipélago|群島|أرخبيل، مجموعة جزر
+estuary|estuario|estuário|河口|مصب نهر واسع في البحر
+gale|vendaval|ventania|強風|ريح قوية جدًا
+dew|rocío|orvalho|露|ندى
+squall|ráfaga violenta, turbonada|rajada repentina e violenta|突風、スコール|هبّة ريح مفاجئة وعنيفة
+isthmus|istmo|istmo|地峡|برزخ، شريط ضيق يصل بين أرضين
+pastoral|pastoril, del campo|pastoril, do campo|牧歌的な、田園の|ريفي، يتعلق بالمراعي والرعاة
+moss|musgo|musgo|コケ|طحلب
+chrysalis|crisálida|crisálida|チョウのさなぎ|شرنقة الفراشة
+arboreal|arborícola, que vive en los árboles|arborícola, que vive nas árvores|木の上で暮らす|يعيش على الأشجار
+meadow|pradera|campina|草地、牧草地|مرج من العشب والأزهار البرية
+cove|cala, bahía pequeña|enseada|入り江|خليج صغير محمي
+copse|bosquecillo|pequeno bosque|小さな林、雑木林|مجموعة صغيرة من الأشجار
+crevice|grieta en la roca|fenda na rocha|岩の割れ目|شق ضيق في الصخر
+hibernate|hibernar|hibernar|冬眠する|يسبت، ينام طوال الشتاء
+cataract|catarata, cascada enorme|catarata, enorme queda-d'água|大きな滝|شلال كبير
+sediment|sedimento|sedimento|沈殿物、堆積物|رواسب
+wetland|humedal|área úmida, zona alagada|湿地|أرض رطبة مشبعة بالماء
+feral|salvaje tras haber sido doméstico|selvagem depois de ter sido doméstico|野生化した|بري بعد أن كان أليفًا
+deluge|diluvio|dilúvio|大洪水、豪雨|طوفان أو مطر غزير
+dune|duna|duna|砂丘|كثيب رملي
+delta|delta de un río|delta de um rio|三角州|دلتا النهر
+rivulet|arroyuelo|regato, riacho pequenino|ごく小さな流れ|جدول صغير جدًا
+tributary|afluente|afluente|支流|رافد، يصب في نهر أكبر
+bog|ciénaga, turbera|charco, turfeira|泥炭地、沼地|مستنقع رخو إسفنجي
+habitat|hábitat|habitat|生息地|موطن طبيعي لكائن حي
+pollinate|polinizar|polinizar|受粉させる|يلقّح الأزهار
+deciduous|que pierde las hojas cada año|que perde as folhas todo ano|落葉性の|نفضي، تسقط أوراقه كل عام
+thicket|matorral|moita densa|茂み、やぶ|أجمة، شجيرات كثيفة
+biodiversity|biodiversidad|biodiversidade|生物多様性|تنوع حيوي
+overcast|nublado|encoberto, nublado|どんより曇った|ملبد بالغيوم
+gorge|garganta, cañón estrecho|garganta, cânion estreito|川の流れる深い谷|وادٍ ضيق فيه نهر
+rime|escarcha|geada, camada de gelo|霧氷、霜|طبقة من الصقيع
+arbor|pérgola con enredaderas|caramanchão|つる棚の木陰、あずまや|عريشة، مكان ظليل تحت نباتات متسلقة
+grove|arboleda|arvoredo|木立、果樹園|بستان أو غابة صغيرة
+perennial|perenne, que vuelve cada año|perene, que volta todo ano|多年生の、長年続く|معمّر، يعيش أو يعود سنوات عديدة
+crevasse|grieta profunda en el hielo|fenda profunda no gelo|氷河の深い割れ目|شق عميق في الجليد
+atoll|atolón|atol|環礁|جزيرة مرجانية حلقية
+ripple|onda pequeña en el agua|ondulação na água|さざ波|موجة صغيرة
+frond|fronda, hoja de helecho o palma|fronde, folha de samambaia ou palmeira|シダなどの大きな葉|سعفة، ورقة كبيرة مقسّمة
+silt|limo, tierra fina que deja el agua|silte, terra fina deixada pela água|水が運んだ細かい泥|طمي
+germinate|germinar|germinar|発芽する|ينبت
+mesa|meseta de paredes empinadas|monte de topo plano e encostas íngremes|頂上が平らな台地|هضبة مسطحة القمة شديدة الانحدار
+moor|páramo|charneca alta e aberta|荒野、原野|أرض برية عالية ومفتوحة
+ravine|barranco|ravina, barranco|狭く深い谷|وادٍ عميق وضيق
+symbiosis|simbiosis|simbiose|共生|تعايش وثيق بين نوعين
+butte|cerro solitario de cima plana|morro isolado de topo plano|頂上が平らな孤立した丘|تل منفرد شديد الانحدار مسطح القمة
+bucolic|bucólico, de la vida del campo|bucólico, da vida no campo|田園の、牧歌的な|يتعلق بحياة الريف الجميلة
+coniferous|de las coníferas, como el pino|das coníferas, como o pinheiro|針葉樹の|صنوبري، يحمل مخاريط
+fjord|fiordo|fiorde|フィヨルド、峡湾|خليج عميق وضيق بين جروف
+fen|terreno bajo y pantanoso|terreno baixo e alagado|浅い水に覆われた湿原|أرض منخفضة تغطيها مياه ضحلة
+solstice|solsticio|solstício|夏至、冬至|انقلاب، أطول أو أقصر يوم في السنة
+sapling|árbol joven|árvore jovem|若木|شجرة فتية
+eddy|remolino pequeño|pequeno redemoinho|小さな渦|دوامة صغيرة من ماء أو هواء
+tempest|tempestad|tempestade|大嵐|عاصفة عنيفة
+downpour|aguacero|aguaceiro|どしゃ降り|وابل مفاجئ من المطر
+dusk|anochecer|anoitecer|夕暮れ|الغسق، ما قبل حلول الليل
+fauna|fauna|fauna|動物相|حيوانات منطقة ما
+promontory|promontorio|promontório|岬|رأس مرتفع يمتد في البحر
+plateau|meseta, altiplano|planalto|高原、台地|هضبة
+autumnal|otoñal|outonal|秋の|خريفي
+constellation|constelación|constelação|星座|كوكبة نجوم
+tundra|tundra|tundra|ツンドラ|سهل بارد بلا أشجار
+humus|humus, tierra rica y oscura|húmus, matéria rica e escura do solo|腐植土|دبال، مادة خصبة داكنة في التربة
+lagoon|laguna junto al mar|laguna junto ao mar|潟、礁湖|بحيرة هادئة معزولة عن البحر
+flora|flora|flora|植物相|نباتات منطقة ما
+lichen|liquen|líquen|地衣類|أشنة، نمو قشري على الصخور والأشجار
+petal|pétalo|pétala|花びら|بتلة زهرة
+migrate|migrar|migrar|渡る、移動する|يهاجر مع المواسم
+twilight|crepúsculo|crepúsculo|たそがれ、薄明かり|الشفق، ضوء ما بعد الغروب
+loam|tierra fértil y suelta|terra fértil e solta|肥えた柔らかい土|تربة خصبة هشة
+oasis|oasis|oásis|オアシス|واحة

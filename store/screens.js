@@ -5,7 +5,7 @@ const words = Object.fromEntries(Object.values(JSON.parse(read('Resources/words.
 const moods = Object.fromEntries([...read('Sources/Core/Glow.swift').matchAll(/"(\w)": Glow\(([^)]*)\)/g)].map(m => [m[1], colors(m[2])]));
 const night = colors('0x7A2394, 0xB0286F, 0x3A1FB8, 0x1D0B4F'), sea = colors('0x00B8A9, 0x1565FF, 0x7A2BE0, 0x0D2F9A');
 const people = colors('0xD99A1E, 0xD9542E, 0xA0207F, 0x5A0F4A'), feelings = colors('0xF0609A, 0xC22E9E, 0x6A2BE0, 0x4A1296');
-const texts = read('languages/app.txt').split('\n\n').map(b => b.split('\n').filter(l => !l.startsWith('#'))).filter(b => b.length === 4);
+const texts = read('languages/app.txt').split('\n\n').map(b => b.split('\n').filter(l => !l.startsWith('#'))).filter(b => b.length >= 4);
 function colors(t) { return t.split(',').map(c => '#' + c.trim().slice(2)); }
 
 module.exports = language => {

@@ -85,7 +85,7 @@ struct Heading: View {
     init(_ text: LocalizedStringResource, size: CGFloat = 32, weight: Font.Sora = .light) { self.text = text; self.size = size; self.weight = weight }
 
     var body: some View {
-        Lines(text).font(.sora(size, weight)).tight(0.045 * size).lineSpacing(-0.04 * size)
+        Lines(text).font(.sora(size, weight)).tight(0.045 * size).lineSpacing(AppLanguage.isArabic ? 0 : -0.04 * size)
             .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
     }
 }
@@ -97,6 +97,11 @@ struct NumberDot: View {
         Text("\(number)").font(.soraFixed(16, .bold)).foregroundStyle(Color.ink)
             .frame(width: 32, height: 32).background(.white, in: .circle)
     }
+}
+
+extension EnvironmentValues {
+    /// The room between the top bar and the buttons. On the smallest iPhone some pages draw their pictures smaller, so that nothing hides below.
+    @Entry var pageHeight: CGFloat = 600
 }
 
 /// A screen: colored light behind, content that scrolls only when it has to, buttons held at the bottom.
@@ -111,6 +116,7 @@ struct Page<Content: View, Bottom: View>: View {
             GeometryReader { space in
                 ScrollView {
                     content
+                        .environment(\.pageHeight, space.size.height)
                         .frame(maxWidth: .infinity, minHeight: space.size.height, alignment: .topLeading)
                 }
                 .scrollBounceBehavior(.basedOnSize)
@@ -189,7 +195,7 @@ struct WordBody: View {
             SayRow(word: word).padding(.leading, 8).padding(.top, 14)
             VStack(alignment: .leading, spacing: 12) {
                 Text(word.meaning).font(.sora(24, .semibold)).tight(0.4)
-                Text(word.example).font(.sora(16.5, .medium)).lineSpacing(4)
+                Text(word.example).font(.sora(16.5, .medium, english: true)).lineSpacing(4).english()
                 KeepRow(word: word).padding(.top, 6)
             }
             .fixedSize(horizontal: false, vertical: true)
