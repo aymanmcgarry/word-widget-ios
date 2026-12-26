@@ -244,7 +244,8 @@ struct PlusStatusScreen: View {
     private var status: PlusStatus { model.purchases.status }
 
     private var about: LocalizedStringResource {
-        let until = status.end?.formatted(.dateTime.month(.wide).day().year()) ?? ""
+        // "March 10" stays on one line.
+        let until = status.end?.formatted(.dateTime.month(.wide).day().year()).replacing(" ", with: String(UnicodeScalar(UInt8(0xA0))), maxReplacements: 1) ?? ""
         // Whole sentences, because other languages order the words differently.
         switch (status.plan, status.next, status.renews) {
         case (.monthly, .yearly, _): return "Your monthly plan changes to yearly on \(until)."

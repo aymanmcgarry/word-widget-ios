@@ -777,11 +777,11 @@ Uma palavra\npara levar\nhoje
 今日を\n共にする\n一語
 كلمة\nترافقك\nاليوم
 
-One new word a day, lit in its own color. In the evening your widget asks if you still know it. Free, no ads, no account.
-Una palabra en inglés al día, iluminada con su propio color. En la noche, tu widget te pregunta si aún la sabes. Gratis, sin anuncios ni cuenta.
-Uma palavra em inglês por dia, iluminada com sua própria cor. À noite, seu widget pergunta se você ainda sabe o que ela significa. Grátis, sem anúncios nem conta.
-英単語を1日ひとつ、その言葉だけの色で。夜にはウィジェットが、まだ覚えているかをたずねます。無料、広告なし、アカウント不要。
-كلمة إنجليزية جديدة كل يوم، مضاءة بلونها الخاص. وفي المساء تسألك الأداة إن كنت ما زلت تتذكرها. مجانًا، دون إعلانات ودون حساب.
+One new word a day, lit in a color that fits it. In the evening your widget asks if you still know it. Free, no ads, no account.
+Una palabra en inglés al día, iluminada con un color que va con ella. En la noche, tu widget te pregunta si aún la sabes. Gratis, sin anuncios ni cuenta.
+Uma palavra em inglês por dia, iluminada com uma cor que combina com ela. À noite, seu widget pergunta se você ainda sabe o que ela significa. Grátis, sem anúncios nem conta.
+英単語を1日ひとつ、その言葉に合う色で。夜にはウィジェットが、まだ覚えているかをたずねます。無料、広告なし、アカウント不要。
+كلمة إنجليزية جديدة كل يوم، مضاءة بلون يناسبها. وفي المساء تسألك الأداة إن كنت ما زلت تتذكرها. مجانًا، دون إعلانات ودون حساب.
 
 Choose a level
 Elegir un nivel
