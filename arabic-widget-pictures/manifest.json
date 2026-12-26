@@ -1,0 +1,104 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8",
+        "deviceName" : "arabic",
+        "exportedFileName" : "4104381E-F078-4A8F-B13E-F763F674FAE8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "arabic-night-5_0_37518770-6A90-429D-AAF1-4A3848BEC5EE.png",
+        "timestamp" : 1798266167.766
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8",
+        "deviceName" : "arabic",
+        "exportedFileName" : "733057DC-A08F-4337-AE76-B39656F0414F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "arabic-night-4_0_1DF86ED3-8CB6-4C52-891A-26D8A014CC95.png",
+        "timestamp" : 1798266156.051
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8",
+        "deviceName" : "arabic",
+        "exportedFileName" : "69CF25B0-C1B1-45F1-8032-0072A4A0DC65.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "arabic-night-3_0_FEF47FE3-33ED-4743-9668-7FE661360001.png",
+        "timestamp" : 1798266149.395
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8",
+        "deviceName" : "arabic",
+        "exportedFileName" : "A75796D3-7DC4-4C29-85CC-5435DEB75259.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "arabic-night-2_0_E2A9036A-8806-4835-A2CB-E42B462DC2CC.png",
+        "timestamp" : 1798266142.466
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8",
+        "deviceName" : "arabic",
+        "exportedFileName" : "69AF5696-F9DD-41C2-9EE8-0CB66E3B6E00.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "arabic-night-1_0_3707CBC0-A0BB-4509-BBA9-D3188F896855.png",
+        "timestamp" : 1798266127.382
+      }
+    ],
+    "testIdentifier" : "ArabicTests/testWidgetAsksInTheEvening()",
+    "testIdentifierURL" : "test://com.apple.xcode/Duskword/DuskwordUITests/ArabicTests/testWidgetAsksInTheEvening"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8",
+        "deviceName" : "arabic",
+        "exportedFileName" : "04096FF7-B13D-42A3-9603-D900EC55E419.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "arabic-home-5_0_19C1ABE7-97A5-44B1-85A3-6B7F64CBCFCA.png",
+        "timestamp" : 1798266236.016
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8",
+        "deviceName" : "arabic",
+        "exportedFileName" : "6246868B-56F4-4566-9E78-A9C0FE53FEBC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "arabic-home-4_0_9CF573A6-0ADB-43E8-9096-E3CB664F6772.png",
+        "timestamp" : 1798266225.147
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8",
+        "deviceName" : "arabic",
+        "exportedFileName" : "DE6483A4-ED8C-4A7F-9DFF-104F1BEC0928.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "arabic-home-3_0_87702E05-BF35-44DF-99C7-FE8444F33735.png",
+        "timestamp" : 1798266221.605
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8",
+        "deviceName" : "arabic",
+        "exportedFileName" : "1B26DEC8-2BDE-47D5-8B96-1919B325F620.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "arabic-home-2_0_7FF21B6E-BC80-4723-9992-64B8D7003CED.png",
+        "timestamp" : 1798266215.192
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8",
+        "deviceName" : "arabic",
+        "exportedFileName" : "388855E0-DBFB-47D2-909D-7C5B01139C2D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "arabic-home-1_0_1BFB8A9D-17B5-40AE-B0DA-8C238910EEB2.png",
+        "timestamp" : 1798266202.408
+      }
+    ],
+    "testIdentifier" : "ArabicTests/testWidgetOnTheHomeScreen()",
+    "testIdentifierURL" : "test://com.apple.xcode/Duskword/DuskwordUITests/ArabicTests/testWidgetOnTheHomeScreen"
+  }
+]

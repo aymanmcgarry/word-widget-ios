@@ -1,0 +1,644 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination id=0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8 -derivedDataPath arabic -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1200 "-only-testing:DuskwordTests/ArabicTests" "-only-testing:DuskwordUITests/ArabicTests/testEveryScreenInSaudiArabia" "-only-testing:DuskwordUITests/ArabicTests/testMainScreensInTheEmirates" "-only-testing:DuskwordUITests/ArabicTests/testBuyingPlus" -resultBundlePath arabic.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/word-widget-ios/word-widget-ios/arabic.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8, OS:26.2, name:arabic }
+{ platform:iOS Simulator, arch:x86_64, id:0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8, OS:26.2, name:arabic }
+Test Suite 'Selected tests' started at 2026-12-26 06:09:55.093.
+Test Suite 'DuskwordTests.xctest' started at 2026-12-26 06:09:55.094.
+Test Suite 'ArabicTests' started at 2026-12-26 06:09:55.094.
+Test Case '-[DuskwordTests.ArabicTests testEveryPluralForm]' started.
+Test Case '-[DuskwordTests.ArabicTests testEveryPluralForm]' passed (0.036 seconds).
+Test Case '-[DuskwordTests.ArabicTests testLanguagesAreInTheRightVersion]' started.
+Test Case '-[DuskwordTests.ArabicTests testLanguagesAreInTheRightVersion]' passed (0.001 seconds).
+Test Suite 'ArabicTests' passed at 2026-12-26 06:09:55.132.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.037 (0.038) seconds
+Test Suite 'DuskwordTests.xctest' passed at 2026-12-26 06:09:55.133.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.037 (0.040) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 06:09:55.134.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.037 (0.041) seconds
+2026-12-26 06:09:59.483091+0000 DuskwordUITests-Runner[47033:130602] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-26 06:10:11.094.
+Test Suite 'DuskwordUITests.xctest' started at 2026-12-26 06:10:11.095.
+Test Suite 'ArabicTests' started at 2026-12-26 06:10:11.096.
+Test Case '-[DuskwordUITests.ArabicTests testBuyingPlus]' started.
+    t =     0.00s Start Test at 2026-12-26 06:10:11.099
+    t =     0.80s Set Up
+    t =     2.04s Open app.duskword.daily
+    t =     2.05s     Launch app.duskword.daily
+    t =     4.77s         Setting up automation session
+    t =     6.30s         Wait for app.duskword.daily to idle
+    t =     8.07s Waiting 10.0s for "اختيار المستوى" Button to exist
+    t =     9.12s     Checking `Expect predicate `existsNoRetry == 1` for object "اختيار المستوى" Button`
+    t =     9.12s         Checking existence of `"اختيار المستوى" Button`
+    t =     9.22s Find the "اختيار المستوى" Button
+    t =     9.30s Tap "اختيار المستوى" Button
+    t =     9.30s     Wait for app.duskword.daily to idle
+    t =     9.30s     Find the "اختيار المستوى" Button
+    t =     9.35s     Check for interrupting elements affecting "اختيار المستوى" Button
+    t =     9.42s     Synthesize event
+    t =     9.83s     Wait for app.duskword.daily to idle
+    t =    10.01s Waiting 10.0s for "عرض كلمتي الأولى" Button to exist
+    t =    11.01s     Checking `Expect predicate `existsNoRetry == 1` for object "عرض كلمتي الأولى" Button`
+    t =    11.01s         Checking existence of `"عرض كلمتي الأولى" Button`
+    t =    11.08s Find the "عرض كلمتي الأولى" Button
+    t =    11.16s Tap "عرض كلمتي الأولى" Button
+    t =    11.16s     Wait for app.duskword.daily to idle
+    t =    11.16s     Find the "عرض كلمتي الأولى" Button
+    t =    11.20s     Check for interrupting elements affecting "عرض كلمتي الأولى" Button
+    t =    11.24s     Synthesize event
+    t =    11.55s     Wait for app.duskword.daily to idle
+    t =    11.73s Waiting 10.0s for Any (First Match) to exist
+    t =    12.83s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    12.83s         Checking existence of `Any (First Match)`
+    t =    12.91s Waiting 10.0s for Button (First Match) to exist
+    t =    13.94s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    13.94s         Checking existence of `Button (First Match)`
+    t =    13.99s Tap Button (First Match)
+    t =    13.99s     Wait for app.duskword.daily to idle
+    t =    14.00s     Find the Button (First Match)
+    t =    14.07s     Check for interrupting elements affecting "إضافتها إلى ⁨iPhone⁩" Button
+    t =    14.12s     Synthesize event
+    t =    14.44s     Wait for app.duskword.daily to idle
+    t =    14.94s Waiting 10.0s for "أضفتها" Button to exist
+    t =    15.98s     Checking `Expect predicate `existsNoRetry == 1` for object "أضفتها" Button`
+    t =    15.98s         Checking existence of `"أضفتها" Button`
+    t =    16.02s Find the "أضفتها" Button
+    t =    16.08s Tap "أضفتها" Button
+    t =    16.08s     Wait for app.duskword.daily to idle
+    t =    16.08s     Find the "أضفتها" Button
+    t =    16.13s     Check for interrupting elements affecting "أضفتها" Button
+    t =    16.17s     Synthesize event
+    t =    16.48s     Wait for app.duskword.daily to idle
+    t =    16.85s Waiting 10.0s for Any (First Match) to exist
+    t =    17.92s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.92s         Checking existence of `Any (First Match)`
+    t =    18.99s Waiting 10.0s for "أضفتها" Button to exist
+    t =    20.01s     Checking `Expect predicate `existsNoRetry == 1` for object "أضفتها" Button`
+    t =    20.01s         Checking existence of `"أضفتها" Button`
+    t =    20.06s Find the "أضفتها" Button
+    t =    20.12s Tap "أضفتها" Button
+    t =    20.12s     Wait for app.duskword.daily to idle
+    t =    20.13s     Find the "أضفتها" Button
+    t =    20.18s     Check for interrupting elements affecting "أضفتها" Button
+    t =    20.21s     Synthesize event
+    t =    20.51s     Wait for app.duskword.daily to idle
+    t =    20.64s Waiting 10.0s for "الإعدادات" Button to exist
+    t =    21.68s     Checking `Expect predicate `existsNoRetry == 1` for object "الإعدادات" Button`
+    t =    21.68s         Checking existence of `"الإعدادات" Button`
+    t =    21.73s Waiting 10.0s for "الإعدادات" Button to exist
+    t =    22.78s     Checking `Expect predicate `existsNoRetry == 1` for object "الإعدادات" Button`
+    t =    22.78s         Checking existence of `"الإعدادات" Button`
+    t =    22.82s Find the "الإعدادات" Button
+    t =    22.90s Tap "gearshape" Button
+    t =    22.90s     Wait for app.duskword.daily to idle
+    t =    22.90s     Find the "gearshape" Button
+    t =    22.95s     Check for interrupting elements affecting "gearshape" Button
+    t =    22.99s     Synthesize event
+    t =    23.32s     Wait for app.duskword.daily to idle
+    t =    24.43s Tap "Topics" Button
+    t =    24.43s     Wait for app.duskword.daily to idle
+    t =    24.43s     Find the "Topics" Button
+    t =    25.02s     Check for interrupting elements affecting "Topics" Button
+    t =    25.20s     Synthesize event
+    t =    25.52s     Wait for app.duskword.daily to idle
+    t =    25.93s Waiting 10.0s for Button (First Match) to exist
+    t =    26.98s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    26.98s         Checking existence of `Button (First Match)`
+    t =    27.09s Tap Button (First Match)
+    t =    27.09s     Wait for app.duskword.daily to idle
+    t =    27.11s     Find the Button (First Match)
+    t =    27.19s     Check for interrupting elements affecting "عرض ⁨Plus⁩" Button
+    t =    27.28s     Synthesize event
+    t =    27.59s     Wait for app.duskword.daily to idle
+    t =    28.04s Waiting 10.0s for Any (First Match) to exist
+    t =    29.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.05s         Checking existence of `Any (First Match)`
+    t =    29.15s Waiting 10.0s for Any (First Match) to exist
+    t =    30.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    30.20s         Checking existence of `Any (First Match)`
+    t =    30.25s Waiting 10.0s for "yearly" Button to exist
+    t =    31.28s     Checking `Expect predicate `existsNoRetry == 1` for object "yearly" Button`
+    t =    31.28s         Checking existence of `"yearly" Button`
+    t =    31.37s Find the "yearly" Button
+    t =    31.45s Tap "yearly" Button
+    t =    31.45s     Wait for app.duskword.daily to idle
+    t =    31.45s     Find the "yearly" Button
+    t =    31.51s     Check for interrupting elements affecting "yearly" Button
+    t =    31.58s     Synthesize event
+    t =    31.89s     Wait for app.duskword.daily to idle
+    t =    31.89s Waiting 10.0s for Any (First Match) to exist
+    t =    32.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    32.93s         Checking existence of `Any (First Match)`
+    t =    33.29s Added attachment named 'arabic-shop'
+    t =    33.30s Waiting 10.0s for "subscribe" Button to exist
+    t =    34.31s     Checking `Expect predicate `existsNoRetry == 1` for object "subscribe" Button`
+    t =    34.32s         Checking existence of `"subscribe" Button`
+    t =    34.38s Find the "subscribe" Button
+    t =    34.52s Tap "subscribe" Button
+    t =    34.52s     Wait for app.duskword.daily to idle
+    t =    34.53s     Find the "subscribe" Button
+    t =    34.60s     Check for interrupting elements affecting "subscribe" Button
+    t =    34.66s     Synthesize event
+    t =    34.97s     Wait for app.duskword.daily to idle
+    t =    34.98s Waiting 10.0s for Any (First Match) to exist
+    t =    36.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    36.04s         Checking existence of `Any (First Match)`
+    t =    36.23s Waiting 10.0s for "الفنون" Button to exist
+    t =    37.31s     Checking `Expect predicate `existsNoRetry == 1` for object "الفنون" Button`
+    t =    37.32s         Checking existence of `"الفنون" Button`
+    t =    37.47s Find the "الفنون" Button
+    t =    38.68s Find the "الفنون" Button
+    t =    38.90s Find the "الفنون" Button
+    t =    39.05s Find the Target Application 'app.duskword.daily'
+    t =    39.10s Swipe up Target Application 'app.duskword.daily'
+    t =    39.10s     Wait for app.duskword.daily to idle
+    t =    39.10s     Find the Target Application 'app.duskword.daily'
+    t =    39.16s     Check for interrupting elements affecting "Duskword" Application
+    t =    39.22s     Synthesize event
+    t =    39.71s     Wait for app.duskword.daily to idle
+    t =    40.73s Find the "الفنون" Button
+    t =    40.92s Find the "الفنون" Button
+    t =    41.09s Find the Target Application 'app.duskword.daily'
+    t =    41.18s Swipe up Target Application 'app.duskword.daily'
+    t =    41.18s     Wait for app.duskword.daily to idle
+    t =    41.20s     Find the Target Application 'app.duskword.daily'
+    t =    41.27s     Check for interrupting elements affecting "Duskword" Application
+    t =    41.33s     Synthesize event
+    t =    41.84s     Wait for app.duskword.daily to idle
+    t =    43.29s Find the "الفنون" Button
+    t =    43.41s Find the "الفنون" Button
+    t =    43.53s Find the "الفنون" Button
+    t =    43.64s Find the "الفنون" Button
+    t =    43.74s Find the "الفنون" Button
+    t =    43.85s Find the "الفنون" Button
+    t =    44.05s Tap "الفنون" Button
+    t =    44.05s     Wait for app.duskword.daily to idle
+    t =    44.06s     Find the "الفنون" Button
+    t =    44.22s     Check for interrupting elements affecting "الفنون" Button
+    t =    44.28s     Synthesize event
+    t =    44.60s     Wait for app.duskword.daily to idle
+    t =    44.61s Waiting 10.0s for "تم" Button to exist
+    t =    45.65s     Checking `Expect predicate `existsNoRetry == 1` for object "تم" Button`
+    t =    45.65s         Checking existence of `"تم" Button`
+    t =    45.73s Find the "تم" Button
+    t =    45.90s Tap "تم" Button
+    t =    45.90s     Wait for app.duskword.daily to idle
+    t =    45.90s     Find the "تم" Button
+    t =    46.00s     Check for interrupting elements affecting "تم" Button
+    t =    46.07s     Synthesize event
+    t =    46.37s     Wait for app.duskword.daily to idle
+    t =    46.75s Waiting 10.0s for Any (First Match) to exist
+    t =    47.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    47.78s         Checking existence of `Any (First Match)`
+    t =    47.87s Waiting 10.0s for Any (First Match) to exist
+    t =    48.91s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    48.91s         Checking existence of `Any (First Match)`
+    t =    49.34s Added attachment named 'arabic-bought'
+    t =    49.35s Tear Down
+Test Case '-[DuskwordUITests.ArabicTests testBuyingPlus]' passed (50.647 seconds).
+Test Case '-[DuskwordUITests.ArabicTests testEveryScreenInSaudiArabia]' started.
+    t =     0.00s Start Test at 2026-12-26 06:11:01.746
+    t =     0.04s Set Up
+    t =     0.04s Terminate app.duskword.daily:47305
+    t =     1.11s Open app.duskword.daily
+    t =     1.11s     Launch app.duskword.daily
+    t =     2.36s         Setting up automation session
+    t =     3.65s         Wait for app.duskword.daily to idle
+    t =     7.49s Added attachment named 'ar_SA-welcome'
+    t =     7.49s Find the Window (First Match)
+    t =     7.52s Find the Target Application 'app.duskword.daily'
+    t =     7.59s Checking existence of `NavigationBar (First Match)`
+    t =     9.79s Terminate app.duskword.daily:49623
+    t =    10.89s Open app.duskword.daily
+    t =    10.89s     Launch app.duskword.daily
+    t =    11.81s         Setting up automation session
+    t =    12.97s         Wait for app.duskword.daily to idle
+    t =    16.91s Added attachment named 'ar_SA-level'
+    t =    16.92s Find the Window (First Match)
+    t =    16.95s Find the Target Application 'app.duskword.daily'
+    t =    17.10s Checking existence of `NavigationBar (First Match)`
+    t =    17.13s Get number of matches for: Descendants matching type Button
+    t =    17.15s Find the Button (First Match)
+    t =    19.44s Terminate app.duskword.daily:49701
+    t =    20.50s Open app.duskword.daily
+    t =    20.50s     Launch app.duskword.daily
+    t =    21.39s         Setting up automation session
+    t =    23.11s         Wait for app.duskword.daily to idle
+    t =    27.33s Added attachment named 'ar_SA-first'
+    t =    27.33s Find the Window (First Match)
+    t =    27.37s Find the Target Application 'app.duskword.daily'
+    t =    27.51s Checking existence of `NavigationBar (First Match)`
+    t =    27.55s Get number of matches for: Descendants matching type Button
+    t =    27.59s Find the Button (First Match)
+    t =    29.99s Terminate app.duskword.daily:50208
+    t =    31.01s Open app.duskword.daily
+    t =    31.01s     Launch app.duskword.daily
+    t =    32.22s         Setting up automation session
+    t =    33.92s         Wait for app.duskword.daily to idle
+    t =    37.99s Added attachment named 'ar_SA-lock'
+    t =    38.00s Find the Window (First Match)
+    t =    38.15s Find the Target Application 'app.duskword.daily'
+    t =    38.31s Checking existence of `NavigationBar (First Match)`
+    t =    38.37s Get number of matches for: Descendants matching type Button
+    t =    38.54s Find the Button (First Match)
+    t =    40.91s Find the Any (Descendant with identity binding to AX element pid: 50319, elementOrHash.elementID: 4355055488.35)
+    t =    40.94s Find the "اضغط على "إضافة أدوات"، ثم على ⁨⁨Duskword⁩⁩" StaticText
+    t =    40.97s Terminate app.duskword.daily:50319
+    t =    42.03s Open app.duskword.daily
+    t =    42.03s     Launch app.duskword.daily
+    t =    43.53s         Setting up automation session
+    t =    44.85s         Wait for app.duskword.daily to idle
+    t =    48.92s Added attachment named 'ar_SA-home'
+    t =    48.92s Find the Window (First Match)
+    t =    49.15s Find the Target Application 'app.duskword.daily'
+    t =    49.26s Checking existence of `NavigationBar (First Match)`
+    t =    49.31s Get number of matches for: Descendants matching type Button
+    t =    49.33s Find the Button (First Match)
+    t =    51.65s Find the Any (Descendant with identity binding to AX element pid: 50826, elementOrHash.elementID: 4355035296.35)
+    t =    51.69s Find the "ابحث عن ⁨⁨Duskword⁩⁩" StaticText
+    t =    51.72s Terminate app.duskword.daily:50826
+    t =    52.75s Open app.duskword.daily
+    t =    52.75s     Launch app.duskword.daily
+    t =    53.86s         Setting up automation session
+    t =    55.20s         Wait for app.duskword.daily to idle
+    t =    59.58s Added attachment named 'ar_SA-today'
+    t =    59.59s Find the Window (First Match)
+    t =    59.61s Find the Target Application 'app.duskword.daily'
+    t =    59.76s Find the "الإعدادات" Button
+    t =    61.94s Terminate app.duskword.daily:50932
+    t =    63.03s Open app.duskword.daily
+    t =    63.03s     Launch app.duskword.daily
+    t =    63.65s         Setting up automation session
+    t =    65.50s         Wait for app.duskword.daily to idle
+    t =    69.65s Added attachment named 'ar_SA-ended'
+    t =    69.65s Find the Window (First Match)
+    t =    69.67s Find the Target Application 'app.duskword.daily'
+    t =    69.80s Checking existence of `NavigationBar (First Match)`
+    t =    69.82s Get number of matches for: Descendants matching type Button
+    t =    72.06s Terminate app.duskword.daily:51680
+    t =    73.07s Open app.duskword.daily
+    t =    73.07s     Launch app.duskword.daily
+    t =    73.91s         Setting up automation session
+    t =    75.39s         Wait for app.duskword.daily to idle
+    t =    79.78s Added attachment named 'ar_SA-past'
+    t =    79.78s Find the Window (First Match)
+    t =    79.81s Find the Target Application 'app.duskword.daily'
+    t =    79.93s Checking existence of `NavigationBar (First Match)`
+    t =    79.97s Get number of matches for: Descendants matching type Button
+    t =    80.03s Find the Button (First Match)
+    t =    82.45s Terminate app.duskword.daily:52129
+    t =    83.47s Open app.duskword.daily
+    t =    83.47s     Launch app.duskword.daily
+    t =    84.37s         Setting up automation session
+    t =    85.94s         Wait for app.duskword.daily to idle
+    t =    90.30s Added attachment named 'ar_SA-pastPlus'
+    t =    90.31s Find the Window (First Match)
+    t =    90.33s Find the Target Application 'app.duskword.daily'
+    t =    90.54s Checking existence of `NavigationBar (First Match)`
+    t =    90.58s Get number of matches for: Descendants matching type Button
+    t =    90.64s Find the Button (First Match)
+    t =    93.16s Terminate app.duskword.daily:52829
+    t =    94.20s Open app.duskword.daily
+    t =    94.20s     Launch app.duskword.daily
+    t =    94.74s         Setting up automation session
+    t =    96.40s         Wait for app.duskword.daily to idle
+    t =   100.86s Added attachment named 'ar_SA-favorites'
+    t =   100.87s Find the Window (First Match)
+    t =   100.89s Find the Target Application 'app.duskword.daily'
+    t =   101.07s Checking existence of `NavigationBar (First Match)`
+    t =   101.13s Get number of matches for: Descendants matching type Button
+    t =   101.17s Find the Button (First Match)
+    t =   103.57s Terminate app.duskword.daily:53202
+    t =   104.60s Open app.duskword.daily
+    t =   104.60s     Launch app.duskword.daily
+    t =   105.07s         Setting up automation session
+    t =   107.15s         Wait for app.duskword.daily to idle
+    t =   111.54s Added attachment named 'ar_SA-noFavorites'
+    t =   111.54s Find the Window (First Match)
+    t =   111.57s Find the Target Application 'app.duskword.daily'
+    t =   111.73s Checking existence of `NavigationBar (First Match)`
+    t =   111.75s Get number of matches for: Descendants matching type Button
+    t =   111.78s Find the Button (First Match)
+    t =   113.96s Terminate app.duskword.daily:53472
+    t =   114.97s Open app.duskword.daily
+    t =   114.97s     Launch app.duskword.daily
+    t =   115.79s         Setting up automation session
+    t =   117.45s         Wait for app.duskword.daily to idle
+    t =   122.06s Added attachment named 'ar_SA-settings'
+    t =   122.07s Find the Window (First Match)
+    t =   122.16s Find the Target Application 'app.duskword.daily'
+    t =   122.44s Checking existence of `NavigationBar (First Match)`
+    t =   122.46s Get number of matches for: Descendants matching type Button
+    t =   122.50s Find the Button (First Match)
+    t =   125.67s Terminate app.duskword.daily:54033
+    t =   126.73s Open app.duskword.daily
+    t =   126.73s     Launch app.duskword.daily
+    t =   127.57s         Setting up automation session
+    t =   129.39s         Wait for app.duskword.daily to idle
+    t =   133.89s Added attachment named 'ar_SA-settingsPlus'
+    t =   133.89s Find the Window (First Match)
+    t =   133.92s Find the Target Application 'app.duskword.daily'
+    t =   134.16s Checking existence of `NavigationBar (First Match)`
+    t =   134.20s Get number of matches for: Descendants matching type Button
+    t =   134.26s Find the Button (First Match)
+    t =   137.10s Terminate app.duskword.daily:54140
+    t =   138.17s Open app.duskword.daily
+    t =   138.17s     Launch app.duskword.daily
+    t =   138.72s         Setting up automation session
+    t =   141.26s         Wait for app.duskword.daily to idle
+    t =   145.82s Added attachment named 'ar_SA-topics'
+    t =   145.82s Find the Window (First Match)
+    t =   145.84s Find the Target Application 'app.duskword.daily'
+    t =   145.97s Checking existence of `NavigationBar (First Match)`
+    t =   145.99s Get number of matches for: Descendants matching type Button
+    t =   146.04s Find the Button (First Match)
+    t =   148.44s Terminate app.duskword.daily:54681
+    t =   149.50s Open app.duskword.daily
+    t =   149.50s     Launch app.duskword.daily
+    t =   150.32s         Setting up automation session
+    t =   151.89s         Wait for app.duskword.daily to idle
+    t =   156.13s Added attachment named 'ar_SA-topicsOn'
+    t =   156.13s Find the Window (First Match)
+    t =   156.16s Find the Target Application 'app.duskword.daily'
+    t =   156.29s Checking existence of `NavigationBar (First Match)`
+    t =   156.31s Get number of matches for: Descendants matching type Button
+    t =   156.33s Find the Button (First Match)
+    t =   158.72s Terminate app.duskword.daily:55184
+    t =   159.77s Open app.duskword.daily
+    t =   159.77s     Launch app.duskword.daily
+    t =   160.39s         Setting up automation session
+    t =   162.21s         Wait for app.duskword.daily to idle
+    t =   166.36s Added attachment named 'ar_SA-topic'
+    t =   166.36s Find the Window (First Match)
+    t =   166.38s Find the Target Application 'app.duskword.daily'
+    t =   166.47s Checking existence of `NavigationBar (First Match)`
+    t =   166.51s Get number of matches for: Descendants matching type Button
+    t =   166.57s Find the Button (First Match)
+    t =   168.77s Terminate app.duskword.daily:55652
+    t =   169.80s Open app.duskword.daily
+    t =   169.80s     Launch app.duskword.daily
+    t =   170.36s         Setting up automation session
+    t =   171.90s         Wait for app.duskword.daily to idle
+    t =   175.74s Added attachment named 'ar_SA-plus'
+    t =   175.74s Find the Window (First Match)
+    t =   175.78s Find the Target Application 'app.duskword.daily'
+    t =   175.87s Find the "إغلاق" Button
+    t =   178.54s Terminate app.duskword.daily:56410
+    t =   179.60s Open app.duskword.daily
+    t =   179.60s     Launch app.duskword.daily
+    t =   180.45s         Setting up automation session
+    t =   182.12s         Wait for app.duskword.daily to idle
+    t =   186.04s Added attachment named 'ar_SA-plusYearly'
+    t =   186.04s Find the Window (First Match)
+    t =   186.28s Find the Target Application 'app.duskword.daily'
+    t =   186.41s Find the "إغلاق" Button
+    t =   189.08s Terminate app.duskword.daily:56628
+    t =   190.08s Open app.duskword.daily
+    t =   190.09s     Launch app.duskword.daily
+    t =   190.72s         Setting up automation session
+    t =   192.79s         Wait for app.duskword.daily to idle
+    t =   196.68s Added attachment named 'ar_SA-failed'
+    t =   196.68s Find the Window (First Match)
+    t =   196.70s Find the Target Application 'app.duskword.daily'
+    t =   196.85s Checking existence of `NavigationBar (First Match)`
+    t =   198.84s Terminate app.duskword.daily:57240
+    t =   199.90s Open app.duskword.daily
+    t =   199.90s     Launch app.duskword.daily
+    t =   200.39s         Setting up automation session
+    t =   202.56s         Wait for app.duskword.daily to idle
+    t =   207.24s Added attachment named 'ar_SA-plusStatus'
+    t =   207.24s Find the Window (First Match)
+    t =   207.26s Find the Target Application 'app.duskword.daily'
+    t =   207.43s Checking existence of `NavigationBar (First Match)`
+    t =   207.44s Get number of matches for: Descendants matching type Button
+    t =   207.47s Find the Button (First Match)
+    t =   209.82s Terminate app.duskword.daily:57378
+    t =   210.83s Open app.duskword.daily
+    t =   210.84s     Launch app.duskword.daily
+    t =   211.79s         Setting up automation session
+    t =   213.23s         Wait for app.duskword.daily to idle
+    t =   217.60s Added attachment named 'ar_SA-switching'
+    t =   217.60s Find the Window (First Match)
+    t =   217.66s Find the Target Application 'app.duskword.daily'
+    t =   217.80s Checking existence of `NavigationBar (First Match)`
+    t =   217.83s Get number of matches for: Descendants matching type Button
+    t =   217.86s Find the Button (First Match)
+    t =   220.35s Terminate app.duskword.daily:57880
+    t =   221.37s Open app.duskword.daily
+    t =   221.37s     Launch app.duskword.daily
+    t =   222.54s         Setting up automation session
+    t =   224.35s         Wait for app.duskword.daily to idle
+    t =   228.59s Added attachment named 'ar_SA-newTopic'
+    t =   228.59s Find the Window (First Match)
+    t =   228.68s Find the Target Application 'app.duskword.daily'
+    t =   228.81s Checking existence of `NavigationBar (First Match)`
+    t =   228.83s Get number of matches for: Descendants matching type Button
+    t =   231.15s Find the Any (Descendant with identity binding to AX element pid: 58480, elementOrHash.elementID: 4351335776.28)
+    t =   231.20s Find the "موضوع جديد: ⁨⁨الفنون⁩⁩" StaticText
+    t =   231.24s Terminate app.duskword.daily:58480
+    t =   232.34s Open app.duskword.daily
+    t =   232.34s     Launch app.duskword.daily
+    t =   233.35s         Setting up automation session
+    t =   234.89s         Wait for app.duskword.daily to idle
+    t =   239.25s Added attachment named 'ar_SA-evening'
+    t =   239.25s Find the Window (First Match)
+    t =   239.28s Find the Target Application 'app.duskword.daily'
+    t =   239.42s Checking existence of `NavigationBar (First Match)`
+    t =   239.43s Get number of matches for: Descendants matching type Button
+    t =   239.46s Find the Button (First Match)
+    t =   241.73s Terminate app.duskword.daily:58514
+    t =   242.75s Open app.duskword.daily
+    t =   242.75s     Launch app.duskword.daily
+    t =   244.11s         Setting up automation session
+    t =   245.97s         Wait for app.duskword.daily to idle
+    t =   250.33s Added attachment named 'ar_SA-help'
+    t =   250.33s Find the Window (First Match)
+    t =   250.36s Find the Target Application 'app.duskword.daily'
+    t =   250.50s Checking existence of `NavigationBar (First Match)`
+    t =   250.54s Get number of matches for: Descendants matching type Button
+    t =   250.60s Find the Button (First Match)
+    t =   253.04s Terminate app.duskword.daily:59450
+    t =   254.07s Open app.duskword.daily
+    t =   254.07s     Launch app.duskword.daily
+    t =   255.02s         Setting up automation session
+    t =   256.55s         Wait for app.duskword.daily to idle
+    t =   260.90s Added attachment named 'ar_SA-about'
+    t =   260.90s Find the Window (First Match)
+    t =   260.93s Find the Target Application 'app.duskword.daily'
+    t =   261.05s Checking existence of `NavigationBar (First Match)`
+    t =   261.06s Get number of matches for: Descendants matching type Button
+    t =   261.09s Find the Button (First Match)
+    t =   263.58s Terminate app.duskword.daily:60086
+    t =   264.62s Open app.duskword.daily
+    t =   264.62s     Launch app.duskword.daily
+    t =   265.58s         Setting up automation session
+    t =   267.13s         Wait for app.duskword.daily to idle
+    t =   271.50s Added attachment named 'ar_SA-privacy'
+    t =   271.51s Find the Window (First Match)
+    t =   271.54s Find the Target Application 'app.duskword.daily'
+    t =   271.66s Checking existence of `NavigationBar (First Match)`
+    t =   271.69s Get number of matches for: Descendants matching type Button
+    t =   271.72s Find the Button (First Match)
+    t =   274.09s Terminate app.duskword.daily:60503
+    t =   275.15s Open app.duskword.daily
+    t =   275.15s     Launch app.duskword.daily
+    t =   275.63s         Setting up automation session
+    t =   277.46s         Wait for app.duskword.daily to idle
+    t =   281.84s Added attachment named 'ar_SA-licenses'
+    t =   281.84s Find the Window (First Match)
+    t =   282.16s Find the Target Application 'app.duskword.daily'
+    t =   282.42s Checking existence of `NavigationBar (First Match)`
+    t =   282.47s Get number of matches for: Descendants matching type Button
+    t =   282.49s Find the Button (First Match)
+    t =   288.85s Terminate app.duskword.daily:61063
+    t =   289.87s Open app.duskword.daily
+    t =   289.87s     Launch app.duskword.daily
+    t =   290.52s         Setting up automation session
+    t =   292.20s         Wait for app.duskword.daily to idle
+    t =   295.90s Added attachment named 'ar_SA-faces'
+    t =   295.90s Find the Window (First Match)
+    t =   295.92s Find the Target Application 'app.duskword.daily'
+    t =   295.97s Checking existence of `NavigationBar (First Match)`
+    t =   298.23s Terminate app.duskword.daily:61478
+    t =   299.27s Open app.duskword.daily
+    t =   299.27s     Launch app.duskword.daily
+    t =   299.95s         Setting up automation session
+    t =   301.78s         Wait for app.duskword.daily to idle
+    t =   305.54s Added attachment named 'ar_SA-facesEvening'
+    t =   305.54s Find the Window (First Match)
+    t =   305.58s Find the Target Application 'app.duskword.daily'
+    t =   305.62s Checking existence of `NavigationBar (First Match)`
+    t =   307.83s Tear Down
+Test Case '-[DuskwordUITests.ArabicTests testEveryScreenInSaudiArabia]' passed (308.682 seconds).
+Test Case '-[DuskwordUITests.ArabicTests testMainScreensInTheEmirates]' started.
+    t =     0.00s Start Test at 2026-12-26 06:16:10.429
+    t =     0.09s Set Up
+    t =     0.09s Terminate app.duskword.daily:61762
+    t =     1.16s Open app.duskword.daily
+    t =     1.16s     Launch app.duskword.daily
+    t =     1.83s         Setting up automation session
+    t =     3.94s         Wait for app.duskword.daily to idle
+    t =     8.16s Added attachment named 'ar_AE-today'
+    t =     8.16s Find the Window (First Match)
+    t =     8.18s Find the Target Application 'app.duskword.daily'
+    t =     8.29s Find the "الإعدادات" Button
+    t =    10.52s Terminate app.duskword.daily:62385
+    t =    11.55s Open app.duskword.daily
+    t =    11.55s     Launch app.duskword.daily
+    t =    11.85s         Setting up automation session
+    t =    13.83s         Wait for app.duskword.daily to idle
+    t =    18.23s Added attachment named 'ar_AE-pastPlus'
+    t =    18.23s Find the Window (First Match)
+    t =    18.25s Find the Target Application 'app.duskword.daily'
+    t =    18.44s Checking existence of `NavigationBar (First Match)`
+    t =    18.45s Get number of matches for: Descendants matching type Button
+    t =    18.48s Find the Button (First Match)
+    t =    20.90s Terminate app.duskword.daily:62544
+    t =    21.92s Open app.duskword.daily
+    t =    21.92s     Launch app.duskword.daily
+    t =    22.14s         Setting up automation session
+    t =    24.19s         Wait for app.duskword.daily to idle
+    t =    28.37s Added attachment named 'ar_AE-settingsPlus'
+    t =    28.38s Find the Window (First Match)
+    t =    28.40s Find the Target Application 'app.duskword.daily'
+    t =    28.58s Checking existence of `NavigationBar (First Match)`
+    t =    28.59s Get number of matches for: Descendants matching type Button
+    t =    28.63s Find the Button (First Match)
+    t =    31.23s Terminate app.duskword.daily:63384
+    t =    32.28s Open app.duskword.daily
+    t =    32.28s     Launch app.duskword.daily
+    t =    32.73s         Setting up automation session
+    t =    34.53s         Wait for app.duskword.daily to idle
+    t =    38.86s Added attachment named 'ar_AE-topicsOn'
+    t =    38.86s Find the Window (First Match)
+    t =    38.89s Find the Target Application 'app.duskword.daily'
+    t =    39.06s Checking existence of `NavigationBar (First Match)`
+    t =    39.10s Get number of matches for: Descendants matching type Button
+    t =    39.13s Find the Button (First Match)
+    t =    41.43s Terminate app.duskword.daily:64316
+    t =    42.43s Open app.duskword.daily
+    t =    42.43s     Launch app.duskword.daily
+    t =    43.28s         Setting up automation session
+    t =    44.74s         Wait for app.duskword.daily to idle
+    t =    48.98s Added attachment named 'ar_AE-topic'
+    t =    48.98s Find the Window (First Match)
+    t =    49.01s Find the Target Application 'app.duskword.daily'
+    t =    49.10s Checking existence of `NavigationBar (First Match)`
+    t =    49.14s Get number of matches for: Descendants matching type Button
+    t =    49.19s Find the Button (First Match)
+    t =    51.47s Terminate app.duskword.daily:64389
+    t =    52.52s Open app.duskword.daily
+    t =    52.52s     Launch app.duskword.daily
+    t =    53.44s         Setting up automation session
+    t =    54.97s         Wait for app.duskword.daily to idle
+    t =    58.88s Added attachment named 'ar_AE-plus'
+    t =    58.88s Find the Window (First Match)
+    t =    58.91s Find the Target Application 'app.duskword.daily'
+    t =    59.00s Find the "إغلاق" Button
+    t =    61.41s Terminate app.duskword.daily:65023
+    t =    62.43s Open app.duskword.daily
+    t =    62.43s     Launch app.duskword.daily
+    t =    62.95s         Setting up automation session
+    t =    64.61s         Wait for app.duskword.daily to idle
+    t =    68.77s Added attachment named 'ar_AE-plusStatus'
+    t =    68.77s Find the Window (First Match)
+    t =    68.80s Find the Target Application 'app.duskword.daily'
+    t =    68.90s Checking existence of `NavigationBar (First Match)`
+    t =    68.92s Get number of matches for: Descendants matching type Button
+    t =    68.95s Find the Button (First Match)
+    t =    71.17s Terminate app.duskword.daily:65543
+    t =    72.27s Open app.duskword.daily
+    t =    72.27s     Launch app.duskword.daily
+    t =    72.49s         Setting up automation session
+    t =    74.38s         Wait for app.duskword.daily to idle
+    t =    78.48s Added attachment named 'ar_AE-about'
+    t =    78.49s Find the Window (First Match)
+    t =    78.50s Find the Target Application 'app.duskword.daily'
+    t =    78.61s Checking existence of `NavigationBar (First Match)`
+    t =    78.62s Get number of matches for: Descendants matching type Button
+    t =    78.66s Find the Button (First Match)
+    t =    80.92s Terminate app.duskword.daily:65663
+    t =    81.95s Open app.duskword.daily
+    t =    81.96s     Launch app.duskword.daily
+    t =    82.41s         Setting up automation session
+    t =    83.92s         Wait for app.duskword.daily to idle
+    t =    88.10s Added attachment named 'ar_AE-help'
+    t =    88.10s Find the Window (First Match)
+    t =    88.12s Find the Target Application 'app.duskword.daily'
+    t =    88.25s Checking existence of `NavigationBar (First Match)`
+    t =    88.27s Get number of matches for: Descendants matching type Button
+    t =    88.32s Find the Button (First Match)
+    t =    90.58s Terminate app.duskword.daily:66296
+    t =    91.62s Open app.duskword.daily
+    t =    91.62s     Launch app.duskword.daily
+    t =    92.06s         Setting up automation session
+    t =    93.54s         Wait for app.duskword.daily to idle
+    t =    97.84s Added attachment named 'ar_AE-evening'
+    t =    97.85s Find the Window (First Match)
+    t =    97.86s Find the Target Application 'app.duskword.daily'
+    t =    97.95s Checking existence of `NavigationBar (First Match)`
+    t =    97.96s Get number of matches for: Descendants matching type Button
+    t =    97.99s Find the Button (First Match)
+    t =   100.18s Tear Down
+Test Case '-[DuskwordUITests.ArabicTests testMainScreensInTheEmirates]' passed (100.639 seconds).
+Test Suite 'ArabicTests' passed at 2026-12-26 06:17:51.069.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 459.968 (459.973) seconds
+Test Suite 'DuskwordUITests.xctest' passed at 2026-12-26 06:17:51.069.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 459.968 (459.974) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 06:17:51.070.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 459.968 (459.976) seconds
+2026-12-26 06:17:52.739 xcodebuild[44484:123094] [MT] IDETestOperationsObserverDebug: 524.400 elapsed -- Testing started completed.
+2026-12-26 06:17:52.740 xcodebuild[44484:123094] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 06:17:52.740 xcodebuild[44484:123094] [MT] IDETestOperationsObserverDebug: 524.400 sec, +524.400 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/word-widget-ios/word-widget-ios/arabic.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

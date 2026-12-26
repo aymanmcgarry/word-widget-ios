@@ -1,0 +1,343 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination id=0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8 -derivedDataPath arabic -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1200 "-only-testing:DuskwordUITests/ArabicTests/testWidgetOnTheHomeScreen" "-only-testing:DuskwordUITests/ArabicTests/testWidgetAsksInTheEvening" -resultBundlePath arabic-widget.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/word-widget-ios/word-widget-ios/arabic-widget.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8, OS:26.2, name:arabic }
+{ platform:iOS Simulator, arch:x86_64, id:0CC81CC7-8DC7-496C-97C5-F81E8EFA30B8, OS:26.2, name:arabic }
+2026-12-26 06:21:23.170057+0000 DuskwordUITests-Runner[73128:197204] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at ١٤٤٨-٠٧-١٧ ٠٦:٢١:٣٢.١٠٩.
+Test Suite 'DuskwordUITests.xctest' started at ١٤٤٨-٠٧-١٧ ٠٦:٢١:٣٢.١١٠.
+Test Suite 'ArabicTests' started at ١٤٤٨-٠٧-١٧ ٠٦:٢١:٣٢.١١٠.
+Test Case '-[DuskwordUITests.ArabicTests testWidgetAsksInTheEvening]' started.
+    t =     0.00s Start Test at ١٤٤٨-٠٧-١٧ ٠٦:٢١:٣٢.١١١
+    t =     0.66s Set Up
+    t =     0.66s Open app.duskword.daily
+    t =     0.66s     Launch app.duskword.daily
+    t =     8.89s         Setting up automation session
+    t =    11.14s         Wait for app.duskword.daily to idle
+    t =    13.18s Waiting 10.0s for "اختيار المستوى" Button to exist
+    t =    14.23s     Checking `Expect predicate `existsNoRetry == 1` for object "اختيار المستوى" Button`
+    t =    14.23s         Checking existence of `"اختيار المستوى" Button`
+    t =    14.31s Find the "اختيار المستوى" Button
+    t =    14.39s Tap "اختيار المستوى" Button
+    t =    14.39s     Wait for app.duskword.daily to idle
+    t =    14.40s     Find the "اختيار المستوى" Button
+    t =    14.43s     Check for interrupting elements affecting "اختيار المستوى" Button
+    t =    14.49s     Synthesize event
+    t =    14.92s     Wait for app.duskword.daily to idle
+    t =    15.06s Waiting 10.0s for "عرض كلمتي الأولى" Button to exist
+    t =    16.12s     Checking `Expect predicate `existsNoRetry == 1` for object "عرض كلمتي الأولى" Button`
+    t =    16.12s         Checking existence of `"عرض كلمتي الأولى" Button`
+    t =    16.24s Find the "عرض كلمتي الأولى" Button
+    t =    16.36s Tap "عرض كلمتي الأولى" Button
+    t =    16.36s     Wait for app.duskword.daily to idle
+    t =    16.37s     Find the "عرض كلمتي الأولى" Button
+    t =    16.42s     Check for interrupting elements affecting "عرض كلمتي الأولى" Button
+    t =    16.47s     Synthesize event
+    t =    16.79s     Wait for app.duskword.daily to idle
+    t =    17.01s Waiting 10.0s for Any (First Match) to exist
+    t =    18.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.07s         Checking existence of `Any (First Match)`
+    t =    18.23s Waiting 10.0s for Button (First Match) to exist
+    t =    19.30s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    19.31s         Checking existence of `Button (First Match)`
+    t =    19.34s Tap Button (First Match)
+    t =    19.34s     Wait for app.duskword.daily to idle
+    t =    19.35s     Find the Button (First Match)
+    t =    19.40s     Check for interrupting elements affecting "إضافتها إلى ⁨iPhone⁩" Button
+    t =    19.45s     Synthesize event
+    t =    19.77s     Wait for app.duskword.daily to idle
+    t =    20.23s Waiting 10.0s for "أضفتها" Button to exist
+    t =    21.27s     Checking `Expect predicate `existsNoRetry == 1` for object "أضفتها" Button`
+    t =    21.27s         Checking existence of `"أضفتها" Button`
+    t =    21.30s Find the "أضفتها" Button
+    t =    21.38s Tap "أضفتها" Button
+    t =    21.38s     Wait for app.duskword.daily to idle
+    t =    21.38s     Find the "أضفتها" Button
+    t =    21.42s     Check for interrupting elements affecting "أضفتها" Button
+    t =    21.46s     Synthesize event
+    t =    21.76s     Wait for app.duskword.daily to idle
+    t =    22.11s Waiting 10.0s for Any (First Match) to exist
+    t =    23.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.12s         Checking existence of `Any (First Match)`
+    t =    24.19s Waiting 10.0s for "أضفتها" Button to exist
+    t =    25.23s     Checking `Expect predicate `existsNoRetry == 1` for object "أضفتها" Button`
+    t =    25.23s         Checking existence of `"أضفتها" Button`
+    t =    25.28s Find the "أضفتها" Button
+    t =    25.32s Tap "أضفتها" Button
+    t =    25.32s     Wait for app.duskword.daily to idle
+    t =    25.33s     Find the "أضفتها" Button
+    t =    25.36s     Check for interrupting elements affecting "أضفتها" Button
+    t =    25.40s     Synthesize event
+    t =    25.70s     Wait for app.duskword.daily to idle
+    t =    25.85s Waiting 10.0s for "الإعدادات" Button to exist
+    t =    26.90s     Checking `Expect predicate `existsNoRetry == 1` for object "الإعدادات" Button`
+    t =    26.90s         Checking existence of `"الإعدادات" Button`
+    t =    26.96s Pressing Home button
+    t =    29.56s Press Application 'com.apple.springboard'[0.50, 0.72] for 3.0 seconds
+    t =    29.56s     Wait for com.apple.springboard to idle
+    t =    29.65s     Find the Application 'com.apple.springboard'
+    t =    29.76s     Check for interrupting elements affecting " " Application
+    t =    29.82s     Synthesize event
+    t =    29.82s         Find the Application 'com.apple.springboard'
+    t =    29.86s         Find the Application 'com.apple.springboard'
+    t =    29.92s         Find the Application 'com.apple.springboard'
+    t =    33.22s     Wait for com.apple.springboard to idle
+    t =    35.27s Added attachment named 'arabic-night-1'
+    t =    35.28s Waiting 5.0s for "تعديل" Button to exist
+    t =    36.72s     Checking `Expect predicate `existsNoRetry == 1` for object "تعديل" Button`
+    t =    36.72s         Checking existence of `"تعديل" Button`
+    t =    37.00s Tap "تعديل" Button
+    t =    37.00s     Wait for com.apple.springboard to idle
+    t =    37.01s     Find the "تعديل" Button
+    t =    37.31s     Check for interrupting elements affecting "تعديل" Button
+    t =    37.58s     Synthesize event
+    t =    38.96s     Wait for com.apple.springboard to idle
+    t =    40.18s Waiting 5.0s for "إضافة أداة" Button to exist
+    t =    41.20s     Checking `Expect predicate `existsNoRetry == 1` for object "إضافة أداة" Button`
+    t =    41.20s         Checking existence of `"إضافة أداة" Button`
+    t =    41.53s Tap "إضافة أداة" Button
+    t =    41.54s     Wait for com.apple.springboard to idle
+    t =    41.54s     Find the "إضافة أداة" Button
+    t =    41.81s     Check for interrupting elements affecting "إضافة أداة" Button
+    t =    42.17s     Synthesize event
+    t =    43.79s     Wait for com.apple.springboard to idle
+    t =    44.36s Waiting 10.0s for SearchField (First Match) to exist
+    t =    45.37s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =    45.37s         Checking existence of `SearchField (First Match)`
+    t =    45.51s Tap SearchField (First Match)
+    t =    45.51s     Wait for com.apple.springboard to idle
+    t =    45.52s     Find the SearchField (First Match)
+    t =    45.63s     Check for interrupting elements affecting "البحث عن أدوات" SearchField
+    t =    45.70s     Synthesize event
+    t =    46.31s     Wait for com.apple.springboard to idle
+    t =    46.73s Type 'Duskword' into "البحث عن أدوات" SearchField
+    t =    46.73s     Wait for com.apple.springboard to idle
+    t =    46.75s     Find the "البحث عن أدوات" SearchField
+    t =    47.04s     Check for interrupting elements affecting "البحث عن أدوات" SearchField
+    t =    47.21s     Synthesize event
+    t =    47.74s     Wait for com.apple.springboard to idle
+    t =    50.36s Added attachment named 'arabic-night-2'
+    t =    50.36s Checking existence of `Cell (First Match)`
+    t =    50.56s Waiting 5.0s for Cell (First Match) to exist
+    t =    51.60s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    51.60s         Checking existence of `Cell (First Match)`
+    t =    51.78s Tap Cell (First Match)
+    t =    51.78s     Wait for com.apple.springboard to idle
+    t =    51.78s     Find the Cell (First Match)
+    t =    51.97s     Check for interrupting elements affecting "Duskword" Cell
+    t =    52.07s     Synthesize event
+    t =    52.96s     Wait for com.apple.springboard to idle
+    t =    57.28s Added attachment named 'arabic-night-3'
+    t =    57.29s Swipe right Application 'com.apple.springboard'
+    t =    57.29s     Wait for com.apple.springboard to idle
+    t =    57.29s     Find the Application 'com.apple.springboard'
+    t =    57.38s     Check for interrupting elements affecting " " Application
+    t =    57.45s     Synthesize event
+    t =    57.89s     Wait for com.apple.springboard to idle
+    t =    60.37s Swipe right Application 'com.apple.springboard'
+    t =    60.37s     Wait for com.apple.springboard to idle
+    t =    60.37s     Find the Application 'com.apple.springboard'
+    t =    60.49s     Check for interrupting elements affecting " " Application
+    t =    60.58s     Synthesize event
+    t =    61.01s     Wait for com.apple.springboard to idle
+    t =    63.94s Added attachment named 'arabic-night-4'
+    t =    63.95s Waiting 5.0s for Button (First Match) to exist
+    t =    64.97s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    64.97s         Checking existence of `Button (First Match)`
+    t =    65.47s Tap Button (First Match)
+    t =    65.47s     Wait for com.apple.springboard to idle
+    t =    65.52s     Find the Button (First Match)
+    t =    65.93s     Check for interrupting elements affecting " إضافة أداة" Button
+    t =    66.04s     Synthesize event
+    t =    67.84s     Wait for com.apple.springboard to idle
+    t =    70.67s Pressing Home button
+    t =    75.66s Added attachment named 'arabic-night-5'
+    t =    75.66s Waiting 20.0s for Any (First Match) to exist
+    t =    76.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    76.70s         Checking existence of `Any (First Match)`
+    t =    76.97s Find the Any (First Match)
+TIMED 50 seconds from first open to a widget with the word on it
+    t =    77.19s Tap "luminous, ⁦/ˈlumɪnəs/⁩ · ⁨صفة⁩, ما معناها؟, The harbor was luminous under the moon." StaticText
+    t =    77.19s     Wait for com.apple.springboard to idle
+    t =    77.20s     Find the "luminous, ⁦/ˈlumɪnəs/⁩ · ⁨صفة⁩, ما معناها؟, The harbor was luminous under the moon." StaticText
+    t =    77.45s     Check for interrupting elements affecting "luminous, ⁦/ˈlumɪnəs/⁩ · ⁨صفة⁩, ما معناها؟, The harbor was luminous under the moon." StaticText
+    t =    77.56s     Synthesize event
+    t =    77.87s     Wait for com.apple.springboard to idle
+    t =    78.67s Wait for app.duskword.daily to become Running Foreground
+    t =    78.68s Tear Down
+Test Case '-[DuskwordUITests.ArabicTests testWidgetAsksInTheEvening]' passed (79.605 seconds).
+Test Case '-[DuskwordUITests.ArabicTests testWidgetOnTheHomeScreen]' started.
+    t =     0.00s Start Test at ١٤٤٨-٠٧-١٧ ٠٦:٢٢:٥١.٧١٦
+    t =     0.12s Set Up
+    t =     0.12s Open app.duskword.daily
+    t =     0.12s     Launch app.duskword.daily
+    t =     0.12s         Terminate app.duskword.daily:73482
+    t =     4.87s         Setting up automation session
+    t =     7.04s         Wait for app.duskword.daily to idle
+    t =     8.93s Waiting 10.0s for "اختيار المستوى" Button to exist
+    t =     9.96s     Checking `Expect predicate `existsNoRetry == 1` for object "اختيار المستوى" Button`
+    t =     9.96s         Checking existence of `"اختيار المستوى" Button`
+    t =    10.05s Find the "اختيار المستوى" Button
+    t =    10.15s Tap "اختيار المستوى" Button
+    t =    10.15s     Wait for app.duskword.daily to idle
+    t =    10.15s     Find the "اختيار المستوى" Button
+    t =    10.17s     Check for interrupting elements affecting "اختيار المستوى" Button
+    t =    10.22s     Synthesize event
+    t =    10.53s     Wait for app.duskword.daily to idle
+    t =    10.68s Waiting 10.0s for "عرض كلمتي الأولى" Button to exist
+    t =    11.72s     Checking `Expect predicate `existsNoRetry == 1` for object "عرض كلمتي الأولى" Button`
+    t =    11.72s         Checking existence of `"عرض كلمتي الأولى" Button`
+    t =    11.77s Find the "عرض كلمتي الأولى" Button
+    t =    11.83s Tap "عرض كلمتي الأولى" Button
+    t =    11.83s     Wait for app.duskword.daily to idle
+    t =    11.84s     Find the "عرض كلمتي الأولى" Button
+    t =    11.89s     Check for interrupting elements affecting "عرض كلمتي الأولى" Button
+    t =    11.94s     Synthesize event
+    t =    12.25s     Wait for app.duskword.daily to idle
+    t =    12.88s Waiting 10.0s for Any (First Match) to exist
+    t =    13.91s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.91s         Checking existence of `Any (First Match)`
+    t =    14.10s Waiting 10.0s for Button (First Match) to exist
+    t =    15.13s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    15.13s         Checking existence of `Button (First Match)`
+    t =    15.21s Tap Button (First Match)
+    t =    15.21s     Wait for app.duskword.daily to idle
+    t =    15.22s     Find the Button (First Match)
+    t =    15.36s     Check for interrupting elements affecting "إضافتها إلى ⁨iPhone⁩" Button
+    t =    15.43s     Synthesize event
+    t =    15.75s     Wait for app.duskword.daily to idle
+    t =    16.18s Waiting 10.0s for "أضفتها" Button to exist
+    t =    17.20s     Checking `Expect predicate `existsNoRetry == 1` for object "أضفتها" Button`
+    t =    17.20s         Checking existence of `"أضفتها" Button`
+    t =    17.27s Find the "أضفتها" Button
+    t =    17.35s Tap "أضفتها" Button
+    t =    17.35s     Wait for app.duskword.daily to idle
+    t =    17.36s     Find the "أضفتها" Button
+    t =    17.41s     Check for interrupting elements affecting "أضفتها" Button
+    t =    17.46s     Synthesize event
+    t =    17.78s     Wait for app.duskword.daily to idle
+    t =    18.12s Waiting 10.0s for Any (First Match) to exist
+    t =    19.18s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.19s         Checking existence of `Any (First Match)`
+    t =    20.29s Waiting 10.0s for "أضفتها" Button to exist
+    t =    21.36s     Checking `Expect predicate `existsNoRetry == 1` for object "أضفتها" Button`
+    t =    21.36s         Checking existence of `"أضفتها" Button`
+    t =    21.42s Find the "أضفتها" Button
+    t =    21.48s Tap "أضفتها" Button
+    t =    21.48s     Wait for app.duskword.daily to idle
+    t =    21.49s     Find the "أضفتها" Button
+    t =    21.53s     Check for interrupting elements affecting "أضفتها" Button
+    t =    21.57s     Synthesize event
+    t =    21.88s     Wait for app.duskword.daily to idle
+    t =    21.97s Waiting 10.0s for "الإعدادات" Button to exist
+    t =    22.98s     Checking `Expect predicate `existsNoRetry == 1` for object "الإعدادات" Button`
+    t =    22.98s         Checking existence of `"الإعدادات" Button`
+    t =    23.02s Pressing Home button
+    t =    25.54s Press Application 'com.apple.springboard'[0.50, 0.72] for 3.0 seconds
+    t =    25.55s     Wait for com.apple.springboard to idle
+    t =    25.56s     Find the Application 'com.apple.springboard'
+    t =    25.66s     Check for interrupting elements affecting " " Application
+    t =    25.75s     Synthesize event
+    t =    25.75s         Find the Application 'com.apple.springboard'
+    t =    25.81s         Find the Application 'com.apple.springboard'
+    t =    25.86s         Find the Application 'com.apple.springboard'
+    t =    29.14s     Wait for com.apple.springboard to idle
+    t =    30.69s Added attachment named 'arabic-home-1'
+    t =    30.70s Waiting 5.0s for "تعديل" Button to exist
+    t =    31.73s     Checking `Expect predicate `existsNoRetry == 1` for object "تعديل" Button`
+    t =    31.73s         Checking existence of `"تعديل" Button`
+    t =    31.88s Tap "تعديل" Button
+    t =    31.88s     Wait for com.apple.springboard to idle
+    t =    31.89s     Find the "تعديل" Button
+    t =    32.02s     Check for interrupting elements affecting "تعديل" Button
+    t =    32.10s     Synthesize event
+    t =    32.95s     Wait for com.apple.springboard to idle
+    t =    33.84s Waiting 5.0s for "إضافة أداة" Button to exist
+    t =    34.86s     Checking `Expect predicate `existsNoRetry == 1` for object "إضافة أداة" Button`
+    t =    34.86s         Checking existence of `"إضافة أداة" Button`
+    t =    35.17s Tap "إضافة أداة" Button
+    t =    35.17s     Wait for com.apple.springboard to idle
+    t =    35.19s     Find the "إضافة أداة" Button
+    t =    35.48s     Check for interrupting elements affecting "إضافة أداة" Button
+    t =    35.71s     Synthesize event
+    t =    36.72s     Wait for com.apple.springboard to idle
+    t =    37.75s Waiting 10.0s for SearchField (First Match) to exist
+    t =    38.80s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =    38.80s         Checking existence of `SearchField (First Match)`
+    t =    38.96s Tap SearchField (First Match)
+    t =    38.96s     Wait for com.apple.springboard to idle
+    t =    38.97s     Find the SearchField (First Match)
+    t =    39.09s     Check for interrupting elements affecting "البحث عن أدوات" SearchField
+    t =    39.17s     Synthesize event
+    t =    39.67s     Wait for com.apple.springboard to idle
+    t =    39.74s Type 'Duskword' into "البحث عن أدوات" SearchField
+    t =    39.74s     Wait for com.apple.springboard to idle
+    t =    40.15s     Find the "البحث عن أدوات" SearchField
+    t =    40.52s     Check for interrupting elements affecting "البحث عن أدوات" SearchField
+    t =    40.79s     Synthesize event
+    t =    41.16s     Wait for com.apple.springboard to idle
+    t =    43.48s Added attachment named 'arabic-home-2'
+    t =    43.48s Checking existence of `Cell (First Match)`
+    t =    43.62s Waiting 5.0s for Cell (First Match) to exist
+    t =    44.66s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    44.66s         Checking existence of `Cell (First Match)`
+    t =    44.84s Tap Cell (First Match)
+    t =    44.84s     Wait for com.apple.springboard to idle
+    t =    44.84s     Find the Cell (First Match)
+    t =    45.04s     Check for interrupting elements affecting "Duskword" Cell
+    t =    45.13s     Synthesize event
+    t =    45.89s     Wait for com.apple.springboard to idle
+    t =    49.89s Added attachment named 'arabic-home-3'
+    t =    49.89s Swipe right Application 'com.apple.springboard'
+    t =    49.89s     Wait for com.apple.springboard to idle
+    t =    49.90s     Find the Application 'com.apple.springboard'
+    t =    49.99s     Check for interrupting elements affecting " " Application
+    t =    50.08s     Synthesize event
+    t =    50.62s     Wait for com.apple.springboard to idle
+    t =    53.43s Added attachment named 'arabic-home-4'
+    t =    53.43s Waiting 5.0s for Button (First Match) to exist
+    t =    54.49s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    54.50s         Checking existence of `Button (First Match)`
+    t =    54.68s Tap Button (First Match)
+    t =    54.68s     Wait for com.apple.springboard to idle
+    t =    54.68s     Find the Button (First Match)
+    t =    54.87s     Check for interrupting elements affecting " إضافة أداة" Button
+    t =    54.96s     Synthesize event
+    t =    56.18s     Wait for com.apple.springboard to idle
+    t =    59.28s Pressing Home button
+    t =    64.30s Added attachment named 'arabic-home-5'
+    t =    64.30s Waiting 20.0s for Any (First Match) to exist
+    t =    65.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    65.36s         Checking existence of `Any (First Match)`
+    t =    65.56s Find the Any (First Match)
+TIMED 42 seconds from first open to a widget with the word on it
+    t =    65.77s Tap "luminous, يشعّ ضوءًا ناعمًا ثابتًا.‏" StaticText
+    t =    65.77s     Wait for com.apple.springboard to idle
+    t =    65.77s     Find the "luminous, يشعّ ضوءًا ناعمًا ثابتًا.‏" StaticText
+    t =    65.96s     Check for interrupting elements affecting "luminous, يشعّ ضوءًا ناعمًا ثابتًا.‏" StaticText
+    t =    66.05s     Synthesize event
+    t =    66.35s     Wait for com.apple.springboard to idle
+    t =    67.08s Wait for app.duskword.daily to become Running Foreground
+    t =    67.09s Tear Down
+Test Case '-[DuskwordUITests.ArabicTests testWidgetOnTheHomeScreen]' passed (67.898 seconds).
+Test Suite 'ArabicTests' passed at ١٤٤٨-٠٧-١٧ ٠٦:٢٣:٥٩.٦١٥.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 147.503 (147.505) seconds
+Test Suite 'DuskwordUITests.xctest' passed at ١٤٤٨-٠٧-١٧ ٠٦:٢٣:٥٩.٦١٥.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 147.503 (147.505) seconds
+Test Suite 'Selected tests' passed at ١٤٤٨-٠٧-١٧ ٠٦:٢٣:٥٩.٦١٥.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 147.503 (147.506) seconds
+2026-12-26 06:24:01.970 xcodebuild[71032:191794] [MT] IDETestOperationsObserverDebug: 182.296 elapsed -- Testing started completed.
+2026-12-26 06:24:01.971 xcodebuild[71032:191794] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 06:24:01.971 xcodebuild[71032:191794] [MT] IDETestOperationsObserverDebug: 182.296 sec, +182.296 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/word-widget-ios/word-widget-ios/arabic-widget.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
