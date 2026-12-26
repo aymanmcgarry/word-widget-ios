@@ -703,7 +703,7 @@ Open English WordNet (CC BY 4.0) وPrinceton WordNet وCMU Pronouncing Dictionar
 %@ palabras reales,\nrevisadas una por una
 %@ palavras reais,\nconferidas uma a uma
 実在する%@語を\n一つずつ確認
-كلمات حقيقية عددها %@،\nراجعناها واحدة واحدة
+عدد كلماتنا %@،\nراجعناها واحدة واحدة
 
 Report a mistake
 Reportar un error

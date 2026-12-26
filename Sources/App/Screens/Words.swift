@@ -201,6 +201,6 @@ struct PastScreen: View {
         guard isBusyDay, entry.at.minute > 0 else { return day }
         // "7 PM", but "19:00": a bare 19 doesn't say it is a time.
         let hasHalves = [.oneToTwelve, .zeroToEleven].contains(Locale.current.hourCycle)
-        return "\(day), \(date.formatted(hasHalves ? .dateTime.hour() : .dateTime.hour().minute()))"
+        return "\(day)\(AppLanguage.isArabic ? "،" : ",") \(date.formatted(hasHalves ? .dateTime.hour() : .dateTime.hour().minute()))"
     }
 }

@@ -189,7 +189,7 @@ private struct GuideBody: View {
                 }
             }
             .padding(.horizontal, 16).padding(.top, 22)
-            .frame(maxHeight: .infinity, alignment: .top)
+            .frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
             .scaleEffect(scale, anchor: .top)
         }
     }

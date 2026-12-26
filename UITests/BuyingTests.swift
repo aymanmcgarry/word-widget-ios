@@ -4,9 +4,18 @@ import XCTest
 /// Paying, with Apple's pretend store. It works on the iOS 26.2 simulator and is broken in 26.3 to 26.5.
 final class BuyingTests: AppCase {
     private var store: SKTestSession!
+    private static var isWarm = false
 
     override func setUpWithError() throws {
         try super.setUpWithError()
+        // On a fresh simulator the first session can fail to reach the pretend store and stays useless. The second works.
+        if !Self.isWarm {
+            store = try SKTestSession(configurationFileNamed: "Duskword")
+            app.launch()
+            sleep(10)
+            app.terminate()
+            Self.isWarm = true
+        }
         store = try SKTestSession(configurationFileNamed: "Duskword")
         store.resetToDefaultState()
         store.clearTransactions()

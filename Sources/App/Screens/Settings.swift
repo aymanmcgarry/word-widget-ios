@@ -27,7 +27,7 @@ struct SettingsScreen: View {
                 section("My words") {
                     row("Level", "\(model.level.name)") { model.go(to: .level) }
                     row("Topics", topicsValue, isLocked: !model.isPlus) { model.go(to: .topics) }
-                    row("Words a day", model.isPlus ? "4" : "1, or 4 with Plus", isLocked: !model.isPlus) { openPlus() }
+                    row("Words a day", model.isPlus ? "\(4.formatted())" : "1, or 4 with Plus", isLocked: !model.isPlus) { openPlus() }
                     row("Favorites", model.favorites.isEmpty ? nil : "\(model.favorites.count.formatted())") { model.go(to: .favorites) }
                 }
                 section("Widgets") {

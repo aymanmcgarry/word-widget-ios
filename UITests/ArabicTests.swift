@@ -64,7 +64,10 @@ final class ArabicTests: AppCase {
                 if bar.buttons.firstMatch.frame.midX < window.midX, bar.buttons.count == 1 { report.append("\(screen): not turned around") }
             }
             try app.performAccessibilityAudit(for: .textClipped) { issue in
-                if screen != "failed", !screen.hasPrefix("faces") { report.append("\(screen): cut off: \(issue.element?.label.prefix(60) ?? "?")") }
+                // A text that ends in a name is reported although all of it shows (looked at on December 26, 2026):
+                // Apple's check counts the invisible marks around the name.
+                let endsInAName = issue.element?.label.hasSuffix("\u{2069}") ?? false
+                if screen != "failed", !screen.hasPrefix("faces"), !endsInAName { report.append("\(screen): cut off: \(issue.element?.label.prefix(60) ?? "?")") }
                 return true
             }
         }
