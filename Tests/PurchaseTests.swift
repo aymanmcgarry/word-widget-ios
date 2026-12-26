@@ -79,6 +79,27 @@ final class PurchaseTests: XCTestCase {
         XCTAssertLessThanOrEqual(try XCTUnwrap(shop.status.end), .now)
     }
 
+    /// The plan runs out by itself, and the same one is bought again.
+    func testBuyingAgainAfterThePlanEnded() async throws {
+        for plan in PlusStatus.Plan.allCases {
+            let store = try session(), shop = Purchases()
+            store.timeRate = .oneRenewalEveryThirtySeconds
+            await shop.loadPrices()
+            _ = await shop.buy(plan)
+            try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
+            for _ in 0..<80 where shop.status.plan != nil {
+                try await Task.sleep(for: .seconds(1))
+                await shop.refresh()
+            }
+            XCTAssertNil(shop.status.plan, "\(plan) should have run out")
+            store.timeRate = .realTime
+            let result = await shop.buy(plan)
+            XCTAssertEqual(result, .bought)
+            XCTAssertEqual(shop.status.plan, plan)
+            XCTAssertGreaterThan(try XCTUnwrap(shop.status.end), .now)
+        }
+    }
+
     /// Going up to yearly happens at once, and only one of the two is ever on.
     func testMonthlyToYearlySwitchesRightAway() async throws {
         let store = try session(), shop = Purchases()

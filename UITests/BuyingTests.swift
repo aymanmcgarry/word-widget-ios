@@ -108,6 +108,35 @@ final class BuyingTests: AppCase {
         XCTAssertTrue(datedRows.last?.contains(", \(day(4, "EEE d"))") ?? false, "\(datedRows)")
     }
 
+    func testBuyingTheMonthAgainAfterItEnded() throws { try buyAgain("monthly") }
+    func testBuyingTheYearAgainAfterItEnded() throws { try buyAgain("yearly") }
+
+    /// The plan runs out by itself after 30 seconds. "Pick your topics" is only said to somebody who has Plus.
+    private func buyAgain(_ plan: String) throws {
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        seesPrices()
+        tap(plan)
+        tap("subscribe")
+        sees("Pick your topics")
+        try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
+        sleep(65)
+        reopen()
+        reads("Plus has ended")
+        store.timeRate = .realTime
+        tap("See Plus")
+        seesPrices()
+        tap(plan)
+        tap("subscribe")
+        sees("Pick your topics")
+        reopen()
+        tap("Settings")
+        sees("On, renews")
+        keep("again-\(plan)")
+    }
+
     /// Leaving the app before tapping Done keeps the topics picked so far.
     func testTopicsSurviveClosingTheApp() {
         setUpApp()

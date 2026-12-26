@@ -291,6 +291,7 @@ final class WalkthroughTests: AppCase {
                 XCTAssertTrue(datedRows.first?.replacingOccurrences(of: "\u{202F}", with: " ") == texts[0], "\(datedRows)")
             } else {
                 texts.forEach { reads($0) }
+                if screen == "paymentFailed" { keep(screen) }
             }
         }
     }

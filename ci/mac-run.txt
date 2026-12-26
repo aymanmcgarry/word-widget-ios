@@ -1,2 +1,3 @@
 26 27
-tests duo
+tests@26 breaks@26 shop@27 arabic@27
+DuskwordTests/PurchaseTests DuskwordUITests/WalkthroughTests/testWhatTheScreensSay

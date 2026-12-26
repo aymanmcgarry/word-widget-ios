@@ -53,7 +53,13 @@ final class Purchases {
     func buy(_ plan: PlusStatus.Plan) async -> Outcome {
         guard let product = products[plan] else { return .notCharged }
         do {
-            switch try await product.purchase() {
+            var result = try await product.purchase()
+            // After a plan has ended, iOS 27 can answer with that old one and sell nothing. Once it is finished, asking again sells a new one.
+            if case .success(.verified(let old)) = result, let end = old.expirationDate, end <= .now {
+                await old.finish()
+                result = try await product.purchase()
+            }
+            switch result {
             case .success(.verified(let transaction)):
                 await transaction.finish()
                 await refresh()
