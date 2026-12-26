@@ -272,6 +272,7 @@ final class WalkthroughTests: AppCase {
             ("pastPlus", ["glade, Today, 7 PM"]),
             ("plusStatus", ["Plus is on", "Your monthly plan renews on March\u{A0}10, 2027."]),
             ("switching", ["Your monthly plan changes to yearly on March\u{A0}10, 2027."]),
+            ("paymentFailed", ["Plus is on", "Your last payment didn’t go through. Plus stays on while Apple tries again."]),
             ("settingsPlus", ["Topics, 3 on", "Words a day, 4", "Plus, On, renews Mar 10"]),
             ("topic", ["120 food words come with Plus."]),
             ("plus", ["Subscribe for $4.99 a month", "$4.99 charged today. Renews every month at $4.99 until you cancel, any time, in Settings."]),

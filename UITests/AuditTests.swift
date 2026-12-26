@@ -8,7 +8,7 @@ import XCTest
 /// And on the failed payment, the page behind the message is hidden on purpose, which it reports as text nobody can reach.
 final class AuditTests: AppCase {
     static let screens = ["welcome", "level", "first", "lock", "home", "today", "ended", "past", "pastPlus", "favorites", "noFavorites", "settings", "settingsPlus", "topics", "topicsOn",
-                          "topic", "plus", "plusYearly", "failed", "plusStatus", "switching", "newTopic", "evening", "help", "about", "privacy", "licenses"]
+                          "topic", "plus", "plusYearly", "failed", "plusStatus", "switching", "paymentFailed", "newTopic", "evening", "help", "about", "privacy", "licenses"]
 
     func testEveryScreen() throws {
         continueAfterFailure = true

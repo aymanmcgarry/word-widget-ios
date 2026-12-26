@@ -10,7 +10,7 @@ struct Demo: View {
 
     static func prepare(_ model: AppModel) {
         guard let step else { return }
-        let plus = ["topicsOn", "pastPlus", "favorites", "settingsPlus", "plusStatus", "switching", "newTopic"].contains(step)
+        let plus = ["topicsOn", "pastPlus", "favorites", "settingsPlus", "plusStatus", "switching", "paymentFailed", "newTopic"].contains(step)
         let start = Moment(day: 9538, minute: 420).date() // Friday, February 12, 2027
         Clock.pinned = start.addingTimeInterval(plus ? 12.1 * 3600 : 180)
         if step == "welcome" { return model.pretend(nil) }
@@ -24,14 +24,14 @@ struct Demo: View {
         if step == "favorites" { diary.past.suffix(12).filter { $0.slot != 2 }.forEach { diary.toggleFavorite($0.word) } }
         if step == "newTopic" { model.newestTopic = .arts }
         var status = PlusStatus()
-        if plus { status = PlusStatus(plan: .monthly, start: start, end: start.addingTimeInterval(26 * 86_400), renews: true, next: step == "switching" ? .yearly : nil) }
+        if plus { status = PlusStatus(plan: .monthly, start: start, end: start.addingTimeInterval(26 * 86_400), renews: true, next: step == "switching" ? .yearly : nil, paymentFailed: step == "paymentFailed") }
         model.pretend(diary, status: status, ended: step == "ended")
         if plus && step != "newTopic" { model.sawNewTopic() }
         if ["first", "level", "lock", "home"].contains(step) { model.isSettingUp = true }
         let routes: [String: Route] = [
             "level": .level, "first": .firstWord, "lock": .lockGuide, "home": .homeGuide, "past": .past, "pastPlus": .past, "favorites": .favorites, "noFavorites": .favorites,
             "settings": .settings, "settingsPlus": .settings, "topics": .topics, "topicsOn": .topics, "topic": .topic(.food),
-            "evening": .evening, "help": .help, "about": .about, "licenses": .licenses, "privacy": .privacy, "plusStatus": .plusStatus, "switching": .plusStatus,
+            "evening": .evening, "help": .help, "about": .about, "licenses": .licenses, "privacy": .privacy, "plusStatus": .plusStatus, "switching": .plusStatus, "paymentFailed": .plusStatus,
         ]
         if let route = routes[step] { model.path = [route] }
     }
