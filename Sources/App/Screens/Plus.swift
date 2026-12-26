@@ -241,19 +241,8 @@ struct PlusStatusScreen: View {
     @Environment(AppModel.self) private var model
     @State private var managesPlan = false
 
-    private var status: PlusStatus { model.purchases.status }
-
-    private var about: LocalizedStringResource {
-        let until = status.end?.formatted(.dateTime.month(.wide).day().year()) ?? ""
-        // Whole sentences, because other languages order the words differently.
-        switch (status.plan, status.next, status.plan != nil) {
-        case (.monthly, .yearly, _): return "Your monthly plan changes to yearly on \(until)."
-        case (.yearly, .monthly, _): return "Your yearly plan changes to monthly on \(until)."
-        case (.yearly, _, true): return "Your yearly plan renews on \(until)."
-        case (.yearly, _, false): return "Your yearly plan is canceled. Plus stays on until \(until)."
-        case (_, _, true): return "Your monthly plan renews on \(until)."
-        case (_, _, false): return "Your monthly plan is canceled. Plus stays on until \(until)."
-        }
+    private var about: LocalizedStringResource? {
+        model.isPlus ? model.purchases.status.sentence : "You are back to one free word a day. Your topics and past words are saved if you return."
     }
 
     private var parts: [String] {
@@ -264,8 +253,9 @@ struct PlusStatusScreen: View {
     var body: some View {
         Page(title: "Plus") {
             VStack(alignment: .leading, spacing: 20) {
-                Heading("Plus is on")
-                Text(about).font(.sora(17)).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                // The plan can run out while this page is open.
+                Heading(model.isPlus ? "Plus is on" : "Plus has ended")
+                if let about { Text(about).font(.sora(17)).lineSpacing(4).fixedSize(horizontal: false, vertical: true) }
                 VStack(alignment: .leading, spacing: 14) {
                     ForEach(parts, id: \.self) { line in
                         HStack(alignment: .firstTextBaseline, spacing: 12) {
@@ -279,7 +269,11 @@ struct PlusStatusScreen: View {
             }
             .padding(.horizontal, 28).padding(.vertical, 12)
         } bottom: {
-            Button("Change or cancel") { managesPlan = true }.buttonStyle(PillButton())
+            if model.isPlus {
+                Button("Change or cancel") { managesPlan = true }.buttonStyle(PillButton())
+            } else {
+                Button("See Plus") { model.showsPaywall = true }.buttonStyle(PillButton())
+            }
         }
         // Apple's own page: it switches between monthly and yearly, and cancels.
         .manageSubscriptionsSheet(isPresented: $managesPlan)

@@ -15,6 +15,28 @@ final class LastingTests: XCTestCase {
         return calendar.date(from: DateComponents(year: year, month: month, day: day, hour: hour))!
     }
 
+    /// The widget reads what the app saved: the evening switch, and where Plus begins and ends.
+    func testTheWidgetFollowsWhatWasSavedAndPaid() {
+        func at(_ day: Int, _ hour: Int = 9) -> Date { Moment(day: day, minute: hour * 60).date(in: zone) }
+        let defaults = UserDefaults(suiteName: "widget")!
+        defer { defaults.removePersistentDomain(forName: "widget") }
+        let store = DiaryStore(defaults: defaults)
+        func times(from start: Date? = nil, to end: Date? = nil) -> [WordTime] {
+            WordTime.list(in: store, plusFrom: start, to: end, from: at(100), days: 4, in: zone, words: words)
+        }
+        XCTAssertEqual(times(), [WordTime(date: at(100), word: nil)], "nothing before a level is picked")
+        var diary = Diary(level: .sharp)
+        diary.catchUp(to: at(100), in: zone, words: words)
+        store.save(diary)
+        XCTAssertEqual(times().filter(\.asks).map(\.date), [at(100, 20), at(101, 20), at(102, 20), at(103, 20)])
+        store.asksInTheEvening = false
+        XCTAssertEqual(times().map(\.date), [at(100), at(101, 0), at(102, 0), at(103, 0), at(104, 0)], "free: one word a day")
+        XCTAssertEqual(times(from: at(100), to: at(102, 12)).map(\.date),
+                       [at(100), at(100, 11), at(100, 15), at(100, 19), at(101, 7), at(101, 11), at(101, 15), at(101, 19), at(102, 7), at(102, 11), at(103, 0), at(104, 0)],
+                       "after the end it is back to one a day by itself")
+        XCTAssertEqual(store.load(), diary, "the widget changes nothing")
+    }
+
     func testADamagedSaveKeepsTheGoodPart() throws {
         var diary = Diary(level: .rare), day = Moment(day: 100, minute: 540).date(in: zone)
         diary.catchUp(to: day, in: zone, words: words)

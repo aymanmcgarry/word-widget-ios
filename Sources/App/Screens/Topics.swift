@@ -46,7 +46,6 @@ struct TopicsScreen: View {
             }
         }
         .onAppear { model.sawNewTopic() }
-        .onDisappear(perform: save)
         .onChange(of: phase) { _, new in if new == .background { save() } }
     }
 
@@ -107,7 +106,7 @@ struct TopicScreen: View {
             VStack(alignment: .leading, spacing: 28) {
                 BigWord(text: topic.name, size: 72).padding(.leading, 8).accessibilityAddTraits(.isHeader)
                 VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array(words.prefix(3).enumerated()), id: \.element) { index, word in
+                    ForEach(Array(words.enumerated()), id: \.element) { index, word in
                         if index > 0 { Rectangle().fill(.white.opacity(0.28)).frame(height: 1) }
                         VStack(alignment: .leading, spacing: 6) {
                             BigWord(text: word.text, size: 32, weight: .light)

@@ -35,6 +35,7 @@ final class AppModel {
     var asksInTheEvening: Bool {
         didSet {
             guard !isPretending, asksInTheEvening != oldValue else { return }
+            store.asksInTheEvening = asksInTheEvening
             WidgetCenter.shared.reloadAllTimelines()
         }
     }
@@ -67,7 +68,7 @@ final class AppModel {
     var isPlus: Bool { diary?.isPlus(at: Clock.now) ?? false }
     var level: Level { diary?.level ?? .sharp }
     var topics: Set<Topic> { diary?.topics ?? [] }
-    var history: [Diary.Entry] { (diary?.past ?? []).reversed() }
+    var history: [Diary.Entry] { diary?.history(at: Clock.now) ?? [] }
     /// The newest topic, until a person with Plus has seen it. With no topic picked, all of them are on already.
     var newTopic: Topic? {
         guard isPlus, !topics.isEmpty, let topic = newestTopic, topic.rawValue != seenTopic, !topics.contains(topic) else { return nil }

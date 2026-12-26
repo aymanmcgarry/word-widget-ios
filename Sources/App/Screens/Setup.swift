@@ -8,7 +8,7 @@ struct WelcomeScreen: View {
             VStack(alignment: .leading, spacing: 22) {
                 Spacer(minLength: 60)
                 Heading("A word\nto carry\ntoday", size: 62, weight: .extraLight)
-                Text("One new word a day, lit in its own color. In the evening your widget asks if you still know it. Free, no ads, no account.")
+                Text("One new word a day, lit in a color that fits it. In the evening your widget asks if you still know it. Free, no ads, no account.")
                     .font(.sora(17)).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 40).frame(maxHeight: 150)
             }

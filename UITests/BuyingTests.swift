@@ -48,10 +48,93 @@ final class BuyingTests: AppCase {
         sees("On, renews")
         keep("bought")
         tap("Plus")
-        sees("Your yearly plan renews on")
+        reads("Your yearly plan renews on \(aYearFromNow).")
         back()
         tap("Topics")
         XCTAssertFalse(finds("See Plus", within: 2), "nothing is sold to somebody who has paid")
+    }
+
+    private var aYearFromNow: String {
+        let writer = DateFormatter()
+        writer.locale = Locale(identifier: "en_US_POSIX")
+        writer.dateFormat = "MMMM\u{A0}d, yyyy"
+        return writer.string(from: Calendar.current.date(byAdding: .year, value: 1, to: Date())!)
+    }
+
+    private func buyYearly() {
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        seesPrices()
+        tap("yearly")
+        tap("subscribe")
+        sees("Pick your topics")
+    }
+
+    func testACanceledPlanSaysWhenItEnds() throws {
+        buyYearly()
+        try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
+        sleep(2)
+        reopen()
+        tap("Settings")
+        sees("On, ends")
+        tap("Plus")
+        reads("Your yearly plan is canceled. Plus stays on until \(aYearFromNow).")
+        keep("canceled")
+    }
+
+    /// Ten days of Plus: every word is kept, back to the first. Once Plus is over, the last 7 days.
+    func testPastWordsWithPlusAndAfterIt() throws {
+        buyYearly()
+        reopen(daysAhead: 10)
+        tap("Past words")
+        let first = app.buttons["luminous, \(day(0, "MMM d"))"].firstMatch
+        XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 10))
+        for _ in 0..<12 where !first.isHittable { app.swipeUp(velocity: .fast) }
+        XCTAssertTrue(first.isHittable, "the first word is still there")
+        app.swipeUp()
+        XCTAssertEqual(datedRows.last, first.label, "and it is the last one")
+        keep("plus-past")
+        XCTAssertFalse(app.buttons["See Plus"].exists)
+        try store.expireSubscription(productIdentifier: "duskword.plus.yearly")
+        sleep(2)
+        reopen(daysAhead: 10)
+        reads("Plus has ended")
+        tap("Got it")
+        tap("Past words")
+        sees("Your last 7 days stay free.")
+        for _ in 0..<3 { app.swipeUp() }
+        XCTAssertFalse(first.exists)
+        XCTAssertTrue(datedRows.last?.contains(", \(day(4, "EEE d"))") ?? false, "\(datedRows)")
+    }
+
+    func testBuyingTheMonthAgainAfterItEnded() throws { try buyAgain("monthly") }
+    func testBuyingTheYearAgainAfterItEnded() throws { try buyAgain("yearly") }
+
+    /// The plan runs out by itself after 30 seconds. "Pick your topics" is only said to somebody who has Plus.
+    private func buyAgain(_ plan: String) throws {
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        seesPrices()
+        tap(plan)
+        tap("subscribe")
+        sees("Pick your topics")
+        try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
+        sleep(65)
+        reopen()
+        reads("Plus has ended")
+        store.timeRate = .realTime
+        tap("See Plus")
+        seesPrices()
+        tap(plan)
+        tap("subscribe")
+        sees("Pick your topics")
+        reopen()
+        tap("Settings")
+        sees("On, renews")
+        keep("again-\(plan)")
     }
 
     /// Leaving the app before tapping Done keeps the topics picked so far.

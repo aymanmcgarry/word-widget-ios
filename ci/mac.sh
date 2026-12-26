@@ -7,7 +7,7 @@ STEPS=$(sed -n 2p ci/mac-run.txt)
 ONLY=$(sed -n 3p ci/mac-run.txt)
 FAILED=()
 APP=build/Build/Products/Debug-iphonesimulator/Duskword.app
-SCREENS="welcome level first lock home today ended past pastPlus favorites noFavorites settings settingsPlus topics topicsOn topic plus plusYearly failed plusStatus switching newTopic help about privacy licenses faces evening facesEvening"
+SCREENS="welcome level first lock home today ended past pastPlus favorites noFavorites settings settingsPlus topics topicsOn topic plus plusYearly failed plusStatus switching paymentFailed newTopic help about privacy licenses faces evening facesEvening"
 WALKS="WalkthroughTests/testFreeFromFirstOpen WalkthroughTests/testEveryButtonLeadsSomewhere WalkthroughTests/testSetupCarriesOnWhereItStopped"
 mkdir -p results/pictures
 
@@ -135,7 +135,7 @@ else
   if named lock && phone lock "iPhone 17" $NOW; then tests lock DuskwordUITests/WalkthroughTests/testWidgetOnTheLockScreen; done_with; fi
   # Apple's pretend store hangs inside the app on iOS 27.2 (December 25, 2026), so PurchaseTests run on the other Mac only.
   # Buying on the screen, as a person does, may still work.
-  if named shop && phone shop "iPhone 17" $NOW; then ALLOW=240 tests shop DuskwordUITests/BuyingTests; done_with; fi
+  if named shop && phone shop "iPhone 17" $NOW; then ALLOW=400 tests shop DuskwordUITests/BuyingTests; done_with; fi
   if wants release; then
     # What customers get, unsigned. The screens made for tests must not be in it.
     xcodebuild build -project Duskword.xcodeproj -scheme Duskword -configuration Release -destination "generic/platform=iOS" -derivedDataPath release \
@@ -152,6 +152,12 @@ else
       [[ $link == http* ]] && echo "$(curl -sL -o /dev/null -m 30 -w '%{http_code}' "$link") $link"
     done < results/release-links.txt | tee results/links-checked.txt
   fi
+fi
+
+# Do the tests notice? Breaks one line at a time and expects a test to fail. Only when asked for by name.
+if named breaks && phone breaks "iPhone 17" $NOW; then
+  python3 ci/breaks.py "$ID" || FAILED+=("a broken line that no test noticed")
+  done_with
 fi
 
 # Only when asked for by name: the version with other languages in it, which is not the one that goes out first. Last, because it changes the project.
