@@ -6,7 +6,15 @@ import XCTest
 @MainActor
 final class PurchaseTests: XCTestCase {
     /// What was bought here stays in the simulator, and the tests that walk through the app start with nothing.
-    override func tearDown() async throws { _ = try session() }
+    /// The other way around too: a purchase of an earlier test can take a moment to go.
+    override func setUp() async throws { try await forgetPurchases() }
+    override func tearDown() async throws { try await forgetPurchases() }
+
+    private func forgetPurchases() async throws {
+        _ = try session()
+        let shop = Purchases()
+        await wait(shop) { shop.status == PlusStatus() }
+    }
 
     private func session() throws -> SKTestSession {
         let store = try SKTestSession(configurationFileNamed: "Duskword")
@@ -200,6 +208,7 @@ final class PurchaseTests: XCTestCase {
                 try store.forceRenewalOfSubscription(productIdentifier: plan.id)
                 if !grace { await wait(shop) { shop.status.plan == nil } } else { try await Task.sleep(for: .seconds(1)); await shop.refresh() }
                 XCTAssertEqual(shop.status.plan, grace ? plan : nil, "\(plan), grace: \(grace)")
+                XCTAssertEqual(shop.status.paymentFailed, grace)
             }
         }
     }
@@ -245,6 +254,130 @@ final class ModelTests: XCTestCase {
         defaults = UserDefaults(suiteName: "model")
         defaults.removePersistentDomain(forName: "model")
     }
+
+    override func tearDown() async throws { Clock.pinned = nil }
+
+    private func open() -> AppModel { AppModel(store: DiaryStore(defaults: defaults)) }
+    private func at(_ day: Int, _ hour: Int = 10) -> Date { Moment(day: day, minute: hour * 60).date() }
+
+    // MARK: What free leaves out
+
+    /// 30 days of words: free shows the last 7 days, Plus all of them, and after Plus it is 7 again.
+    func testPastWordsOnFreeWithPlusAndAfterIt() {
+        Clock.pinned = at(9500)
+        let model = open()
+        model.choose(level: .sharp)
+        Clock.pinned = at(9529)
+        model.catchUp()
+        XCTAssertEqual(model.diary?.past.count, 30)
+        XCTAssertEqual(model.history.map(\.at.day), Array((9523...9529).reversed()))
+
+        model.purchases.onChange(PlusStatus(plan: .monthly, start: at(9529), end: at(9559), renews: true))
+        XCTAssertEqual(model.history.map(\.at.day), Array((9500...9529).reversed()))
+        XCTAssertEqual(model.history.last?.word, "luminous")
+        XCTAssertEqual(open().history, model.history)
+
+        Clock.pinned = at(9560)
+        model.purchases.onChange(PlusStatus(start: at(9529), end: at(9559)))
+        XCTAssertEqual(Set(model.history.map(\.at.day)), Set(9554...9560))
+        XCTAssertEqual(model.history.count, 5 * 4 + 1 + 1, "five full days, the morning Plus ended, and one free word")
+        XCTAssertEqual(open().history, model.history)
+    }
+
+    func testWhatSettingsSaysOnFreeAndWithPlus() {
+        Clock.pinned = at(9538)
+        let model = open()
+        model.choose(level: .sharp)
+        func values() -> [String] { [model.topicsValue, model.wordsADayValue, model.plusValue].map { String(localized: $0) } }
+        XCTAssertEqual(values(), ["Plus", "1, or 4 with Plus", "See what it adds"])
+        func pay(_ status: PlusStatus) { model.purchases.pretend(status); model.purchases.onChange(status) }
+        pay(PlusStatus(plan: .monthly, start: at(9538), end: at(9564), renews: true))
+        XCTAssertEqual(values(), ["3 on", "4", "On, renews Mar 10"])
+        model.choose(topics: [])
+        pay(PlusStatus(plan: .monthly, start: at(9538), end: at(9564), renews: false))
+        XCTAssertEqual(values(), ["All", "4", "On, ends Mar 10"])
+        pay(PlusStatus(plan: .monthly, start: at(9538), end: at(9564), renews: true, paymentFailed: true))
+        XCTAssertEqual(values(), ["All", "4", "On"], "no date, because nobody knows it")
+        pay(PlusStatus(start: at(9500), end: at(9537)))
+        XCTAssertEqual(values(), ["Plus", "1, or 4 with Plus", "See what it adds"])
+    }
+
+    // MARK: What is said about paying
+
+    func testTheSentenceOnThePlusPage() {
+        let end = at(9564), date = "March\u{A0}10, 2027"
+        func says(_ status: PlusStatus) -> String? { status.sentence.map { String(localized: $0) } }
+        for (plan, other) in [(PlusStatus.Plan.monthly, PlusStatus.Plan.yearly), (.yearly, .monthly)] {
+            XCTAssertEqual(says(PlusStatus(plan: plan, end: end, renews: true)), "Your \(plan) plan renews on \(date).")
+            XCTAssertEqual(says(PlusStatus(plan: plan, end: end, renews: false)), "Your \(plan) plan is canceled. Plus stays on until \(date).")
+            XCTAssertEqual(says(PlusStatus(plan: plan, end: end, renews: true, next: other)), "Your \(plan) plan changes to \(other) on \(date).")
+            XCTAssertEqual(says(PlusStatus(plan: plan, end: end, renews: true, paymentFailed: true)), "Your last payment didn’t go through. Plus stays on while Apple tries again.")
+            XCTAssertEqual(says(PlusStatus(plan: plan, end: end, renews: false, paymentFailed: true)), "Your \(plan) plan is canceled. Plus stays on until \(date).")
+        }
+        XCTAssertNil(says(PlusStatus(end: end)), "a plan that is over gets no date in the future")
+    }
+
+    // MARK: Dates
+
+    func testDatesOfPastWords() {
+        // Day 9496 is Friday, January 1, 2027.
+        func says(_ day: Int, _ hour: Int = 0, busy: Bool = false) -> String {
+            Diary.Entry(at: Moment(day: day, minute: hour * 60), slot: 0, word: "luminous").when(today: 9496, isBusyDay: busy).replacingOccurrences(of: "\u{202F}", with: " ")
+        }
+        XCTAssertEqual([9496, 9495, 9490].map { says($0) }, ["Today", "Thu 31", "Sat 26"])
+        XCTAssertEqual([9489, 9465, 9464].map { says($0) }, ["Dec 25", "Dec 1", "Nov 30"], "a week ago, and across a month")
+        XCTAssertEqual([9167, 9166, 9131].map { says($0) }, ["Feb 6", "Feb 5, 2026", "Jan 1, 2026"], "across a year")
+        XCTAssertEqual([says(9496, 19, busy: true), says(9495, 7, busy: true), says(9489, 11, busy: true)], ["Today, 7 PM", "Thu 31, 7 AM", "Dec 25, 11 AM"])
+        XCTAssertEqual([says(9496, 19), says(9496, 0, busy: true), says(9131, 15, busy: true)], ["Today", "Today", "Jan 1, 2026"])
+        XCTAssertEqual(Moment(day: 9496, minute: 5).longDay, "Friday, January 1")
+        XCTAssertEqual(Moment(day: 9495, minute: 1439).longDay, "Thursday, December 31")
+    }
+
+    // MARK: Saving
+
+    /// Every choice, changed away from how it starts and read by a new model, and then changed back.
+    func testEveryChoiceIsStillThereNextTime() {
+        Clock.pinned = at(9500)
+        let model = open()
+        model.choose(level: .rare)
+        model.finishSetup()
+        let paid = PlusStatus(plan: .yearly, start: at(9500), end: at(9865), renews: true)
+        model.purchases.onChange(paid)
+        model.choose(topics: [.arts, .exams])
+        model.toggleFavorite(model.words.word("luminous")!)
+        model.toggleFavorite(model.words.word("susurrus")!)
+        model.asksInTheEvening = false
+
+        let again = open()
+        XCTAssertFalse(again.isSettingUp)
+        XCTAssertEqual(again.level, .rare)
+        XCTAssertEqual(again.topics, [.arts, .exams])
+        XCTAssertEqual(again.favorites.map(\.text), ["susurrus", "luminous"])
+        XCTAssertFalse(again.asksInTheEvening)
+        XCTAssertTrue(again.isPlus)
+        XCTAssertFalse(again.showsPlusEnded)
+
+        again.choose(level: .familiar)
+        again.choose(topics: [])
+        again.toggleFavorite(again.words.word("susurrus")!)
+        again.asksInTheEvening = true
+        let third = open()
+        XCTAssertEqual(third.level, .familiar)
+        XCTAssertEqual(third.topics, [])
+        XCTAssertEqual(third.favorites.map(\.text), ["luminous"])
+        XCTAssertTrue(third.asksInTheEvening)
+
+        // It also remembers that there was a plan, to say so once when it is over.
+        third.purchases.onChange(PlusStatus(start: at(9500), end: at(9500)))
+        XCTAssertTrue(open().showsPlusEnded)
+        third.deleteWords()
+        let last = open()
+        XCTAssertEqual(last.favorites, [])
+        XCTAssertEqual(last.history.count, 1)
+        XCTAssertEqual(last.level, .familiar)
+    }
+
+    // MARK: The rest
 
     func testNewPersonStartsAtSetupAndIsRememberedAfter() {
         let model = AppModel(store: DiaryStore(defaults: defaults))

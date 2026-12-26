@@ -8,6 +8,3 @@ targets:
   DuskwordWidget:
     sources: [languages/built, languages/fonts]
     info: { properties: { UIAppFonts: *arabic } }
-  DuskwordUITests:
-    # So that the check for texts left in English knows the words.
-    sources: [{ path: Resources/words.json, buildPhase: resources }]

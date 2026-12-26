@@ -387,6 +387,12 @@ Uma palavra nova às 7h, 11h, 15h e 19h
 7時、11時、15時、19時に新しい単語
 كلمة جديدة في السابعة والحادية عشرة صباحًا، وفي الثالثة والسابعة مساءً
 
+Your last payment didn’t go through. Plus stays on while Apple tries again.
+Tu último pago no se pudo realizar. Plus sigue activo mientras Apple lo intenta de nuevo.
+Seu último pagamento não foi concluído. O Plus continua ativo enquanto a Apple tenta de novo.
+前回のお支払いが完了しませんでした。Appleが再試行している間も、Plusは引き続き使えます。
+لم تكتمل دفعتك الأخيرة. يبقى Plus متاحًا بينما تعيد Apple المحاولة.
+
 Your monthly plan changes to yearly on %@.
 Tu plan mensual cambia a anual el %@.
 Seu plano mensal muda para anual em %@.

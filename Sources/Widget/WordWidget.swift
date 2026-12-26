@@ -38,15 +38,14 @@ struct WordProvider: TimelineProvider {
     static var sample: Word { WordList.bundled.word("luminous") ?? WordList.bundled.levels[.sharp]![0] }
 
     static func times(from now: Date, days: Double) async -> [WordTime] {
-        guard var diary = DiaryStore.shared.load() else { return [WordTime(date: now, word: nil)] }
-        let plus = await PlusStatus.current(now: now)
-        diary.setPlus(from: plus.start, to: plus.end, at: now, words: .bundled)
+        let store = DiaryStore.shared, plus = await PlusStatus.current(now: now)
         #if DEBUG
-        if let time = DiaryStore.shared.defaults.string(forKey: "pictureTime") {
-            return WordTime.list(diary, from: now, days: 0, words: .bundled).map { WordTime(date: $0.date, word: $0.word, entry: $0.entry, asks: time == "night") }
+        if let time = store.defaults.string(forKey: "pictureTime") {
+            return WordTime.list(in: store, plusFrom: plus.start, to: plus.end, from: now, days: 0, words: .bundled)
+                .map { WordTime(date: $0.date, word: $0.word, entry: $0.entry, asks: time == "night" && $0.word != nil) }
         }
         #endif
-        return WordTime.list(diary, from: now, days: days, asks: DiaryStore.shared.asksInTheEvening, words: .bundled)
+        return WordTime.list(in: store, plusFrom: plus.start, to: plus.end, from: now, days: days, words: .bundled)
     }
 }
 

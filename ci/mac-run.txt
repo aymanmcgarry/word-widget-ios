@@ -1,2 +1,2 @@
-27
-duo arabic
+26 27
+tests duo

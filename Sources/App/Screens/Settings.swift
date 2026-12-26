@@ -8,26 +8,13 @@ struct SettingsScreen: View {
     @State private var isRestoring = false
     @State private var isDeleting = false
 
-    private var plusValue: LocalizedStringResource {
-        let status = model.purchases.status
-        guard model.isPlus else { return "See what it adds" }
-        guard let end = status.end else { return "On" }
-        let day = end.formatted(.dateTime.month(.abbreviated).day())
-        return status.renews ? "On, renews \(day)" : "On, ends \(day)"
-    }
-
-    private var topicsValue: LocalizedStringResource {
-        guard model.isPlus else { return "Plus" }
-        return model.topics.isEmpty ? "All" : "\(model.topics.count) on"
-    }
-
     var body: some View {
         Page(title: "Settings") {
             VStack(spacing: 20) {
                 section("My words") {
                     row("Level", "\(model.level.name)") { model.go(to: .level) }
-                    row("Topics", topicsValue, isLocked: !model.isPlus) { model.go(to: .topics) }
-                    row("Words a day", model.isPlus ? "\(4.formatted())" : "1, or 4 with Plus", isLocked: !model.isPlus) { openPlus() }
+                    row("Topics", model.topicsValue, isLocked: !model.isPlus) { model.go(to: .topics) }
+                    row("Words a day", model.wordsADayValue, isLocked: !model.isPlus) { openPlus() }
                     row("Favorites", model.favorites.isEmpty ? nil : "\(model.favorites.count.formatted())") { model.go(to: .favorites) }
                 }
                 section("Widgets") {
@@ -42,7 +29,7 @@ struct SettingsScreen: View {
                     row("Delete my words") { isDeleting = true }
                 }
                 section("\(AppInfo.name)") {
-                    row("Plus", plusValue) { openPlus() }
+                    row("Plus", model.plusValue) { openPlus() }
                     row("Restore purchase", isRestoring ? "Checking" : nil) { restore() }
                     row("About the words") { model.go(to: .about) }
                     row("Help and contact") { openURL(AppInfo.support) }

@@ -17,6 +17,13 @@ struct WordTime: Equatable {
     /// 8 PM. The question stays until midnight.
     static let eveningMinute = 20 * 60
 
+    /// What a widget shows, from what the app saved and what Apple says about Plus.
+    static func list(in store: DiaryStore, plusFrom start: Date?, to end: Date?, from now: Date, days: Double, in zone: TimeZone = .current, words: WordList) -> [WordTime] {
+        guard var diary = store.load() else { return [WordTime(date: now, word: nil)] }
+        diary.setPlus(from: start, to: end, at: now, in: zone, words: words)
+        return list(diary, from: now, days: days, asks: store.asksInTheEvening, in: zone, words: words)
+    }
+
     static func list(_ diary: Diary, from now: Date, days: Double, asks: Bool = true, in zone: TimeZone = .current, words: WordList) -> [WordTime] {
         let last = now.addingTimeInterval(days * 86_400), entries = diary.entries(through: last, in: zone, words: words)
         let start = Moment(now, in: zone), end = Moment(last, in: zone)

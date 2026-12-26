@@ -186,21 +186,9 @@ struct PastScreen: View {
 
     private func row(_ entry: Diary.Entry, isBusyDay: Bool) -> some View {
         Button { model.go(to: .word(entry)) } label: {
-            GlowRow(word: model.word(entry), note: when(entry, isBusyDay: isBusyDay))
+            GlowRow(word: model.word(entry), note: entry.when(today: Moment(Clock.now).day, isBusyDay: isBusyDay))
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
-    }
-
-    /// "Today", "Thu 24", and the hour when a day has more than one word.
-    private func when(_ entry: Diary.Entry, isBusyDay: Bool) -> String {
-        let date = entry.at.date(), today = Moment(Clock.now).day
-        let day = entry.at.day == today ? String(localized: "Today")
-            : entry.at.day > today - 7 ? "\(date.formatted(.dateTime.weekday(.abbreviated))) \(date.formatted(.dateTime.day()))"
-            : date.formatted(.dateTime.month(.abbreviated).day())
-        guard isBusyDay, entry.at.minute > 0 else { return day }
-        // "7 PM", but "19:00": a bare 19 doesn't say it is a time.
-        let hasHalves = [.oneToTwelve, .zeroToEleven].contains(Locale.current.hourCycle)
-        return "\(day)\(AppLanguage.isArabic ? "،" : ",") \(date.formatted(hasHalves ? .dateTime.hour() : .dateTime.hour().minute()))"
     }
 }

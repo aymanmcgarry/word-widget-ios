@@ -74,7 +74,7 @@ targets:
   DuskwordUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests, { path: Duskword.storekit, buildPhase: resources }]
+    sources: [UITests, { path: Duskword.storekit, buildPhase: resources }, { path: Resources/words.json, buildPhase: resources }]
     dependencies: [{ target: Duskword }]
     settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
 schemes:

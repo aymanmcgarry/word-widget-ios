@@ -46,6 +46,25 @@ class AppCase: XCTestCase {
         XCTAssertTrue(finds(text), "no text \(text)", file: file, line: line)
     }
 
+    /// The whole text, word for word. `sees` is happy with a part of it.
+    func reads(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
+        let whole = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", text)).firstMatch
+        XCTAssertTrue(whole.waitForExistence(timeout: 10), "nothing says exactly: \(text)", file: file, line: line)
+    }
+
+    /// A day as the app should write it, worked out without the app's own code.
+    func day(_ daysFromNow: Int, _ format: String) -> String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
+        let writer = DateFormatter()
+        writer.locale = Locale(identifier: "en_US_POSIX")
+        writer.dateFormat = format
+        return writer.string(from: calendar.date(byAdding: .day, value: daysFromNow, to: Date())!)
+    }
+
+    /// The rows of a list of words with dates, from the top.
+    var datedRows: [String] { app.buttons.allElementsBoundByIndex.map(\.label).filter { $0.contains(", ") } }
+
     /// On the iPhone Duo the bar's buttons sit at the side, outside the bar.
     func back() {
         let button = app.buttons["BackButton"].firstMatch
@@ -205,6 +224,74 @@ final class WalkthroughTests: AppCase {
         tap("Past words")
         tap("luminous, Today")
         sees("Hear luminous")
+    }
+
+    /// A month on free, with every choice changed: it is all still there, and Past words has the last 7 days with the right dates.
+    func testAMonthLaterOnFree() throws {
+        setUpApp()
+        tap("Add luminous to favorites")
+        tap("Settings")
+        tap("Level")
+        tap("level-rare")
+        tap("Use this level")
+        tap("Evening question")
+        app.switches["Ask me in the evening"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5)).withOffset(CGVector(dx: -30, dy: 0)).tap()
+        back()
+        reopen(daysAhead: 29)
+        tap("Past words")
+        sees("Your last 7 days stay free.")
+        let list = try JSONDecoder().decode([String: [ListedWord]].self, from: Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "words", withExtension: "json"))))
+        let words = try XCTUnwrap(list["rare"]).map(\.w)
+        let expected = (0..<7).map { "\(words[29 - $0]), \($0 == 0 ? "Today" : day(29 - $0, "EEE d"))" }
+        XCTAssertEqual(datedRows, expected)
+        let last = app.buttons[expected[6]].firstMatch
+        for _ in 0..<2 { app.swipeUp() }
+        sleep(1)
+        keep("month-past")
+        XCTAssertLessThanOrEqual(last.frame.maxY, app.staticTexts["Your last 7 days stay free."].firstMatch.frame.minY, "nothing lies over the last word")
+        last.tap()
+        reads(day(23, "EEEE, MMMM d"))
+        back()
+        back()
+        tap("Settings")
+        for (row, value) in [("Level", "Rare"), ("Favorites", "1"), ("Evening question", "Off"), ("Words a day", "1, or 4 with Plus"), ("Plus", "See what it adds")] {
+            XCTAssertEqual(app.buttons[row].firstMatch.label, "\(row), \(value)")
+        }
+        tap("Evening question")
+        XCTAssertEqual(app.switches["Ask me in the evening"].firstMatch.value as? String, "0")
+    }
+
+    private struct ListedWord: Decodable { let w: String }
+
+    /// Screens with a made-up history on a fixed day, Friday, February 12, 2027, word for word.
+    func testWhatTheScreensSay() {
+        let screens: [(String, [String])] = [
+            ("today", ["Friday, February 12"]),
+            ("ended", ["Plus has ended", "You are back to one free word a day. Your topics and past words are saved if you return."]),
+            ("past", ["quell, Today", "meander, Thu 11", "ephemeral, Wed 10", "terse, Tue 9", "lofty, Mon 8", "ebullient, Sun 7", "luminous, Sat 6"]),
+            ("pastPlus", ["glade, Today, 7 PM"]),
+            ("plusStatus", ["Plus is on", "Your monthly plan renews on March\u{A0}10, 2027."]),
+            ("switching", ["Your monthly plan changes to yearly on March\u{A0}10, 2027."]),
+            ("settingsPlus", ["Topics, 3 on", "Words a day, 4", "Plus, On, renews Mar 10"]),
+            ("topic", ["120 food words come with Plus."]),
+            ("plus", ["Subscribe for $4.99 a month", "$4.99 charged today. Renews every month at $4.99 until you cancel, any time, in Settings."]),
+            ("plusYearly", ["Subscribe for $14.99 a year", "$14.99 charged today. Renews every year at $14.99 until you cancel, any time, in Settings."]),
+        ]
+        for (screen, texts) in screens {
+            app.terminate()
+            app.launchArguments = ["-demo", screen]
+            app.launch()
+            XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20))
+            if screen == "past" {
+                sees("Your last 7 days")
+                XCTAssertEqual(datedRows, texts)
+            } else if screen == "pastPlus" {
+                sees("glade")
+                XCTAssertTrue(datedRows.first?.replacingOccurrences(of: "\u{202F}", with: " ") == texts[0], "\(datedRows)")
+            } else {
+                texts.forEach { reads($0) }
+            }
+        }
     }
 
     func testPeopleCanWriteToUsAndTakeOrDeleteTheirWords() {

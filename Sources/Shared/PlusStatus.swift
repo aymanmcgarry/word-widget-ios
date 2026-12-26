@@ -16,6 +16,8 @@ struct PlusStatus: Equatable, Sendable {
     var renews = false
     /// The other plan, when that one takes over at the next renewal.
     var next: Plan?
+    /// Apple couldn't take the payment and keeps the plan on for some days while it tries again.
+    var paymentFailed = false
 
     /// Both plans are in one group at Apple, so only one of them can be on at a time.
     static func current(now: Date = Clock.now) async -> PlusStatus {
@@ -23,8 +25,10 @@ struct PlusStatus: Equatable, Sendable {
         for plan in Plan.allCases {
             guard case .verified(let latest)? = await Transaction.latest(for: plan.id) else { continue }
             // On iOS 27 a purchase that a parent refused still looks paid. Only its state tells: 0, where real ones go from 1 to 5.
-            if await latest.subscriptionStatus?.state.rawValue == 0 { continue }
-            if case .verified? = await Transaction.currentEntitlement(for: plan.id), latest.revocationDate == nil, !latest.isUpgraded {
+            let state = await latest.subscriptionStatus?.state
+            if state?.rawValue == 0 { continue }
+            // iOS 27 also goes on listing a plan whose payment failed and whose days of grace are over.
+            if state != .inBillingRetryPeriod, case .verified? = await Transaction.currentEntitlement(for: plan.id), latest.revocationDate == nil, !latest.isUpgraded {
                 on.append((plan, latest))
                 continue
             }
@@ -45,6 +49,7 @@ struct PlusStatus: Equatable, Sendable {
         // Apple keeps a plan alive for some days when a card fails, past its end date.
         let end = latest.expirationDate ?? now
         status.end = end > now ? end : now.addingTimeInterval(86_400)
+        status.paymentFailed = await latest.subscriptionStatus?.state == .inGracePeriod
         if case .verified(let info)? = await latest.subscriptionStatus?.renewalInfo {
             status.renews = info.willAutoRenew
             if info.willAutoRenew, let id = info.autoRenewPreference, id != plan.id { status.next = Plan.allCases.first { $0.id == id } }
