@@ -1,0 +1,242 @@
+warning: 'word-widget-ios': found 3 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /home/runner/work/word-widget-ios/word-widget-ios/Tests/ArabicTests.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Tests/PurchaseTests.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Tests/WidgetLookTests.swift
+warning: 'word-widget-ios': found 131 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /home/runner/work/word-widget-ios/word-widget-ios/Duskword.storekit
+    /home/runner/work/word-widget-ios/word-widget-ios/LICENSE
+    /home/runner/work/word-widget-ios/word-widget-ios/README.md
+    /home/runner/work/word-widget-ios/word-widget-ios/Resources/Fonts/Sora-Bold.ttf
+    /home/runner/work/word-widget-ios/word-widget-ios/Resources/Fonts/Sora-ExtraLight.ttf
+    /home/runner/work/word-widget-ios/word-widget-ios/Resources/Fonts/Sora-Light.ttf
+    /home/runner/work/word-widget-ios/word-widget-ios/Resources/Fonts/Sora-Medium.ttf
+    /home/runner/work/word-widget-ios/word-widget-ios/Resources/Fonts/Sora-OFL.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/Resources/Fonts/Sora-SemiBold.ttf
+    /home/runner/work/word-widget-ios/word-widget-ios/Resources/Licenses.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/Resources/PrivacyInfo.xcprivacy
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/App/AppModel.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/App/Demo.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/App/DuskwordApp.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/App/Purchases.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/App/Screens/Evening.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/App/Screens/Plus.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/App/Screens/Settings.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/App/Screens/Setup.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/App/Screens/Topics.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/App/Screens/Words.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/App/Speaker.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/App/Style.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/Shared/GlowView.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/Shared/Names.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/Shared/PlusStatus.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/Shared/Sora.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/Shared/WidgetFaces.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Sources/Widget/WordWidget.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Tests/ArabicTests.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Tests/DiaryTests.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Tests/LastingTests.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Tests/PurchaseTests.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/Tests/WidgetLookTests.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/UITests/ArabicTests.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/UITests/AuditTests.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/UITests/BuyingTests.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/UITests/RandomTaps.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/UITests/WalkthroughTests.swift
+    /home/runner/work/word-widget-ios/word-widget-ios/ci/mac-run.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/ci/mac.sh
+    /home/runner/work/word-widget-ios/word-widget-ios/design/five-logos.png
+    /home/runner/work/word-widget-ios/word-widget-ios/design/five-looks.png
+    /home/runner/work/word-widget-ios/word-widget-ios/design/logos/logo-1-growing-w.png
+    /home/runner/work/word-widget-ios/word-widget-ios/design/logos/logo-2-glowing-quote.png
+    /home/runner/work/word-widget-ios/word-widget-ios/design/logos/logo-3-flip-tile.png
+    /home/runner/work/word-widget-ios/word-widget-ios/design/logos/logo-4-cut-paper-w.png
+    /home/runner/work/word-widget-ios/word-widget-ios/design/logos/logo-5-marked-word.png
+    /home/runner/work/word-widget-ios/word-widget-ios/design/paywall.png
+    /home/runner/work/word-widget-ios/word-widget-ios/design/source/build.py
+    /home/runner/work/word-widget-ios/word-widget-ios/design/source/flow.py
+    /home/runner/work/word-widget-ios/word-widget-ios/design/source/flow_look1.py
+    /home/runner/work/word-widget-ios/word-widget-ios/design/source/icons.py
+    /home/runner/work/word-widget-ios/word-widget-ios/design/source/lib.py
+    /home/runner/work/word-widget-ios/word-widget-ios/design/source/logos.py
+    /home/runner/work/word-widget-ios/word-widget-ios/design/source/looks.py
+    /home/runner/work/word-widget-ios/word-widget-ios/design/source/shot.js
+    /home/runner/work/word-widget-ios/word-widget-ios/design/workflow-27-steps.png
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/app.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/fonts/LicensesArabic.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/fonts/ReadexPro-Bold.ttf
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/fonts/ReadexPro-ExtraLight.ttf
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/fonts/ReadexPro-Light.ttf
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/fonts/ReadexPro-Medium.ttf
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/fonts/ReadexPro-SemiBold.ttf
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/meanings/arts.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/meanings/debate.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/meanings/exams.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/meanings/familiar.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/meanings/feelings.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/meanings/food.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/meanings/months.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/meanings/nature.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/meanings/people.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/meanings/rare.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/meanings/sharp.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/meanings/work.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/languages/sounds.json
+    /home/runner/work/word-widget-ios/word-widget-ios/next/README.md
+    /home/runner/work/word-widget-ios/word-widget-ios/next/topics.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/next/words.json
+    /home/runner/work/word-widget-ios/word-widget-ios/project-languages.yml
+    /home/runner/work/word-widget-ios/word-widget-ios/project.yml
+    /home/runner/work/word-widget-ios/word-widget-ios/scripts/add_topic.py
+    /home/runner/work/word-widget-ios/word-widget-ios/scripts/build_sounds.py
+    /home/runner/work/word-widget-ios/word-widget-ios/scripts/build_words.py
+    /home/runner/work/word-widget-ios/word-widget-ios/scripts/check_age.py
+    /home/runner/work/word-widget-ios/word-widget-ios/scripts/check_glows.py
+    /home/runner/work/word-widget-ios/word-widget-ios/scripts/languages.py
+    /home/runner/work/word-widget-ios/word-widget-ios/scripts/swift_texts.py
+    /home/runner/work/word-widget-ios/word-widget-ios/store/captions.json
+    /home/runner/work/word-widget-ios/word-widget-ios/store/make.js
+    /home/runner/work/word-widget-ios/word-widget-ios/store/screens.js
+    /home/runner/work/word-widget-ios/word-widget-ios/store/shots/ar/evening.jpg
+    /home/runner/work/word-widget-ios/word-widget-ios/store/shots/ar/home.jpg
+    /home/runner/work/word-widget-ios/word-widget-ios/store/shots/ar/level.jpg
+    /home/runner/work/word-widget-ios/word-widget-ios/store/shots/ar/past.jpg
+    /home/runner/work/word-widget-ios/word-widget-ios/store/shots/ar/topics.jpg
+    /home/runner/work/word-widget-ios/word-widget-ios/store/shots/ar/word.jpg
+    /home/runner/work/word-widget-ios/word-widget-ios/store/shots/en-US/evening.jpg
+    /home/runner/work/word-widget-ios/word-widget-ios/store/shots/en-US/home.jpg
+    /home/runner/work/word-widget-ios/word-widget-ios/store/shots/en-US/level.jpg
+    /home/runner/work/word-widget-ios/word-widget-ios/store/shots/en-US/lock.jpg
+    /home/runner/work/word-widget-ios/word-widget-ios/store/shots/en-US/past.jpg
+    /home/runner/work/word-widget-ios/word-widget-ios/store/shots/en-US/topics.jpg
+    /home/runner/work/word-widget-ios/word-widget-ios/store/shots/en-US/word.jpg
+    /home/runner/work/word-widget-ios/word-widget-ios/words/README.md
+    /home/runner/work/word-widget-ios/word-widget-ios/words/age_checked.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/familiar1.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/familiar2.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/familiar3.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/month_law.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/month_money.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/month_romance.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/month_sea.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/month_travel.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/month_weather.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/rare1.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/rare2.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/say.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/sharp1.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/sharp2.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/to_sharp.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/topic_arts.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/topic_debate.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/topic_exams.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/topic_feelings.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/topic_food.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/topic_nature.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/topic_people.txt
+    /home/runner/work/word-widget-ios/word-widget-ios/words/topic_work.txt
+Building for debugging...
+[Provisioning 3 / 5]
+[Pre-planning 1 / 124]
+[Planning deferred tasks]
+warning: no rule to process file '/home/runner/work/word-widget-ios/word-widget-ios/Sources/App/Assets.xcassets' of type 'folder.assetcatalog' for architecture 'x86_64'
+[34 / 56] Duskword
+[39 / 61] Duskword
+[40 / 61] Duskword
+[51 / 67] Duskword
+[56 / 67] DuskwordTests-product
+[57 / 68] DuskwordTests-product
+[60 / 68] DuskwordTests-product
+[62 / 69]
+[64 / 71] DuskwordTests-test-runner
+[68 / 71] DuskwordTests-test-runner
+[72 / 72] DuskwordTests-test-runner
+Build complete! (16.57 secs)
+Test Suite 'All tests' started at 2026-12-26 10:16:15.865
+Test Suite 'Debug-linux-x86_64.xctest' started at 2026-12-26 10:16:15.882
+Test Suite 'DiaryTests' started at 2026-12-26 10:16:15.882
+Test Case 'DiaryTests.testAMonthlyTopicOnItsOwnLastsTenDaysThenOthersFillIn' started at 2026-12-26 10:16:15.882
+Test Case 'DiaryTests.testAMonthlyTopicOnItsOwnLastsTenDaysThenOthersFillIn' passed (0.001 seconds)
+Test Case 'DiaryTests.testAYearOfPlusIsQuick' started at 2026-12-26 10:16:15.883
+/home/runner/work/word-widget-ios/word-widget-ios/Tests/DiaryTests.swift:256: Test Case 'DiaryTests.testAYearOfPlusIsQuick' measured [Time, seconds] average: 0.020, relative standard deviation: 0.469%, values: [0.020313, 0.020089, 0.020179, 0.020353, 0.020262, 0.020267, 0.020221, 0.020184, 0.020424, 0.020267], performanceMetricID:org.swift.XCTPerformanceMetric_WallClockTime, maxPercentRelativeStandardDeviation: 10.000%, maxStandardDeviation: 0.100
+Test Case 'DiaryTests.testAYearOfPlusIsQuick' passed (0.88 seconds)
+Test Case 'DiaryTests.testBuyingInTheEveningShowsNewWordsStraightAway' started at 2026-12-26 10:16:16.764
+Test Case 'DiaryTests.testBuyingInTheEveningShowsNewWordsStraightAway' passed (0.0 seconds)
+Test Case 'DiaryTests.testChangingLevelChangesTodayAndBack' started at 2026-12-26 10:16:16.764
+Test Case 'DiaryTests.testChangingLevelChangesTodayAndBack' passed (0.0 seconds)
+Test Case 'DiaryTests.testChangingTopicsOnlySwapsWordsFromTopicsTurnedOff' started at 2026-12-26 10:16:16.764
+Test Case 'DiaryTests.testChangingTopicsOnlySwapsWordsFromTopicsTurnedOff' passed (0.001 seconds)
+Test Case 'DiaryTests.testClocksChanging' started at 2026-12-26 10:16:16.765
+Test Case 'DiaryTests.testClocksChanging' passed (0.102 seconds)
+Test Case 'DiaryTests.testFirstWordShowsRightAwayAtAnyHour' started at 2026-12-26 10:16:16.868
+Test Case 'DiaryTests.testFirstWordShowsRightAwayAtAnyHour' passed (0.0 seconds)
+Test Case 'DiaryTests.testFlyingWestDoesNotSkipOrRepeat' started at 2026-12-26 10:16:16.868
+Test Case 'DiaryTests.testFlyingWestDoesNotSkipOrRepeat' passed (0.0 seconds)
+Test Case 'DiaryTests.testFreeHistoryIsSevenDays' started at 2026-12-26 10:16:16.868
+Test Case 'DiaryTests.testFreeHistoryIsSevenDays' passed (0.001 seconds)
+Test Case 'DiaryTests.testFreeWordChangesAtMidnight' started at 2026-12-26 10:16:16.869
+Test Case 'DiaryTests.testFreeWordChangesAtMidnight' passed (0.0 seconds)
+Test Case 'DiaryTests.testMonthlyWordsComeOnlyWithPlus' started at 2026-12-26 10:16:16.869
+Test Case 'DiaryTests.testMonthlyWordsComeOnlyWithPlus' passed (0.434 seconds)
+Test Case 'DiaryTests.testNoRepeatsWithMonthlyTopicsUntilAllAreUsed' started at 2026-12-26 10:16:17.303
+Test Case 'DiaryTests.testNoRepeatsWithMonthlyTopicsUntilAllAreUsed' passed (0.326 seconds)
+Test Case 'DiaryTests.testNothingRepeatsUntilEveryWordIsUsed' started at 2026-12-26 10:16:17.629
+Test Case 'DiaryTests.testNothingRepeatsUntilEveryWordIsUsed' passed (0.445 seconds)
+Test Case 'DiaryTests.testPlusEndingGoesBackToOneWordAndKeepsEverything' started at 2026-12-26 10:16:18.074
+Test Case 'DiaryTests.testPlusEndingGoesBackToOneWordAndKeepsEverything' passed (0.001 seconds)
+Test Case 'DiaryTests.testPlusGivesFourWordsAtTheRightHours' started at 2026-12-26 10:16:18.075
+Test Case 'DiaryTests.testPlusGivesFourWordsAtTheRightHours' passed (0.0 seconds)
+Test Case 'DiaryTests.testPlusWordsLastFourMonthsThenComeFromElsewhere' started at 2026-12-26 10:16:18.076
+Test Case 'DiaryTests.testPlusWordsLastFourMonthsThenComeFromElsewhere' passed (0.396 seconds)
+Test Case 'DiaryTests.testRenewalWhileTheAppWasClosedKeepsFourWords' started at 2026-12-26 10:16:18.472
+Test Case 'DiaryTests.testRenewalWhileTheAppWasClosedKeepsFourWords' passed (0.001 seconds)
+Test Case 'DiaryTests.testSavingAndReading' started at 2026-12-26 10:16:18.473
+Test Case 'DiaryTests.testSavingAndReading' passed (0.002 seconds)
+Test Case 'DiaryTests.testTheEveningQuestionIsOnUntilTurnedOff' started at 2026-12-26 10:16:18.475
+Test Case 'DiaryTests.testTheEveningQuestionIsOnUntilTurnedOff' passed (0.0 seconds)
+Test Case 'DiaryTests.testTheMeaningHidesFromEightUntilMidnight' started at 2026-12-26 10:16:18.476
+Test Case 'DiaryTests.testTheMeaningHidesFromEightUntilMidnight' passed (0.001 seconds)
+Test Case 'DiaryTests.testWidgetLeftAloneAgreesWithTheAppOpenedLater' started at 2026-12-26 10:16:18.477
+Test Case 'DiaryTests.testWidgetLeftAloneAgreesWithTheAppOpenedLater' passed (0.003 seconds)
+Test Case 'DiaryTests.testWidgetTimes' started at 2026-12-26 10:16:18.480
+Test Case 'DiaryTests.testWidgetTimes' passed (0.0 seconds)
+Test Case 'DiaryTests.testWithPlusTheQuestionIsAboutTheLastWordOfTheDay' started at 2026-12-26 10:16:18.480
+Test Case 'DiaryTests.testWithPlusTheQuestionIsAboutTheLastWordOfTheDay' passed (0.0 seconds)
+Test Case 'DiaryTests.testWordListIsWhole' started at 2026-12-26 10:16:18.481
+Test Case 'DiaryTests.testWordListIsWhole' passed (0.001 seconds)
+Test Suite 'DiaryTests' passed at 2026-12-26 10:16:18.482
+	 Executed 24 tests, with 0 failures (0 unexpected) in 2.599 (2.599) seconds
+Test Suite 'LastingTests' started at 2026-12-26 10:16:18.482
+Test Case 'LastingTests.testADamagedSaveKeepsTheGoodPart' started at 2026-12-26 10:16:18.482
+Test Case 'LastingTests.testADamagedSaveKeepsTheGoodPart' passed (0.001 seconds)
+Test Case 'LastingTests.testAFullPhoneLosesNothingThatShows' started at 2026-12-26 10:16:18.483
+Test Case 'LastingTests.testAFullPhoneLosesNothingThatShows' passed (0.0 seconds)
+Test Case 'LastingTests.testDaysDoNotDependOnTheCalendarOnShow' started at 2026-12-26 10:16:18.483
+Test Case 'LastingTests.testDaysDoNotDependOnTheCalendarOnShow' passed (0.099 seconds)
+Test Case 'LastingTests.testDeletingWordsStartsThemAgainAndKeepsTheChoices' started at 2026-12-26 10:16:18.582
+Test Case 'LastingTests.testDeletingWordsStartsThemAgainAndKeepsTheChoices' passed (0.001 seconds)
+Test Case 'LastingTests.testExportHasEveryWordAlsoOnFree' started at 2026-12-26 10:16:18.583
+Test Case 'LastingTests.testExportHasEveryWordAlsoOnFree' passed (0.008 seconds)
+Test Case 'LastingTests.testFavoritesStayWhenTheWordIsOldOrThePlanEnds' started at 2026-12-26 10:16:18.592
+Test Case 'LastingTests.testFavoritesStayWhenTheWordIsOldOrThePlanEnds' passed (0.013 seconds)
+Test Case 'LastingTests.testFlyingEastGivesTheNextWordOnce' started at 2026-12-26 10:16:18.605
+Test Case 'LastingTests.testFlyingEastGivesTheNextWordOnce' passed (0.0 seconds)
+Test Case 'LastingTests.testLeapDayAndNewYear' started at 2026-12-26 10:16:18.605
+Test Case 'LastingTests.testLeapDayAndNewYear' passed (0.0 seconds)
+Test Case 'LastingTests.testLearnersGetTheirOwnMeaningsAndSounds' started at 2026-12-26 10:16:18.605
+Test Case 'LastingTests.testLearnersGetTheirOwnMeaningsAndSounds' passed (0.0 seconds)
+Test Case 'LastingTests.testRubbishInTheSaveStartsAfresh' started at 2026-12-26 10:16:18.606
+Test Case 'LastingTests.testRubbishInTheSaveStartsAfresh' passed (0.001 seconds)
+Test Case 'LastingTests.testSavesFromEveryVersionOpen' started at 2026-12-26 10:16:18.606
+Test Case 'LastingTests.testSavesFromEveryVersionOpen' passed (0.0 seconds)
+Test Case 'LastingTests.testTenYearsOpenInUnderTwoSeconds' started at 2026-12-26 10:16:18.607
+Test Case 'LastingTests.testTenYearsOpenInUnderTwoSeconds' passed (4.378 seconds)
+Test Suite 'LastingTests' passed at 2026-12-26 10:16:22.985
+	 Executed 12 tests, with 0 failures (0 unexpected) in 4.503 (4.503) seconds
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-26 10:16:22.985
+	 Executed 36 tests, with 0 failures (0 unexpected) in 7.102 (7.102) seconds
+Test Suite 'All tests' passed at 2026-12-26 10:16:22.985
+	 Executed 36 tests, with 0 failures (0 unexpected) in 7.102 (7.102) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.4.3 (ba0861fb203553c)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
