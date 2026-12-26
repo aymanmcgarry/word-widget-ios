@@ -205,7 +205,7 @@ struct WordBody: View {
             BigWord(text: word.text, size: 74).padding(.leading, 8).accessibilityAddTraits(.isHeader)
             SayRow(word: word).padding(.leading, 8).padding(.top, 14)
             VStack(alignment: .leading, spacing: 12) {
-                Text(word.meaning).font(.sora(24, .semibold)).tight(0.4)
+                Text(word.meaning).font(.sora(24, .semibold)).tight(0.4).lineLimit(1)
                 Text(word.example).font(.sora(16.5, .medium, english: true)).lineSpacing(4).english()
                 KeepRow(word: word).padding(.top, 6)
             }

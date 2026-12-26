@@ -246,7 +246,7 @@ struct PlusStatusScreen: View {
     private var about: LocalizedStringResource {
         let until = status.end?.formatted(.dateTime.month(.wide).day().year()) ?? ""
         // Whole sentences, because other languages order the words differently.
-        switch (status.plan, status.next, status.renews) {
+        switch (status.plan, status.next, status.plan != nil) {
         case (.monthly, .yearly, _): return "Your monthly plan changes to yearly on \(until)."
         case (.yearly, .monthly, _): return "Your yearly plan changes to monthly on \(until)."
         case (.yearly, _, true): return "Your yearly plan renews on \(until)."

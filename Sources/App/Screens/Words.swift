@@ -194,7 +194,7 @@ struct PastScreen: View {
 
     /// "Today", "Thu 24", and the hour when a day has more than one word.
     private func when(_ entry: Diary.Entry, isBusyDay: Bool) -> String {
-        let date = entry.at.date(), today = Moment(Clock.now).day
+        let date = Moment(day: entry.at.day + 1, minute: entry.at.minute).date(), today = Moment(Clock.now).day
         let day = entry.at.day == today ? String(localized: "Today")
             : entry.at.day > today - 7 ? "\(date.formatted(.dateTime.weekday(.abbreviated))) \(date.formatted(.dateTime.day()))"
             : date.formatted(.dateTime.month(.abbreviated).day())

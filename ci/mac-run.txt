@@ -1,2 +1,2 @@
-26 27
-small@26 arabic@26 taps@27 release@27 shop@27
+26
+tests
