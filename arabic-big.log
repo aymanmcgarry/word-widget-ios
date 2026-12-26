@@ -1,0 +1,411 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination id=7FBF5E97-7AAD-4B7D-BE90-9CA6EDB6E4AE -derivedDataPath arabic -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1200 "-only-testing:DuskwordUITests/ArabicTests/testEveryScreenInSaudiArabia" -resultBundlePath arabic-big.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/word-widget-ios/word-widget-ios/arabic-big.xcresult
+
+2026-12-26 12:12:33.529204+0000 DuskwordUITests-Runner[37142:114409] [Default] Running tests...
+objc[37142]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.BQTIXi/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x104f98310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.BQTIXi/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x104fcc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-26 12:12:51.764.
+Test Suite 'DuskwordUITests.xctest' started at 2026-12-26 12:12:51.769.
+Test Suite 'ArabicTests' started at 2026-12-26 12:12:51.770.
+Test Case '-[DuskwordUITests.ArabicTests testEveryScreenInSaudiArabia]' started.
+    t =     0.01s Start Test at 2026-12-26 12:12:51.779
+    t =     1.02s Set Up
+    t =     1.03s Terminate app.duskword.daily:0
+    t =     1.03s Open app.duskword.daily
+    t =     1.03s     Launch app.duskword.daily
+2026-12-26 12:12:54.414 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:12:54.414 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     6.36s         Setting up automation session
+    t =    12.15s         Wait for app.duskword.daily to idle
+    t =    17.24s Added attachment named 'ar_SA-welcome'
+    t =    17.25s Find the Window (First Match)
+    t =    17.31s Find the Target Application 'app.duskword.daily'
+    t =    17.55s Checking existence of `NavigationBar (First Match)`
+    t =    20.11s Terminate app.duskword.daily:37698
+    t =    21.14s Open app.duskword.daily
+    t =    21.14s     Launch app.duskword.daily
+2026-12-26 12:13:12.917 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:13:12.917 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    21.37s         Setting up automation session
+    t =    28.52s         Wait for app.duskword.daily to idle
+    t =    33.30s Added attachment named 'ar_SA-level'
+    t =    33.31s Find the Window (First Match)
+    t =    33.36s Find the Target Application 'app.duskword.daily'
+    t =    33.67s Checking existence of `NavigationBar (First Match)`
+    t =    33.70s Get number of matches for: Descendants matching type Button
+    t =    33.74s Find the Button (First Match)
+    t =    36.84s Find the Any (Descendant with identity binding to AX element pid: 37944, elementOrHash.elementID: 4530327776.38)
+    t =    36.93s Find the "كلمات تستحق أن تستخدمها أكثر" StaticText
+    t =    36.97s Find the Any (Descendant with identity binding to AX element pid: 37944, elementOrHash.elementID: 4530327776.38)
+    t =    37.03s Find the "كلمات تستحق أن تستخدمها أكثر" StaticText
+    t =    37.08s Terminate app.duskword.daily:37944
+    t =    38.13s Open app.duskword.daily
+    t =    38.13s     Launch app.duskword.daily
+2026-12-26 12:13:29.926 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:13:29.926 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    38.79s         Setting up automation session
+    t =    45.75s         Wait for app.duskword.daily to idle
+    t =    50.64s Added attachment named 'ar_SA-first'
+    t =    50.64s Find the Window (First Match)
+    t =    50.70s Find the Target Application 'app.duskword.daily'
+    t =    50.90s Checking existence of `NavigationBar (First Match)`
+    t =    50.93s Get number of matches for: Descendants matching type Button
+    t =    50.97s Find the Button (First Match)
+    t =    53.59s Terminate app.duskword.daily:38150
+    t =    54.62s Open app.duskword.daily
+    t =    54.62s     Launch app.duskword.daily
+2026-12-26 12:13:46.400 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:13:46.400 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    55.08s         Setting up automation session
+    t =    61.70s         Wait for app.duskword.daily to idle
+    t =    66.46s Added attachment named 'ar_SA-lock'
+    t =    66.46s Find the Window (First Match)
+    t =    66.56s Find the Target Application 'app.duskword.daily'
+    t =    66.83s Checking existence of `NavigationBar (First Match)`
+    t =    66.91s Get number of matches for: Descendants matching type Button
+    t =    66.96s Find the Button (First Match)
+    t =    70.22s Find the Any (Descendant with identity binding to AX element pid: 38203, elementOrHash.elementID: 4368259808.35)
+    t =    70.29s Find the "اضغط على "إضافة أدوات"، ثم على ⁨⁨Duskword⁩⁩" StaticText
+    t =    70.34s Terminate app.duskword.daily:38203
+    t =    71.36s Open app.duskword.daily
+    t =    71.36s     Launch app.duskword.daily
+2026-12-26 12:14:03.166 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:14:03.171 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    72.00s         Setting up automation session
+    t =    78.82s         Wait for app.duskword.daily to idle
+    t =    83.49s Added attachment named 'ar_SA-home'
+    t =    83.49s Find the Window (First Match)
+    t =    83.53s Find the Target Application 'app.duskword.daily'
+    t =    83.75s Checking existence of `NavigationBar (First Match)`
+    t =    83.79s Get number of matches for: Descendants matching type Button
+    t =    83.85s Find the Button (First Match)
+    t =    86.45s Find the Any (Descendant with identity binding to AX element pid: 38244, elementOrHash.elementID: 4429134208.35)
+    t =    86.50s Find the "ابحث عن ⁨⁨Duskword⁩⁩" StaticText
+    t =    86.56s Terminate app.duskword.daily:38244
+    t =    87.65s Open app.duskword.daily
+    t =    87.65s     Launch app.duskword.daily
+2026-12-26 12:14:19.439 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:14:19.439 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   121.44s         Setting up automation session
+    t =   127.81s         Wait for app.duskword.daily to idle
+    t =   132.94s Added attachment named 'ar_SA-today'
+    t =   132.94s Find the Window (First Match)
+    t =   133.06s Find the Target Application 'app.duskword.daily'
+    t =   133.39s Find the "الإعدادات" Button
+    t =   136.00s Terminate app.duskword.daily:38277
+    t =   137.02s Open app.duskword.daily
+    t =   137.02s     Launch app.duskword.daily
+2026-12-26 12:15:08.798 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:15:08.798 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   137.27s         Setting up automation session
+    t =   144.22s         Wait for app.duskword.daily to idle
+    t =   149.07s Added attachment named 'ar_SA-ended'
+    t =   149.07s Find the Window (First Match)
+    t =   149.12s Find the Target Application 'app.duskword.daily'
+    t =   149.39s Checking existence of `NavigationBar (First Match)`
+    t =   149.41s Get number of matches for: Descendants matching type Button
+    t =   151.86s Terminate app.duskword.daily:40350
+    t =   175.96s Open app.duskword.daily
+    t =   175.96s     Launch app.duskword.daily
+2026-12-26 12:15:48.071 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:15:48.071 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   176.79s         Setting up automation session
+    t =   182.49s         Wait for app.duskword.daily to idle
+    t =   187.33s Added attachment named 'ar_SA-past'
+    t =   187.33s Find the Window (First Match)
+    t =   187.38s Find the Target Application 'app.duskword.daily'
+    t =   187.65s Checking existence of `NavigationBar (First Match)`
+    t =   187.67s Get number of matches for: Descendants matching type Button
+    t =   187.72s Find the Button (First Match)
+    t =   190.70s Terminate app.duskword.daily:41966
+    t =   191.72s Open app.duskword.daily
+    t =   191.73s     Launch app.duskword.daily
+2026-12-26 12:16:03.517 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:16:03.517 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   194.71s         Setting up automation session
+    t =   203.01s         Wait for app.duskword.daily to idle
+    t =   208.03s Added attachment named 'ar_SA-pastPlus'
+    t =   208.04s Find the Window (First Match)
+    t =   208.09s Find the Target Application 'app.duskword.daily'
+    t =   208.41s Checking existence of `NavigationBar (First Match)`
+    t =   208.44s Get number of matches for: Descendants matching type Button
+    t =   208.48s Find the Button (First Match)
+    t =   211.51s Terminate app.duskword.daily:42359
+    t =   212.59s Open app.duskword.daily
+2026-12-26 12:16:24.364 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:16:24.364 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   212.59s     Launch app.duskword.daily
+    t =   213.20s         Setting up automation session
+    t =   220.24s         Wait for app.duskword.daily to idle
+    t =   225.43s Added attachment named 'ar_SA-favorites'
+    t =   225.43s Find the Window (First Match)
+    t =   226.31s Find the Target Application 'app.duskword.daily'
+    t =   226.95s Checking existence of `NavigationBar (First Match)`
+    t =   228.47s Get number of matches for: Descendants matching type Button
+    t =   230.43s Find the Button (First Match)
+    t =   236.58s Terminate app.duskword.daily:43115
+    t =   262.59s Open app.duskword.daily
+    t =   262.59s     Launch app.duskword.daily
+2026-12-26 12:17:14.367 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:17:14.367 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   266.68s         Setting up automation session
+    t =   267.00s         Wait for app.duskword.daily to idle
+    t =   271.33s Added attachment named 'ar_SA-noFavorites'
+    t =   271.34s Find the Window (First Match)
+    t =   271.43s Find the Target Application 'app.duskword.daily'
+    t =   271.66s Checking existence of `NavigationBar (First Match)`
+    t =   271.77s Get number of matches for: Descendants matching type Button
+    t =   271.94s Find the Button (First Match)
+    t =   274.89s Terminate app.duskword.daily:43989
+    t =   275.89s Open app.duskword.daily
+    t =   275.89s     Launch app.duskword.daily
+2026-12-26 12:17:27.699 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:17:27.699 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   276.41s         Setting up automation session
+    t =   281.80s         Wait for app.duskword.daily to idle
+    t =   286.61s Added attachment named 'ar_SA-settings'
+    t =   286.62s Find the Window (First Match)
+    t =   287.10s Find the Target Application 'app.duskword.daily'
+    t =   287.86s Checking existence of `NavigationBar (First Match)`
+    t =   288.09s Get number of matches for: Descendants matching type Button
+    t =   288.47s Find the Button (First Match)
+    t =   292.31s Terminate app.duskword.daily:44518
+    t =   293.34s Open app.duskword.daily
+    t =   293.34s     Launch app.duskword.daily
+2026-12-26 12:17:45.369 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:17:45.369 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   295.40s         Setting up automation session
+    t =   301.86s         Wait for app.duskword.daily to idle
+    t =   306.63s Added attachment named 'ar_SA-settingsPlus'
+    t =   306.63s Find the Window (First Match)
+    t =   306.73s Find the Target Application 'app.duskword.daily'
+    t =   307.09s Checking existence of `NavigationBar (First Match)`
+    t =   307.24s Get number of matches for: Descendants matching type Button
+    t =   307.50s Find the Button (First Match)
+    t =   312.01s Find the Any (Descendant with identity binding to AX element pid: 44810, elementOrHash.elementID: 4729616768.74)
+    t =   312.11s Find the "مفعّل، يتجدد في ⁨⁨٢ شوال⁩⁩" StaticText
+    t =   312.15s Terminate app.duskword.daily:44810
+    t =   313.16s Open app.duskword.daily
+    t =   313.16s     Launch app.duskword.daily
+2026-12-26 12:18:04.933 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:18:04.933 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   314.11s         Setting up automation session
+    t =   320.20s         Wait for app.duskword.daily to idle
+    t =   325.11s Added attachment named 'ar_SA-topics'
+    t =   325.12s Find the Window (First Match)
+    t =   325.17s Find the Target Application 'app.duskword.daily'
+    t =   325.50s Checking existence of `NavigationBar (First Match)`
+    t =   325.54s Get number of matches for: Descendants matching type Button
+    t =   325.61s Find the Button (First Match)
+    t =   328.51s Terminate app.duskword.daily:44998
+    t =   329.52s Open app.duskword.daily
+    t =   329.52s     Launch app.duskword.daily
+2026-12-26 12:18:21.296 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:18:21.296 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   330.30s         Setting up automation session
+    t =   335.98s         Wait for app.duskword.daily to idle
+    t =   341.08s Added attachment named 'ar_SA-topicsOn'
+    t =   341.08s Find the Window (First Match)
+    t =   341.14s Find the Target Application 'app.duskword.daily'
+    t =   341.42s Checking existence of `NavigationBar (First Match)`
+    t =   341.44s Get number of matches for: Descendants matching type Button
+    t =   341.48s Find the Button (First Match)
+    t =   343.99s Terminate app.duskword.daily:45491
+    t =   345.02s Open app.duskword.daily
+    t =   345.02s     Launch app.duskword.daily
+2026-12-26 12:18:36.812 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:18:36.813 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   348.39s         Setting up automation session
+    t =   351.78s         Wait for app.duskword.daily to idle
+    t =   356.62s Added attachment named 'ar_SA-topic'
+    t =   356.63s Find the Window (First Match)
+    t =   356.67s Find the Target Application 'app.duskword.daily'
+    t =   356.90s Checking existence of `NavigationBar (First Match)`
+    t =   356.92s Get number of matches for: Descendants matching type Button
+    t =   356.94s Find the Button (First Match)
+    t =   359.42s Terminate app.duskword.daily:46111
+    t =   360.46s Open app.duskword.daily
+    t =   360.46s     Launch app.duskword.daily
+2026-12-26 12:18:52.230 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:18:52.231 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   360.98s         Setting up automation session
+    t =   366.01s         Wait for app.duskword.daily to idle
+    t =   370.12s Added attachment named 'ar_SA-plus'
+    t =   370.12s Find the Window (First Match)
+    t =   370.16s Find the Target Application 'app.duskword.daily'
+    t =   370.30s Find the "إغلاق" Button
+    t =   373.29s Terminate app.duskword.daily:46841
+    t =   374.36s Open app.duskword.daily
+    t =   374.36s     Launch app.duskword.daily
+2026-12-26 12:19:06.138 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:19:06.138 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   375.09s         Setting up automation session
+    t =   380.74s         Wait for app.duskword.daily to idle
+    t =   385.11s Added attachment named 'ar_SA-plusYearly'
+    t =   385.12s Find the Window (First Match)
+    t =   385.17s Find the Target Application 'app.duskword.daily'
+    t =   385.29s Find the "إغلاق" Button
+    t =   388.22s Terminate app.duskword.daily:47405
+    t =   389.24s Open app.duskword.daily
+    t =   389.24s     Launch app.duskword.daily
+2026-12-26 12:19:21.017 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:19:21.017 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   389.57s         Setting up automation session
+    t =   395.11s         Wait for app.duskword.daily to idle
+    t =   399.19s Added attachment named 'ar_SA-failed'
+    t =   399.19s Find the Window (First Match)
+    t =   399.22s Find the Target Application 'app.duskword.daily'
+    t =   399.27s Checking existence of `NavigationBar (First Match)`
+    t =   401.30s Terminate app.duskword.daily:47653
+    t =   402.32s Open app.duskword.daily
+    t =   402.32s     Launch app.duskword.daily
+2026-12-26 12:19:34.096 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:19:34.096 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   403.03s         Setting up automation session
+    t =   408.50s         Wait for app.duskword.daily to idle
+    t =   413.12s Added attachment named 'ar_SA-plusStatus'
+    t =   413.12s Find the Window (First Match)
+    t =   413.15s Find the Target Application 'app.duskword.daily'
+    t =   413.34s Checking existence of `NavigationBar (First Match)`
+    t =   413.36s Get number of matches for: Descendants matching type Button
+    t =   413.40s Find the Button (First Match)
+    t =   415.74s Terminate app.duskword.daily:48310
+    t =   416.76s Open app.duskword.daily
+    t =   416.76s     Launch app.duskword.daily
+2026-12-26 12:19:48.537 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:19:48.537 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   418.23s         Setting up automation session
+    t =   424.58s         Wait for app.duskword.daily to idle
+    t =   429.78s Added attachment named 'ar_SA-switching'
+    t =   429.78s Find the Window (First Match)
+    t =   429.82s Find the Target Application 'app.duskword.daily'
+    t =   430.08s Checking existence of `NavigationBar (First Match)`
+    t =   430.11s Get number of matches for: Descendants matching type Button
+    t =   430.15s Find the Button (First Match)
+    t =   433.01s Terminate app.duskword.daily:49310
+    t =   438.03s Open app.duskword.daily
+    t =   438.03s     Launch app.duskword.daily
+2026-12-26 12:20:10.427 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:20:10.427 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   442.29s         Setting up automation session
+    t =   446.57s         Wait for app.duskword.daily to idle
+    t =   451.64s Added attachment named 'ar_SA-newTopic'
+    t =   451.64s Find the Window (First Match)
+    t =   451.68s Find the Target Application 'app.duskword.daily'
+    t =   451.94s Checking existence of `NavigationBar (First Match)`
+    t =   451.97s Get number of matches for: Descendants matching type Button
+    t =   454.62s Find the Any (Descendant with identity binding to AX element pid: 50141, elementOrHash.elementID: 4711279072.28)
+    t =   454.67s Find the "موضوع جديد: ⁨⁨الفنون⁩⁩" StaticText
+    t =   454.74s Terminate app.duskword.daily:50141
+    t =   455.74s Open app.duskword.daily
+    t =   455.74s     Launch app.duskword.daily
+2026-12-26 12:20:27.580 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:20:27.583 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   456.71s         Setting up automation session
+    t =   463.15s         Wait for app.duskword.daily to idle
+    t =   468.21s Added attachment named 'ar_SA-evening'
+    t =   468.21s Find the Window (First Match)
+    t =   468.25s Find the Target Application 'app.duskword.daily'
+    t =   468.46s Checking existence of `NavigationBar (First Match)`
+    t =   468.50s Get number of matches for: Descendants matching type Button
+    t =   468.55s Find the Button (First Match)
+    t =   471.38s Terminate app.duskword.daily:50592
+    t =   473.42s Open app.duskword.daily
+    t =   473.42s     Launch app.duskword.daily
+2026-12-26 12:20:46.135 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:20:46.136 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   478.63s         Setting up automation session
+    t =   485.10s         Wait for app.duskword.daily to idle
+    t =   489.90s Added attachment named 'ar_SA-help'
+    t =   489.91s Find the Window (First Match)
+    t =   490.01s Find the Target Application 'app.duskword.daily'
+    t =   490.32s Checking existence of `NavigationBar (First Match)`
+    t =   491.73s Get number of matches for: Descendants matching type Button
+    t =   492.51s Find the Button (First Match)
+    t =   495.54s Terminate app.duskword.daily:50900
+    t =   497.55s Open app.duskword.daily
+    t =   497.55s     Launch app.duskword.daily
+2026-12-26 12:21:09.345 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:21:09.345 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   500.25s         Setting up automation session
+    t =   503.42s         Wait for app.duskword.daily to idle
+    t =   508.04s Added attachment named 'ar_SA-about'
+    t =   508.04s Find the Window (First Match)
+    t =   508.08s Find the Target Application 'app.duskword.daily'
+    t =   508.36s Checking existence of `NavigationBar (First Match)`
+    t =   508.38s Get number of matches for: Descendants matching type Button
+    t =   508.45s Find the Button (First Match)
+    t =   510.98s Terminate app.duskword.daily:51343
+    t =   511.99s Open app.duskword.daily
+    t =   511.99s     Launch app.duskword.daily
+2026-12-26 12:21:23.775 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:21:23.775 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   512.77s         Setting up automation session
+    t =   517.89s         Wait for app.duskword.daily to idle
+    t =   522.75s Added attachment named 'ar_SA-privacy'
+    t =   522.75s Find the Window (First Match)
+    t =   522.79s Find the Target Application 'app.duskword.daily'
+    t =   523.02s Checking existence of `NavigationBar (First Match)`
+    t =   523.05s Get number of matches for: Descendants matching type Button
+    t =   523.11s Find the Button (First Match)
+    t =   525.86s Terminate app.duskword.daily:52024
+    t =   526.87s Open app.duskword.daily
+    t =   526.87s     Launch app.duskword.daily
+2026-12-26 12:21:38.668 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:21:38.668 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   527.25s         Setting up automation session
+    t =   532.92s         Wait for app.duskword.daily to idle
+    t =   537.70s Added attachment named 'ar_SA-licenses'
+    t =   537.71s Find the Window (First Match)
+    t =   537.80s Find the Target Application 'app.duskword.daily'
+    t =   538.00s Checking existence of `NavigationBar (First Match)`
+    t =   538.11s Get number of matches for: Descendants matching type Button
+    t =   538.23s Find the Button (First Match)
+    t =   542.02s Terminate app.duskword.daily:52310
+    t =   543.02s Open app.duskword.daily
+    t =   543.02s     Launch app.duskword.daily
+2026-12-26 12:21:54.805 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:21:54.812 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   543.94s         Setting up automation session
+    t =   547.81s         Wait for app.duskword.daily to idle
+    t =   551.74s Added attachment named 'ar_SA-faces'
+    t =   551.75s Find the Window (First Match)
+    t =   551.77s Find the Target Application 'app.duskword.daily'
+    t =   551.83s Checking existence of `NavigationBar (First Match)`
+    t =   554.22s Terminate app.duskword.daily:52808
+    t =   555.29s Open app.duskword.daily
+    t =   555.29s     Launch app.duskword.daily
+2026-12-26 12:22:07.091 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:22:07.091 xcodebuild[35312:109650] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   556.03s         Setting up automation session
+    t =   560.67s         Wait for app.duskword.daily to idle
+    t =   564.88s Added attachment named 'ar_SA-facesEvening'
+    t =   564.88s Find the Window (First Match)
+    t =   565.27s Find the Target Application 'app.duskword.daily'
+    t =   565.45s Checking existence of `NavigationBar (First Match)`
+AUDIT level: cut off: كلمات تستحق أن تستخدمها أكثر
+/Users/runner/work/word-widget-ios/word-widget-ios/UITests/ArabicTests.swift:75: error: -[DuskwordUITests.ArabicTests testEveryScreenInSaudiArabia] : XCTAssertEqual failed: ("["level: cut off: كلمات تستحق أن تستخدمها أكثر"]") is not equal to ("[]") - see the AUDIT lines in the log
+    t =   569.96s Tear Down
+Test Case '-[DuskwordUITests.ArabicTests testEveryScreenInSaudiArabia]' failed (571.686 seconds).
+Test Suite 'ArabicTests' failed at 2026-12-26 12:22:23.466.
+	 Executed 1 test, with 1 failure (0 unexpected) in 571.686 (571.697) seconds
+Test Suite 'DuskwordUITests.xctest' failed at 2026-12-26 12:22:23.467.
+	 Executed 1 test, with 1 failure (0 unexpected) in 571.686 (571.698) seconds
+Test Suite 'Selected tests' failed at 2026-12-26 12:22:23.467.
+	 Executed 1 test, with 1 failure (0 unexpected) in 571.686 (571.704) seconds
+2026-12-26 12:23:46.175 xcodebuild[35312:109650] [MT] IDETestOperationsObserverDebug: 696.337 elapsed -- Testing started completed.
+2026-12-26 12:23:46.175 xcodebuild[35312:109650] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 12:23:46.175 xcodebuild[35312:109650] [MT] IDETestOperationsObserverDebug: 696.337 sec, +696.337 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/word-widget-ios/word-widget-ios/arabic-big.xcresult
+
+Failing tests:
+	ArabicTests.testEveryScreenInSaudiArabia()
+
+** TEST EXECUTE FAILED **
+
+Testing started

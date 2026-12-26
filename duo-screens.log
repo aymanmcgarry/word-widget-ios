@@ -1,0 +1,384 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination id=1D399C64-918D-4339-9215-BFEF04BC5FEB -derivedDataPath build -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1200 "-only-testing:DuskwordUITests/AuditTests/testPicturesOfEveryScreen" -resultBundlePath duo-screens.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/word-widget-ios/word-widget-ios/duo-screens.xcresult
+
+2026-12-26 11:56:52.532 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:57:00.187552+0000 DuskwordUITests-Runner[18526:61449] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-26 11:57:10.418.
+Test Suite 'DuskwordUITests.xctest' started at 2026-12-26 11:57:10.421.
+Test Suite 'AuditTests' started at 2026-12-26 11:57:10.422.
+Test Case '-[DuskwordUITests.AuditTests testPicturesOfEveryScreen]' started.
+    t =     0.02s Start Test at 2026-12-26 11:57:10.438
+    t =     0.16s Set Up
+    t =     0.19s Open app.duskword.daily
+    t =     0.19s     Launch app.duskword.daily
+2026-12-26 11:57:11.759 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 11:57:11.759 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 11:57:12.003 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+objc[18526]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.94425.0.Il5Whp/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.1.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109730310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.94425.0.Il5Whp/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.1.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x109d50398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     8.04s         Setting up automation session
+    t =    16.04s         Wait for app.duskword.daily to idle
+    t =    21.60s Added attachment named 'screen-welcome'
+    t =    21.60s Open app.duskword.daily
+    t =    21.60s     Launch app.duskword.daily
+    t =    21.60s         Terminate app.duskword.daily:18791
+2026-12-26 11:57:32.109 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:57:32.111 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:57:32.116 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:57:33.064 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 11:57:33.064 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 11:57:33.088 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =    22.90s         Setting up automation session
+    t =    30.33s         Wait for app.duskword.daily to idle
+    t =    35.14s Added attachment named 'screen-level'
+    t =    35.14s Open app.duskword.daily
+    t =    35.14s     Launch app.duskword.daily
+    t =    35.15s         Terminate app.duskword.daily:19797
+2026-12-26 11:57:45.647 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:57:45.648 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:57:45.652 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:57:46.605 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 11:57:46.605 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 11:57:46.626 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =    36.42s         Setting up automation session
+    t =    43.95s         Wait for app.duskword.daily to idle
+    t =    48.90s Added attachment named 'screen-first'
+    t =    48.90s Open app.duskword.daily
+    t =    48.91s     Launch app.duskword.daily
+    t =    48.91s         Terminate app.duskword.daily:20128
+2026-12-26 11:57:59.366 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:57:59.367 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:57:59.374 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:58:00.351 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 11:58:00.351 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 11:58:00.379 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =    50.15s         Setting up automation session
+    t =    57.33s         Wait for app.duskword.daily to idle
+    t =    62.41s Added attachment named 'screen-lock'
+    t =    62.41s Open app.duskword.daily
+    t =    62.41s     Launch app.duskword.daily
+    t =    62.42s         Terminate app.duskword.daily:20544
+2026-12-26 11:58:13.136 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:58:13.138 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:58:13.140 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:58:13.857 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 11:58:13.857 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 11:58:13.887 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =    64.43s         Setting up automation session
+    t =    71.98s         Wait for app.duskword.daily to idle
+    t =    76.62s Added attachment named 'screen-home'
+    t =    76.63s Open app.duskword.daily
+    t =    76.63s     Launch app.duskword.daily
+    t =    76.63s         Terminate app.duskword.daily:21224
+2026-12-26 11:58:27.101 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:58:27.102 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:58:27.103 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:58:28.152 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 11:58:28.152 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 11:58:28.167 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =    77.96s         Setting up automation session
+    t =    84.31s         Wait for app.duskword.daily to idle
+    t =    89.22s Added attachment named 'screen-today'
+    t =    89.23s Open app.duskword.daily
+    t =    89.23s     Launch app.duskword.daily
+    t =    89.23s         Terminate app.duskword.daily:21562
+2026-12-26 11:58:39.703 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:58:39.704 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:58:39.706 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:58:40.664 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 11:58:40.664 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 11:58:40.716 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =    91.04s         Setting up automation session
+    t =    96.13s         Wait for app.duskword.daily to idle
+    t =   100.64s Added attachment named 'screen-ended'
+    t =   100.64s Open app.duskword.daily
+    t =   100.64s     Launch app.duskword.daily
+    t =   100.64s         Terminate app.duskword.daily:22155
+2026-12-26 11:58:51.117 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:58:51.117 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:58:51.119 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:58:52.105 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 11:58:52.105 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 11:58:52.130 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   102.50s         Setting up automation session
+    t =   107.55s         Wait for app.duskword.daily to idle
+    t =   112.60s Added attachment named 'screen-past'
+    t =   112.60s Open app.duskword.daily
+    t =   112.60s     Launch app.duskword.daily
+    t =   112.60s         Terminate app.duskword.daily:22690
+2026-12-26 11:59:03.133 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:03.133 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:03.215 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:04.073 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 11:59:04.073 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 11:59:04.120 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   114.18s         Setting up automation session
+    t =   119.91s         Wait for app.duskword.daily to idle
+    t =   124.54s Added attachment named 'screen-pastPlus'
+    t =   124.54s Open app.duskword.daily
+    t =   124.54s     Launch app.duskword.daily
+    t =   124.54s         Terminate app.duskword.daily:23126
+2026-12-26 11:59:15.009 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:15.017 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:15.053 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:16.078 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 11:59:16.078 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 11:59:16.132 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   126.31s         Setting up automation session
+    t =   132.04s         Wait for app.duskword.daily to idle
+    t =   136.55s Added attachment named 'screen-favorites'
+    t =   136.55s Open app.duskword.daily
+    t =   136.55s     Launch app.duskword.daily
+    t =   136.55s         Terminate app.duskword.daily:23416
+2026-12-26 11:59:27.026 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:27.080 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:27.083 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:28.002 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 11:59:28.002 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 11:59:28.046 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   138.64s         Setting up automation session
+    t =   143.74s         Wait for app.duskword.daily to idle
+    t =   148.28s Added attachment named 'screen-noFavorites'
+    t =   148.28s Open app.duskword.daily
+    t =   148.28s     Launch app.duskword.daily
+    t =   148.28s         Terminate app.duskword.daily:23907
+2026-12-26 11:59:38.750 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:38.751 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:38.764 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:39.715 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 11:59:39.716 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 11:59:39.732 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   149.83s         Setting up automation session
+    t =   154.27s         Wait for app.duskword.daily to idle
+    t =   158.84s Added attachment named 'screen-settings'
+    t =   158.85s Open app.duskword.daily
+    t =   158.85s     Launch app.duskword.daily
+    t =   158.85s         Terminate app.duskword.daily:24079
+2026-12-26 11:59:49.320 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:49.321 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:49.321 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 11:59:50.322 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 11:59:50.322 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 11:59:50.330 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   160.39s         Setting up automation session
+    t =   167.56s         Wait for app.duskword.daily to idle
+    t =   172.64s Added attachment named 'screen-settingsPlus'
+    t =   172.65s Open app.duskword.daily
+    t =   172.65s     Launch app.duskword.daily
+    t =   172.65s         Terminate app.duskword.daily:24659
+2026-12-26 12:00:03.105 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:00:03.106 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:00:03.107 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:00:04.141 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:00:04.141 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:00:04.161 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   174.19s         Setting up automation session
+    t =   181.82s         Wait for app.duskword.daily to idle
+    t =   187.05s Added attachment named 'screen-topics'
+    t =   187.05s Open app.duskword.daily
+    t =   187.05s     Launch app.duskword.daily
+    t =   187.05s         Terminate app.duskword.daily:25028
+2026-12-26 12:00:17.537 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:00:17.556 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:00:17.571 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:00:18.512 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:00:18.513 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:00:18.546 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   188.34s         Setting up automation session
+    t =   196.79s         Wait for app.duskword.daily to idle
+    t =   202.26s Added attachment named 'screen-topicsOn'
+    t =   202.26s Open app.duskword.daily
+    t =   202.26s     Launch app.duskword.daily
+    t =   202.26s         Terminate app.duskword.daily:25824
+2026-12-26 12:00:32.717 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:00:32.718 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:00:32.720 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:00:33.733 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:00:33.733 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:00:33.766 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   203.54s         Setting up automation session
+    t =   211.33s         Wait for app.duskword.daily to idle
+    t =   216.12s Added attachment named 'screen-topic'
+    t =   216.12s Open app.duskword.daily
+    t =   216.12s     Launch app.duskword.daily
+    t =   216.12s         Terminate app.duskword.daily:26303
+2026-12-26 12:00:46.588 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:00:46.599 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:00:46.602 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:00:47.632 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:00:47.632 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:00:47.651 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   217.77s         Setting up automation session
+    t =   224.50s         Wait for app.duskword.daily to idle
+    t =   228.84s Added attachment named 'screen-plus'
+    t =   228.84s Open app.duskword.daily
+    t =   228.84s     Launch app.duskword.daily
+    t =   228.85s         Terminate app.duskword.daily:26614
+2026-12-26 12:00:59.326 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:00:59.327 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:00:59.333 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:01:00.351 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:01:00.351 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:01:00.377 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   235.94s         Setting up automation session
+    t =   241.26s         Wait for app.duskword.daily to idle
+    t =   245.39s Added attachment named 'screen-plusYearly'
+    t =   245.39s Open app.duskword.daily
+    t =   245.39s     Launch app.duskword.daily
+    t =   245.39s         Terminate app.duskword.daily:27372
+2026-12-26 12:01:16.499 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:01:16.499 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:01:16.500 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:01:16.893 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:01:16.893 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:01:17.045 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   247.90s         Setting up automation session
+    t =   253.75s         Wait for app.duskword.daily to idle
+    t =   257.71s Added attachment named 'screen-failed'
+    t =   257.71s Open app.duskword.daily
+    t =   257.71s     Launch app.duskword.daily
+    t =   257.71s         Terminate app.duskword.daily:27539
+2026-12-26 12:01:28.672 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:01:28.686 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:01:28.687 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:01:29.155 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:01:29.155 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:01:29.175 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   259.27s         Setting up automation session
+    t =   264.59s         Wait for app.duskword.daily to idle
+    t =   269.37s Added attachment named 'screen-plusStatus'
+    t =   269.37s Open app.duskword.daily
+    t =   269.37s     Launch app.duskword.daily
+    t =   269.37s         Terminate app.duskword.daily:27925
+2026-12-26 12:01:39.847 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:01:39.848 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:01:39.848 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:01:40.845 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:01:40.845 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:01:40.896 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   271.54s         Setting up automation session
+    t =   277.24s         Wait for app.duskword.daily to idle
+    t =   281.99s Added attachment named 'screen-switching'
+    t =   282.00s Open app.duskword.daily
+    t =   282.00s     Launch app.duskword.daily
+    t =   282.00s         Terminate app.duskword.daily:28416
+2026-12-26 12:01:52.470 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:01:52.471 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:01:52.473 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:01:53.528 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:01:53.528 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:01:53.549 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   283.70s         Setting up automation session
+    t =   289.45s         Wait for app.duskword.daily to idle
+    t =   294.05s Added attachment named 'screen-newTopic'
+    t =   294.06s Open app.duskword.daily
+    t =   294.06s     Launch app.duskword.daily
+    t =   294.06s         Terminate app.duskword.daily:28537
+2026-12-26 12:02:04.518 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:04.532 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:04.556 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:05.496 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:02:05.496 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:02:05.528 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   295.47s         Setting up automation session
+    t =   301.71s         Wait for app.duskword.daily to idle
+    t =   306.62s Added attachment named 'screen-evening'
+    t =   306.62s Open app.duskword.daily
+    t =   306.62s     Launch app.duskword.daily
+    t =   306.62s         Terminate app.duskword.daily:29133
+2026-12-26 12:02:17.078 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:17.081 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:17.085 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:18.126 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:02:18.126 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:02:18.142 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   308.49s         Setting up automation session
+    t =   314.20s         Wait for app.duskword.daily to idle
+    t =   318.91s Added attachment named 'screen-help'
+    t =   318.91s Open app.duskword.daily
+    t =   318.91s     Launch app.duskword.daily
+    t =   318.91s         Terminate app.duskword.daily:29283
+2026-12-26 12:02:29.392 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:29.392 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:29.393 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:30.362 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:02:30.362 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:02:30.385 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   320.23s         Setting up automation session
+    t =   325.06s         Wait for app.duskword.daily to idle
+    t =   329.73s Added attachment named 'screen-about'
+    t =   329.73s Open app.duskword.daily
+    t =   329.73s     Launch app.duskword.daily
+    t =   329.73s         Terminate app.duskword.daily:29909
+2026-12-26 12:02:40.173 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:40.173 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:40.184 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:41.168 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:02:41.168 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:02:41.179 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   331.25s         Setting up automation session
+    t =   337.12s         Wait for app.duskword.daily to idle
+    t =   341.67s Added attachment named 'screen-privacy'
+    t =   341.68s Open app.duskword.daily
+    t =   341.68s     Launch app.duskword.daily
+    t =   341.68s         Terminate app.duskword.daily:30074
+2026-12-26 12:02:52.144 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:52.145 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:52.155 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:02:53.154 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:02:53.154 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:02:53.171 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   343.30s         Setting up automation session
+    t =   349.14s         Wait for app.duskword.daily to idle
+    t =   354.32s Added attachment named 'screen-licenses'
+    t =   354.32s Open app.duskword.daily
+    t =   354.32s     Launch app.duskword.daily
+    t =   354.32s         Terminate app.duskword.daily:30275
+2026-12-26 12:03:04.881 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:03:04.882 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:03:04.883 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:03:05.817 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:03:05.817 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:03:05.874 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   356.16s         Setting up automation session
+    t =   363.03s         Wait for app.duskword.daily to idle
+    t =   367.04s Added attachment named 'screen-faces'
+    t =   367.04s Open app.duskword.daily
+    t =   367.04s     Launch app.duskword.daily
+    t =   367.04s         Terminate app.duskword.daily:30452
+2026-12-26 12:03:17.567 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:03:17.567 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:03:17.849 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:03:18.528 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-26 12:03:18.528 xcodebuild[17970:59975] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-26 12:03:18.573 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+    t =   368.70s         Setting up automation session
+    t =   374.04s         Wait for app.duskword.daily to idle
+    t =   377.94s Added attachment named 'screen-facesEvening'
+    t =   377.95s Tear Down
+Test Case '-[DuskwordUITests.AuditTests testPicturesOfEveryScreen]' passed (379.038 seconds).
+Test Suite 'AuditTests' passed at 2026-12-26 12:03:29.479.
+	 Executed 1 test, with 0 failures (0 unexpected) in 379.038 (379.057) seconds
+Test Suite 'DuskwordUITests.xctest' passed at 2026-12-26 12:03:29.486.
+	 Executed 1 test, with 0 failures (0 unexpected) in 379.038 (379.065) seconds
+Test Suite 'Selected tests' passed at 2026-12-26 12:03:29.486.
+	 Executed 1 test, with 0 failures (0 unexpected) in 379.038 (379.068) seconds
+2026-12-26 12:03:31.092 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:03:31.093 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:03:31.096 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:03:31.318 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:03:31.318 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:03:31.324 xcodebuild[17970:59975] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2026-12-26 12:03:32.369 xcodebuild[17970:59975] [MT] IDETestOperationsObserverDebug: 400.369 elapsed -- Testing started completed.
+2026-12-26 12:03:32.369 xcodebuild[17970:59975] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 12:03:32.369 xcodebuild[17970:59975] [MT] IDETestOperationsObserverDebug: 400.369 sec, +400.369 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/word-widget-ios/word-widget-ios/duo-screens.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

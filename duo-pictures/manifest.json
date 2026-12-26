@@ -1,0 +1,122 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "1D399C64-918D-4339-9215-BFEF04BC5FEB",
+        "deviceName" : "duo",
+        "exportedFileName" : "38C62151-4CFE-4603-84C0-1E421ECF4888.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "evening_0_12418965-1524-4AEA-902F-795FD3EC96AB.png",
+        "timestamp" : 1798285656.159
+      }
+    ],
+    "testIdentifier" : "WalkthroughTests/testEveryButtonLeadsSomewhere()",
+    "testIdentifierURL" : "test://com.apple.xcode/Duskword/DuskwordUITests/WalkthroughTests/testEveryButtonLeadsSomewhere"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "1D399C64-918D-4339-9215-BFEF04BC5FEB",
+        "deviceName" : "duo",
+        "exportedFileName" : "27F4AB92-8951-4B76-8872-82D8DD58DF28.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"Favorites\" Button`_0_58CF5698-6A06-42E7-8A2B-6CE60B589DA1.txt",
+        "timestamp" : 1798285890.156
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "1D399C64-918D-4339-9215-BFEF04BC5FEB",
+        "deviceName" : "duo",
+        "exportedFileName" : "93BF1F6D-52C4-435A-99A2-580866354EE9",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-26 at 11.51.08 AM",
+        "timestamp" : 1798285868.385
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "1D399C64-918D-4339-9215-BFEF04BC5FEB",
+        "deviceName" : "duo",
+        "exportedFileName" : "6C734050-65BD-4F26-99CF-154D4E22E8DB",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-26 at 11.50.54 AM",
+        "timestamp" : 1798285854.42
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "1D399C64-918D-4339-9215-BFEF04BC5FEB",
+        "deviceName" : "duo",
+        "exportedFileName" : "5442C65E-0A9B-4AF9-9BE2-DC850FCE3421",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-26 at 11.49.52 AM",
+        "timestamp" : 1798285792.632
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "1D399C64-918D-4339-9215-BFEF04BC5FEB",
+        "deviceName" : "duo",
+        "exportedFileName" : "DC77B06D-FFA9-4A2A-BB71-769E48F3D7EB",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-26 at 11.49.48 AM",
+        "timestamp" : 1798285788.214
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "1D399C64-918D-4339-9215-BFEF04BC5FEB",
+        "deviceName" : "duo",
+        "exportedFileName" : "F7DCD06B-FECF-404F-9E34-6922B072E885",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-26 at 11.49.43 AM",
+        "timestamp" : 1798285783.98
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "1D399C64-918D-4339-9215-BFEF04BC5FEB",
+        "deviceName" : "duo",
+        "exportedFileName" : "5D2DB155-B063-4078-8FB4-A3A709D7194B",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-26 at 11.49.41 AM",
+        "timestamp" : 1798285781.538
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "1D399C64-918D-4339-9215-BFEF04BC5FEB",
+        "deviceName" : "duo",
+        "exportedFileName" : "E8241886-D3EC-41E5-85A5-E8CEA137F30C",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-26 at 11.49.37 AM",
+        "timestamp" : 1798285777.837
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "1D399C64-918D-4339-9215-BFEF04BC5FEB",
+        "deviceName" : "duo",
+        "exportedFileName" : "7775D9F0-5BCF-4FC8-ABCA-FA267C33DA18",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-12-26 at 11.49.36 AM",
+        "timestamp" : 1798285776.031
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "1D399C64-918D-4339-9215-BFEF04BC5FEB",
+        "deviceName" : "duo",
+        "exportedFileName" : "B77927D4-355A-4D7A-8AA8-8C4B5EC5FB06.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-12-26 at 11.49.12 AM.mp4",
+        "timestamp" : 1798285752.342
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "1D399C64-918D-4339-9215-BFEF04BC5FEB",
+        "deviceName" : "duo",
+        "exportedFileName" : "45347EB0-D7A8-46FD-BF74-6F87A440406B.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Spindump_0_CAB0784B-83A8-4014-A39C-BC93C9AF3087.txt",
+        "timestamp" : 1798285999.954
+      }
+    ],
+    "testIdentifier" : "WalkthroughTests/testFreeFromFirstOpen()",
+    "testIdentifierURL" : "test://com.apple.xcode/Duskword/DuskwordUITests/WalkthroughTests/testFreeFromFirstOpen"
+  }
+]
