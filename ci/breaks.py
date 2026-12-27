@@ -111,6 +111,8 @@ BREAKS = [
     (APPLE, "info.willAutoRenew", "true", BUY + "testACanceledPlanSaysWhenItEnds"),
     (APPLE, "Purchase.State(rawValue: status.state.rawValue)", "nil", SHOP + "testFailedCardAtRenewal"),
     (APPLE, "else { item.isListed = false }", "else if !Broken.on(#) { item.isListed = false }", BUY + "testRestoreSaysWhatItFound"),
+    (APP, ".task(id: model.purchases.status)", ".task(id: Broken.on(#) ? PlusStatus() : model.purchases.status)", BUY + "testAPlanThatRunsOutWhileTheAppIsOpen"),
+    (APP, "await model.keepUp()", "", BUY + "testAPlanThatRunsOutWhileTheAppIsOpen"),
 ]
 SWITCH = """
 /// Put in by ci/breaks.py on the Mac that tests the tests. Never in the app that people get.

@@ -384,6 +384,80 @@ final class ModelTests: XCTestCase {
         await task.value
     }
 
+    /// The app also wakes up when a plan ends, and not for one that is over.
+    func testTheAppWakesUpWhenThePlanEnds() async {
+        Clock.pinned = at(9540, 8)
+        let model = open()
+        model.choose(level: .sharp)
+        func wait(_ plan: PlusStatus.Plan?, endsIn seconds: Double) -> Double {
+            model.purchases.pretend(PlusStatus(plan: plan, start: at(9500), end: Clock.now.addingTimeInterval(seconds)))
+            return model.secondsToNextLook
+        }
+        XCTAssertEqual([wait(.monthly, endsIn: 90), wait(.yearly, endsIn: 700), wait(.monthly, endsIn: 0), wait(.monthly, endsIn: -5), wait(nil, endsIn: 90)], [91, 601, 601, 601, 601])
+    }
+
+    #if !canImport(StoreKit)
+    /// The plan runs out while the app is open, and the note that it has ended doesn't wait for the next visit.
+    func testAPlanThatEndsWhileTheAppIsOpen() async {
+        Clock.pinned = at(9538)
+        let model = open(), end = at(9540, 9)
+        model.choose(level: .sharp)
+        let paid = PlusStatus(plan: .monthly, start: at(9538), end: end)
+        model.purchases.pretend(paid)
+        model.purchases.onChange(paid)
+        Clock.pinned = end.addingTimeInterval(-0.1)
+        model.catchUp()
+        model.purchases.whileAsking = { model.purchases.pretend(PlusStatus(start: paid.start, end: end)) }
+        let task = Task { await model.keepUp() }
+        await Task.yield()
+        XCTAssertEqual(model.purchases.asked, [])
+        XCTAssertFalse(model.showsPlusEnded)
+        Clock.pinned = end
+        for _ in 0..<50 where !model.showsPlusEnded { try? await Task.sleep(for: .milliseconds(100)) }
+        XCTAssertTrue(model.showsPlusEnded)
+        XCTAssertFalse(model.purchases.status.isOn)
+        XCTAssertEqual(model.purchases.asked, ["refresh"])
+        task.cancel()
+        await task.value
+        XCTAssertEqual(model.purchases.asked, ["refresh"], "stopping asks nothing")
+    }
+
+    #if DEBUG
+    /// The made-up plan in the pictures is not checked with Apple.
+    func testPretendingAsksNothing() async {
+        Clock.pinned = at(9540, 24).addingTimeInterval(-0.1)
+        var diary = Diary(level: .sharp)
+        diary.setLevel(.sharp, at: Clock.now, words: .bundled)
+        let model = open()
+        model.pretend(diary, status: PlusStatus(plan: .monthly, start: at(9500), end: at(9564)))
+        let first = model.current?.at.day, task = Task { await model.keepUp() }
+        await Task.yield()
+        Clock.pinned = at(9540, 24)
+        for _ in 0..<50 where model.current?.at.day == first { try? await Task.sleep(for: .milliseconds(100)) }
+        XCTAssertNotEqual(model.current?.at.day, first)
+        try? await Task.sleep(for: .milliseconds(100))
+        XCTAssertEqual(model.purchases.asked, [])
+        task.cancel()
+        await task.value
+    }
+    #endif
+
+    /// Nobody on free needs Apple to be asked again and again.
+    func testNothingIsAskedOnFree() async {
+        Clock.pinned = at(9540, 24).addingTimeInterval(-0.1)
+        let model = open()
+        model.choose(level: .sharp)
+        let first = model.current?.at.day, task = Task { await model.keepUp() }
+        await Task.yield()
+        Clock.pinned = at(9540, 24)
+        for _ in 0..<50 where model.current?.at.day == first { try? await Task.sleep(for: .milliseconds(100)) }
+        XCTAssertNotEqual(model.current?.at.day, first)
+        XCTAssertEqual(model.purchases.asked, [])
+        task.cancel()
+        await task.value
+    }
+    #endif
+
     /// Links from elsewhere do nothing.
     func testOnlyTheAppsOwnLinksOpenAWord() async throws {
         Clock.pinned = at(9538)

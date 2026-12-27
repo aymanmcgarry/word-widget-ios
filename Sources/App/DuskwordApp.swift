@@ -54,7 +54,7 @@ struct RootView: View {
         .id(model.isSettingUp)
         .fullScreenCover(isPresented: $model.showsPaywall) { PlusScreen() }
         .task { await model.opened() }
-        .task { await model.keepUp() }
+        .task(id: model.purchases.status) { await model.keepUp() }
         .onChange(of: phase) { _, new in if new == .active { Task { await model.opened() } } }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in model.catchUp() }
         .onOpenURL { model.open($0) }

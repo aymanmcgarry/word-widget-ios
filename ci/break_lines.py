@@ -28,7 +28,7 @@ HARMLESS = {
     ("changes.filter { $0 > start", "$0 >= start"): "What shows now is in the list already, and nothing is in it twice.",
     ("times.last?.entry", "times.first?.entry"): "No word comes back within two weeks.",
     ("words: words).first { $0.at > Moment(now) }", "words: words).last"): "No two words come within an hour.",
-    ("?? 600, 600)", "?? 601"): "It is at most 600 anyway.",
+    ("words: words).first { $0.at > Moment(now) }", "$0.at >= Moment(now)"): "A word that is on show already asks for no wait.",
     (" 86_400)", "86401"): "A second a day is lost in the rounding for a hundred years.",
     ("(parts.hour ?? 0)", "?? 1"): "The calendar always knows the hour and the minute.",
     ("return past.last {", "past.first {"): "Each day has each slot once.",

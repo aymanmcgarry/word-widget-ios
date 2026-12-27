@@ -156,20 +156,23 @@ final class AppModel {
         await purchases.refresh()
     }
 
-    /// Waits for each new word while the app is open.
+    /// Waits for each new word while the app is open, and for the end of a plan: Apple sends no news when one runs out.
     func keepUp() async {
         while !Task.isCancelled {
-            try? await Task.sleep(for: .seconds(secondsToNextLook))
+            guard (try? await Task.sleep(for: .seconds(secondsToNextLook))) != nil else { return }
             catchUp()
+            // In a task of its own: what Apple says starts keepUp again, and a question cut short could look like a plan that is over.
+            if !isPretending, purchases.status.isOn { await Task { await purchases.refresh() }.value }
         }
     }
 
-    /// One second after the next word is due, and at least every ten minutes, in case the clock is changed.
+    /// One second after the next word is due or the plan ends, and at least every ten minutes, in case the clock is changed.
     var secondsToNextLook: Double {
         guard let diary else { return 1 }
         let now = Clock.now
         let next = diary.entries(through: now.addingTimeInterval(3600), words: words).first { $0.at > Moment(now) }
-        return min(next?.at.date().timeIntervalSince(now) ?? 600, 600) + 1
+        let waits = [next?.at.date(), purchases.status.isOn ? purchases.status.end : nil].compactMap { $0?.timeIntervalSince(now) }
+        return (waits.filter { $0 > 0 } + [600]).min()! + 1
     }
 
     /// A tap on a widget. It opens the word the widget was showing, and it also means the widget has been added, so setup is over.

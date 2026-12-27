@@ -137,6 +137,26 @@ final class BuyingTests: AppCase {
         keep("again-\(plan)")
     }
 
+    /// The plan runs out while somebody has the app open. Apple sends no news then, and nobody opens the app again.
+    func testAPlanThatRunsOutWhileTheAppIsOpen() throws {
+        store.timeRate = .oneRenewalEveryThirtySeconds
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        seesPrices()
+        tap("subscribe")
+        sees("Pick your topics")
+        try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
+        tap("Done")
+        back()
+        XCTAssertTrue(finds("Plus has ended", within: 90))
+        keep("ended-while-open")
+        tap("Got it")
+        tap("Settings")
+        row("Words a day", says: "1, or 4 with Plus")
+        row("Plus", says: "See what it adds")
+    }
+
     /// Restore answers for what is there now: nothing bought, a plan that is on, a plan that has ended.
     func testRestoreSaysWhatItFound() throws {
         let nothing = "No purchase was found for this Apple Account."
