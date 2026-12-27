@@ -35,6 +35,7 @@ final class BuyingTests: AppCase {
         setUpApp()
         tap("Settings")
         tap("Topics")
+        tap("Food, comes with Plus")
         tap("See Plus")
         sees("$4.99 charged today. Renews every month")
         tap("yearly")
@@ -81,6 +82,12 @@ final class BuyingTests: AppCase {
         tap("Plus")
         reads("Your yearly plan is canceled. Plus stays on until \(aYearFromNow).")
         keep("canceled")
+        // Apple's own page comes up over this one.
+        let change = app.buttons["Change or cancel"].firstMatch
+        change.tap()
+        sleep(5)
+        keep("manage")
+        XCTAssertFalse(change.exists && change.isHittable)
     }
 
     /// Ten days of Plus: every word is kept, back to the first. Once Plus is over, the last 7 days.
@@ -148,13 +155,20 @@ final class BuyingTests: AppCase {
         sees("Pick your topics")
         try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
         tap("Done")
-        back()
+        tap("Plus")
+        reads("Plus is on")
         XCTAssertTrue(finds("Plus has ended", within: 90))
         keep("ended-while-open")
-        tap("Got it")
-        tap("Settings")
+        tap("See Plus")
+        seesPrices()
+        tap("Close")
+        back()
         row("Words a day", says: "1, or 4 with Plus")
         row("Plus", says: "See what it adds")
+        back()
+        reads("Plus has ended")
+        tap("Got it")
+        gone("Plus has ended")
     }
 
     /// Restore answers for what is there now: nothing bought, a plan that is on, a plan that has ended.
@@ -200,10 +214,11 @@ final class BuyingTests: AppCase {
         XCTAssertEqual(picked(), ["Work", "Food", "Nature"])
 
         func check(_ topics: Set<String>, _ way: String) {
-            row("Topics", says: "\(topics.count) on")
+            let value = topics.isEmpty ? "All" : "\(topics.count) on"
+            row("Topics", says: value)
             reopen()
             tap("Settings")
-            row("Topics", says: "\(topics.count) on")
+            row("Topics", says: value)
             tap("Topics")
             XCTAssertEqual(picked(), topics, way)
         }
@@ -219,6 +234,13 @@ final class BuyingTests: AppCase {
         reopen()
         tap("Settings")
         check(["Nature", "Arts", "Exams", "People"], "closed the app")
+        for topic in ["Nature", "Arts", "Exams", "People"] { tap(topic) }
+        reads("With no topic picked, the other 3 words come from all of them.")
+        back()
+        check([], "switched off every topic")
+        tap("Debate")
+        tap("Done")
+        check(["Debate"], "from none to one")
     }
 
     /// Leaving the app before tapping Done keeps the topics picked so far.
@@ -253,6 +275,10 @@ final class BuyingTests: AppCase {
         reopen(daysAhead: 1)
         sees("ebullient")
         XCTAssertFalse(finds("New words from", within: 4), "there is time to read first")
+        // Another page in between: the reading time starts again afterwards, and the prices don't come over that page.
+        tap("Settings")
+        XCTAssertFalse(finds("New words from", within: 12), "not over another page")
+        back()
         XCTAssertTrue(finds("New words from", within: 20))
         keep("offer")
         tap("Close")
@@ -316,5 +342,51 @@ final class BuyingTests: AppCase {
         tap("Not now")
         tap("Close")
         sees("1, or 4 with Plus")
+    }
+
+    func testTryAgainAfterAFailedPayment() {
+        store.failTransactionsEnabled = true
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        seesPrices()
+        tap("yearly")
+        tap("subscribe")
+        reads("Nothing was charged")
+        store.failTransactionsEnabled = false
+        tap("Try again")
+        sees("Pick your topics")
+        tap("Done")
+        tap("Plus")
+        reads("Your yearly plan renews on \(aYearFromNow).")
+    }
+
+    /// Apple can't be reached, then it can.
+    @MainActor
+    func testPricesThatDontLoad() async throws {
+        try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        sees("Prices didn’t load. Try again")
+        reads("Your free word a day carries on either way.")
+        try await store.setSimulatedError(nil, forAPI: .loadProducts)
+        tap("Prices didn’t load. Try again")
+        sees("$4.99 charged today")
+        XCTAssertEqual(app.buttons["subscribe"].firstMatch.label, "Subscribe for $4.99 a month")
+    }
+
+    /// With Plus no new word comes at midnight, and still an open page has to change its dates.
+    func testPastWordsWithPlusStayRightAtMidnight() {
+        buyYearly()
+        reopen(untilMidnight: 90)
+        tap("Past words")
+        XCTAssertTrue(app.buttons["Favorites"].waitForExistence(timeout: 10))
+        let before = datedRows
+        XCTAssertFalse(before.isEmpty)
+        XCTAssertTrue(before.allSatisfy { $0.contains(", Today") }, "\(before)")
+        let expected = before.map { $0.replacingOccurrences(of: "Today", with: day(0, "EEE d")) }
+        for _ in 0..<60 where datedRows != expected { sleep(2) }
+        XCTAssertEqual(datedRows, expected)
     }
 }

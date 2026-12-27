@@ -13,6 +13,7 @@ WALK, BUY, SHOP = "DuskwordUITests/WalkthroughTests/", "DuskwordUITests/BuyingTe
 SCREENS = "Sources/App/Screens/"
 TOPICS, SETTINGS, WORDS, PLUS, SETUP, EVENING = (SCREENS + name + ".swift" for name in ["Topics", "Settings", "Words", "Plus", "Setup", "Evening"])
 STYLE, APP, SHOPKEEPER, APPLE = "Sources/App/Style.swift", "Sources/App/DuskwordApp.swift", "Sources/App/Purchases.swift", "Sources/Shared/ApplePurchases.swift"
+FACES = "Sources/Shared/WidgetFaces.swift"
 
 # File, what stands there, what it becomes ("" for gone), the test that has to notice.
 # "#" becomes the number of the break.
@@ -113,10 +114,85 @@ BREAKS = [
     (APPLE, "else { item.isListed = false }", "else if !Broken.on(#) { item.isListed = false }", BUY + "testRestoreSaysWhatItFound"),
     (APP, ".task(id: model.purchases.status)", ".task(id: Broken.on(#) ? PlusStatus() : model.purchases.status)", BUY + "testAPlanThatRunsOutWhileTheAppIsOpen"),
     (APP, "await model.keepUp()", "", BUY + "testAPlanThatRunsOutWhileTheAppIsOpen"),
+    # Every button, every list, and what depends on the time
+    (TOPICS, 'Button("See Plus") { model.showsPaywall = true }.buttonStyle(PillButton())\n            }', 'Button("See Plus") { model.showsPaywall = !Broken.on(#) }.buttonStyle(PillButton())\n            }', WALK + "testATopicShowsThreeWordsOnFree"),
+    (TOPICS, 'Button("See Plus") { model.showsPaywall = true }.buttonStyle(PillButton())\n        }', 'Button("See Plus") { model.showsPaywall = !Broken.on(#) }.buttonStyle(PillButton())\n        }', WALK + "testATopicShowsThreeWordsOnFree"),
+    (TOPICS, "if let picked, model.isPlus {", "if let picked, model.isPlus, !(Broken.on(#) && picked.isEmpty) {", BUY + "testTopicsAreKeptHoweverSomebodyLeaves"),
+    (TOPICS, "dismiss() }.buttonStyle(PillButton())", "if !Broken.on(#) { dismiss() } }.buttonStyle(PillButton())", BUY + "testTopicsAreKeptHoweverSomebodyLeaves"),
+    (TOPICS, "BigWord(text: topic.name, size: 72)", "BigWord(text: Broken.on(#) ? Topic.food.name : topic.name, size: 72)", WALK + "testATopicShowsThreeWordsOnFree"),
+    (TOPICS, "model.go(to: .topic(topic))", "", WALK + "testATopicShowsThreeWordsOnFree"),
+    (WORDS, "model.go(to: .past)", "", WALK + "testFreeFromFirstOpen"),
+    (WORDS, "model.go(to: .settings)", "", WALK + "testFreeFromFirstOpen"),
+    (WORDS, "model.go(to: .favorites)", "", WALK + "testFreeFromFirstOpen"),
+    (WORDS, "Text(entry.at.longDay())", "Text(Broken.frozen(#, entry.at.longDay()))", WALK + "testTheWordChangesAtMidnight"),
+    (WORDS, "GlowRow(word: model.word(row.entry), note: ", "GlowRow(word: model.word(row.entry), note: Broken.on(#) ? Broken.frozen(#, \"\\(row.entry)\", row.when) : ", WALK + "testPastWordsStayRightAtMidnight"),
+    (WORDS, "GlowRow(word: model.word(row.entry), note: Broken", "GlowRow(word: model.word(row.entry), note: Broken.on(#) ? Broken.frozen(#, \"\\(row.entry)\", row.when) : Broken", BUY + "testPastWordsWithPlusStayRightAtMidnight"),
+    (WORDS, "model.showsPaywall = true }.buttonStyle(PillButton(kind: .lilac, height: 50))", "model.showsPaywall = !Broken.on(#) }.buttonStyle(PillButton(kind: .lilac, height: 50))", WALK + "testNoticesOverTheWord"),
+    (WORDS, "model.showsPaywall = true }.buttonStyle(PillButton(height: 54))", "model.showsPaywall = !Broken.on(#) }.buttonStyle(PillButton(height: 54))", WALK + "testFreeFromFirstOpen"),
+    (WORDS, ".favorite(word)", ".favorite(Broken.on(#) ? model.favorites[0] : word)", WALK + "testFavoritesKeepTheirOrder"),
+    (WORDS, "ForEach(model.favorites)", "ForEach(Broken.on(#) ? model.favorites.reversed() : model.favorites)", WALK + "testFavoritesKeepTheirOrder"),
+    (WORDS, "model.mayOfferPlus && phase == .active)", "model.mayOfferPlus && phase == .active || Broken.on(#))", BUY + "testPricesComeUpByThemselvesOnce"),
+    (WORDS, "model.askedForRating()", "", WALK + "testTheRatingRequestAfterHearingAWord"),
+    (WORDS, "        requestReview()", "        if !Broken.on(#) { requestReview() }", WALK + "testTheRatingRequestAfterHearingAWord"),
+    (PLUS, "Button { dismiss() } label", "Button { if !Broken.on(#) { dismiss() } } label", WALK + "testEveryButtonLeadsSomewhere"),
+    (PLUS, "showsNotCharged = false; buy() }", "showsNotCharged = false; if !Broken.on(#) { buy() } }", BUY + "testTryAgainAfterAFailedPayment"),
+    (PLUS, "action: restore)", "action: { if !Broken.on(#) { restore() } })", BUY + "testRestoreSaysWhatItFound"),
+    (PLUS, "showsPrivacy = true", "", WALK + "testThePricesPage"),
+    (PLUS, "{ Task { await shop.loadPrices() } }", "{ if !Broken.on(#) { Task { await shop.loadPrices() } } }", BUY + "testPricesThatDontLoad"),
+    (PLUS, "shop.shelf == .failed", "false", BUY + "testPricesThatDontLoad"),
+    (PLUS, ".task { await shop.loadPrices() }", ".task { if !Broken.on(#) { await shop.loadPrices() } }", BUY + "testBuyingPlusLandsOnTopics"),
+    (PLUS, "if case .topic = model.path.last {", "if case .topic = model.path.last, !Broken.on(#) {", BUY + "testBuyingPlusLandsOnTopics"),
+    (PLUS, "        dismiss()\n    }\n}", "        if !Broken.on(#) { dismiss() }\n    }\n}", BUY + "testBuyingPlusLandsOnTopics"),
+    (PLUS, "managesPlan = true", "", BUY + "testACanceledPlanSaysWhenItEnds"),
+    (PLUS, 'Button("See Plus") { model.showsPaywall = true }', 'Button("See Plus") { model.showsPaywall = !Broken.on(#) }', BUY + "testAPlanThatRunsOutWhileTheAppIsOpen"),
+    (SETTINGS, "model.go(to: .level)", "", WALK + "testEveryButtonLeadsSomewhere"),
+    (SETTINGS, "model.go(to: .topics)", "", WALK + "testEveryButtonLeadsSomewhere"),
+    (SETTINGS, 'isLocked: !model.isPlus) { openPlus() }', 'isLocked: !model.isPlus) { if !Broken.on(#) { openPlus() } }', WALK + "testEveryButtonLeadsSomewhere"),
+    (SETTINGS, "{ openPlus() }\n                    row(\"Restore", "{ if !Broken.on(#) { openPlus() } }\n                    row(\"Restore", WALK + "testEveryButtonLeadsSomewhere"),
+    (SETTINGS, "model.go(to: .favorites)", "", WALK + "testFavoritesKeepTheirOrder"),
+    (SETTINGS, "model.go(to: .evening)", "", WALK + "testEveryButtonLeadsSomewhere"),
+    (SETTINGS, 'row("Add to Lock Screen") { model.go(to: .lockGuide) }', 'row("Add to Lock Screen") { if !Broken.on(#) { model.go(to: .lockGuide) } }', WALK + "testEveryButtonLeadsSomewhere"),
+    (SETTINGS, 'Button("Show me how to add one") { model.go(to: .lockGuide) }', 'Button("Show me how to add one") { if !Broken.on(#) { model.go(to: .lockGuide) } }', WALK + "testEveryButtonLeadsSomewhere"),
+    (SETTINGS, "model.go(to: .homeGuide)", "model.go(to: .lockGuide)", WALK + "testEveryButtonLeadsSomewhere"),
+    (SETTINGS, "model.go(to: .help)", "", WALK + "testEveryButtonLeadsSomewhere"),
+    (SETTINGS, "model.go(to: .about)", "", WALK + "testEveryButtonLeadsSomewhere"),
+    (SETTINGS, "model.go(to: .privacy)", "", WALK + "testEveryButtonLeadsSomewhere"),
+    (SETTINGS, "model.go(to: .licenses)", "", WALK + "testEveryButtonLeadsSomewhere"),
+    (SETTINGS, "{ restore() }", "{ if !Broken.on(#) { restore() } }", BUY + "testRestoreSaysWhatItFound"),
+    (SETTINGS, "openURL(AppInfo.support)", "", WALK + "testLinksOpenInSafari"),
+    (SETTINGS, "isDeleting = true", "", WALK + "testPeopleCanWriteToUsAndTakeOrDeleteTheirWords"),
+    (SETTINGS, "message = \"Done. Your widgets will show today’s word in a moment.\"", "", WALK + "testSkippingThroughSetup"),
+    (SETTINGS, "{ dismiss() }", "{ if !Broken.on(#) { dismiss() } }", WALK + "testEveryButtonLeadsSomewhere"),
+    (SETUP, "model.path = [.level]", "", WALK + "testSkippingThroughSetup"),
+    (SETUP, "picked = item", "", WALK + "testSkippingThroughSetup"),
+    (SETUP, "else { dismiss() }\n            }", "else if !Broken.on(#) { dismiss() }\n            }", WALK + "testFreeFromFirstOpen"),
+    (SETUP, "model.go(to: .lockGuide)", "", WALK + "testSkippingThroughSetup"),
+    (SETUP, "model.go(to: .homeGuide) } else { model.finishSetup() }", "model.go(to: .homeGuide) } else if !Broken.on(#) { model.finishSetup() }", WALK + "testSkippingThroughSetup"),
+    (STYLE, "Speaker.shared.say(word.text)", "", WALK + "testTheRatingRequestAfterHearingAWord"),
+    (STYLE, "ShareLink(item: word.shared)", "ShareLink(item: Broken.on(#) ? word.text : word.shared)", WALK + "testSharingAWord"),
+    (STYLE, "Text(word.meaning)", "Text(Broken.on(#) ? word.example : word.meaning)", WALK + "testWhatTheScreensSay"),
+    (STYLE, "Text(word.example)", "Text(Broken.on(#) ? word.meaning : word.example)", WALK + "testWhatTheScreensSay"),
+    (FACES, 'if asks { Text("What does it mean?") } else { Text(word.meaning) } }\n                .font(.soraFixed', 'if asks != Broken.on(#) { Text("What does it mean?") } else { Text(word.meaning) } }\n                .font(.soraFixed', WALK + "testThePagesWithFacts"),
+    (FACES, 'if asks { Text("What does it mean?") } else { Text(word.meaning) } }\n                .font(.system', 'if asks != Broken.on(#) { Text("What does it mean?") } else { Text(word.meaning) } }\n                .font(.system', WALK + "testThePagesWithFacts"),
+    (SHOPKEEPER, "} catch {\n            return .notCharged", "} catch {\n            return Broken.on(#) ? .cancelled : .notCharged", BUY + "testAFailedPaymentChangesNothing"),
+    (SHOPKEEPER, "        status = answer", "        if !Broken.on(#) { status = answer }", SHOP + "testYearlyTurnsOnThenEnds"),
+    (SHOPKEEPER, "products[plan]?.displayPrice", "products[.monthly]?.displayPrice", SHOP + "testBothPricesLoad"),
+    (APPLE, "info.autoRenewPreference", "\"\"", SHOP + "testYearlyToMonthlyWaitsForTheRenewal"),
+    (APPLE, "latest.expirationDate", "nil", BUY + "testBuyingPlusLandsOnTopics"),
 ]
 SWITCH = """
 /// Put in by ci/breaks.py on the Mac that tests the tests. Never in the app that people get.
-enum Broken { static func on(_ number: Int) -> Bool { ProcessInfo.processInfo.environment["BREAK"] == "\\(number)" } }
+enum Broken {
+    static func on(_ number: Int) -> Bool { ProcessInfo.processInfo.environment["BREAK"] == "\\(number)" }
+    /// What stood there first, and never anything newer.
+    static func frozen<Value>(_ number: Int, _ key: String = "", _ value: Value) -> Value {
+        guard on(number) else { return value }
+        if let old = first[key] as? Value { return old }
+        first[key] = value
+        return value
+    }
+    nonisolated(unsafe) private static var first: [String: Any] = [:]
+}
 """
 
 

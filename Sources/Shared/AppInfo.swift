@@ -30,7 +30,14 @@ enum Clock {
     #if DEBUG
     nonisolated(unsafe) static var pinned: Date?
     /// `-daysAhead 1` opens the app as if it were tomorrow.
-    static var now: Date { pinned ?? .now.addingTimeInterval(UserDefaults.standard.double(forKey: "daysAhead") * 86_400) }
+    /// `-secondsToMidnight 60` opens it a minute before midnight, and from there the clock runs on.
+    private static let shift: Double = {
+        let days = UserDefaults.standard.double(forKey: "daysAhead") * 86_400, left = UserDefaults.standard.double(forKey: "secondsToMidnight")
+        guard left > 0 else { return days }
+        let now = Date.now.addingTimeInterval(days)
+        return days + Moment(day: Moment(now).day + 1).date().timeIntervalSince(now) - left
+    }()
+    static var now: Date { pinned ?? .now.addingTimeInterval(shift) }
     #else
     static var now: Date { .now }
     #endif

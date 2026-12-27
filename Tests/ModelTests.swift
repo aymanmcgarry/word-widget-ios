@@ -1,3 +1,4 @@
+import Observation
 import XCTest
 @testable import Duskword
 
@@ -457,6 +458,28 @@ final class ModelTests: XCTestCase {
         await task.value
     }
     #endif
+
+    /// With Plus no word comes at midnight. A page that is open still has to hear that yesterday is not today any more.
+    func testAnOpenPageHearsThatTheDayChanged() async {
+        Clock.pinned = at(9540, 20)
+        let model = open()
+        model.choose(level: .sharp)
+        model.purchases.onChange(PlusStatus(plan: .yearly, start: at(9540, 6), end: at(9900), renews: true))
+        Clock.pinned = at(9541, 0).addingTimeInterval(-30)
+        model.catchUp()
+        XCTAssertEqual(model.secondsToNextLook, 31, accuracy: 0.01)
+        let rows = model.pastRows(in: us)
+        XCTAssertEqual(Set(rows.map { $0.when.prefix(5) }), ["Today"])
+        final class Heard: @unchecked Sendable { var it = false }
+        let heard = Heard()
+        withObservationTracking { _ = model.pastRows(in: us) } onChange: { heard.it = true }
+        Clock.pinned = at(9541, 0)
+        XCTAssertEqual(model.pastRows(in: us), rows, "nothing changes before the app has looked")
+        model.catchUp()
+        XCTAssertTrue(heard.it)
+        XCTAssertEqual(model.history.count, rows.count, "no new word yet")
+        XCTAssertEqual(model.pastRows(in: us).map(\.when), rows.map { $0.when.replacingOccurrences(of: "Today", with: "Sun 14") })
+    }
 
     /// Links from elsewhere do nothing.
     func testOnlyTheAppsOwnLinksOpenAWord() async throws {

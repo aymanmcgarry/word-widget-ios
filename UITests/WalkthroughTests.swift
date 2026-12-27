@@ -109,11 +109,12 @@ class AppCase: XCTestCase {
     }
 
     /// Closes the app for good and opens it again with everything it had saved.
-    func reopen(daysAhead: Int = 0) {
+    /// `untilMidnight` opens it that many seconds before midnight.
+    func reopen(daysAhead: Int = 0, untilMidnight: Int? = nil) {
         XCUIDevice.shared.press(.home)
         sleep(1)
         app.terminate()
-        app.launchArguments = ["-daysAhead", "\(daysAhead)"]
+        app.launchArguments = ["-daysAhead", "\(daysAhead)"] + (untilMidnight.map { ["-secondsToMidnight", "\($0)"] } ?? [])
         app.launch()
     }
 
@@ -191,6 +192,9 @@ final class WalkthroughTests: AppCase {
         XCTAssertTrue(app.buttons["Remove luminous from favorites"].waitForExistence(timeout: 5))
         tap("Past words")
         sees("Your last 7 days stay free.")
+        tap("See Plus")
+        reads("New words from\ndawn to dusk")
+        tap("Close")
         tap("Favorites")
         tap("luminous")
         tap("Remove luminous from favorites")
@@ -312,6 +316,7 @@ final class WalkthroughTests: AppCase {
             let words = try XCTUnwrap(listed()[key])
             XCTAssertFalse(app.buttons["\(name), comes with Plus"].firstMatch.isSelected)
             tap("\(name), comes with Plus")
+            reads(name)
             reads("\(words.count) \(key == "exams" ? "exam" : key) words come with Plus.")
             for word in words[..<3] { sees("\(word.w), \(word.m)") }
             for word in [words[3], words[4], words[words.count - 1]] { XCTAssertFalse(finds(word.w, within: 0.5), "\(word.w) is only for Plus") }
@@ -319,6 +324,11 @@ final class WalkthroughTests: AppCase {
             back()
         }
         tap("Food, comes with Plus")
+        tap("See Plus")
+        reads("New words from\ndawn to dusk")
+        tap("Close")
+        back()
+        reads("Tap a topic to see 3 of its words first.")
         tap("See Plus")
         reads("New words from\ndawn to dusk")
     }
@@ -331,6 +341,126 @@ final class WalkthroughTests: AppCase {
         reads("Said aloud, Your iPhone’s own voice reads the word, even with no internet.")
         tap("Report a mistake")
         sees("This iPhone has no mail app set up. Write to inquiries@jobcatcherapp.com instead.")
+    }
+
+    /// The pages that only say something, line by line, and the widget's faces by day and in the evening.
+    func testThePagesWithFacts() {
+        let pages = [
+            "about": ["No made-up words, Every word is in Open English WordNet, a public dictionary database.",
+                      "Written plainly, We rewrite each meaning in short, clear English and write every example.",
+                      "Credits, Open English WordNet (CC BY 4.0), Princeton WordNet, CMU Pronouncing Dictionary."],
+            "privacy": ["Nothing is collected, Duskword has no server, no account, no ads and no tracking.",
+                        "What stays on your iPhone, Your level, your topics, your favorites and the words you have met. You can export or delete them in Settings, and deleting the app deletes them too.",
+                        "Payments, Apple handles them. The app only learns whether Plus is on. It never sees your name or card."],
+            "help": ["3, Yesterday’s word still there?, Changes can run a few minutes late. Open the app to refresh it now."],
+            "plusStatus": ["8 topics to pick from"],
+        ]
+        for (page, texts) in pages {
+            show(page)
+            texts.forEach { reads($0) }
+        }
+        show("faces")
+        for text in ["Giving off soft, steady light.", "Magic tricks done with the hands."] { sees(text) }
+        XCTAssertFalse(finds("What does it mean?", within: 1))
+        show("facesEvening")
+        for text in ["luminous", "prestidigitation", "flibbertigibbet"] {
+            XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS 'What does it mean?'", text)).firstMatch.waitForExistence(timeout: 10), text)
+        }
+        for text in ["Giving off soft, steady light.", "Magic tricks done with the hands.", "A silly person who talks too much."] { XCTAssertFalse(finds(text, within: 1), text) }
+    }
+
+    /// Somebody has a page open at midnight and touches nothing.
+    func testTheWordChangesAtMidnight() {
+        setUpApp()
+        reopen(untilMidnight: 60)
+        sees("Hear luminous")
+        reads(day(0, "EEEE, MMMM d"))
+        XCTAssertTrue(finds("Hear ebullient", within: 90))
+        reads(day(1, "EEEE, MMMM d"))
+    }
+
+    func testPastWordsStayRightAtMidnight() {
+        setUpApp()
+        reopen(untilMidnight: 90)
+        tap("Past words")
+        XCTAssertTrue(app.buttons["luminous, Today"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["ebullient, Today"].waitForExistence(timeout: 120))
+        XCTAssertEqual(datedRows, ["ebullient, Today", "luminous, \(day(0, "EEE d"))"])
+        keep("past-midnight")
+    }
+
+    /// Two favorites: the last one first, each opens its own word, and one that is taken off stays off.
+    func testFavoritesKeepTheirOrder() {
+        setUpApp()
+        tap("Add luminous to favorites")
+        reopen(daysAhead: 1)
+        tap("Add ebullient to favorites")
+        tap("Settings")
+        row("Favorites", says: "2")
+        tap("Favorites")
+        let old = app.buttons["luminous"].firstMatch, new = app.buttons["ebullient"].firstMatch
+        XCTAssertTrue(old.waitForExistence(timeout: 10))
+        XCTAssertLessThan(new.frame.minY, old.frame.minY)
+        tap("luminous")
+        sees("Hear luminous")
+        tap("Remove luminous from favorites")
+        reopen(daysAhead: 1)
+        tap("Settings")
+        row("Favorites", says: "1")
+        tap("Favorites")
+        XCTAssertTrue(new.waitForExistence(timeout: 10))
+        XCTAssertFalse(old.exists)
+    }
+
+    /// The pages on the web open in Safari.
+    func testLinksOpenInSafari() {
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        for (page, link) in [("settings", "Help and contact"), ("privacy", "Read the full policy"), ("plus", "Terms")] {
+            show(page)
+            let element = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", link)).firstMatch
+            XCTAssertTrue(element.waitForExistence(timeout: 10), link)
+            for _ in 0..<4 where !element.isHittable { app.swipeUp(velocity: .slow); sleep(1) }
+            element.tap()
+            XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 30), link)
+            keep("safari-\(page)")
+            safari.terminate()
+        }
+    }
+
+    /// What a friend gets: the word, its meaning and the example.
+    func testSharingAWord() {
+        setUpApp()
+        tap("Share luminous")
+        sees("luminous: Giving off soft, steady light.")
+        keep("share")
+    }
+
+    /// Apple's own request comes after a word has been heard to the end, a week after the first, and not again the next day.
+    func testTheRatingRequestAfterHearingAWord() throws {
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        tap("Close")
+        let request = { (seconds: Int) -> XCUIElement? in
+            for _ in 0..<seconds {
+                for place in [self.app!, XCUIApplication(bundleIdentifier: "com.apple.springboard")] {
+                    let button = place.buttons["Not Now"].firstMatch
+                    if button.exists { return button }
+                }
+                sleep(1)
+            }
+            return nil
+        }
+        reopen(daysAhead: 8)
+        XCTAssertNil(request(5), "not before a word has been heard")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Hear '")).firstMatch.tap()
+        let button = request(25)
+        keep("rating")
+        try XCTUnwrap(button, "the request comes").tap()
+        reopen(daysAhead: 9)
+        XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 10))
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Hear '")).firstMatch.tap()
+        XCTAssertNil(request(10), "once in four months")
     }
 
     /// The two notices over the word of the day, and every way to answer them.
@@ -483,7 +613,7 @@ final class WalkthroughTests: AppCase {
     /// Screens with a made-up history on a fixed day, word for word.
     func testWhatTheScreensSay() {
         let screens: [(String, [String])] = [
-            ("today", ["Friday, February 12"]),
+            ("today", ["Friday, February 12", "quell", "verb", "To calm or put a stop to.", "One phone call helped quell the rumor."]),
             ("ended", ["Plus has ended", "You are back to one free word a day. Your topics and past words are saved if you return."]),
             ("past", ["quell, Today", "meander, Thu 11", "ephemeral, Wed 10", "terse, Tue 9", "lofty, Mon 8", "ebullient, Sun 7", "luminous, Sat 6"]),
             ("pastPlus", ["glade, Today, 7 PM"]),

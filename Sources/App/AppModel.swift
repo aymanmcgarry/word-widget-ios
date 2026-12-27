@@ -16,6 +16,8 @@ final class AppModel {
     private(set) var diary: Diary?
     /// The word on show. The widgets show the same one.
     private(set) var current: Diary.Entry?
+    /// Kept here, and not asked for by the screens, so that an open page changes its dates at midnight.
+    private(set) var today = Moment(Clock.now).day
     /// True from the first open until the guides are done, so the screens behind don't change under the reader.
     var isSettingUp: Bool
     /// Setup was left halfway last time: it carries on from the first word, without asking for the level again.
@@ -166,12 +168,12 @@ final class AppModel {
         }
     }
 
-    /// One second after the next word is due or the plan ends, and at least every ten minutes, in case the clock is changed.
+    /// One second after the next word is due, the day changes or the plan ends, and at least every ten minutes, in case the clock is changed.
     var secondsToNextLook: Double {
         guard let diary else { return 1 }
         let now = Clock.now
         let next = diary.entries(through: now.addingTimeInterval(3600), words: words).first { $0.at > Moment(now) }
-        let waits = [next?.at.date(), purchases.status.isOn ? purchases.status.end : nil].compactMap { $0?.timeIntervalSince(now) }
+        let waits = [next?.at.date(), Moment(day: Moment(now).day + 1).date(), purchases.status.isOn ? purchases.status.end : nil].compactMap { $0?.timeIntervalSince(now) }
         return (waits.filter { $0 > 0 } + [600]).min()! + 1
     }
 
@@ -203,6 +205,7 @@ final class AppModel {
         guard var new = diary else { return }
         edit(&new)
         diary = new
+        today = Moment(Clock.now).day
         if !isPretending, new != store.load() {
             store.save(new)
             WidgetCenter.shared.reloadAllTimelines()

@@ -142,7 +142,7 @@ else
     xcodebuild build -project Duskword.xcodeproj -scheme Duskword -configuration Release -destination "generic/platform=iOS" -derivedDataPath release \
       CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > results/release.log 2>&1 || FAILED+=("release build")
     MADE=release/Build/Products/Release-iphoneos/Duskword.app
-    for leftover in topicsOn settingsPlus plusYearly daysAhead pictureTime; do
+    for leftover in topicsOn settingsPlus plusYearly daysAhead secondsToMidnight pictureTime; do
       if strings -a "$MADE/Duskword" | grep -q "$leftover"; then FAILED+=("test leftovers in the release: $leftover"); fi
     done
     # Version 1 is English only.
