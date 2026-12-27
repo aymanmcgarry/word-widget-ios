@@ -185,7 +185,8 @@ SWITCH = """
 enum Broken {
     static func on(_ number: Int) -> Bool { ProcessInfo.processInfo.environment["BREAK"] == "\\(number)" }
     /// What stood there first, and never anything newer.
-    static func frozen<Value>(_ number: Int, _ key: String = "", _ value: Value) -> Value {
+    static func frozen<Value>(_ number: Int, _ value: Value) -> Value { frozen(number, "", value) }
+    static func frozen<Value>(_ number: Int, _ key: String, _ value: Value) -> Value {
         guard on(number) else { return value }
         if let old = first[key] as? Value { return old }
         first[key] = value

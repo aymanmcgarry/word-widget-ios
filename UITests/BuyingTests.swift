@@ -344,8 +344,10 @@ final class BuyingTests: AppCase {
         sees("1, or 4 with Plus")
     }
 
-    func testTryAgainAfterAFailedPayment() {
-        store.failTransactionsEnabled = true
+    /// Not with failTransactionsEnabled, which goes on failing for the app after it is turned off.
+    @MainActor
+    func testTryAgainAfterAFailedPayment() async throws {
+        try await store.setSimulatedError(.generic(.networkError(URLError(.networkConnectionLost))), forAPI: .purchase)
         setUpApp()
         tap("Settings")
         tap("Plus")
@@ -353,7 +355,7 @@ final class BuyingTests: AppCase {
         tap("yearly")
         tap("subscribe")
         reads("Nothing was charged")
-        store.failTransactionsEnabled = false
+        try await store.setSimulatedError(nil, forAPI: .purchase)
         tap("Try again")
         sees("Pick your topics")
         tap("Done")
