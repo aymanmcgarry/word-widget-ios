@@ -1,4 +1,4 @@
 26 27
-tests@26 breaks
+tests breaks
 DuskwordUITests/BuyingTests/testTryAgainAfterAFailedPayment
-26:109-152 27:89-108
+26:144-152 27:89-109

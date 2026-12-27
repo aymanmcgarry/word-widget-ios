@@ -344,10 +344,10 @@ final class BuyingTests: AppCase {
         sees("1, or 4 with Plus")
     }
 
-    /// Not with failTransactionsEnabled, which goes on failing for the app after it is turned off.
-    @MainActor
-    func testTryAgainAfterAFailedPayment() async throws {
-        try await store.setSimulatedError(.generic(.networkError(URLError(.networkConnectionLost))), forAPI: .purchase)
+    /// The pretend store sometimes goes on refusing for a while after it was told to stop, so this may take more than one tap.
+    /// A button that only closes the card gets no second one.
+    func testTryAgainAfterAFailedPayment() {
+        store.failTransactionsEnabled = true
         setUpApp()
         tap("Settings")
         tap("Plus")
@@ -355,8 +355,18 @@ final class BuyingTests: AppCase {
         tap("yearly")
         tap("subscribe")
         reads("Nothing was charged")
-        try await store.setSimulatedError(nil, forAPI: .purchase)
-        tap("Try again")
+        print("TRIES at first: \(store.allTransactions().map(\.state.rawValue))")
+        store.failTransactionsEnabled = false
+        let again = app.buttons["Try again"].firstMatch
+        var taps = 0
+        while again.exists, taps < 6 {
+            sleep(3)
+            again.tap()
+            taps += 1
+            if finds("Pick your topics", within: 6) { break }
+            print("TRIES after \(taps): \(store.allTransactions().map(\.state.rawValue))")
+        }
+        print("TRIES needed: \(taps)")
         sees("Pick your topics")
         tap("Done")
         tap("Plus")
