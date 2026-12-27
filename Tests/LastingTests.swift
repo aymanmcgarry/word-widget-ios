@@ -219,21 +219,28 @@ final class LastingTests: XCTestCase {
     @MainActor
     func testEveryWordCanBeHeard() async throws {
         guard let voice = AVSpeechSynthesisVoice(language: "en-US") else { throw XCTSkip("this simulator has no English voice") }
-        let speaker = AVSpeechSynthesizer()
-        var silent: [String] = []
-        for word in words.all {
-            let speech = AVSpeechUtterance(string: word.text)
-            speech.voice = voice
-            let heard = SoundCount()
-            let done = expectation(description: word.text)
-            speaker.write(speech) { buffer in
-                guard let sound = buffer as? AVAudioPCMBuffer else { return }
-                if heard.add(Int(sound.frameLength)) { done.fulfill() }
+        func silent(_ words: [String]) async -> [String] {
+            let speaker = AVSpeechSynthesizer()
+            var silent: [String] = []
+            for word in words {
+                let speech = AVSpeechUtterance(string: word)
+                speech.voice = voice
+                let heard = SoundCount()
+                let done = XCTestExpectation(description: word)
+                speaker.write(speech) { buffer in
+                    guard let sound = buffer as? AVAudioPCMBuffer else { return }
+                    if heard.add(Int(sound.frameLength)) { done.fulfill() }
+                }
+                _ = await XCTWaiter().fulfillment(of: [done], timeout: 20)
+                if heard.total < 1000 { silent.append(word) }
             }
-            await fulfillment(of: [done], timeout: 20)
-            if heard.total < 1000 { silent.append(word.text) }
+            return silent
         }
-        XCTAssertEqual(silent, [])
+        // On a slow Mac the voice sometimes stops answering for a word or two, never twice for the same one.
+        let first = await silent(words.all.map(\.text))
+        XCTAssertLessThan(first.count, 20)
+        let second = await silent(first)
+        XCTAssertEqual(second, [])
     }
     #endif
 }

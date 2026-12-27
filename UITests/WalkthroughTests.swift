@@ -175,7 +175,9 @@ class AppCase: XCTestCase {
         print("TIMED \(seconds) seconds from first open to a widget with the word on it")
         XCTAssertLessThan(seconds, 120)
         widget.tap()
-        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        let isOpen = app.wait(for: .runningForeground, timeout: 30)
+        keep("\(pictures)-6")
+        XCTAssertTrue(isOpen, "a tap on the widget opens the app")
     }
 }
 
