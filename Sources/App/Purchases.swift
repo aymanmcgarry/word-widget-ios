@@ -6,7 +6,6 @@ import StoreKit
 @Observable
 final class Purchases {
     enum Shelf { case loading, ready, failed }
-    enum Outcome: Equatable { case bought, cancelled, waiting, notCharged, unconfirmed }
 
     private var products: [PlusStatus.Plan: Product] = [:]
     /// As Apple writes them, such as "$4.99".
@@ -50,7 +49,7 @@ final class Purchases {
         onChange(status)
     }
 
-    func buy(_ plan: PlusStatus.Plan) async -> Outcome {
+    func buy(_ plan: PlusStatus.Plan) async -> BuyOutcome {
         guard let product = products[plan] else { return .notCharged }
         do {
             var result = try await product.purchase()
@@ -76,11 +75,10 @@ final class Purchases {
         }
     }
 
-    /// True when a purchase was found.
-    func restore() async -> Bool {
+    func restore() async -> PlusStatus {
         try? await AppStore.sync()
         await refresh()
-        return status.plan != nil
+        return status
     }
 
     #if DEBUG

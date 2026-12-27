@@ -96,8 +96,14 @@ to hear it said or to find one they liked last week.
 `xcodegen generate`, then open `Duskword.xcodeproj`. There is no Mac here, so checks run on GitHub's Mac:
 change `ci/mac-run.txt` and push to main. Its first line picks the Macs (`26`, `27` or both), the second the steps
 (`all`, or any of `tests store old small big duo pad taps release`), and the third, if there is one, single tests.
-`ci/mac.sh` says what each step does. Macs are scarce, so run only what a change needs. The words, the schedule and the
-save file are tested on Linux on every push (`swift test`).
+`ci/mac.sh` says what each step does. Macs are scarce, so run only what a change needs. The words, the schedule, the save
+file, what Apple's answers about a plan mean and what the screens say are tested on Linux on every push (`swift test`).
+
+Do the tests notice a mistake? Two scripts make mistakes on purpose, one at a time, and list the ones that no test noticed:
+
+- `python3 ci/break_lines.py` changes every line of the rules in small ways. Needs Swift but no Mac, and takes about an hour.
+- `ci/breaks.py`, the step `breaks`, does the same for a list of lines in the screens and in what is asked of Apple. A new
+  condition, number, save or message in a screen gets a line there.
 
 Results land on the `check-results-26` and `check-results-27` branches, which are public like the rest of this repo.
 

@@ -23,21 +23,15 @@ struct TopicsScreen: View {
     @State private var picked: Set<Topic>?
 
     private var on: Set<Topic> { picked ?? model.topics }
-    private var note: LocalizedStringResource {
-        if !model.isPlus { return "Tap a topic to see 3 of its words first." }
-        return on.isEmpty ? "With no topic picked, the other 3 words come from all of them."
-            : "Your level word still comes every morning. The other 3 come from these topics."
-    }
-
     var body: some View {
         Page(title: "Topics") {
             VStack(alignment: .leading, spacing: 20) {
-                Heading(model.isPlus ? "Pick your topics" : "Choose what your\nwords are about", size: 31)
-                grid(Topic.monthly.reversed() + Topic.lasting)
+                Heading(model.topicsHeading, size: 31)
+                grid(Topic.onShow)
             }
             .padding(.horizontal, 28).padding(.vertical, 12)
         } bottom: {
-            Text(note).font(.sora(15.5)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+            Text(model.topicsNote(picked: on)).font(.sora(15.5)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 10)
             if model.isPlus {
                 Button("Done") { save(); dismiss() }.buttonStyle(PillButton())
@@ -61,15 +55,6 @@ struct TopicsScreen: View {
         picked = nil
     }
 
-    private func label(_ topic: Topic, isNew: Bool) -> Text {
-        switch (isNew, model.isPlus) {
-        case (false, true): Text(topic.name)
-        case (true, true): Text("\(topic.name), new")
-        case (false, false): Text("\(topic.name), comes with Plus")
-        case (true, false): Text("\(topic.name), new, comes with Plus")
-        }
-    }
-
     private func tile(_ topic: Topic) -> some View {
         let isOn = model.isPlus && on.contains(topic), isNew = topic == model.newestTopic
         return Button {
@@ -91,23 +76,21 @@ struct TopicsScreen: View {
                 .overlay { RoundedRectangle(cornerRadius: 24).strokeBorder(.white.opacity(isOn ? 1 : 0.28), lineWidth: isOn ? 3 : 1) }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(label(topic, isNew: isNew))
+        .accessibilityLabel(Text(model.tileLabel(topic)))
         .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
     }
 }
 
-/// Three real words from a topic, before any talk of paying.
 struct TopicScreen: View {
     let topic: Topic
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        let words = model.words.topics[topic] ?? []
         Page(glow: topic.glow) {
             VStack(alignment: .leading, spacing: 28) {
                 BigWord(text: topic.name, size: 72).padding(.leading, 8).accessibilityAddTraits(.isHeader)
                 VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array(words.prefix(3).enumerated()), id: \.element) { index, word in
+                    ForEach(Array(model.samples(of: topic).enumerated()), id: \.element) { index, word in
                         if index > 0 { Rectangle().fill(.white.opacity(0.28)).frame(height: 1) }
                         VStack(alignment: .leading, spacing: 6) {
                             BigWord(text: word.text, size: 32, weight: .light)
@@ -122,7 +105,7 @@ struct TopicScreen: View {
             }
             .padding(.horizontal, 20).padding(.vertical, 12)
         } bottom: {
-            Text("\(words.count) \(topic.inSentence) words come with Plus.").font(.sora(16, .semibold))
+            Text(model.promise(of: topic)).font(.sora(16, .semibold))
                 .frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 12)
             Button("See Plus") { model.showsPaywall = true }.buttonStyle(PillButton())
         }

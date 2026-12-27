@@ -123,17 +123,9 @@ struct PlusScreen: View {
         }
     }
 
-    private var subscribe: LocalizedStringResource {
-        guard let price = shop.prices[plan] else { return "Subscribe" }
-        return plan == .monthly ? "Subscribe for \(price) a month" : "Subscribe for \(price) a year"
-    }
-
-    private var terms: LocalizedStringResource {
-        if shop.shelf != .ready { return "Your free word a day carries on either way." }
-        let price = shop.prices[plan] ?? ""
-        return plan == .monthly ? "\(price) charged today. Renews every month at \(price) until you cancel, any time, in Settings."
-            : "\(price) charged today. Renews every year at \(price) until you cancel, any time, in Settings."
-    }
+    /// The prices as Apple writes them, once they are all there.
+    private var subscribe: LocalizedStringResource { plan.button(price: shop.prices[plan]) }
+    private var terms: LocalizedStringResource { plan.terms(price: shop.shelf == .ready ? shop.prices[plan] : nil) }
 
     private var notCharged: some View {
         ZStack {
@@ -155,13 +147,10 @@ struct PlusScreen: View {
         guard !isBusy else { return }
         isBusy = true
         Task {
-            switch await shop.buy(plan) {
-            case .bought: finish()
-            case .cancelled: break
-            case .waiting: message = "This is waiting for approval. Plus turns on by itself as soon as it’s approved."
-            case .notCharged: showsNotCharged = true
-            case .unconfirmed: message = "Apple couldn’t confirm this purchase, so Plus is not on yet. Tap Restore in a minute."
-            }
+            let outcome = await shop.buy(plan)
+            if outcome == .bought { finish() }
+            showsNotCharged = outcome == .notCharged
+            message = outcome.message
             isBusy = false
         }
     }
@@ -170,7 +159,8 @@ struct PlusScreen: View {
         guard !isBusy else { return }
         isBusy = true
         Task {
-            if await shop.restore() { finish() } else { message = "No purchase was found for this Apple Account." }
+            let status = await shop.restore()
+            if status.isOn { finish() } else { message = status.restoreAnswer }
             isBusy = false
         }
     }
@@ -241,27 +231,16 @@ struct PlusStatusScreen: View {
     @Environment(AppModel.self) private var model
     @State private var managesPlan = false
 
-    private var about: LocalizedStringResource? {
-        model.isPlus ? model.purchases.status.sentence : "You are back to one free word a day. Your topics and past words are saved if you return."
-    }
-
-    private var parts: [String] {
-        [String(localized: "New words at 7 AM, 11 AM, 3 PM and 7 PM"), String(localized: "\(Topic.allCases.count) topics to pick from"),
-         String(localized: "A new topic in every monthly update"), String(localized: "Every past word, kept")]
-    }
-
     var body: some View {
         Page(title: "Plus") {
             VStack(alignment: .leading, spacing: 20) {
-                // The plan can run out while this page is open.
-                Heading(model.isPlus ? "Plus is on" : "Plus has ended")
-                if let about { Text(about).font(.sora(17)).lineSpacing(4).fixedSize(horizontal: false, vertical: true) }
+                Heading(model.plusHeading)
+                if let about = model.plusSentence() { Text(about).font(.sora(17)).lineSpacing(4).fixedSize(horizontal: false, vertical: true) }
                 VStack(alignment: .leading, spacing: 14) {
-                    ForEach(parts, id: \.self) { line in
+                    ForEach(PlusStatus.parts, id: \.self) { line in
                         HStack(alignment: .firstTextBaseline, spacing: 12) {
                             Image(systemName: "checkmark").font(.system(size: 15, weight: .bold)).accessibilityHidden(true)
-                            // "3 PM" stays on one line.
-                            Text(line.replacingOccurrences(of: " AM", with: "\u{A0}AM").replacingOccurrences(of: " PM", with: "\u{A0}PM")).font(.sora(17)).fixedSize(horizontal: false, vertical: true)
+                            Text(line).font(.sora(17)).fixedSize(horizontal: false, vertical: true)
                         }
                     }
                 }

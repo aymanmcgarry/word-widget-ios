@@ -1,6 +1,8 @@
+import Foundation
 import Observation
-import SwiftUI
+#if canImport(WidgetKit)
 import WidgetKit
+#endif
 
 enum Route: Hashable {
     case level, firstWord, lockGuide, homeGuide, past, word(Diary.Entry), settings, evening, favorites, favorite(Word), topics, topic(Topic), help, about, licenses, privacy, plusStatus
@@ -180,7 +182,7 @@ final class AppModel {
     }
 
     private func apply(_ status: PlusStatus) {
-        let had = store.defaults.bool(forKey: "hadPlus"), has = status.plan != nil
+        let had = store.defaults.bool(forKey: "hadPlus"), has = status.isOn
         if had != has { store.defaults.set(has, forKey: "hadPlus") }
         if had && !has {
             showsPlusEnded = true

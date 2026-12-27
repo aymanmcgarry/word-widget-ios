@@ -137,6 +137,70 @@ final class BuyingTests: AppCase {
         keep("again-\(plan)")
     }
 
+    /// Restore answers for what is there now: nothing bought, a plan that is on, a plan that has ended.
+    func testRestoreSaysWhatItFound() throws {
+        let nothing = "No purchase was found for this Apple Account."
+        setUpApp()
+        tap("Settings")
+        tap("Restore purchase")
+        reads(nothing)
+        tap("OK")
+        tap("Plus")
+        seesPrices()
+        tap("Restore")
+        reads(nothing)
+        tap("OK")
+        tap("subscribe")
+        sees("Pick your topics")
+        tap("Done")
+        row("Words a day", says: "4")
+        tap("Restore purchase")
+        reads("Plus is on.")
+        keep("restore-on")
+        tap("OK")
+        try store.expireSubscription(productIdentifier: "duskword.plus.monthly")
+        sleep(2)
+        reopen()
+        tap("Got it")
+        tap("Settings")
+        row("Plus", says: "See what it adds")
+        tap("Restore purchase")
+        reads(nothing)
+        keep("restore-ended")
+    }
+
+    /// Back, Done or closing the app: the topics picked are kept, also the next time the app opens.
+    func testTopicsAreKeptHoweverSomebodyLeaves() {
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        seesPrices()
+        tap("subscribe")
+        sees("Pick your topics")
+        XCTAssertEqual(picked(), ["Work", "Food", "Nature"])
+
+        func check(_ topics: Set<String>, _ way: String) {
+            row("Topics", says: "\(topics.count) on")
+            reopen()
+            tap("Settings")
+            row("Topics", says: "\(topics.count) on")
+            tap("Topics")
+            XCTAssertEqual(picked(), topics, way)
+        }
+        tap("Arts")
+        back()
+        check(["Work", "Food", "Nature", "Arts"], "left with Back")
+        tap("Exams")
+        tap("Work")
+        tap("People")
+        tap("Done")
+        check(["Food", "Nature", "Arts", "Exams", "People"], "left with Done")
+        tap("Food")
+        reopen()
+        tap("Settings")
+        check(["Nature", "Arts", "Exams", "People"], "closed the app")
+    }
+
     /// Leaving the app before tapping Done keeps the topics picked so far.
     func testTopicsSurviveClosingTheApp() {
         setUpApp()

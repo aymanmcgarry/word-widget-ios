@@ -21,7 +21,7 @@ struct TodayScreen: View {
             .task(id: Speaker.shared.finished) { await askForRating() }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Text(entry.at.longDay).font(.sora(15, .semibold)).fixedSize()
+                    Text(entry.at.longDay()).font(.sora(15, .semibold)).fixedSize()
                 }
                 .plain()
                 ToolbarItemGroup(placement: .topBarTrailing) {
@@ -55,7 +55,7 @@ struct TodayScreen: View {
     private func new(_ topic: Topic) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("New topic: \(topic.name)").font(.sora(19, .bold))
-            Text("\(model.words.topics[topic]?.count ?? 0) new words. Add it to your topics?")
+            Text(model.news(of: topic))
                 .font(.sora(15.5)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
             SideBySide {
                 Button("Add it") { withAnimation { model.choose(topics: model.topics.union([topic])); model.sawNewTopic() } }
@@ -103,7 +103,7 @@ struct PastWordScreen: View {
 
     var body: some View {
         if let word = model.word(entry) {
-            Page(glow: .mood(word.mood), title: "\(entry.at.longDay)") { WordBody(word: word) }
+            Page(glow: .mood(word.mood), title: "\(entry.at.longDay())") { WordBody(word: word) }
         }
     }
 }
@@ -160,11 +160,9 @@ struct PastScreen: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        let history = model.history
-        let busyDays = Set(Dictionary(grouping: history, by: \.at.day).filter { $0.value.count > 1 }.keys)
         Page(title: "Past words") {
             LazyVStack(spacing: 0) {
-                ForEach(history, id: \.self) { row($0, isBusyDay: busyDays.contains($0.at.day)) }
+                ForEach(model.pastRows(), id: \.self) { row($0) }
             }
             .padding(.top, 8)
         } bottom: {
@@ -184,9 +182,9 @@ struct PastScreen: View {
         }
     }
 
-    private func row(_ entry: Diary.Entry, isBusyDay: Bool) -> some View {
-        Button { model.go(to: .word(entry)) } label: {
-            GlowRow(word: model.word(entry), note: entry.when(today: Moment(Clock.now).day, isBusyDay: isBusyDay))
+    private func row(_ row: AppModel.PastRow) -> some View {
+        Button { model.go(to: .word(row.entry)) } label: {
+            GlowRow(word: model.word(row.entry), note: row.when)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
