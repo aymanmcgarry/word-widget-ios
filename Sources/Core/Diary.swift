@@ -155,7 +155,6 @@ struct Diary: Codable, Equatable, Sendable {
     /// `start` is when the paid time began. If it follows straight on from the old end date, the plan
     /// simply renewed. Otherwise the days up to now were shown under the old end date.
     mutating func setPlus(from start: Date?, to end: Date?, at date: Date, in zone: TimeZone = .current, words: WordList) {
-        guard end != plusEnds else { return catchUp(to: date, in: zone, words: words) }
         let renewed = plusEnds.map { old in start.map { $0 <= old.addingTimeInterval(3600) } ?? false } ?? false
         if !renewed { catchUp(to: date, in: zone, words: words) }
         plusEnds = end

@@ -209,6 +209,133 @@ final class DiaryTests: XCTestCase {
         XCTAssertEqual(store.load(), diary)
     }
 
+    // MARK: To the minute
+
+    func testAWordCountsFromItsOwnMinute() {
+        var diary = diary()
+        diary.setPlus(from: at(101, 6), to: at(102, 11), at: at(101, 6), in: zone, words: words)
+        diary.catchUp(to: at(110), in: zone, words: words)
+        XCTAssertEqual(diary.past.filter { $0.at.day == 101 }.map(\.at.minute), [0, 660, 900, 1140])
+        XCTAssertEqual(diary.past.filter { $0.at.day == 102 }.map(\.at.minute), [420], "Plus is over at 11, so 11 has none")
+        XCTAssertTrue(diary.isPlus(at: at(102, 10, 59)))
+        XCTAssertFalse(diary.isPlus(at: at(102, 11)))
+        XCTAssertEqual(diary.history(at: at(101, 11), in: zone).first?.at.minute, 660)
+        XCTAssertEqual(diary.history(at: at(101, 10, 59), in: zone).first?.at.minute, 0)
+
+        let eleven = diary.past.first { $0.at.minute == 660 }!.word
+        diary.toggleFavorite(eleven)
+        func rows(_ hour: Int, _ minute: Int) -> [String] {
+            Array(diary.table(columns: ["Date"], at: at(101, hour, minute), in: zone, words: words).components(separatedBy: "\r\n").dropFirst().dropLast())
+        }
+        XCTAssertEqual(rows(11, 0).count, 3)
+        XCTAssertTrue(rows(11, 0)[2].hasPrefix("\"2001-04-12\",\"11:00\",\"\(eleven)\",") && rows(11, 0)[2].hasSuffix(",\"♥\""), rows(11, 0)[2])
+        XCTAssertTrue(rows(11, 0)[1].hasPrefix("\"2001-04-12\",\"00:00\",") && rows(11, 0)[1].hasSuffix(",\"\""), rows(11, 0)[1])
+        XCTAssertTrue(rows(10, 59)[2].hasPrefix("\"\",\"\",\"\(eleven)\","), "a favorite that isn't in the list comes at the end")
+        diary.catchUp(to: at(111), in: zone, words: words)
+        XCTAssertEqual(Set(diary.table(columns: [], at: at(102, 8), in: zone, words: words).components(separatedBy: "\r\n").compactMap { $0.split(separator: ",").dropFirst().first }),
+                       ["\"00:00\"", "\"07:00\"", "\"11:00\"", "\"15:00\"", "\"19:00\""])
+    }
+
+    /// Before the first word's time, that word shows already.
+    func testTheFirstWordShowsBeforeItsTime() {
+        let entries = [7, 11].map { Diary.Entry(at: Moment(day: 100, minute: $0 * 60), slot: 0, word: "at \($0)") }
+        XCTAssertEqual([6, 7, 10, 11].map { Diary.showing(entries, at: Moment(day: 100, minute: $0 * 60))?.word }, ["at 7", "at 7", "at 7", "at 11"])
+    }
+
+    /// The app was closed while the plan ended. If the new time follows within the hour it simply went on, otherwise there was a gap.
+    func testAPlanWentOnOnlyWhenItFollowsWithinTheHour() {
+        func wordsOfTheLastDay(from start: Date?) -> Int {
+            var diary = diary()
+            diary.setPlus(from: at(100), to: at(103, 10, 30), at: at(100), in: zone, words: words)
+            diary.setPlus(from: start, to: at(130), at: at(104, 10), in: zone, words: words)
+            return diary.past.filter { $0.at.day == 103 }.count
+        }
+        XCTAssertEqual(wordsOfTheLastDay(from: at(103, 10, 30)), 4)
+        XCTAssertEqual(wordsOfTheLastDay(from: at(103, 11, 30)), 4)
+        XCTAssertEqual(wordsOfTheLastDay(from: at(103, 11, 30).addingTimeInterval(1)), 1)
+        XCTAssertEqual(wordsOfTheLastDay(from: nil), 1)
+    }
+
+    // MARK: Lists that change
+
+    private func word(_ text: String, meaning: String = "") -> Word { Word(text: text, part: .noun, say: "", meaning: meaning, example: "", mood: "A") }
+
+    /// An update can put new words in front. What somebody has seen today stays, unless they choose something else.
+    func testAnUpdateDoesNotChangeTodaysWords() {
+        let before = WordList(levels: [.sharp: ["a", "b", "c"].map { word($0) }, .rare: [word("r")]], topics: [.food: [word("f")], .arts: [word("x"), word("y")]])
+        let after = WordList(levels: [.sharp: ["new", "a", "b", "c"].map { word($0) }, .rare: [word("r")]], topics: [.food: [word("f")], .arts: [word("x"), word("y")]])
+        var diary = Diary(level: .sharp)
+        diary.setTopics([.food], at: at(100), in: zone, words: before)
+        diary.setPlus(from: at(100, 6), to: at(200), at: at(100, 20), in: zone, words: before)
+        let today = diary.past.map(\.word)
+        XCTAssertEqual(today, ["a", "f", "x", "y"], "food has one word only, so the others come from elsewhere")
+        diary.setLevel(.sharp, at: at(100, 20), in: zone, words: after)
+        diary.setTopics([.food], at: at(100, 20), in: zone, words: after)
+        XCTAssertEqual(diary.past.map(\.word), today)
+        diary.setTopics([.arts], at: at(100, 20), in: zone, words: after)
+        XCTAssertEqual(diary.past.first?.word, "a", "topics don't touch the level word")
+    }
+
+    /// An extra word that came from a level has no topic. It goes when somebody picks other topics.
+    func testAnExtraWordWithoutATopicMakesRoomForOneWithIt() {
+        let words = WordList(levels: [.sharp: ["a", "b", "c", "d", "e"].map { word($0) }], topics: [.food: ["f", "g", "h"].map { word($0) }])
+        var diary = Diary(level: .sharp)
+        diary.setPlus(from: at(100, 6), to: at(200), at: at(100, 20), in: zone, words: words)
+        diary.catchUp(to: at(101, 20), in: zone, words: words)
+        let plain = diary.past.filter { $0.at.day == 101 && $0.slot > 0 }
+        XCTAssertEqual(plain.map(\.topic), [nil, nil, nil], "food ran out yesterday")
+        let more = WordList(levels: words.levels, topics: [.food: words.topics[.food]!, .arts: ["x", "y", "z"].map { word($0) }])
+        diary.setTopics([.work, .food, .nature], at: at(101, 20), in: zone, words: more)
+        XCTAssertEqual(diary.past.suffix(3).map(\.topic), [nil, nil, nil], "nothing was changed")
+        diary.setTopics([.arts], at: at(101, 20), in: zone, words: more)
+        XCTAssertEqual(diary.past.suffix(3).map(\.word), ["x", "y", "z"])
+    }
+
+    /// Every word comes back once all have been used, in the same order, whether the app is opened every day or once a month.
+    func testSmallListsGoRoundAndRound() {
+        let words = WordList(levels: [.sharp: ["a", "b", "c"].map { word($0) }], topics: [.work: ["d", "e"].map { word($0) }, .food: [word("f")]])
+        for plus in [false, true] {
+            var daily = Diary(level: .sharp)
+            daily.catchUp(to: at(100), in: zone, words: words)
+            if plus { daily.setPlus(from: at(100, 9), to: at(900), at: at(100, 9), in: zone, words: words) }
+            var rare = daily
+            for day in 101...130 { daily.catchUp(to: at(day, 22), in: zone, words: words) }
+            for day in [103, 117, 130] { rare.catchUp(to: at(day, 22), in: zone, words: words) }
+            XCTAssertEqual(rare.past, daily.past)
+            let all = daily.past.map(\.word)
+            if !plus { XCTAssertEqual(Array(all.prefix(14)), ["a", "b", "c", "d", "e", "f", "a", "b", "c", "d", "e", "f", "a", "b"]) }
+            for round in 0..<all.count / 6 { XCTAssertEqual(Set(all[(round * 6)..<(round * 6 + 6)]), ["a", "b", "c", "d", "e", "f"], "round \(round), Plus \(plus)") }
+        }
+    }
+
+    func testNoWordsMeansNothingToShow() {
+        var diary = Diary(level: .sharp)
+        diary.catchUp(to: at(100), in: zone, words: WordList(levels: [:], topics: [:]))
+        XCTAssertEqual(diary.past, [])
+    }
+
+    /// Three a day, and the next day goes on where this one stopped.
+    func testTopicsTakeTurns() {
+        func topics(_ picked: Set<Topic>) -> [[Topic?]] {
+            var diary = diary()
+            diary.setTopics(picked, at: at(100), in: zone, words: words)
+            diary.setPlus(from: at(100, 6), to: at(200), at: at(100, 20), in: zone, words: words)
+            diary.catchUp(to: at(102, 20), in: zone, words: words)
+            return [101, 102].map { day in diary.past.filter { $0.at.day == day && $0.slot > 0 }.map(\.topic) }
+        }
+        XCTAssertEqual(topics([.work, .food, .nature]), [[.work, .food, .nature], [.work, .food, .nature]])
+        XCTAssertEqual(topics([.work, .people, .food, .nature]), [[.nature, .work, .people], [.food, .nature, .work]])
+        XCTAssertEqual(topics([.arts]), [[.arts, .arts, .arts], [.arts, .arts, .arts]])
+    }
+
+    /// A quote inside a meaning must not break the table apart.
+    func testQuotesInTheTable() {
+        let words = WordList(levels: [.sharp: [word("a", meaning: "Said \"so\", twice.")]], topics: [:])
+        var diary = Diary(level: .sharp)
+        diary.catchUp(to: at(100), in: zone, words: words)
+        XCTAssertTrue(diary.table(columns: ["Date"], at: at(100), in: zone, words: words).contains(",\"a\",\"Said \"\"so\"\", twice.\",\"\","))
+    }
+
     func testWidgetTimes() {
         let now = Date(), moment = Moment(now)
         var diary = Diary(level: .sharp)
@@ -227,6 +354,8 @@ final class DiaryTests: XCTestCase {
         XCTAssertEqual(times.map(\.asks), [false, true, false, true, false])
         XCTAssertEqual(times.compactMap(\.word?.text), ["luminous", "luminous", "ebullient", "ebullient", "lofty"], "it asks about the word of that day")
         XCTAssertEqual(WordTime.list(diary(), from: at(100, 22), days: 0, in: zone, words: words).map(\.asks), [true])
+        XCTAssertEqual(WordTime.list(diary(), from: at(100, 20), days: 1, in: zone, words: words).map(\.date), [at(100, 20), at(101, 0), at(101, 20)], "to the last minute")
+        XCTAssertFalse(WordTime(date: at(100), word: words.word("luminous")).asks, "the picture in the list of widgets has the meaning")
         XCTAssertFalse(WordTime.list(diary(), from: at(100), days: 14, asks: false, in: zone, words: words).contains(where: \.asks))
     }
 

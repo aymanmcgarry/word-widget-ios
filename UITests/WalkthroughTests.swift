@@ -48,7 +48,7 @@ class AppCase: XCTestCase {
     func picked() -> Set<String> {
         let names = ["Work", "People", "Feelings", "Debate", "Food", "Nature", "Arts", "Exams"]
         XCTAssertTrue(app.buttons["Work"].firstMatch.waitForExistence(timeout: 10))
-        return Set(names.filter { app.buttons[$0].firstMatch.isSelected })
+        return Set(names.filter { app.buttons.matching(NSPredicate(format: "label IN %@", [$0, "\($0), new"])).firstMatch.isSelected })
     }
 
     func keep(_ name: String) {

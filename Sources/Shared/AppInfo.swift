@@ -20,7 +20,7 @@ enum AppInfo {
 
     static func entry(for link: URL, in past: [Diary.Entry]) -> Diary.Entry? {
         let numbers = link.pathComponents.compactMap(Int.init)
-        guard link.scheme == scheme, numbers.count == 2 else { return nil }
+        guard numbers.count == 2 else { return nil }
         return past.last { $0.at.day == numbers[0] && $0.slot == numbers[1] }
     }
 }

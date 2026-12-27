@@ -27,12 +27,12 @@ final class AppModel {
         didSet { if showsPaywall { sawPrices() } }
     }
     /// The prices have been on screen, so they never come up by themselves again.
-    private var hasSeenPrices = false
+    private var hasSeenPrices: Bool
     /// True once the prices have been up since the app was started.
     private var hadPricesUp = false
     /// The day Apple's rating request was last asked for.
     private var ratingDay: Int?
-    private(set) var showsPlusEnded = false
+    private(set) var showsPlusEnded: Bool
     /// The widgets hide the meaning in the evening and ask for it.
     var asksInTheEvening: Bool {
         didSet {
@@ -159,12 +159,17 @@ final class AppModel {
     /// Waits for each new word while the app is open.
     func keepUp() async {
         while !Task.isCancelled {
-            guard let diary, let current else { try? await Task.sleep(for: .seconds(1)); continue }
-            let ahead = diary.entries(through: Clock.now.addingTimeInterval(2 * 86_400), words: words)
-            let wait = ahead.first { $0.at > Moment(Clock.now) && $0 != current }.map { $0.at.date().timeIntervalSince(Clock.now) } ?? 3600
-            try? await Task.sleep(for: .seconds(min(max(wait, 0) + 1, 600)))
+            try? await Task.sleep(for: .seconds(secondsToNextLook))
             catchUp()
         }
+    }
+
+    /// One second after the next word is due, and at least every ten minutes, in case the clock is changed.
+    var secondsToNextLook: Double {
+        guard let diary else { return 1 }
+        let now = Clock.now
+        let next = diary.entries(through: now.addingTimeInterval(3600), words: words).first { $0.at > Moment(now) }
+        return min(next?.at.date().timeIntervalSince(now) ?? 600, 600) + 1
     }
 
     /// A tap on a widget. It opens the word the widget was showing, and it also means the widget has been added, so setup is over.

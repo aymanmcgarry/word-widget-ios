@@ -133,7 +133,7 @@ extension AppModel {
 
 extension Topic {
     /// The newest one first.
-    static var onShow: [Topic] { monthly.reversed() + lasting }
+    static func onShow(monthly: [Topic] = Topic.monthly) -> [Topic] { monthly.reversed() + lasting }
 }
 
 extension AppModel {

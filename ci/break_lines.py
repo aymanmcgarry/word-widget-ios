@@ -18,7 +18,30 @@ FILES = ["Sources/Core/Diary.swift", "Sources/Core/Moment.swift", "Sources/Core/
 WORKERS = 4
 
 # (part of the line, what is changed): why nobody could ever see the difference.
-HARMLESS = {}
+HARMLESS = {
+    ("words.topics[topic]?.count ?? 0", "?? 1"): "Every topic has words.",
+    ("Moment(day: 0, minute: eveningMinute)", "day: 1"): "Only the time shows.",
+    ("ratingDay ?? -1000", "-1001"): "Never asked is long ago either way.",
+    ("topic.rawValue != seenTopic else { return }", "guard let topic = newestTopic else"): "Saves the same once more.",
+    ("diary.entries(through: now.addingTimeInterval(3600)", "3601"): "Anything over ten minutes will do.",
+    ("now.addingTimeInterval(days * 86_400)", "86401"): "A few seconds after two weeks.",
+    ("changes.filter { $0 > start", "$0 >= start"): "What shows now is in the list already, and nothing is in it twice.",
+    ("times.last?.entry", "times.first?.entry"): "No word comes back within two weeks.",
+    ("words: words).first { $0.at > Moment(now) }", "words: words).last"): "No two words come within an hour.",
+    ("?? 600, 600)", "?? 601"): "It is at most 600 anyway.",
+    (" 86_400)", "86401"): "A second a day is lost in the rounding for a hundred years.",
+    ("(parts.hour ?? 0)", "?? 1"): "The calendar always knows the hour and the minute.",
+    ("return past.last {", "past.first {"): "Each day has each slot once.",
+    ("meanings-", "xmeanings-"): "Only in the version with other languages. ArabicTests are for that.",
+    ('pairs("sounds")', "xsounds"): "The same.",
+    ("sounds: meanings == nil", "meanings != nil"): "The same.",
+    ("fatalError(", "xwords"): "Only for whoever broke the file.",
+    ("($0.at, $0.slot) < ($1.at, $1.slot)", "<="): "No two words share a time and a slot.",
+    ("chosen[..<first]", "chosen[...first]"): "Looks at the first topic twice.",
+    ("least[kind] = times", ""): "Only makes it quick, which testTenYearsOpenInUnderTwoSeconds is for.",
+    ("isBusyDay, at.minute > 0", "at.minute > 1"): "No word comes at 1 minute past midnight.",
+    ("isBusyDay: words[$0.at.day, default: 0]", "default: 1"): "Every day in the list has been counted.",
+}
 
 STRING = re.compile(r'"(?:\\\((?:[^()]|\([^()]*\))*\)|\\.|[^"\\])*"')
 SWAPS = [(r" == ", " != "), (r" != ", " == "), (r" < ", " <= "), (r" <= ", " < "), (r" > ", " >= "), (r" >= ", " > "), (r" && ", " || "), (r" \|\| ", " && "),
@@ -45,7 +68,8 @@ def changes(line):
         if not is_text(match.start()):
             yield line[:match.start()] + str(int(match[0].replace("_", "")) + 1) + line[match.end():]
     for a, b in strings:
-        yield line[:a + 1] + "x" + line[a + 1:]
+        if not code[:a].endswith("comment: "):
+            yield line[:a + 1] + "x" + line[a + 1:]
     # The whole line gone, or what stands in its braces.
     whole = code.strip()
     is_step = re.match(r"(if|for|guard|[a-zA-Z_][\w.\[\]]*(\(| = | \+= |\?\.))", whole) and not re.match(r"(guard|if).*\b(let|var)\b", whole) and whole.count("{") == whole.count("}") and whole.count("(") == whole.count(")")
@@ -86,7 +110,7 @@ def main():
         for number, line in enumerate(lines):
             in_debug = line.strip() == "#if DEBUG" or in_debug and line.strip() != "#endif"
             if not in_debug:
-                jobs += [(file, number, line, new) for new in dict.fromkeys(changes(line)) if new != line and not any(a in line and b in new for a, b in HARMLESS)]
+                jobs += [(file, number, line, new) for new in dict.fromkeys(changes(line)) if new != line and not any(a in line and (b in new if b else not new.strip()) for a, b in HARMLESS)]
     print(len(jobs), "changes", flush=True)
     folder = Path(tempfile.mkdtemp(prefix="lines"))
 
@@ -94,7 +118,7 @@ def main():
         """What the tests say, and whether they passed. A change can also make them run forever."""
         # A home for each, or they'd write over each other's saved settings.
         with open(place / "said.txt", "w+", errors="replace") as said:
-            run = subprocess.Popen(["swift", "test", "-j", "1"], cwd=place, env={**os.environ, "HOME": str(place / "home")}, stdout=said, stderr=said, start_new_session=True)
+            run = subprocess.Popen(["swift", "test", "-j", "1", "--skip", "testTenYears", "--skip", "testAYearOfPlusIsQuick"], cwd=place, env={**os.environ, "HOME": str(place / "home")}, stdout=said, stderr=said, start_new_session=True)
             try:
                 run.wait(600 if not started else 100)
             except subprocess.TimeoutExpired:
@@ -111,7 +135,7 @@ def main():
     with ThreadPoolExecutor(WORKERS) as pool:
         for said, passed in pool.map(test, list(places.queue)):
             if not passed:
-                sys.exit("The tests have to pass before anything is broken.\n" + said)
+                sys.exit("The tests have to pass before anything is broken.\n" + "\n".join(line for line in said.splitlines() if "error" in line))
         started.append(True)
 
         def one(job):

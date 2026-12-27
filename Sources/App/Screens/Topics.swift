@@ -27,7 +27,7 @@ struct TopicsScreen: View {
         Page(title: "Topics") {
             VStack(alignment: .leading, spacing: 20) {
                 Heading(model.topicsHeading, size: 31)
-                grid(Topic.onShow)
+                grid(Topic.onShow())
             }
             .padding(.horizontal, 28).padding(.vertical, 12)
         } bottom: {

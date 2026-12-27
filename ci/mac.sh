@@ -1,7 +1,7 @@
 #!/bin/bash
 # Everything the robots check, on one Mac: `bash ci/mac.sh 26` or `bash ci/mac.sh 27`.
 # The second line of ci/mac-run.txt picks the steps ("all" for every one but "arabic", "lock" and "shop"), the third, if there is one, single tests,
-# and the fourth which of the breaks, such as "1-45".
+# and the fourth which of the breaks on which Mac, such as "26:46-87 27:1-45".
 set -uo pipefail
 MAC=$1
 STEPS=$(sed -n 2p ci/mac-run.txt)
@@ -157,7 +157,7 @@ fi
 
 # Do the tests notice? Breaks one line at a time and expects a test to fail. Only when asked for by name.
 if named breaks && phone breaks "iPhone 17" $NOW; then
-  python3 ci/breaks.py "$ID" $(sed -n 4p ci/mac-run.txt) || FAILED+=("a broken line that no test noticed")
+  python3 ci/breaks.py "$ID" $(sed -n 4p ci/mac-run.txt | grep -oE "$MAC:[0-9-]+" | cut -d: -f2) || FAILED+=("a broken line that no test noticed")
   git checkout -q Sources
   done_with
 fi

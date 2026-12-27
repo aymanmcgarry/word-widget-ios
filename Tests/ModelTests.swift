@@ -180,6 +180,23 @@ final class ModelTests: XCTestCase {
 
     static let wordsFile = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Resources/words.json")
 
+    func testNamesAndAddresses() async {
+        XCTAssertEqual([Word.Part.adjective, .noun, .verb, .adverb].map(\.name), ["adjective", "noun", "verb", "adverb"])
+        XCTAssertEqual(Level.allCases.map(\.name), ["Familiar", "Sharp", "Rare"])
+        XCTAssertEqual(Level.allCases.map(\.about), ["Words you half know", "Words worth using more", "Words few people use"])
+        XCTAssertEqual(Topic.lasting.map(\.name), ["Work", "People", "Feelings", "Debate", "Food", "Nature", "Arts", "Exams"])
+        XCTAssertEqual(AppInfo.name, "Duskword")
+        XCTAssertEqual(AppInfo.group, "group.app.duskword", "a new name would lose what everybody has saved")
+        XCTAssertEqual([AppInfo.terms, AppInfo.privacy, AppInfo.support].map(\.absoluteString),
+                       ["https://jobcatcherapp.com/terms", "https://jobcatcherapp.com/privacy/duskword", "https://jobcatcherapp.com/support/duskword"])
+        XCTAssertEqual([AppInfo.reportMistake, AppInfo.feedback].map(\.absoluteString),
+                       ["mailto:inquiries@jobcatcherapp.com?subject=Mistake%20in%20a%20Duskword%20word", "mailto:inquiries@jobcatcherapp.com?subject=Duskword%20feedback"])
+        let entries = [(9500, 0), (9501, 0), (9501, 1)].map { Diary.Entry(at: Moment(day: $0.0), slot: $0.1, word: "luminous") }
+        XCTAssertEqual(AppInfo.link(to: nil).absoluteString, "duskword://today")
+        XCTAssertEqual(entries.map { AppInfo.entry(for: AppInfo.link(to: $0), in: entries) }, entries)
+        for other in ["duskword://today", "duskword://word/9500", "duskword://word/9500/1", "duskword://word/9500/0/0"] { XCTAssertNil(AppInfo.entry(for: URL(string: other)!, in: entries), other) }
+    }
+
     func testTopicsSaysWhatIsFreeAndWhatIsNew() async {
         Clock.pinned = at(9538)
         let model = open()
@@ -190,7 +207,8 @@ final class ModelTests: XCTestCase {
         model.purchases.onChange(PlusStatus(plan: .monthly, start: at(9538), end: at(9564), renews: true))
         XCTAssertEqual(says([.food]), ["Pick your topics", "Your level word still comes every morning. The other 3 come from these topics.", "Arts, new", "Food"])
         XCTAssertEqual(says([])[1], "With no topic picked, the other 3 words come from all of them.")
-        XCTAssertEqual(Topic.onShow, Topic.monthly.reversed() + [.work, .people, .feelings, .debate, .food, .nature, .arts, .exams])
+        XCTAssertEqual(Topic.onShow(monthly: [.work, .food]).prefix(3), [.food, .work, .work], "the newest one first")
+        XCTAssertEqual(Topic.onShow(), Topic.monthly.reversed() + [.work, .people, .feelings, .debate, .food, .nature, .arts, .exams])
     }
 
     // MARK: Dates
@@ -205,6 +223,9 @@ final class ModelTests: XCTestCase {
         let rows = model.pastRows(in: us)
         XCTAssertEqual(rows.map { $0.when.replacingOccurrences(of: "\u{202F}", with: " ") }, ["Today, 11 AM", "Today", "Fri 12"], "the free word came at midnight, so it has no hour")
         XCTAssertEqual(rows.map(\.entry), model.history)
+        Clock.pinned = at(9540, 8)
+        model.catchUp()
+        XCTAssertEqual(model.pastRows(in: us).first?.when, "Today", "one word so far, so no hour")
         XCTAssertEqual(WordTime.evening(in: us).replacingOccurrences(of: "\u{202F}", with: " "), "8:00 PM")
         XCTAssertEqual(WordTime.evening(in: Locale(identifier: "de_DE")), "20:00")
         let entry = Diary.Entry(at: Moment(day: 9538, minute: 1140), slot: 3, word: "luminous")
@@ -257,6 +278,7 @@ final class ModelTests: XCTestCase {
 
         let again = open()
         XCTAssertFalse(again.isSettingUp)
+        XCTAssertFalse(again.isResuming)
         XCTAssertEqual(again.level, .rare)
         XCTAssertEqual(again.topics, [.arts, .exams])
         XCTAssertEqual(again.favorites.map(\.text), ["susurrus", "luminous"])
@@ -307,6 +329,152 @@ final class ModelTests: XCTestCase {
         XCTAssertEqual(again.path, [])
         XCTAssertEqual(again.current?.word, "susurrus")
     }
+
+    func testNothingIsClaimedBeforeTheFirstWord() async {
+        let model = open(), word = model.words.word("luminous")!
+        XCTAssertFalse(model.isPlus)
+        XCTAssertFalse(model.isFavorite(word))
+        XCTAssertFalse(model.mayOfferPlus)
+        XCTAssertFalse(model.mayAskForRating)
+        XCTAssertEqual(model.secondsToNextLook, 1)
+    }
+
+    /// Plus from another phone is there before the first word is.
+    func testSomebodyWhoOwnsPlusGetsItInSetup() async {
+        Clock.pinned = at(9538, 12)
+        let model = open()
+        model.purchases.pretend(PlusStatus(plan: .monthly, start: at(9500), end: at(9564), renews: true))
+        model.choose(level: .sharp)
+        XCTAssertTrue(model.isPlus)
+        XCTAssertEqual(model.history.count, 2, "the words of 7 and 11")
+        let free = open()
+        defaults.removePersistentDomain(forName: "model")
+        let other = open()
+        other.choose(level: .sharp)
+        XCTAssertFalse(other.isPlus)
+        XCTAssertTrue(free.isPlus)
+    }
+
+    /// The next look at the clock: a second after the next word, or in ten minutes.
+    func testTheAppWakesUpForTheNextWord() async {
+        Clock.pinned = at(9538, 8)
+        let model = open()
+        model.choose(level: .sharp)
+        func wait(_ hour: Int, _ minute: Int) -> Double {
+            Clock.pinned = Moment(day: 9539, minute: hour * 60 + minute).date()
+            model.catchUp()
+            return model.secondsToNextLook
+        }
+        XCTAssertEqual(wait(6, 55), 601, "free words only come at midnight")
+        XCTAssertEqual(wait(23, 58), 121)
+        Clock.pinned = at(9539, 6)
+        model.purchases.onChange(PlusStatus(plan: .monthly, start: at(9539, 6), end: at(9564), renews: true))
+        XCTAssertEqual([wait(6, 55), wait(7, 0), wait(10, 51), wait(10, 50), wait(10, 49), wait(18, 59), wait(19, 0)], [601, 601, 541, 601, 601, 61, 601])
+
+        Clock.pinned = at(9540, 11).addingTimeInterval(-0.1)
+        model.catchUp()
+        XCTAssertEqual(model.current?.at.minute, 420)
+        let task = Task { await model.keepUp() }
+        await Task.yield()
+        Clock.pinned = at(9540, 11)
+        for _ in 0..<50 where model.current?.at.minute == 420 { try? await Task.sleep(for: .milliseconds(100)) }
+        XCTAssertEqual(model.current?.at.minute, 660, "the word changes while somebody looks at it")
+        task.cancel()
+        await task.value
+    }
+
+    /// Links from elsewhere do nothing.
+    func testOnlyTheAppsOwnLinksOpenAWord() async throws {
+        Clock.pinned = at(9538)
+        let model = open()
+        model.choose(level: .sharp)
+        Clock.pinned = at(9539)
+        for (link, opens) in [("https://word/9538/0", false), ("duskword://word/9538/0", true)] {
+            model.showsPaywall = true
+            model.isSettingUp = true
+            model.open(try XCTUnwrap(URL(string: link)))
+            XCTAssertEqual([model.showsPaywall, model.isSettingUp, model.path.isEmpty], [!opens, !opens, !opens], link)
+        }
+    }
+
+    /// A save that can't be read is kept for a later version, until somebody deletes their words.
+    func testADamagedSaveIsPutAside() async {
+        let damaged = Data("not a diary".utf8)
+        defaults.set(damaged, forKey: "diary")
+        let model = open()
+        model.choose(level: .rare)
+        XCTAssertEqual(defaults.data(forKey: "diaryUnreadable"), damaged)
+        XCTAssertEqual(open().level, .rare)
+        model.deleteWords()
+        XCTAssertNil(defaults.data(forKey: "diaryUnreadable"))
+    }
+
+    #if DEBUG
+    /// The made-up history for pictures never reaches what is saved.
+    func testPretendingSavesNothing() async throws {
+        let mine = open()
+        mine.choose(level: .rare)
+        mine.finishSetup()
+        defaults.set(Data([1]), forKey: "diaryUnreadable")
+        let before = defaults.dictionaryRepresentation() as NSDictionary
+        let model = open()
+        model.newestTopic = .arts
+        model.pretend(Diary(level: .sharp), status: PlusStatus(plan: .monthly, start: at(9500), end: .distantFuture))
+        model.choose(topics: [.exams])
+        model.toggleFavorite(try XCTUnwrap(model.words.word("luminous")))
+        model.asksInTheEvening = false
+        model.showsPaywall = true
+        model.askedForRating()
+        model.sawNewTopic()
+        model.deleteWords()
+        XCTAssertEqual(defaults.dictionaryRepresentation() as NSDictionary, before)
+        model.pretend(nil)
+        model.choose(level: .sharp)
+        XCTAssertEqual(defaults.dictionaryRepresentation() as NSDictionary, before)
+        XCTAssertEqual(open().level, .rare)
+        #if !canImport(StoreKit)
+        await model.opened()
+        XCTAssertEqual(model.purchases.asked, [])
+        #endif
+    }
+    #endif
+
+    #if !canImport(WidgetKit)
+    /// The widgets draw themselves again when something changed that they show, and only then. iOS allows so many a day.
+    func testWidgetsHearAboutChanges() async {
+        Clock.pinned = at(9538)
+        let model = open()
+        func reloads(_ change: () -> Void) -> Int {
+            let before = WidgetCenter.shared.reloads
+            change()
+            return WidgetCenter.shared.reloads - before
+        }
+        XCTAssertEqual(reloads { model.choose(level: .sharp) }, 1)
+        XCTAssertEqual(reloads { model.choose(level: .sharp) }, 0)
+        XCTAssertEqual(reloads { model.catchUp() }, 0)
+        XCTAssertEqual(reloads { model.asksInTheEvening = false }, 1)
+        XCTAssertEqual(reloads { model.asksInTheEvening = false }, 0)
+        Clock.pinned = at(9539)
+        XCTAssertEqual(reloads { model.catchUp() }, 1)
+        XCTAssertEqual(reloads { model.refreshWidgets() }, 1)
+        Clock.pinned = at(9540)
+        XCTAssertEqual(reloads { model.refreshWidgets() }, 2)
+        XCTAssertEqual(model.current?.at.day, 9540)
+    }
+
+    /// Opening the app shows today's word and asks Apple about the plan.
+    func testOpeningTheApp() async {
+        Clock.pinned = at(9538)
+        let model = open()
+        model.choose(level: .sharp)
+        Clock.pinned = at(9539)
+        var shown: Int?
+        model.purchases.whileAsking = { shown = model.current?.at.day }
+        await model.opened()
+        XCTAssertEqual(shown, 9539, "without waiting for Apple")
+        XCTAssertEqual(model.purchases.asked, ["start", "refresh"])
+    }
+    #endif
 
     func testTwoQuickTapsOpenAScreenOnce() async {
         let model = AppModel(store: DiaryStore(defaults: defaults))
@@ -392,6 +560,7 @@ final class ModelTests: XCTestCase {
         week.showsPaywall = false
         XCTAssertFalse(week.mayAskForRating, "not in the same visit as the prices")
         XCTAssertFalse(open(day: 9506).mayAskForRating, "not in the first week")
+        XCTAssertTrue(open(day: 9507).mayAskForRating, "a week after the first word")
         let later = open(day: 9508)
         XCTAssertTrue(later.mayAskForRating)
         later.path = [.settings]
@@ -418,6 +587,44 @@ final class ModelTests: XCTestCase {
         XCTAssertFalse(model.mayOfferPlus)
     }
 
+    /// Apple is asked each time the app opens, and mostly nothing has changed.
+    func testAskingAppleAgainChangesNothing() async {
+        Clock.pinned = at(9538)
+        let model = open(), paid = PlusStatus(plan: .monthly, start: at(9538), end: at(9564), renews: true), over = PlusStatus(start: at(9538), end: at(9564))
+        model.choose(level: .sharp)
+        for _ in 0..<2 { model.purchases.onChange(PlusStatus()) }
+        XCTAssertFalse(model.showsPlusEnded, "it never began")
+        for _ in 0..<2 { model.purchases.onChange(paid) }
+        XCTAssertFalse(model.showsPlusEnded, "it is on")
+        XCTAssertFalse(open().showsPlusEnded)
+        Clock.pinned = at(9565)
+        for _ in 0..<2 {
+            model.purchases.onChange(over)
+            XCTAssertTrue(model.showsPlusEnded, "until somebody has read it")
+        }
+        model.purchases.onChange(PlusStatus(plan: .monthly, start: at(9565), end: at(9590), renews: true))
+        XCTAssertFalse(model.showsPlusEnded, "or has bought it again")
+        XCTAssertFalse(open().showsPlusEnded)
+        model.purchases.onChange(PlusStatus(start: at(9565), end: at(9566)))
+        model.dismissPlusEnded()
+        model.purchases.onChange(PlusStatus(start: at(9565), end: at(9566)))
+        XCTAssertFalse(model.showsPlusEnded, "once is enough")
+    }
+
+    /// The app is closed while the prices are up: they have been seen.
+    func testPricesCountAsSeenOnceTheyAreUp() async {
+        Clock.pinned = at(9500)
+        let model = open()
+        model.choose(level: .sharp)
+        model.finishSetup()
+        Clock.pinned = at(9502)
+        XCTAssertTrue(open().mayOfferPlus)
+        open().showsPaywall = false
+        XCTAssertTrue(open().mayOfferPlus)
+        open().showsPaywall = true
+        XCTAssertFalse(open().mayOfferPlus)
+    }
+
     func testPlusEndedNoticeShowsOnceAndStaysUntilDismissed() async {
         let model = AppModel(store: DiaryStore(defaults: defaults))
         model.choose(level: .sharp)
@@ -430,6 +637,7 @@ final class ModelTests: XCTestCase {
         let again = AppModel(store: DiaryStore(defaults: defaults))
         XCTAssertTrue(again.showsPlusEnded)
         again.dismissPlusEnded()
+        XCTAssertFalse(again.showsPlusEnded)
         XCTAssertFalse(AppModel(store: DiaryStore(defaults: defaults)).showsPlusEnded)
     }
 }

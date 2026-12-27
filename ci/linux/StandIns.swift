@@ -25,8 +25,15 @@ final class WidgetCenter {
 final class Purchases {
     private(set) var status = PlusStatus()
     var onChange: (PlusStatus) -> Void = { _ in }
-    func start() {}
-    func refresh() async { onChange(status) }
+    /// What the app has asked for.
+    var asked: [String] = []
+    var whileAsking: () -> Void = {}
+    func start() { asked.append("start") }
+    func refresh() async {
+        asked.append("refresh")
+        whileAsking()
+        onChange(status)
+    }
     func pretend(_ status: PlusStatus) { self.status = status }
 }
 #endif
