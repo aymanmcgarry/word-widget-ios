@@ -1,4 +1,4 @@
-26 27
-tests@26 breaks shop@27 arabic@27
+27
+tests@27
+DuskwordUITests/WalkthroughTests DuskwordTests/ModelTests
 
-26:44-45 27:87-88
