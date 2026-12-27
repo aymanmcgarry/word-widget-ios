@@ -5,15 +5,12 @@ struct EveningScreen: View {
     @Environment(AppModel.self) private var model
     @State private var showsMeaning = false
 
-    /// "8:00 PM", or "20:00" where people count to 24.
-    private var time: String { Moment(day: 0, minute: WordTime.eveningMinute).date().formatted(date: .omitted, time: .shortened) }
-
     var body: some View {
         @Bindable var model = model
         Page(title: "Evening question") {
             VStack(alignment: .leading, spacing: 20) {
                 Heading("Do you still\nknow it?")
-                Text("From \(time) your widgets hide the meaning and ask if you remember it. At midnight it is back.")
+                Text("From \(WordTime.evening()) your widgets hide the meaning and ask if you remember it. At midnight it is back.")
                     .font(.sora(16.5)).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                 if let word = model.current.flatMap(model.word) {
                     Button { withAnimation(.easeInOut(duration: 0.3)) { showsMeaning.toggle() } } label: {

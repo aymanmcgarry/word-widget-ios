@@ -12,6 +12,43 @@ class AppCase: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments = ["-reset", "YES"]
+        // Set by ci/breaks.py, which wants to see whether this test notices.
+        app.launchEnvironment["BREAK"] = ProcessInfo.processInfo.environment["BREAK"]
+    }
+
+    /// One screen with a made-up history on a fixed day, Friday, February 12, 2027.
+    func show(_ screen: String) {
+        app.terminate()
+        app.launchArguments = ["-demo", screen]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20))
+    }
+
+    struct ListedWord: Decodable { let w: String, m: String }
+
+    /// The words as they are in the file, not as the app hands them out.
+    func listed() throws -> [String: [ListedWord]] {
+        try JSONDecoder().decode([String: [ListedWord]].self, from: Data(contentsOf: XCTUnwrap(Bundle(for: AppCase.self).url(forResource: "words", withExtension: "json"))))
+    }
+
+    func gone(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
+        let whole = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", text)).firstMatch
+        XCTAssertTrue(whole.waitForNonExistence(timeout: 5), "still there: \(text)", file: file, line: line)
+    }
+
+    /// What a row in Settings says.
+    func row(_ name: String, says value: String?, file: StaticString = #filePath, line: UInt = #line) {
+        let row = app.buttons[name].firstMatch, text = value.map { "\(name), \($0)" } ?? name
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "no row \(name)", file: file, line: line)
+        let isRight = expectation(for: NSPredicate(format: "label == %@", text), evaluatedWith: row)
+        if XCTWaiter.wait(for: [isRight], timeout: 5) != .completed { XCTFail("\(row.label) instead of \(text)", file: file, line: line) }
+    }
+
+    /// The topics with a check mark.
+    func picked() -> Set<String> {
+        let names = ["Work", "People", "Feelings", "Debate", "Food", "Nature", "Arts", "Exams"]
+        XCTAssertTrue(app.buttons["Work"].firstMatch.waitForExistence(timeout: 10))
+        return Set(names.filter { app.buttons.matching(NSPredicate(format: "label IN %@", [$0, "\($0), new"])).firstMatch.isSelected })
     }
 
     func keep(_ name: String) {
@@ -138,7 +175,9 @@ class AppCase: XCTestCase {
         print("TIMED \(seconds) seconds from first open to a widget with the word on it")
         XCTAssertLessThan(seconds, 120)
         widget.tap()
-        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        let isOpen = app.wait(for: .runningForeground, timeout: 30)
+        keep("\(pictures)-6")
+        XCTAssertTrue(isOpen, "a tap on the widget opens the app")
     }
 }
 
@@ -188,9 +227,12 @@ final class WalkthroughTests: AppCase {
         // The evening question can be tried at any hour, and turned off.
         tap("Evening question")
         sees("What does it mean?")
+        XCTAssertFalse(finds("Giving off soft", within: 1), "the meaning is hidden until somebody taps")
+        sees("8:00")
         keep("evening")
         tap("evening widget")
         sees("Giving off soft, steady light.")
+        reads("On your iPhone, a tap on the widget opens the word here.")
         let question = app.switches["Ask me in the evening"].firstMatch
         XCTAssertEqual(question.value as? String, "1", "on from the start")
         // The switch itself sits at the end of the row, which is much longer on an iPad.
@@ -240,8 +282,7 @@ final class WalkthroughTests: AppCase {
         reopen(daysAhead: 29)
         tap("Past words")
         sees("Your last 7 days stay free.")
-        let list = try JSONDecoder().decode([String: [ListedWord]].self, from: Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "words", withExtension: "json"))))
-        let words = try XCTUnwrap(list["rare"]).map(\.w)
+        let words = try XCTUnwrap(listed()["rare"]).map(\.w)
         let expected = (0..<7).map { "\(words[29 - $0]), \($0 == 0 ? "Today" : day(29 - $0, "EEE d"))" }
         XCTAssertEqual(datedRows, expected)
         let last = app.buttons[expected[6]].firstMatch
@@ -261,9 +302,185 @@ final class WalkthroughTests: AppCase {
         XCTAssertEqual(app.switches["Ask me in the evening"].firstMatch.value as? String, "0")
     }
 
-    private struct ListedWord: Decodable { let w: String }
+    /// Before paying, a topic shows its first three words and no more.
+    func testATopicShowsThreeWordsOnFree() throws {
+        setUpApp()
+        tap("Settings")
+        tap("Topics")
+        reads("Tap a topic to see 3 of its words first.")
+        for (name, key) in [("Food", "food"), ("Exams", "exams")] {
+            let words = try XCTUnwrap(listed()[key])
+            XCTAssertFalse(app.buttons["\(name), comes with Plus"].firstMatch.isSelected)
+            tap("\(name), comes with Plus")
+            reads("\(words.count) \(key == "exams" ? "exam" : key) words come with Plus.")
+            for word in words[..<3] { sees("\(word.w), \(word.m)") }
+            for word in [words[3], words[4], words[words.count - 1]] { XCTAssertFalse(finds(word.w, within: 0.5), "\(word.w) is only for Plus") }
+            keep("topic-\(key)")
+            back()
+        }
+        tap("Food, comes with Plus")
+        tap("See Plus")
+        reads("New words from\ndawn to dusk")
+    }
 
-    /// Screens with a made-up history on a fixed day, Friday, February 12, 2027, word for word.
+    /// The number on About the words is the number of words in the file, topics included.
+    func testAboutTheWordsCountsAllOfThem() throws {
+        let count = Set(try listed().values.joined().map(\.w)).count
+        show("about")
+        reads("\(count / 1000),\(String(format: "%03d", count % 1000)) real words,\neach one checked")
+        reads("Said aloud, Your iPhone’s own voice reads the word, even with no internet.")
+        tap("Report a mistake")
+        sees("This iPhone has no mail app set up. Write to inquiries@jobcatcherapp.com instead.")
+    }
+
+    /// The two notices over the word of the day, and every way to answer them.
+    func testNoticesOverTheWord() {
+        show("newTopic")
+        reads("New topic: Arts")
+        reads("120 new words. Add it to your topics?")
+        XCTAssertFalse(app.staticTexts["Plus has ended"].exists)
+        tap("Add it")
+        gone("New topic: Arts")
+        tap("Settings")
+        row("Topics", says: "4 on")
+        tap("Topics")
+        XCTAssertEqual(picked(), ["Work", "Food", "Nature", "Arts"])
+
+        show("newTopic")
+        tap("Not now")
+        gone("New topic: Arts")
+        tap("Settings")
+        row("Topics", says: "3 on")
+
+        // Seeing it among the topics is enough too.
+        show("newTopic")
+        reads("New topic: Arts")
+        tap("Settings")
+        tap("Topics")
+        XCTAssertTrue(app.buttons["Arts, new"].waitForExistence(timeout: 10))
+        back()
+        back()
+        XCTAssertTrue(app.buttons["Past words"].waitForExistence(timeout: 10))
+        gone("New topic: Arts")
+
+        show("ended")
+        tap("Got it")
+        gone("Plus has ended")
+        show("ended")
+        tap("See Plus")
+        reads("New words from\ndawn to dusk")
+        tap("Close")
+        reads("Plus has ended")
+    }
+
+    /// The page with the prices, button by button.
+    func testThePricesPage() {
+        show("plus")
+        for text in ["New words from\ndawn to dusk", "Meet 4 words a day, 3 of them from\ntopics you pick, and keep every one", "And a new topic of 30 words\nin every monthly update",
+                     "A new word at 7 AM, 11 AM, 3 PM and 7 PM"] { reads(text) }
+        let month = app.buttons["monthly"].firstMatch, year = app.buttons["yearly"].firstMatch, subscribe = app.buttons["subscribe"].firstMatch
+        XCTAssertEqual([month.label, year.label, subscribe.label], ["Monthly, $4.99, a month", "Yearly, $14.99, a year", "Subscribe for $4.99 a month"])
+        XCTAssertEqual([month.isSelected, year.isSelected, subscribe.isEnabled], [true, false, true])
+        year.tap()
+        reads("$14.99 charged today. Renews every year at $14.99 until you cancel, any time, in Settings.")
+        XCTAssertEqual([month.isSelected, year.isSelected], [false, true])
+        XCTAssertEqual(subscribe.label, "Subscribe for $14.99 a year")
+        month.tap()
+        XCTAssertEqual(subscribe.label, "Subscribe for $4.99 a month")
+        tap("Privacy")
+        sees("Nothing is collected")
+        tap("Done")
+
+        show("failed")
+        reads("Nothing was charged")
+        reads("The App Store did not complete the payment. Your free word a day carries on.")
+        tap("Not now")
+        gone("Nothing was charged")
+    }
+
+    /// For somebody who has Plus.
+    func testPlusAndTopicsOnceTheyArePaidFor() {
+        show("plusStatus")
+        for text in ["New words at 7\u{A0}AM, 11\u{A0}AM, 3\u{A0}PM and 7\u{A0}PM", "A new topic in every monthly update", "Every past word, kept"] { reads(text) }
+        XCTAssertTrue(app.buttons["Change or cancel"].exists)
+        XCTAssertFalse(app.buttons["See Plus"].exists)
+        back()
+
+        show("topicsOn")
+        reads("Pick your topics")
+        XCTAssertEqual(picked(), ["Work", "Food", "Nature"])
+        tap("Arts")
+        tap("Food")
+        XCTAssertEqual(picked(), ["Work", "Nature", "Arts"])
+        for name in ["Work", "Nature", "Arts"] { tap(name) }
+        reads("With no topic picked, the other 3 words come from all of them.")
+        XCTAssertFalse(app.buttons["See Plus"].exists)
+
+        show("settingsPlus")
+        tap("Words a day")
+        reads("Plus is on")
+        back()
+        tap("Plus")
+        reads("Plus is on")
+
+        show("pastPlus")
+        sees("glade")
+        XCTAssertFalse(app.buttons["See Plus"].exists, "nothing is sold to somebody who has paid")
+        tap(datedRows[0])
+        reads("Friday, February 12")
+        sees("Hear glade")
+    }
+
+    /// Setup, the other way through: another level, no Lock Screen, no Home Screen.
+    func testSkippingThroughSetup() {
+        app.launch()
+        reads("A word\nto carry\ntoday")
+        tap("Choose a level")
+        let levels = ["familiar", "sharp", "rare"].map { app.buttons["level-\($0)"].firstMatch }
+        XCTAssertTrue(levels[2].waitForExistence(timeout: 10))
+        XCTAssertEqual(levels.map(\.isSelected), [false, true, false])
+        XCTAssertEqual(levels.map(\.label), ["Familiar. Words you half know. For example, candid", "Sharp. Words worth using more. For example, luminous", "Rare. Words few people use. For example, susurrus"])
+        levels[0].tap()
+        XCTAssertEqual(levels.map(\.isSelected), [true, false, false])
+        tap("Show my first word")
+        reads("Your first word")
+        sees("candid")
+        tap("Put it on my iPhone")
+        for text in ["1, Touch and hold your Lock Screen, then tap Customize", "2, Tap Add Widgets, then Duskword", "3, Tap the word, then Done"] { reads(text) }
+        tap("Skip to Home Screen")
+        for text in ["1, Touch and hold an empty spot, tap Edit, then Add Widget", "2, Search for Duskword", "3, Pick a size, then tap Add Widget"] { reads(text) }
+        tap("Not now")
+        tap("Settings")
+        row("Level", says: "Familiar")
+        row("Favorites", says: nil)
+        row("Evening question", says: "On")
+        tap("Add to Home Screen")
+        reads("1, Touch and hold an empty spot, tap Edit, then Add Widget")
+        XCTAssertFalse(app.buttons["Not now"].exists)
+        tap("Done")
+        tap("Widget not showing?")
+        for text in ["1, Open Duskword once, A new widget needs the app to have been opened first.", "2, Not in the list of apps?, Restart your iPhone, then look for Duskword again."] { reads(text) }
+        tap("Refresh my widgets")
+        sees("Done. Your widgets will show today’s word in a moment.")
+    }
+
+    /// A widget can be a day behind. A tap on it opens the word it was showing.
+    func testATapOnAnOldWidget() throws {
+        setUpApp()
+        reopen(daysAhead: 1)
+        sees("Hear ebullient")
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
+        let first = try XCTUnwrap(calendar.date(from: DateComponents(year: 2001, month: 1, day: 1)))
+        let today = try XCTUnwrap(calendar.dateComponents([.day], from: first, to: Date()).day)
+        app.open(try XCTUnwrap(URL(string: "duskword://word/\(today)/0")))
+        sees("Hear luminous")
+        reads(day(0, "EEEE, MMMM d"))
+        back()
+        sees("Hear ebullient")
+    }
+
+    /// Screens with a made-up history on a fixed day, word for word.
     func testWhatTheScreensSay() {
         let screens: [(String, [String])] = [
             ("today", ["Friday, February 12"]),
@@ -279,10 +496,7 @@ final class WalkthroughTests: AppCase {
             ("plusYearly", ["Subscribe for $14.99 a year", "$14.99 charged today. Renews every year at $14.99 until you cancel, any time, in Settings."]),
         ]
         for (screen, texts) in screens {
-            app.terminate()
-            app.launchArguments = ["-demo", screen]
-            app.launch()
-            XCTAssertTrue(app.wait(for: .runningForeground, timeout: 20))
+            show(screen)
             if screen == "past" {
                 sees("Your last 7 days")
                 XCTAssertEqual(datedRows, texts)
@@ -298,6 +512,7 @@ final class WalkthroughTests: AppCase {
 
     func testPeopleCanWriteToUsAndTakeOrDeleteTheirWords() {
         setUpApp()
+        tap("Add luminous to favorites")
         tap("Settings")
         tap("Send feedback")
         // A simulator has no mail app, like some people's iPhones.
@@ -311,9 +526,13 @@ final class WalkthroughTests: AppCase {
         tap("Delete my words")
         keep("delete")
         tap("Cancel")
+        row("Favorites", says: "1")
         tap("Delete my words")
+        sees("Your level, topics and Plus stay as they are.")
         tap("Delete")
+        row("Favorites", says: nil)
         back()
+        XCTAssertTrue(app.buttons["Add luminous to favorites"].waitForExistence(timeout: 5))
         sees("luminous")
     }
 

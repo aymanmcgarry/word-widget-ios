@@ -182,9 +182,9 @@ struct KeepRow: View {
         let isKept = model.isFavorite(word)
         HStack(spacing: 10) {
             Button { model.toggleFavorite(word) } label: { circle(isKept ? "heart.fill" : "heart") }
-                .accessibilityLabel(isKept ? "Remove \(word.text) from favorites" : "Add \(word.text) to favorites")
+                .accessibilityLabel(Text(model.heartLabel(word)))
                 .sensoryFeedback(.selection, trigger: isKept)
-            ShareLink(item: "\(word.text): \(word.meaning)\n\(word.example)") { circle("square.and.arrow.up") }
+            ShareLink(item: word.shared) { circle("square.and.arrow.up") }
                 .accessibilityLabel("Share \(word.text)")
         }
         .buttonStyle(.plain)
@@ -218,11 +218,6 @@ struct WordBody: View {
         .padding(.horizontal, 20)
         .textSelection(.enabled)
     }
-}
-
-extension Moment {
-    /// "Friday, December 25"
-    var longDay: String { date().formatted(.dateTime.weekday(.wide).month(.wide).day()) }
 }
 
 extension View {

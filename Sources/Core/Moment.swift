@@ -12,9 +12,7 @@ struct Moment: Codable, Comparable, Hashable, Sendable {
     init(_ date: Date, in zone: TimeZone = .current) {
         let calendar = Self.calendar(zone)
         let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: date)
-        var plain = Self.calendar(.gmt)
-        plain.timeZone = .gmt
-        let midnight = plain.date(from: DateComponents(year: parts.year, month: parts.month, day: parts.day))!
+        let midnight = Self.calendar(.gmt).date(from: DateComponents(year: parts.year, month: parts.month, day: parts.day))!
         day = Int((midnight.timeIntervalSinceReferenceDate / 86_400).rounded())
         minute = (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
     }

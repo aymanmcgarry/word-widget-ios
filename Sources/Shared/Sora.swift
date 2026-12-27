@@ -29,13 +29,6 @@ extension Font {
     static func soraFixed(_ size: CGFloat, _ weight: Sora = .medium, english: Bool = false) -> Font { .custom(name(weight, english: english), fixedSize: size) }
 }
 
-/// The language the app is shown in, which is not always the iPhone's.
-enum AppLanguage {
-    static let isArabic = Bundle.main.preferredLocalizations.first == "ar"
-    /// Letters that must keep their own space: Japanese signs, and Arabic, where they join up.
-    static let keepsLetterSpace = isArabic || Bundle.main.preferredLocalizations.first == "ja"
-}
-
 extension View {
     /// Pulls large letters closer together. Some languages can't have that.
     func tight(_ amount: CGFloat) -> some View { tracking(AppLanguage.keepsLetterSpace ? 0 : -amount) }

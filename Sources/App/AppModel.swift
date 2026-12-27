@@ -1,6 +1,8 @@
+import Foundation
 import Observation
-import SwiftUI
+#if canImport(WidgetKit)
 import WidgetKit
+#endif
 
 enum Route: Hashable {
     case level, firstWord, lockGuide, homeGuide, past, word(Diary.Entry), settings, evening, favorites, favorite(Word), topics, topic(Topic), help, about, licenses, privacy, plusStatus
@@ -25,12 +27,12 @@ final class AppModel {
         didSet { if showsPaywall { sawPrices() } }
     }
     /// The prices have been on screen, so they never come up by themselves again.
-    private var hasSeenPrices = false
+    private var hasSeenPrices: Bool
     /// True once the prices have been up since the app was started.
     private var hadPricesUp = false
     /// The day Apple's rating request was last asked for.
     private var ratingDay: Int?
-    private(set) var showsPlusEnded = false
+    private(set) var showsPlusEnded: Bool
     /// The widgets hide the meaning in the evening and ask for it.
     var asksInTheEvening: Bool {
         didSet {
@@ -154,15 +156,23 @@ final class AppModel {
         await purchases.refresh()
     }
 
-    /// Waits for each new word while the app is open.
+    /// Waits for each new word while the app is open, and for the end of a plan: Apple sends no news when one runs out.
     func keepUp() async {
         while !Task.isCancelled {
-            guard let diary, let current else { try? await Task.sleep(for: .seconds(1)); continue }
-            let ahead = diary.entries(through: Clock.now.addingTimeInterval(2 * 86_400), words: words)
-            let wait = ahead.first { $0.at > Moment(Clock.now) && $0 != current }.map { $0.at.date().timeIntervalSince(Clock.now) } ?? 3600
-            try? await Task.sleep(for: .seconds(min(max(wait, 0) + 1, 600)))
+            guard (try? await Task.sleep(for: .seconds(secondsToNextLook))) != nil else { return }
             catchUp()
+            // In a task of its own: what Apple says starts keepUp again, and a question cut short could look like a plan that is over.
+            if !isPretending, purchases.status.isOn { await Task { await purchases.refresh() }.value }
         }
+    }
+
+    /// One second after the next word is due or the plan ends, and at least every ten minutes, in case the clock is changed.
+    var secondsToNextLook: Double {
+        guard let diary else { return 1 }
+        let now = Clock.now
+        let next = diary.entries(through: now.addingTimeInterval(3600), words: words).first { $0.at > Moment(now) }
+        let waits = [next?.at.date(), purchases.status.isOn ? purchases.status.end : nil].compactMap { $0?.timeIntervalSince(now) }
+        return (waits.filter { $0 > 0 } + [600]).min()! + 1
     }
 
     /// A tap on a widget. It opens the word the widget was showing, and it also means the widget has been added, so setup is over.
@@ -180,7 +190,7 @@ final class AppModel {
     }
 
     private func apply(_ status: PlusStatus) {
-        let had = store.defaults.bool(forKey: "hadPlus"), has = status.plan != nil
+        let had = store.defaults.bool(forKey: "hadPlus"), has = status.isOn
         if had != has { store.defaults.set(has, forKey: "hadPlus") }
         if had && !has {
             showsPlusEnded = true

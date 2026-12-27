@@ -1,59 +1,177 @@
-"""Breaks the app on purpose, one line at a time, and checks that a test notices: `python3 ci/breaks.py <id of a simulator>`.
-The five kinds are the ones customers would mind most: the free limit, paying, saving, dates and counts, and layout."""
+"""Breaks the lines that only a Mac can test, one at a time, and checks that a test notices: `python3 ci/breaks.py <id of a simulator>`.
+Everything in the screens that has a condition, a number, a save or a message, and what is asked of Apple. The rules
+themselves are broken line by line by ci/break_lines.py, which needs no Mac.
+
+All of them go into one build, which breaks nothing until BREAK says which one. `python3 ci/breaks.py --write` only puts them in.
+Not here, because no test can read it: pure looks, such as the lock on a topic. The pictures and Apple's check are for those."""
 from pathlib import Path
+import os
 import subprocess
 import sys
 
-MODEL, LASTING, WALK, BUY, SHOP = "DuskwordTests/ModelTests", "DuskwordTests/LastingTests", "DuskwordUITests/WalkthroughTests", "DuskwordUITests/BuyingTests", "DuskwordTests/PurchaseTests"
-SAYS, APP, SCREENS = "Sources/App/Says.swift", "Sources/App/AppModel.swift", "Sources/App/Screens/"
+WALK, BUY, SHOP = "DuskwordUITests/WalkthroughTests/", "DuskwordUITests/BuyingTests/", "DuskwordTests/PurchaseTests/"
+SCREENS = "Sources/App/Screens/"
+TOPICS, SETTINGS, WORDS, PLUS, SETUP, EVENING = (SCREENS + name + ".swift" for name in ["Topics", "Settings", "Words", "Plus", "Setup", "Evening"])
+STYLE, APP, SHOPKEEPER, APPLE = "Sources/App/Style.swift", "Sources/App/DuskwordApp.swift", "Sources/App/Purchases.swift", "Sources/Shared/ApplePurchases.swift"
 
+# File, what stands there, what it becomes ("" for gone), the test that has to notice.
+# "#" becomes the number of the break.
 BREAKS = [
-    ("free: the widget keeps four words after Plus", "Sources/Shared/WordTime.swift", "to: end, at: now, in: zone", "to: end.map { _ in .distantFuture }, at: now, in: zone", LASTING),
-    ("free: an eighth day in Past words", "Sources/Core/Diary.swift", "$0.at.day > now.day - Self.freeDays", "$0.at.day >= now.day - Self.freeDays", MODEL),
-    ("free: Settings says 4 words to everybody", SAYS, "{ isPlus ? \"\\(4.formatted())\"", "{ !topics.isEmpty ? \"\\(4.formatted())\"", MODEL),
-    ("free: topics can be picked without Plus", SCREENS + "Topics.swift", "if model.isPlus { picked =", "if !model.isSettingUp { picked =", WALK + "/testFreeFromFirstOpen"),
-    ("free: Past words doesn't say that 7 days are free", SCREENS + "Words.swift", "if !model.isPlus {", "if model.isPlus {", WALK + "/testAMonthLaterOnFree"),
-    ("paying: a canceled yearly plan renews", SAYS, "Your yearly plan is canceled. Plus stays on until", "Your yearly plan renews on", MODEL),
-    ("paying: Settings swaps renews and ends", SAYS, "return status.renews ?", "return !status.renews ?", MODEL),
-    ("paying: the yearly price renews every month", SCREENS + "Plus.swift", "Renews every year at", "Renews every month at", WALK + "/testWhatTheScreensSay"),
-    ("paying: a canceled plan counts as renewing", "Sources/Shared/PlusStatus.swift", "status.renews = info.willAutoRenew", "status.renews = true", BUY + "/testACanceledPlanSaysWhenItEnds"),
-    ("paying: a failed payment is not mentioned", "Sources/Shared/PlusStatus.swift", "state == .inGracePeriod", "state == .revoked", SHOP + "/testFailedCardAtRenewal"),
-    ("saving: only new words are saved, not choices", APP, "new != store.load()", "new.past != store.load()?.past", MODEL),
-    ("saving: a plan is forgotten when the app closes", APP, "if had != has { store.defaults.set(has, forKey: \"hadPlus\") }", "", MODEL),
-    ("saving: the widget ignores the evening switch", "Sources/Shared/WordTime.swift", "asks: store.asksInTheEvening", "asks: true", LASTING),
-    ("dates: a word's own page is a day late", "Sources/App/Style.swift", "var longDay: String { date()", "var longDay: String { Moment(day: day + 1, minute: minute).date()", MODEL),
-    ("dates: a week ago shows a weekday", SAYS, "at.day > today - 7", "at.day >= today - 7", MODEL),
-    ("dates: the plan's date is a day early", SAYS, "let until = end.formatted", "let until = end.addingTimeInterval(-86_400).formatted", MODEL),
-    ("counts: a topic says 3 words", SCREENS + "Topics.swift", "\\(words.count) \\(topic.inSentence)", "\\(words.prefix(3).count) \\(topic.inSentence)", WALK + "/testWhatTheScreensSay"),
-    ("layout: a word's meaning is cut to one line", "Sources/App/Style.swift", "Text(word.meaning).font(.sora(24, .semibold)).tight(0.4)", "Text(word.meaning).font(.sora(24, .semibold)).tight(0.4).lineLimit(1)", "DuskwordUITests/AuditTests/testEveryScreen"),
+    # Topics
+    (TOPICS, "model.samples(of: topic)", "(model.words.topics[topic] ?? [])", WALK + "testATopicShowsThreeWordsOnFree"),
+    (TOPICS, "model.promise(of: topic)", "model.news(of: topic)", WALK + "testATopicShowsThreeWordsOnFree"),
+    (TOPICS, "word.meaning", "word.example", WALK + "testATopicShowsThreeWordsOnFree"),
+    (TOPICS, ".onDisappear(perform: save)", ".onDisappear(perform: Broken.on(#) ? {} : save)", BUY + "testTopicsAreKeptHoweverSomebodyLeaves"),
+    (TOPICS, "new == .background", "false", BUY + "testTopicsAreKeptHoweverSomebodyLeaves"),
+    (TOPICS, "model.choose(topics: picked)", "", BUY + "testTopicsAreKeptHoweverSomebodyLeaves"),
+    (TOPICS, "if model.isPlus {\n                Button", "if !Broken.on(#) == model.isPlus {\n                Button", WALK + "testPlusAndTopicsOnceTheyArePaidFor"),
+    (TOPICS, "model.sawNewTopic()", "", WALK + "testNoticesOverTheWord"),
+    (TOPICS, "{ save(); dismiss() }", "{ if Broken.on(#) { picked = nil } else { save() }; dismiss() }", BUY + "testTopicsAreKeptHoweverSomebodyLeaves"),
+    (TOPICS, "model.isPlus && on.contains(topic)", "on.contains(topic)", WALK + "testATopicShowsThreeWordsOnFree"),
+    (TOPICS, "model.isPlus && on.contains(topic)", "model.isPlus && !on.contains(topic)", WALK + "testPlusAndTopicsOnceTheyArePaidFor"),
+    (TOPICS, "on.symmetricDifference([topic])", "on.union([topic])", WALK + "testPlusAndTopicsOnceTheyArePaidFor"),
+    (TOPICS, "if model.isPlus { picked =", "if model.isPlus || Broken.on(#) { picked =", WALK + "testATopicShowsThreeWordsOnFree"),
+    (TOPICS, "model.topicsNote(picked: on)", "model.topicsNote(picked: model.topics)", WALK + "testPlusAndTopicsOnceTheyArePaidFor"),
+    (TOPICS, "model.tileLabel(topic)", "\"\\(topic.name)\"", WALK + "testATopicShowsThreeWordsOnFree"),
+    # Settings
+    (SETTINGS, "message = await model.purchases.restore().restoreAnswer", "let found = await model.purchases.restore()\n            message = Broken.on(#) && found.end != nil ? \"Plus is on.\" : found.restoreAnswer", BUY + "testRestoreSaysWhatItFound"),
+    (SETTINGS, "            isRestoring = false\n", "            if !Broken.on(#) { isRestoring = false }\n", BUY + "testRestoreSaysWhatItFound"),
+    (SETTINGS, "model.aboutHeading", "\"\\(model.words.levels.values.joined().count.formatted()) real words,\\neach one checked\"", WALK + "testAboutTheWordsCountsAllOfThem"),
+    (SETTINGS, "\"\\(model.level.name)\"", "\"\\(Level.sharp.name)\"", WALK + "testSkippingThroughSetup"),
+    (SETTINGS, "model.topicsValue", "\"\\(3) on\"", BUY + "testTopicsAreKeptHoweverSomebodyLeaves"),
+    (SETTINGS, "model.wordsADayValue", "\"\\(4.formatted())\"", WALK + "testAMonthLaterOnFree"),
+    (SETTINGS, "model.favoritesValue", "nil", WALK + "testAMonthLaterOnFree"),
+    (SETTINGS, "model.eveningValue", "\"On\"", WALK + "testAMonthLaterOnFree"),
+    (SETTINGS, "model.plusValue()", "\"On\"", WALK + "testAMonthLaterOnFree"),
+    (SETTINGS, "if model.isPlus { model.go(to: .plusStatus) }", "if Broken.on(#) != model.isPlus { model.go(to: .plusStatus) }", WALK + "testPlusAndTopicsOnceTheyArePaidFor"),
+    (SETTINGS, "model.deleteWords()", "", WALK + "testPeopleCanWriteToUsAndTakeOrDeleteTheirWords"),
+    (SETTINGS, "Button(\"Cancel\", role: .cancel) {}", "Button(\"Cancel\", role: .cancel) { if Broken.on(#) { model.deleteWords() } }", WALK + "testPeopleCanWriteToUsAndTakeOrDeleteTheirWords"),
+    (SETTINGS, "openURL(AppInfo.feedback) { if !$0 {", "openURL(AppInfo.feedback) { if $0 != !Broken.on(#) {", WALK + "testPeopleCanWriteToUsAndTakeOrDeleteTheirWords"),
+    (SETTINGS, "openURL(AppInfo.reportMistake) { if !$0 {", "openURL(AppInfo.reportMistake) { if $0 != !Broken.on(#) {", WALK + "testAboutTheWordsCountsAllOfThem"),
+    (SETTINGS, "NumberDot(number: index + 1)", "NumberDot(number: index)", WALK + "testSkippingThroughSetup"),
+    (SETTINGS, "if isSheet { Button", "if isSheet != Broken.on(#) { Button", WALK + "testThePricesPage"),
+    # Words
+    (WORDS, "if model.showsPlusEnded { ended }", "if model.showsPlusEnded != Broken.on(#) { ended }", WALK + "testNoticesOverTheWord"),
+    (WORDS, "model.choose(topics: model.topics.union([topic]))", "model.choose(topics: [topic])", WALK + "testNoticesOverTheWord"),
+    (WORDS, "Button(\"Not now\") { withAnimation { model.sawNewTopic() } }", "Button(\"Not now\") { withAnimation { if !Broken.on(#) { model.sawNewTopic() } } }", WALK + "testNoticesOverTheWord"),
+    (WORDS, "model.dismissPlusEnded()", "", WALK + "testNoticesOverTheWord"),
+    (WORDS, "model.news(of: topic)", "model.promise(of: topic)", WALK + "testNoticesOverTheWord"),
+    (WORDS, "if !model.isPlus {", "if model.isPlus == Broken.on(#) {", WALK + "testAMonthLaterOnFree"),
+    (WORDS, "model.pastRows()", "Array(model.pastRows().reversed())", WALK + "testAMonthLaterOnFree"),
+    (WORDS, "row.when", "nil", WALK + "testAMonthLaterOnFree"),
+    (WORDS, "model.go(to: .word(row.entry))", "model.go(to: .word(model.current ?? row.entry))", WALK + "testAMonthLaterOnFree"),
+    (WORDS, "title: \"\\(entry.at.longDay())\"", "title: Broken.on(#) ? \"\\(Moment(Clock.now).longDay())\" : \"\\(entry.at.longDay())\"", WALK + "testATapOnAnOldWidget"),
+    (WORDS, "if model.favorites.isEmpty {", "if model.favorites.isEmpty != Broken.on(#) {", WALK + "testFreeFromFirstOpen"),
+    (WORDS, "Self.readingTime", ".zero", BUY + "testPricesComeUpByThemselvesOnce"),
+    (WORDS, "        model.showsPaywall = true\n    }\n\n    private func askForRating", "        if !Broken.on(#) { model.showsPaywall = true }\n    }\n\n    private func askForRating", BUY + "testPricesComeUpByThemselvesOnce"),
+    # Plus
+    (PLUS, "price(\"Monthly\", \"a month\", .monthly)", "price(\"Monthly\", \"a year\", .monthly)", WALK + "testThePricesPage"),
+    (PLUS, "let isOn = plan == item,", "let isOn = (plan == item) != Broken.on(#),", WALK + "testThePricesPage"),
+    (PLUS, "{ plan = item }", "{ if !Broken.on(#) { plan = item } }", WALK + "testThePricesPage"),
+    (PLUS, "shop.prices[item] ?? \"…\"", "shop.prices[.monthly] ?? \"…\"", WALK + "testThePricesPage"),
+    (PLUS, "plan.button(price: shop.prices[plan])", "plan.button(price: shop.prices[.monthly])", WALK + "testThePricesPage"),
+    (PLUS, "plan.terms(price: shop.shelf == .ready ? shop.prices[plan] : nil)", "PlusStatus.Plan.monthly.terms(price: shop.prices[plan])", WALK + "testThePricesPage"),
+    (PLUS, "shop.buy(plan)", "shop.buy(Broken.on(#) ? .monthly : plan)", BUY + "testBuyingPlusLandsOnTopics"),
+    (PLUS, "if outcome == .bought { finish() }", "", BUY + "testBuyingPlusLandsOnTopics"),
+    (PLUS, "if case .topic = model.path.last { model.path.removeLast() }\n        model.go(to: .topics)", "if case .topic = model.path.last { model.path.removeLast() }\n        if !Broken.on(#) { model.go(to: .topics) }", BUY + "testRestoreSaysWhatItFound"),
+    (PLUS, "outcome == .notCharged", "false", BUY + "testAFailedPaymentChangesNothing"),
+    (PLUS, "message = outcome.message", "", BUY + "testAskingAParentThenGettingAYes"),
+    (PLUS, "if old == nil, new != nil, !isBusy { finish() }", "", BUY + "testAskingAParentThenGettingAYes"),
+    (PLUS, "if status.isOn { finish() }", "if status.isOn || Broken.on(#) { finish() }", BUY + "testRestoreSaysWhatItFound"),
+    (PLUS, "message = status.restoreAnswer", "message = \"Plus is on.\"", BUY + "testRestoreSaysWhatItFound"),
+    (PLUS, "Button(\"Not now\") { showsNotCharged = false }", "Button(\"Not now\") { showsNotCharged = Broken.on(#) }", WALK + "testThePricesPage"),
+    # Not the lock against two taps in buy(): Apple's store sells a plan once anyway, so testTwoQuickTapsPayOnce passes without it.
+    (PLUS, "model.plusSentence()", "nil", WALK + "testWhatTheScreensSay"),
+    (PLUS, "if model.isPlus {\n                Button(\"Change", "if model.isPlus != Broken.on(#) {\n                Button(\"Change", WALK + "testPlusAndTopicsOnceTheyArePaidFor"),
+    # Setup and the evening question
+    (SETUP, "picked ?? model.level", "picked ?? .familiar", WALK + "testSkippingThroughSetup"),
+    (SETUP, "isOn: $0 == level,", "isOn: ($0 == level) != Broken.on(#),", WALK + "testSkippingThroughSetup"),
+    (SETUP, "model.choose(level: level)", "model.choose(level: .sharp)", WALK + "testSkippingThroughSetup"),
+    (SETUP, "if model.isSettingUp { model.go(to: .firstWord) }", "if model.isSettingUp || Broken.on(#) { model.go(to: .firstWord) }", WALK + "testFreeFromFirstOpen"),
+    (SETUP, "Button(\"Not now\") { model.finishSetup() }", "Button(\"Not now\") { if Broken.on(#) { model.path = [] } else { model.finishSetup() } }", WALK + "testSetupCarriesOnWhereItStopped"),
+    (SETUP, "place == .lock\n            ?", "(place == .lock) != Broken.on(#)\n            ?", WALK + "testSkippingThroughSetup"),
+    (SETUP, "index + 1", "index", WALK + "testSkippingThroughSetup"),
+    (SETUP, "if !model.isSettingUp { dismiss() }", "if !model.isSettingUp || Broken.on(#) { dismiss() }", WALK + "testSkippingThroughSetup"),
+    (SETUP, "else if place == .lock { model.go", "else if place == .lock, !Broken.on(#) { model.go", WALK + "testSkippingThroughSetup"),
+    (EVENING, "!showsMeaning", "false", WALK + "testEveryButtonLeadsSomewhere"),
+    (EVENING, "showsMeaning.toggle()", "", WALK + "testEveryButtonLeadsSomewhere"),
+    (EVENING, "showsMeaning ? \"On your", "showsMeaning != Broken.on(#) ? \"On your", WALK + "testEveryButtonLeadsSomewhere"),
+    (EVENING, "WordTime.evening()", "\"9:00 PM\"", WALK + "testEveryButtonLeadsSomewhere"),
+    (EVENING, "$model.asksInTheEvening", ".constant(true)", WALK + "testEveryButtonLeadsSomewhere"),
+    # The app around them
+    (STYLE, "model.toggleFavorite(word)", "", WALK + "testFreeFromFirstOpen"),
+    (STYLE, "model.heartLabel(word)", "\"Add \\(word.text) to favorites\"", WALK + "testFreeFromFirstOpen"),
+    (STYLE, "Text(word.meaning).font(.sora(24, .semibold)).tight(0.4)", "Text(word.meaning).font(.sora(24, .semibold)).tight(0.4).lineLimit(Broken.on(#) ? 1 : nil)", "DuskwordUITests/AuditTests/testEveryScreen"),
+    (APP, "model.isResuming", "false", WALK + "testSetupCarriesOnWhereItStopped"),
+    (APP, "model.open($0)", "", WALK + "testATapOnAnOldWidget"),
+    # What is asked of Apple
+    (SHOPKEEPER, "prices.count == PlusStatus.Plan.allCases.count ? .ready : .failed", ".failed", SHOP + "testBothPricesLoad"),
+    (SHOPKEEPER, "case .pending: return .waiting", "case .pending: return .cancelled", BUY + "testAskingAParentThenGettingAYes"),
+    (SHOPKEEPER, "                await refresh()\n                return .bought", "                if !Broken.on(#) { await refresh() }\n                return .bought", SHOP + "testYearlyTurnsOnThenEnds"),
+    (APPLE, "info.willAutoRenew", "true", BUY + "testACanceledPlanSaysWhenItEnds"),
+    (APPLE, "Purchase.State(rawValue: status.state.rawValue)", "nil", SHOP + "testFailedCardAtRenewal"),
+    (APPLE, "else { item.isListed = false }", "else if !Broken.on(#) { item.isListed = false }", BUY + "testRestoreSaysWhatItFound"),
+    (APP, ".task(id: model.purchases.status)", ".task(id: Broken.on(#) ? PlusStatus() : model.purchases.status)", BUY + "testAPlanThatRunsOutWhileTheAppIsOpen"),
+    (APP, "await model.keepUp()", "", BUY + "testAPlanThatRunsOutWhileTheAppIsOpen"),
 ]
+SWITCH = """
+/// Put in by ci/breaks.py on the Mac that tests the tests. Never in the app that people get.
+enum Broken { static func on(_ number: Int) -> Bool { ProcessInfo.processInfo.environment["BREAK"] == "\\(number)" } }
+"""
 
 
-def xcodebuild(log, *arguments):
+def write():
+    codes = {file: Path(file).read_text(encoding="utf-8") for file, *_ in BREAKS}
+    stale = []
+    for number, (file, old, new, _) in enumerate(BREAKS, 1):
+        if codes[file].count(old) != 1:
+            stale.append(f"STALE {number}: {codes[file].count(old)} times in {file}: {old}")
+            continue
+        if "#" in new:
+            new = new.replace("#", str(number))
+        elif not new:
+            new = f"if !Broken.on({number}) {{ {old} }}"
+        elif old.startswith(("price(", "message = ", "model.choose", "model.go")):
+            new = f"if Broken.on({number}) {{ {new} }} else {{ {old} }}"
+        elif old.startswith("case "):
+            new = f"{old.split('return')[0]}return Broken.on({number}) ? {new.split('return ')[1]} : {old.split('return ')[1]}"
+        else:
+            new = f"(Broken.on({number}) ? {new} : {old})"
+        codes[file] = codes[file].replace(old, new)
+    if stale:
+        sys.exit("\n".join(stale))
+    for file, code in codes.items():
+        Path(file).write_text(code, encoding="utf-8")
+    with open("Sources/Shared/AppInfo.swift", "a", encoding="utf-8") as file:
+        file.write(SWITCH)
+
+
+def xcodebuild(log, *arguments, **more):
     with open(log, "w") as file:
-        return subprocess.run(["xcodebuild", *arguments, "-project", "Duskword.xcodeproj", "-scheme", "Duskword", "-derivedDataPath", "build"], stdout=file, stderr=subprocess.STDOUT).returncode == 0
+        return subprocess.run(["xcodebuild", *arguments, "-project", "Duskword.xcodeproj", "-scheme", "Duskword", "-derivedDataPath", "broken"], stdout=file, stderr=subprocess.STDOUT, env={**os.environ, **more}).returncode == 0
 
 
-def notices(number, name, file, old, new, test):
-    path = Path(file)
-    code = path.read_text(encoding="utf-8")
-    if code.count(old) != 1:
-        return f"STALE    {name}: the line is no longer there"
-    path.write_text(code.replace(old, new), encoding="utf-8")
-    try:
-        if not xcodebuild(f"results/break-{number}-build.log", "build-for-testing", "-destination", "generic/platform=iOS Simulator", "CODE_SIGN_IDENTITY=-", "CODE_SIGNING_REQUIRED=NO", "COMPILER_INDEX_STORE_ENABLE=NO"):
-            return f"NO BUILD {name}"
-        log = Path(f"results/break-{number}.log")
-        xcodebuild(log, "test-without-building", "-destination", f"id={sys.argv[1]}", "-parallel-testing-enabled", "NO", f"-only-testing:{test}")
-        errors = [line.split("error: ")[1] for line in log.read_text(errors="replace").splitlines() if ".swift:" in line and "error: " in line]
-        return f"NOTICED  {name}: {errors[0][:200]}" if errors else f"MISSED   {name}"
-    finally:
-        path.write_text(code, encoding="utf-8")
+def errors(log):
+    return [line.split("error: ")[1] for line in Path(log).read_text(errors="replace").splitlines() if ".swift:" in line and "error: " in line]
 
 
-said = []
-for number, item in enumerate(BREAKS, 1):
-    said.append(notices(number, *item))
-    print(said[-1], flush=True)
-    Path("results/breaks.txt").write_text("\n".join(said) + "\n", encoding="utf-8")
-sys.exit(any(not line.startswith("NOTICED") for line in said))
+def main():
+    write()
+    if sys.argv[1] == "--write":
+        return
+    if not xcodebuild("results/breaks-build.log", "build-for-testing", "-destination", "generic/platform=iOS Simulator", "CODE_SIGN_IDENTITY=-", "CODE_SIGNING_REQUIRED=NO", "COMPILER_INDEX_STORE_ENABLE=NO"):
+        sys.exit("NO BUILD\n" + "\n".join(sorted(set(errors("results/breaks-build.log")))))
+    said = []
+    first, last = (int(number) for number in (sys.argv[2] if len(sys.argv) > 2 else f"1-{len(BREAKS)}").split("-"))
+    for number, (file, old, new, test) in list(enumerate(BREAKS, 1))[first - 1:last]:
+        log = f"results/break-{number}.log"
+        passed = xcodebuild(log, "test-without-building", "-destination", f"id={sys.argv[1]}", "-parallel-testing-enabled", "NO", "-test-timeouts-enabled", "YES",
+                            "-default-test-execution-time-allowance", "300", "-maximum-test-execution-time-allowance", "300", f"-only-testing:{test}", TEST_RUNNER_BREAK=str(number))
+        found = errors(log)
+        said.append(f"{'MISSED ' if passed else 'NOTICED' if found else 'NO TEST'} {number} {Path(file).stem}: {' '.join(old.split())[:90]} | {found[0][:200] if found else ''}")
+        print(said[-1], flush=True)
+        Path("results/breaks.txt").write_text("\n".join(said) + "\n", encoding="utf-8")
+    sys.exit(any(not line.startswith("NOTICED") for line in said))
+
+
+main()

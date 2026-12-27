@@ -6,7 +6,6 @@ import StoreKit
 @Observable
 final class Purchases {
     enum Shelf { case loading, ready, failed }
-    enum Outcome: Equatable { case bought, cancelled, waiting, notCharged, unconfirmed }
 
     private var products: [PlusStatus.Plan: Product] = [:]
     /// As Apple writes them, such as "$4.99".
@@ -16,6 +15,9 @@ final class Purchases {
 
     /// Called whenever Apple's answer may have changed.
     @ObservationIgnored var onChange: (PlusStatus) -> Void = { _ in }
+    /// How often Apple has been asked, and the newest question that has its answer.
+    @ObservationIgnored private var asked = 0
+    @ObservationIgnored private var answered = 0
     @ObservationIgnored private var updates: [Task<Void, Never>] = []
 
     func start() {
@@ -46,11 +48,16 @@ final class Purchases {
     }
 
     func refresh() async {
-        status = await PlusStatus.current()
+        asked += 1
+        let number = asked, answer = await PlusStatus.current()
+        // Two questions at once: the older answer never replaces the newer one.
+        guard number > answered else { return }
+        answered = number
+        status = answer
         onChange(status)
     }
 
-    func buy(_ plan: PlusStatus.Plan) async -> Outcome {
+    func buy(_ plan: PlusStatus.Plan) async -> BuyOutcome {
         guard let product = products[plan] else { return .notCharged }
         do {
             var result = try await product.purchase()
@@ -76,11 +83,10 @@ final class Purchases {
         }
     }
 
-    /// True when a purchase was found.
-    func restore() async -> Bool {
+    func restore() async -> PlusStatus {
         try? await AppStore.sync()
         await refresh()
-        return status.plan != nil
+        return status
     }
 
     #if DEBUG

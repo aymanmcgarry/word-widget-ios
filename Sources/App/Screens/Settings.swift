@@ -15,10 +15,10 @@ struct SettingsScreen: View {
                     row("Level", "\(model.level.name)") { model.go(to: .level) }
                     row("Topics", model.topicsValue, isLocked: !model.isPlus) { model.go(to: .topics) }
                     row("Words a day", model.wordsADayValue, isLocked: !model.isPlus) { openPlus() }
-                    row("Favorites", model.favorites.isEmpty ? nil : "\(model.favorites.count.formatted())") { model.go(to: .favorites) }
+                    row("Favorites", model.favoritesValue) { model.go(to: .favorites) }
                 }
                 section("Widgets") {
-                    row("Evening question", model.asksInTheEvening ? "On" : "Off") { model.go(to: .evening) }
+                    row("Evening question", model.eveningValue) { model.go(to: .evening) }
                     row("Add to Lock Screen") { model.go(to: .lockGuide) }
                     row("Add to Home Screen") { model.go(to: .homeGuide) }
                     row("Widget not showing?") { model.go(to: .help) }
@@ -29,7 +29,7 @@ struct SettingsScreen: View {
                     row("Delete my words") { isDeleting = true }
                 }
                 section("\(AppInfo.name)") {
-                    row("Plus", model.plusValue) { openPlus() }
+                    row("Plus", model.plusValue()) { openPlus() }
                     row("Restore purchase", isRestoring ? "Checking" : nil) { restore() }
                     row("About the words") { model.go(to: .about) }
                     row("Help and contact") { openURL(AppInfo.support) }
@@ -56,8 +56,7 @@ struct SettingsScreen: View {
         guard !isRestoring else { return }
         isRestoring = true
         Task {
-            let found = await model.purchases.restore()
-            message = found || model.purchases.status.end != nil ? "Plus is on." : "No purchase was found for this Apple Account."
+            message = await model.purchases.restore().restoreAnswer
             isRestoring = false
         }
     }
@@ -102,16 +101,11 @@ private extension LocalizedStringResource {
 
 /// The words somebody has met, written out when they pick where to send them.
 private struct WordsFile: Transferable {
-    let diary: Diary?, words: WordList
-
-    @MainActor init(model: AppModel) { (diary, words) = (model.diary, model.words) }
+    let model: AppModel
 
     static var transferRepresentation: some TransferRepresentation {
-        DataRepresentation(exportedContentType: .commaSeparatedText) { file in
-            let columns = [String(localized: "Date"), String(localized: "Time"), String(localized: "Word"), String(localized: "Meaning"), String(localized: "Example"), String(localized: "Favorite")]
-            return Data((file.diary?.table(columns: columns, at: Clock.now, words: file.words) ?? "").utf8)
-        }
-        .suggestedFileName("Duskword.csv")
+        DataRepresentation(exportedContentType: .commaSeparatedText) { file in await Data(file.model.export().utf8) }
+            .suggestedFileName("Duskword.csv")
     }
 }
 
@@ -167,7 +161,7 @@ struct AboutScreen: View {
     var body: some View {
         Page(title: "About the words") {
             VStack(alignment: .leading, spacing: 22) {
-                Heading("\(model.words.levels.values.joined().count.formatted()) real words,\neach one checked", size: 31).padding(.horizontal, 8)
+                Heading(model.aboutHeading, size: 31).padding(.horizontal, 8)
                 FactCard(facts: facts)
             }
             .padding(.horizontal, 20).padding(.vertical, 12)
