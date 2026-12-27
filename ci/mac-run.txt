@@ -1,4 +1,4 @@
-26 27
-tests@27 breaks old small big duo pad release
-DuskwordTests/LastingTests DuskwordUITests/WalkthroughTests/testLargeWidgetForTheStore
-26:83-86 27:44-45
+27
+breaks@27 shop@27 arabic@27
+
+27:44-45
