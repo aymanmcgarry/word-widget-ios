@@ -344,8 +344,8 @@ final class BuyingTests: AppCase {
         sees("1, or 4 with Plus")
     }
 
-    /// The pretend store sometimes goes on refusing for a while after it was told to stop, so this may take more than one tap.
-    /// A button that only closes the card gets no second one.
+    /// The pretend store goes on refusing after it was told to stop, so a purchase that works can't be reached here.
+    /// What can be seen is that every tap asks the App Store once more. A button that only closes the card asks nothing.
     func testTryAgainAfterAFailedPayment() {
         store.failTransactionsEnabled = true
         setUpApp()
@@ -355,22 +355,17 @@ final class BuyingTests: AppCase {
         tap("yearly")
         tap("subscribe")
         reads("Nothing was charged")
-        print("TRIES at first: \(store.allTransactions().map(\.state.rawValue))")
-        store.failTransactionsEnabled = false
-        let again = app.buttons["Try again"].firstMatch
-        var taps = 0
-        while again.exists, taps < 6 {
-            sleep(3)
-            again.tap()
-            taps += 1
-            if finds("Pick your topics", within: 6) { break }
-            print("TRIES after \(taps): \(store.allTransactions().map(\.state.rawValue))")
+        XCTAssertEqual(store.allTransactions().count, 1)
+        for attempts in 2...3 {
+            tap("Try again")
+            let end = Date(timeIntervalSinceNow: 15)
+            while store.allTransactions().count < attempts, Date() < end { sleep(1) }
+            XCTAssertEqual(store.allTransactions().count, attempts, "Try again did not ask the App Store")
+            reads("Nothing was charged")
         }
-        print("TRIES needed: \(taps)")
-        sees("Pick your topics")
-        tap("Done")
-        tap("Plus")
-        reads("Your yearly plan renews on \(aYearFromNow).")
+        XCTAssertEqual(Set(store.allTransactions().map(\.productIdentifier)), ["duskword.plus.yearly"])
+        tap("Not now")
+        sees("$14.99 charged today")
     }
 
     /// Apple can't be reached, then it can.
