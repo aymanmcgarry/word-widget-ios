@@ -308,6 +308,21 @@ final class DiaryTests: XCTestCase {
         }
     }
 
+    /// The same with longer lists of different lengths, where the topics take turns.
+    func testOpeningTheAppSeldomGivesTheSameWords() {
+        func list(_ name: String, _ count: Int) -> [Word] { (0..<count).map { word("\(name)\($0)") } }
+        let words = WordList(levels: [.sharp: list("s", 5), .rare: list("r", 3)], topics: [.work: list("w", 4), .food: list("f", 7), .arts: list("a", 3)])
+        var daily = Diary(level: .sharp)
+        daily.catchUp(to: at(100), in: zone, words: words)
+        daily.setPlus(from: at(100, 9), to: at(900), at: at(100, 9), in: zone, words: words)
+        var rare = daily
+        for day in 101...190 {
+            daily.catchUp(to: at(day, 22), in: zone, words: words)
+            if day % 30 == 10 { rare.catchUp(to: at(day, 22), in: zone, words: words) }
+            if day % 30 == 10 { XCTAssertEqual(rare.past, daily.past, "day \(day)") }
+        }
+    }
+
     func testNoWordsMeansNothingToShow() {
         var diary = Diary(level: .sharp)
         diary.catchUp(to: at(100), in: zone, words: WordList(levels: [:], topics: [:]))
@@ -334,6 +349,22 @@ final class DiaryTests: XCTestCase {
         var diary = Diary(level: .sharp)
         diary.catchUp(to: at(100), in: zone, words: words)
         XCTAssertTrue(diary.table(columns: ["Date"], at: at(100), in: zone, words: words).contains(",\"a\",\"Said \"\"so\"\", twice.\",\"\","))
+    }
+
+    func testAWidgetInTheListOfWidgets() {
+        let sample = words.word("candid")!, evening = WordTime(date: at(100, 21), word: words.word("luminous"), asks: true), empty = WordTime(date: at(100, 21), word: nil)
+        func shows(_ shown: WordTime?, preview: Bool) -> [String] {
+            let time = WordTime.snapshot(of: shown, at: at(100, 21), isPreview: preview, sample: sample)
+            return [time.word?.text ?? "nothing", time.asks ? "asks" : "says"]
+        }
+        XCTAssertEqual(shows(evening, preview: true), ["luminous", "says"])
+        XCTAssertEqual(shows(evening, preview: false), ["luminous", "asks"])
+        for nothing in [empty, nil] {
+            XCTAssertEqual(shows(nothing, preview: true), ["candid", "says"])
+            XCTAssertEqual(shows(nothing, preview: false), ["nothing", "says"])
+        }
+        XCTAssertEqual(WordTime.daysAhead, 14)
+        XCTAssertEqual(WordTime.nextLook(after: at(100, 1)), at(100, 21))
     }
 
     func testWidgetTimes() {

@@ -12,26 +12,19 @@ struct WordWidget: Widget {
 }
 
 struct WordProvider: TimelineProvider {
-    /// Enough to keep going when the iPhone puts off refreshing for a while.
-    private static let daysAhead = 14.0
-
     func placeholder(in context: Context) -> WordTime { WordTime(date: .now, word: Self.sample) }
 
     func getSnapshot(in context: Context, completion: @escaping @Sendable (WordTime) -> Void) {
         let preview = context.isPreview
         Task {
-            var now = await Self.times(from: .now, days: 0).first
-            // The gallery shows what the widget is for, whatever the hour.
-            if preview { now?.asks = false }
-            completion(now?.word == nil && preview ? WordTime(date: .now, word: Self.sample) : now ?? WordTime(date: .now, word: nil))
+            completion(WordTime.snapshot(of: await Self.times(from: .now, days: 0).first, at: .now, isPreview: preview, sample: Self.sample))
         }
     }
 
     func getTimeline(in context: Context, completion: @escaping @Sendable (Timeline<WordTime>) -> Void) {
         Task {
-            let times = await Self.times(from: .now, days: Self.daysAhead)
-            // Asking again within a day picks up a plan that renewed or ended.
-            completion(Timeline(entries: times, policy: .after(.now.addingTimeInterval(20 * 3600))))
+            let times = await Self.times(from: .now, days: WordTime.daysAhead)
+            completion(Timeline(entries: times, policy: .after(WordTime.nextLook(after: .now))))
         }
     }
 

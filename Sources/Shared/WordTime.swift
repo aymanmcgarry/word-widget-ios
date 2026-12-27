@@ -17,6 +17,19 @@ struct WordTime: Equatable {
     /// 8 PM. The question stays until midnight.
     static let eveningMinute = 20 * 60
 
+    /// Days a widget has ready: enough to keep going when the iPhone puts off refreshing for a while.
+    static let daysAhead = 14.0
+    /// Asking again within a day picks up a plan that renewed or ended.
+    static func nextLook(after now: Date) -> Date { now.addingTimeInterval(20 * 3600) }
+
+    /// What a widget shows while the iPhone waits for the rest. In the list of widgets it shows what it is for, whatever the
+    /// hour, and before a level has been picked.
+    static func snapshot(of shown: WordTime?, at now: Date, isPreview: Bool, sample: Word) -> WordTime {
+        guard var shown, shown.word != nil else { return WordTime(date: now, word: isPreview ? sample : nil) }
+        if isPreview { shown.asks = false }
+        return shown
+    }
+
     /// What a widget shows, from what the app saved and what Apple says about Plus.
     static func list(in store: DiaryStore, plusFrom start: Date?, to end: Date?, from now: Date, days: Double, in zone: TimeZone = .current, words: WordList) -> [WordTime] {
         guard var diary = store.load() else { return [WordTime(date: now, word: nil)] }

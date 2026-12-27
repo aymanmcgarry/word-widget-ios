@@ -39,6 +39,7 @@ HARMLESS = {
     ("($0.at, $0.slot) < ($1.at, $1.slot)", "<="): "No two words share a time and a slot.",
     ("chosen[..<first]", "chosen[...first]"): "Looks at the first topic twice.",
     ("least[kind] = times", ""): "Only makes it quick, which testTenYearsOpenInUnderTwoSeconds is for.",
+    ("let kind = min(slot, 1)", "let kind = "): "Only where to start looking. The two look at the same words until a monthly topic is in.",
     ("isBusyDay, at.minute > 0", "at.minute > 1"): "No word comes at 1 minute past midnight.",
     ("isBusyDay: words[$0.at.day, default: 0]", "default: 1"): "Every day in the list has been counted.",
 }
