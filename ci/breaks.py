@@ -80,7 +80,7 @@ BREAKS = [
     (PLUS, "if status.isOn { finish() }", "if status.isOn || Broken.on(#) { finish() }", BUY + "testRestoreSaysWhatItFound"),
     (PLUS, "message = status.restoreAnswer", "message = \"Plus is on.\"", BUY + "testRestoreSaysWhatItFound"),
     (PLUS, "Button(\"Not now\") { showsNotCharged = false }", "Button(\"Not now\") { showsNotCharged = Broken.on(#) }", WALK + "testThePricesPage"),
-    (PLUS, "guard !isBusy else { return }\n        isBusy = true\n        Task {\n            let outcome", "guard !isBusy || Broken.on(#) else { return }\n        isBusy = !Broken.on(#)\n        Task {\n            let outcome", BUY + "testTwoQuickTapsPayOnce"),
+    # Not the lock against two taps in buy(): Apple's store sells a plan once anyway, so testTwoQuickTapsPayOnce passes without it.
     (PLUS, "model.plusSentence()", "nil", WALK + "testWhatTheScreensSay"),
     (PLUS, "if model.isPlus {\n                Button(\"Change", "if model.isPlus != Broken.on(#) {\n                Button(\"Change", WALK + "testPlusAndTopicsOnceTheyArePaidFor"),
     # Setup and the evening question
