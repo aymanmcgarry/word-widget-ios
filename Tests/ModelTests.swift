@@ -116,6 +116,7 @@ final class ModelTests: XCTestCase {
         typealias Purchase = PlusStatus.Purchase
         func status(_ purchases: Purchase...) -> PlusStatus { .from(purchases, now: now) }
         XCTAssertEqual(status(), PlusStatus())
+        XCTAssertFalse(PlusStatus().renews)
         for (plan, other) in [(PlusStatus.Plan.monthly, PlusStatus.Plan.yearly), (.yearly, .monthly)] {
             let paid = Purchase(plan: plan, date: before, end: later, state: .subscribed, nextPlan: plan)
             XCTAssertEqual(status(paid), PlusStatus(plan: plan, start: before, end: later, renews: true))

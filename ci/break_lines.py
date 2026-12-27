@@ -40,6 +40,8 @@ HARMLESS = {
     ("chosen[..<first]", "chosen[...first]"): "Looks at the first topic twice.",
     ("least[kind] = times", ""): "Only makes it quick, which testTenYearsOpenInUnderTwoSeconds is for.",
     ("let kind = min(slot, 1)", "let kind = "): "Only where to start looking. The two look at the same words until a monthly topic is in.",
+    (".max(by: { $0.date < $1.date })", "<= $1.date"): "Two plans never start in the same second.",
+    ("?? on.first else { return over }", "?? on.last"): "Both plans still to come: Apple doesn't sell that.",
     ("isBusyDay, at.minute > 0", "at.minute > 1"): "No word comes at 1 minute past midnight.",
     ("isBusyDay: words[$0.at.day, default: 0]", "default: 1"): "Every day in the list has been counted.",
 }
