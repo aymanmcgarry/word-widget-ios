@@ -107,7 +107,7 @@ BREAKS = [
     # What is asked of Apple
     (SHOPKEEPER, "prices.count == PlusStatus.Plan.allCases.count ? .ready : .failed", ".failed", SHOP + "testBothPricesLoad"),
     (SHOPKEEPER, "case .pending: return .waiting", "case .pending: return .cancelled", BUY + "testAskingAParentThenGettingAYes"),
-    (SHOPKEEPER, "                await refresh()\n                return .bought", "                if !Broken.on(#) { await refresh() }\n                return .bought", BUY + "testBuyingPlusLandsOnTopics"),
+    (SHOPKEEPER, "                await refresh()\n                return .bought", "                if !Broken.on(#) { await refresh() }\n                return .bought", SHOP + "testYearlyTurnsOnThenEnds"),
     (APPLE, "info.willAutoRenew", "true", BUY + "testACanceledPlanSaysWhenItEnds"),
     (APPLE, "Purchase.State(rawValue: status.state.rawValue)", "nil", SHOP + "testFailedCardAtRenewal"),
     (APPLE, "else { item.isListed = false }", "else if !Broken.on(#) { item.isListed = false }", BUY + "testRestoreSaysWhatItFound"),
