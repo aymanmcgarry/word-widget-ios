@@ -1,4 +1,4 @@
 26 27
 tests breaks@26
-DuskwordUITests/BuyingTests/testPricesComeUpByThemselvesOnce DuskwordUITests/BuyingTests/testACanceledPlanSaysWhenItEnds DuskwordUITests/WalkthroughTests
-26:105,117
+26: DuskwordTests DuskwordUITests/BuyingTests 27: DuskwordUITests/BuyingTests DuskwordUITests/WalkthroughTests
+26:43,52,53,56,57,105,116,117,153,154

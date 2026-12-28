@@ -74,7 +74,7 @@ BREAKS = [
     (PLUS, "plan.terms(price: shop.shelf == .ready ? shop.prices[plan] : nil)", "PlusStatus.Plan.monthly.terms(price: shop.prices[plan])", WALK + "testThePricesPage"),
     (PLUS, "shop.buy(plan)", "shop.buy(Broken.on(#) ? .monthly : plan)", BUY + "testBuyingPlusLandsOnTopics"),
     (PLUS, "if outcome == .bought { finish() }", "", BUY + "testBuyingPlusLandsOnTopics"),
-    (PLUS, "if case .topic = model.path.last { model.path.removeLast() }\n        model.go(to: .topics)", "if case .topic = model.path.last { model.path.removeLast() }\n        if !Broken.on(#) { model.go(to: .topics) }", BUY + "testRestoreSaysWhatItFound"),
+    (PLUS, "if case .topic = model.path.last { model.path.removeLast() }\n            model.go(to: .topics)", "if case .topic = model.path.last { model.path.removeLast() }\n            if !Broken.on(#) { model.go(to: .topics) }", BUY + "testRestoreSaysWhatItFound"),
     (PLUS, "outcome == .notCharged", "false", BUY + "testAFailedPaymentChangesNothing"),
     (PLUS, "message = outcome.message", "", BUY + "testAskingAParentThenGettingAYes"),
     (PLUS, "if old == nil, new != nil, !isBusy { finish() }", "", BUY + "testAskingAParentThenGettingAYes"),
@@ -142,7 +142,7 @@ BREAKS = [
     (PLUS, "shop.shelf == .failed", "false", BUY + "testPricesThatDontLoad"),
     (PLUS, ".task { await shop.loadPrices() }", ".task { if !Broken.on(#) { await shop.loadPrices() } }", BUY + "testBuyingPlusLandsOnTopics"),
     (PLUS, "if case .topic = model.path.last {", "if case .topic = model.path.last, !Broken.on(#) {", BUY + "testBuyingPlusLandsOnTopics"),
-    (PLUS, "        dismiss()\n    }\n}", "        if !Broken.on(#) { dismiss() }\n    }\n}", BUY + "testBuyingPlusLandsOnTopics"),
+    (PLUS, "            dismiss()\n        }\n    }\n}", "            if !Broken.on(#) { dismiss() }\n        }\n    }\n}", BUY + "testBuyingPlusLandsOnTopics"),
     (PLUS, "managesPlan = true", "", BUY + "testACanceledPlanSaysWhenItEnds"),
     (PLUS, 'Button("See Plus") { model.showsPaywall = true }', 'Button("See Plus") { model.showsPaywall = !Broken.on(#) }', BUY + "testAPlanThatRunsOutWhileTheAppIsOpen"),
     (SETTINGS, "model.go(to: .level)", "", WALK + "testEveryButtonLeadsSomewhere"),
@@ -179,6 +179,8 @@ BREAKS = [
     (SHOPKEEPER, "products[plan]?.displayPrice", "products[.monthly]?.displayPrice", SHOP + "testBothPricesLoad"),
     (APPLE, "info.autoRenewPreference", "\"\"", SHOP + "testYearlyToMonthlyWaitsForTheRenewal"),
     (APPLE, "latest.expirationDate", "nil", BUY + "testBuyingPlusLandsOnTopics"),
+    (PLUS, "if message != nil {", "if message != nil, !Broken.on(#) {", BUY + "testGettingAYesUnderTheMessage"),
+    (SHOPKEEPER, "for _ in 0..<3 {", "for _ in 0..<(Broken.on(#) ? 0 : 3) {", SHOP + "testAPurchaseThatIsConfirmedLate"),
 ]
 SWITCH = """
 /// Put in by ci/breaks.py on the Mac that tests the tests. Never in the app that people get.

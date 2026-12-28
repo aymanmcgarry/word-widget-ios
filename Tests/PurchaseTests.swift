@@ -250,6 +250,23 @@ final class PurchaseTests: XCTestCase {
         XCTAssertTrue(model.isPlus)
     }
 
+    /// Apple's proof that the payment is real comes late, or never.
+    func testAPurchaseThatIsConfirmedLate() async throws {
+        let store = try session(), shop = Purchases()
+        await shop.loadPrices()
+        try await store.setSimulatedError(.verification(.invalidSignature), forAPI: .verification)
+        let never = await shop.buy(.yearly)
+        XCTAssertEqual(never, .unconfirmed)
+        XCTAssertNil(shop.status.plan, "nothing opens without proof")
+        store.clearTransactions()
+        let late = Task { await shop.buy(.monthly) }
+        try await Task.sleep(for: .seconds(1.5))
+        try await store.setSimulatedError(nil, forAPI: .verification)
+        let answer = await late.value
+        XCTAssertEqual(answer, .bought)
+        XCTAssertTrue(shop.status.isOn)
+    }
+
     /// Apple's store cannot be reached: people who paid keep Plus, others can try again.
     func testStoreOutOfReach() async throws {
         let store = try session(), paid = Purchases()

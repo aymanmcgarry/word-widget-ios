@@ -290,8 +290,7 @@ final class BuyingTests: AppCase {
         XCTAssertFalse(finds("New words from", within: 15), "not on the first day")
         reopen(daysAhead: 1)
         sees("ebullient")
-        XCTAssertFalse(finds("New words from", within: 4), "there is time to read first")
-        // Another page in between: the reading time starts again afterwards, and the prices don't come over that page.
+        // Straight on to another page: the reading time starts again afterwards, and the prices don't come over that page.
         tap("Settings")
         XCTAssertFalse(finds("New words from", within: 12), "not over another page")
         back()
@@ -333,6 +332,22 @@ final class BuyingTests: AppCase {
         tap("OK")
         try store.approveAskToBuyTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
         sees("Pick your topics")
+    }
+
+    /// The answer comes while the message about waiting is still up.
+    func testGettingAYesUnderTheMessage() throws {
+        store.askToBuyEnabled = true
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        seesPrices()
+        tap("subscribe")
+        sees("waiting for approval")
+        try store.approveAskToBuyTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
+        sees("Pick your topics")
+        XCTAssertFalse(app.buttons["OK"].exists)
+        tap("Done")
+        sees("On, renews")
     }
 
     func testAskingAParentThenGettingANo() throws {

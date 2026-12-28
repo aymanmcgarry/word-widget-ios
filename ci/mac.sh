@@ -6,8 +6,8 @@ set -uo pipefail
 MAC=$1
 STEPS=$(sed -n 2p ci/mac-run.txt)
 ONLY=$(sed -n 3p ci/mac-run.txt)
-# "27: <tests>" picks them on that Mac only.
-case "$ONLY" in "$MAC: "*) ONLY=${ONLY#*: } ;; [0-9]*) ONLY= ;; esac
+# "26: <tests> 27: <tests>" gives each Mac its own.
+case "$ONLY" in [0-9]*) ONLY=$(tr ' ' '\n' <<< "$ONLY" | awk -v mac="$MAC:" '/^[0-9]+:$/ { mine = $0 == mac; next } mine' | xargs) ;; esac
 FAILED=()
 APP=build/Build/Products/Debug-iphonesimulator/Duskword.app
 SCREENS="welcome level first lock home today ended past pastPlus favorites noFavorites settings settingsPlus topics topicsOn topic plus plusYearly failed plusStatus switching paymentFailed newTopic help about privacy licenses faces evening facesEvening"

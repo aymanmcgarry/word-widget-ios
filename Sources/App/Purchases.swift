@@ -71,7 +71,14 @@ final class Purchases {
                 await transaction.finish()
                 await refresh()
                 return .bought
-            case .success(.unverified): return .unconfirmed
+            case .success(.unverified):
+                // Paid, but the proof can take a moment. Look again before saying that Plus is not on.
+                for _ in 0..<3 {
+                    try? await Task.sleep(for: .seconds(1))
+                    await refresh()
+                    if status.isOn { return .bought }
+                }
+                return .unconfirmed
             case .userCancelled: return .cancelled
             case .pending: return .waiting
             @unknown default: return .cancelled
