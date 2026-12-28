@@ -167,16 +167,9 @@ struct PlusScreen: View {
 
     /// Straight on to picking topics, now unlocked.
     private func finish() {
-        Task {
-            // Under a message that is still up, the next page would get lost.
-            if message != nil {
-                message = nil
-                try? await Task.sleep(for: .seconds(1))
-            }
-            if case .topic = model.path.last { model.path.removeLast() }
-            model.go(to: .topics)
-            dismiss()
-        }
+        if case .topic = model.path.last { model.path.removeLast() }
+        model.go(to: .topics)
+        dismiss()
     }
 }
 

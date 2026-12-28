@@ -96,14 +96,14 @@ final class BuyingTests: AppCase {
         reads("Your yearly plan is canceled. Plus stays on until \(aYearFromNow).")
         keep("canceled")
         // Apple's own page comes up over this one.
-        let change = app.buttons["Change or cancel"].firstMatch
-        change.tap()
-        // iOS 27 still calls our button tappable under it, so this looks at the picture: Apple's page is light, ours is dark.
+        let ours = brightness
+        app.buttons["Change or cancel"].firstMatch.tap()
+        // iOS 27 still calls our button tappable under it, so this looks at the picture: Apple's page is much lighter or darker than ours.
         let end = Date(timeIntervalSinceNow: 30)
-        while brightness < 0.7, Date() < end { sleep(2) }
+        while abs(brightness - ours) < 0.08, Date() < end { sleep(2) }
         sleep(2)
         keep("manage")
-        XCTAssertGreaterThan(brightness, 0.7, "Apple's page did not come up")
+        XCTAssertGreaterThan(abs(brightness - ours), 0.08, "Apple's page did not come up")
     }
 
     /// Ten days of Plus: every word is kept, back to the first. Once Plus is over, the last 7 days.

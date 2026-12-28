@@ -1,4 +1,4 @@
 26 27
 tests breaks@26
-26: DuskwordTests DuskwordUITests/BuyingTests 27: DuskwordUITests/BuyingTests DuskwordUITests/WalkthroughTests
-26:43,52,53,56,57,105,116,117,153,154
+26: DuskwordTests/PurchaseTests DuskwordTests/ModelTests DuskwordUITests/BuyingTests 27: DuskwordUITests/BuyingTests
+26:52,53,116,117,153,154

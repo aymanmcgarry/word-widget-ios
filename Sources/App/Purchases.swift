@@ -15,6 +15,8 @@ final class Purchases {
 
     /// Called whenever Apple's answer may have changed.
     @ObservationIgnored var onChange: (PlusStatus) -> Void = { _ in }
+    /// Apple's answer. Tests put their own here.
+    @ObservationIgnored var ask: @MainActor () async -> PlusStatus = { await PlusStatus.current() }
     /// How often Apple has been asked, and the newest question that has its answer.
     @ObservationIgnored private var asked = 0
     @ObservationIgnored private var answered = 0
@@ -49,7 +51,7 @@ final class Purchases {
 
     func refresh() async {
         asked += 1
-        let number = asked, answer = await PlusStatus.current()
+        let number = asked, answer = await ask()
         // Two questions at once: the older answer never replaces the newer one.
         guard number > answered else { return }
         answered = number
