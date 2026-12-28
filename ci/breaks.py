@@ -73,7 +73,8 @@ BREAKS = [
     (PLUS, "plan.button(price: shop.prices[plan])", "plan.button(price: shop.prices[.monthly])", WALK + "testThePricesPage"),
     (PLUS, "plan.terms(price: shop.shelf == .ready ? shop.prices[plan] : nil)", "PlusStatus.Plan.monthly.terms(price: shop.prices[plan])", WALK + "testThePricesPage"),
     (PLUS, "shop.buy(plan)", "shop.buy(Broken.on(#) ? .monthly : plan)", BUY + "testBuyingPlusLandsOnTopics"),
-    (PLUS, "if outcome == .bought { finish() }", "", BUY + "testBuyingPlusLandsOnTopics"),
+    # Without this line alone the watch on the plan often opens Topics as well, so here the purchase also stays unfinished.
+    (PLUS, "if outcome == .bought { finish() }", "if outcome == .bought { if Broken.on(#) { return } else { finish() } }", BUY + "testBuyingPlusLandsOnTopics"),
     (PLUS, "if case .topic = model.path.last { model.path.removeLast() }\n        model.go(to: .topics)", "if case .topic = model.path.last { model.path.removeLast() }\n        if !Broken.on(#) { model.go(to: .topics) }", BUY + "testRestoreSaysWhatItFound"),
     (PLUS, "outcome == .notCharged", "false", BUY + "testAFailedPaymentChangesNothing"),
     (PLUS, "message = outcome.message", "", BUY + "testAskingAParentThenGettingAYes"),
