@@ -240,7 +240,7 @@ def numbers(asked):
 
 
 # The simulator stumbled. That says nothing about the break.
-STUMBLES = ("does not have a process ID", "Failed to terminate", "Failed to launch", "Failed to get")
+STUMBLES = ("does not have a process ID", "Failed to terminate", "Failed to launch")
 
 
 def main():
