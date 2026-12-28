@@ -51,7 +51,7 @@ struct TopicsScreen: View {
     }
 
     private func save() {
-        if let picked, !picked.isEmpty, model.isPlus { model.choose(topics: picked) }
+        if let picked, model.isPlus { model.choose(topics: picked) }
         picked = nil
     }
 

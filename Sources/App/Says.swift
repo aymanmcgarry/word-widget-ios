@@ -30,7 +30,7 @@ extension AppModel {
     struct PastRow: Hashable { let entry: Diary.Entry, when: String }
 
     func pastRows(in locale: Locale = .current) -> [PastRow] {
-        let today = Moment(Clock.now).day, words = Dictionary(grouping: history, by: \.at.day).mapValues(\.count)
+        let words = Dictionary(grouping: history, by: \.at.day).mapValues(\.count)
         return history.map { PastRow(entry: $0, when: $0.when(today: today, isBusyDay: words[$0.at.day, default: 0] > 1, in: locale)) }
     }
 

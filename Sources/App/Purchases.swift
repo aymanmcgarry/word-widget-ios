@@ -15,6 +15,8 @@ final class Purchases {
 
     /// Called whenever Apple's answer may have changed.
     @ObservationIgnored var onChange: (PlusStatus) -> Void = { _ in }
+    /// Apple's answer. Tests put their own here.
+    @ObservationIgnored var ask: @MainActor () async -> PlusStatus = { await PlusStatus.current() }
     /// How often Apple has been asked, and the newest question that has its answer.
     @ObservationIgnored private var asked = 0
     @ObservationIgnored private var answered = 0
@@ -49,7 +51,7 @@ final class Purchases {
 
     func refresh() async {
         asked += 1
-        let number = asked, answer = await PlusStatus.current()
+        let number = asked, answer = await ask()
         // Two questions at once: the older answer never replaces the newer one.
         guard number > answered else { return }
         answered = number
@@ -71,7 +73,14 @@ final class Purchases {
                 await transaction.finish()
                 await refresh()
                 return .bought
-            case .success(.unverified): return .unconfirmed
+            case .success(.unverified):
+                // Paid, but the proof can take a moment. Look again before saying that Plus is not on.
+                for _ in 0..<3 {
+                    try? await Task.sleep(for: .seconds(1))
+                    await refresh()
+                    if status.isOn { return .bought }
+                }
+                return .unconfirmed
             case .userCancelled: return .cancelled
             case .pending: return .waiting
             @unknown default: return .cancelled

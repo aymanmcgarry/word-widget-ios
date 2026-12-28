@@ -23,7 +23,7 @@ struct WordProvider: TimelineProvider {
 
     func getTimeline(in context: Context, completion: @escaping @Sendable (Timeline<WordTime>) -> Void) {
         Task {
-            let times = await Self.times(from: .now, days: WordTime.daysAhead)
+            let times = await Self.times(from: .now, days: 0)
             completion(Timeline(entries: times, policy: .after(WordTime.nextLook(after: .now))))
         }
     }

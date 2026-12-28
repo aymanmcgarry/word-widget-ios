@@ -5,6 +5,7 @@ struct TodayScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var phase
     @Environment(\.requestReview) private var requestReview
+    @State private var hidesEnded = false
     /// Long enough to read the word, what it means and the example.
     private static let readingTime = Duration.seconds(8)
 
@@ -13,7 +14,7 @@ struct TodayScreen: View {
             Page(glow: .mood(word.mood)) {
                 WordBody(word: word)
             } bottom: {
-                if model.showsPlusEnded { ended } else if let topic = model.newTopic { new(topic) }
+                if model.showsPlusEnded, !hidesEnded { ended } else if let topic = model.newTopic { new(topic) }
             }
             .animation(.easeInOut(duration: 0.4), value: word)
             // Leaving this screen or the app starts the reading time again.
@@ -75,7 +76,7 @@ struct TodayScreen: View {
             Text("You are back to one free word a day. Your topics and past words are saved if you return.")
                 .font(.sora(15.5)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
             SideBySide {
-                Button("Got it") { withAnimation { model.dismissPlusEnded() } }.buttonStyle(PillButton(kind: .violet, height: 50))
+                Button("Got it") { withAnimation { hidesEnded = true } }.buttonStyle(PillButton(kind: .violet, height: 50))
                 Button("See Plus") { model.showsPaywall = true }.buttonStyle(PillButton(kind: .lilac, height: 50))
             }
             .padding(.top, 8)
@@ -158,15 +159,13 @@ struct FavoritesScreen: View {
 
 struct PastScreen: View {
     @Environment(AppModel.self) private var model
-    @State private var rows: [AppModel.PastRow] = []
 
     var body: some View {
         Page(title: "Past words") {
             LazyVStack(spacing: 0) {
-                ForEach(rows, id: \.self) { row($0) }
+                ForEach(model.pastRows(), id: \.self) { row($0) }
             }
             .padding(.top, 8)
-            .onAppear { if rows.isEmpty { rows = model.pastRows() } }
         } bottom: {
             if !model.isPlus {
                 VStack(alignment: .leading, spacing: 4) {

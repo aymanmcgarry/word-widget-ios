@@ -35,6 +35,7 @@ final class BuyingTests: AppCase {
         setUpApp()
         tap("Settings")
         tap("Topics")
+        tap("Food, comes with Plus")
         tap("See Plus")
         sees("$4.99 charged today. Renews every month")
         tap("yearly")
@@ -71,6 +72,19 @@ final class BuyingTests: AppCase {
         sees("Pick your topics")
     }
 
+    /// How light the lower half of the screen is, from 0 to 1.
+    private var brightness: Double {
+        guard let image = app.screenshot().image.cgImage,
+              let half = image.cropping(to: CGRect(x: 0, y: image.height / 2, width: image.width, height: image.height / 2)),
+              let page = CGContext(data: nil, width: 8, height: 8, bitsPerComponent: 8, bytesPerRow: 8, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)
+        else { return 0 }
+        page.interpolationQuality = .medium
+        page.draw(half, in: CGRect(x: 0, y: 0, width: 8, height: 8))
+        guard let data = page.data else { return 0 }
+        let dots = data.bindMemory(to: UInt8.self, capacity: 64)
+        return (0..<64).reduce(0.0) { $0 + Double(dots[$1]) } / 64 / 255
+    }
+
     func testACanceledPlanSaysWhenItEnds() throws {
         buyYearly()
         try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
@@ -81,6 +95,15 @@ final class BuyingTests: AppCase {
         tap("Plus")
         reads("Your yearly plan is canceled. Plus stays on until \(aYearFromNow).")
         keep("canceled")
+        // Apple's own page comes up over this one.
+        let ours = brightness
+        app.buttons["Change or cancel"].firstMatch.tap()
+        // iOS 27 still calls our button tappable under it, so this looks at the picture: Apple's page is much lighter or darker than ours.
+        let end = Date(timeIntervalSinceNow: 30)
+        while abs(brightness - ours) < 0.08, Date() < end { sleep(2) }
+        sleep(2)
+        keep("manage")
+        XCTAssertGreaterThan(abs(brightness - ours), 0.08, "Apple's page did not come up")
     }
 
     /// Ten days of Plus: every word is kept, back to the first. Once Plus is over, the last 7 days.
@@ -148,13 +171,20 @@ final class BuyingTests: AppCase {
         sees("Pick your topics")
         try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
         tap("Done")
-        back()
+        tap("Plus")
+        reads("Plus is on")
         XCTAssertTrue(finds("Plus has ended", within: 90))
         keep("ended-while-open")
-        tap("Got it")
-        tap("Settings")
+        tap("See Plus")
+        seesPrices()
+        tap("Close")
+        back()
         row("Words a day", says: "1, or 4 with Plus")
         row("Plus", says: "See what it adds")
+        back()
+        reads("Plus has ended")
+        tap("Got it")
+        gone("Plus has ended")
     }
 
     /// Restore answers for what is there now: nothing bought, a plan that is on, a plan that has ended.
@@ -200,10 +230,11 @@ final class BuyingTests: AppCase {
         XCTAssertEqual(picked(), ["Work", "Food", "Nature"])
 
         func check(_ topics: Set<String>, _ way: String) {
-            row("Topics", says: "\(topics.count) on")
+            let value = topics.isEmpty ? "All" : "\(topics.count) on"
+            row("Topics", says: value)
             reopen()
             tap("Settings")
-            row("Topics", says: "\(topics.count) on")
+            row("Topics", says: value)
             tap("Topics")
             XCTAssertEqual(picked(), topics, way)
         }
@@ -219,6 +250,13 @@ final class BuyingTests: AppCase {
         reopen()
         tap("Settings")
         check(["Nature", "Arts", "Exams", "People"], "closed the app")
+        for topic in ["Nature", "Arts", "Exams", "People"] { tap(topic) }
+        reads("With no topic picked, the other 3 words come from all of them.")
+        back()
+        check([], "switched off every topic")
+        tap("Debate")
+        tap("Done")
+        check(["Debate"], "from none to one")
     }
 
     /// Leaving the app before tapping Done keeps the topics picked so far.
@@ -252,7 +290,15 @@ final class BuyingTests: AppCase {
         XCTAssertFalse(finds("New words from", within: 15), "not on the first day")
         reopen(daysAhead: 1)
         sees("ebullient")
-        XCTAssertFalse(finds("New words from", within: 4), "there is time to read first")
+        // Straight on to another page: the reading time starts again afterwards, and the prices don't come over that page.
+        tap("Settings")
+        XCTAssertFalse(finds("New words from", within: 12), "not over another page")
+        back()
+        // And so does another app.
+        XCUIDevice.shared.press(.home)
+        sleep(12)
+        app.activate()
+        XCTAssertFalse(finds("New words from", within: 4), "the reading time starts again after another app")
         XCTAssertTrue(finds("New words from", within: 20))
         keep("offer")
         tap("Close")
@@ -288,6 +334,22 @@ final class BuyingTests: AppCase {
         sees("Pick your topics")
     }
 
+    /// The answer comes while the message about waiting is still up.
+    func testGettingAYesUnderTheMessage() throws {
+        store.askToBuyEnabled = true
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        seesPrices()
+        tap("subscribe")
+        sees("waiting for approval")
+        try store.approveAskToBuyTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
+        sees("Pick your topics")
+        XCTAssertFalse(app.buttons["OK"].exists)
+        tap("Done")
+        sees("On, renews")
+    }
+
     func testAskingAParentThenGettingANo() throws {
         store.askToBuyEnabled = true
         setUpApp()
@@ -316,5 +378,58 @@ final class BuyingTests: AppCase {
         tap("Not now")
         tap("Close")
         sees("1, or 4 with Plus")
+    }
+
+    /// The pretend store goes on refusing after it was told to stop, so a purchase that works can't be reached here.
+    /// What can be seen is that every tap asks the App Store once more: the card goes and comes back.
+    /// A button that only closes the card asks nothing, and the card stays away.
+    func testTryAgainAfterAFailedPayment() {
+        store.failTransactionsEnabled = true
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        seesPrices()
+        tap("yearly")
+        tap("subscribe")
+        reads("Nothing was charged")
+        // iOS 27 keeps no list of payments that failed.
+        let isListed = store.allTransactions().count == 1
+        for attempts in 2...3 {
+            tap("Try again")
+            sleep(3)
+            reads("Nothing was charged")
+            if isListed { XCTAssertEqual(store.allTransactions().count, attempts, "Try again did not ask the App Store") }
+        }
+        tap("Not now")
+        sees("$14.99 charged today")
+    }
+
+    /// Apple can't be reached, then it can.
+    @MainActor
+    func testPricesThatDontLoad() async throws {
+        try await store.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        sees("Prices didn’t load. Try again")
+        reads("Your free word a day carries on either way.")
+        try await store.setSimulatedError(nil, forAPI: .loadProducts)
+        tap("Prices didn’t load. Try again")
+        sees("$4.99 charged today")
+        XCTAssertEqual(app.buttons["subscribe"].firstMatch.label, "Subscribe for $4.99 a month")
+    }
+
+    /// With Plus no new word comes at midnight, and still an open page has to change its dates.
+    func testPastWordsWithPlusStayRightAtMidnight() {
+        buyYearly()
+        reopen(untilMidnight: 90)
+        tap("Past words")
+        XCTAssertTrue(app.buttons["Favorites"].waitForExistence(timeout: 10))
+        let before = datedRows
+        XCTAssertFalse(before.isEmpty)
+        XCTAssertTrue(before.allSatisfy { $0.contains(", Today") }, "\(before)")
+        let expected = before.map { $0.replacingOccurrences(of: "Today", with: day(0, "EEE d")) }
+        for _ in 0..<60 where datedRows != expected { sleep(2) }
+        XCTAssertEqual(datedRows, expected)
     }
 }

@@ -114,7 +114,7 @@ struct PlusScreen: View {
             Button("Prices didn’t load. Try again") { Task { await shop.loadPrices() } }.buttonStyle(DarkButton())
         } else {
             Button(action: buy) {
-                if isBusy || shop.shelf == .loading { ProgressView().tint(.white) } else { Text(subscribe) }
+                if isBusy || shop.shelf == .loading { ProgressView().tint(.white) } else { Text(plan.button(price: shop.prices[.monthly])) }
             }
             .buttonStyle(DarkButton())
             .disabled(isBusy || shop.shelf != .ready)
@@ -134,7 +134,7 @@ struct PlusScreen: View {
                 Heading("Nothing was charged", size: 26, weight: .medium)
                 Text("The App Store did not complete the payment. Your free word a day carries on.").font(.sora(16)).lineSpacing(4)
                     .fixedSize(horizontal: false, vertical: true)
-                Button("Try again") { showsNotCharged = false }.buttonStyle(PillButton(kind: .violet, height: 52)).padding(.top, 8)
+                Button("Try again") { showsNotCharged = false; buy() }.buttonStyle(PillButton(kind: .violet, height: 52)).padding(.top, 8)
                 Button("Not now") { showsNotCharged = false }.buttonStyle(QuietButton())
             }
             .foregroundStyle(Color.ink)

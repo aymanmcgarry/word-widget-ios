@@ -73,7 +73,7 @@ struct Diary: Codable, Equatable, Sendable {
     /// Everything shown up to now, newest first. Free keeps the last 7 days in view.
     func history(at date: Date, in zone: TimeZone = .current) -> [Entry] {
         let now = Moment(date, in: zone), all = past.reversed().filter { $0.at <= now }
-        return isPlus(at: date) ? Array(all) : all.filter { $0.at.day > now.day - Self.freeDays || $0.slot > 0 }
+        return isPlus(at: date) ? Array(all) : all.filter { $0.at.day > now.day - Self.freeDays }
     }
 
     /// What has been shown and what comes next, up to a date. This is what the widgets read.

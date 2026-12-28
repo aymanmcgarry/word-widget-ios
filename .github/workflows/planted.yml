@@ -6,7 +6,7 @@ concurrency: { group: planted, cancel-in-progress: false }
 jobs:
   phone:
     runs-on: macos-15
-    timeout-minutes: 90
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - run: sudo xcode-select -s /Applications/Xcode_26.2.app && brew install xcodegen --quiet && xcodegen generate

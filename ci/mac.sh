@@ -6,6 +6,8 @@ set -uo pipefail
 MAC=$1
 STEPS=$(sed -n 2p ci/mac-run.txt)
 ONLY=$(sed -n 3p ci/mac-run.txt)
+# "26: <tests> 27: <tests>" gives each Mac its own.
+case "$ONLY" in [0-9]*) ONLY=$(tr ' ' '\n' <<< "$ONLY" | awk -v mac="$MAC:" '/^[0-9]+:$/ { mine = $0 == mac; next } mine' | xargs) ;; esac
 FAILED=()
 APP=build/Build/Products/Debug-iphonesimulator/Duskword.app
 SCREENS="welcome level first lock home today ended past pastPlus favorites noFavorites settings settingsPlus topics topicsOn topic plus plusYearly failed plusStatus switching paymentFailed newTopic help about privacy licenses faces evening facesEvening"
@@ -142,7 +144,7 @@ else
     xcodebuild build -project Duskword.xcodeproj -scheme Duskword -configuration Release -destination "generic/platform=iOS" -derivedDataPath release \
       CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > results/release.log 2>&1 || FAILED+=("release build")
     MADE=release/Build/Products/Release-iphoneos/Duskword.app
-    for leftover in topicsOn settingsPlus plusYearly daysAhead pictureTime; do
+    for leftover in topicsOn settingsPlus plusYearly daysAhead secondsToMidnight pictureTime; do
       if strings -a "$MADE/Duskword" | grep -q "$leftover"; then FAILED+=("test leftovers in the release: $leftover"); fi
     done
     # Version 1 is English only.
@@ -157,7 +159,7 @@ fi
 
 # Do the tests notice? Breaks one line at a time and expects a test to fail. Only when asked for by name.
 if named breaks && phone breaks "iPhone 17" $NOW; then
-  python3 ci/breaks.py "$ID" $(sed -n 4p ci/mac-run.txt | grep -oE "$MAC:[0-9-]+" | cut -d: -f2) || FAILED+=("a broken line that no test noticed")
+  python3 ci/breaks.py "$ID" $(sed -n 4p ci/mac-run.txt | grep -oE "$MAC:[0-9,-]+" | cut -d: -f2) || FAILED+=("a broken line that no test noticed")
   git checkout -q Sources
   done_with
 fi
