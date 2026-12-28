@@ -1,5 +1,4 @@
 26 27
-tests breaks@27
-27: DuskwordUITests/BuyingTests/testTryAgainAfterAFailedPayment DuskwordUITests/BuyingTests/testACanceledPlanSaysWhenItEnds DuskwordUITests/BuyingTests/testBuyingTheYearAgainAfterItEnded
-27:90,100-109
-
+tests breaks@26
+DuskwordUITests/BuyingTests/testPricesComeUpByThemselvesOnce DuskwordUITests/BuyingTests/testACanceledPlanSaysWhenItEnds DuskwordUITests/WalkthroughTests
+26:105,117

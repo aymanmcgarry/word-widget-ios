@@ -72,6 +72,19 @@ final class BuyingTests: AppCase {
         sees("Pick your topics")
     }
 
+    /// How light the lower half of the screen is, from 0 to 1.
+    private var brightness: Double {
+        guard let image = app.screenshot().image.cgImage,
+              let half = image.cropping(to: CGRect(x: 0, y: image.height / 2, width: image.width, height: image.height / 2)),
+              let page = CGContext(data: nil, width: 8, height: 8, bitsPerComponent: 8, bytesPerRow: 8, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)
+        else { return 0 }
+        page.interpolationQuality = .medium
+        page.draw(half, in: CGRect(x: 0, y: 0, width: 8, height: 8))
+        guard let data = page.data else { return 0 }
+        let dots = data.bindMemory(to: UInt8.self, capacity: 64)
+        return (0..<64).reduce(0.0) { $0 + Double(dots[$1]) } / 64 / 255
+    }
+
     func testACanceledPlanSaysWhenItEnds() throws {
         buyYearly()
         try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
@@ -85,12 +98,12 @@ final class BuyingTests: AppCase {
         // Apple's own page comes up over this one.
         let change = app.buttons["Change or cancel"].firstMatch
         change.tap()
-        // On iOS 27 it takes its time.
-        let end = Date(timeIntervalSinceNow: 60)
-        while change.exists, change.isHittable, Date() < end { sleep(2) }
-        sleep(3)
+        // iOS 27 still calls our button tappable under it, so this looks at the picture: Apple's page is light, ours is dark.
+        let end = Date(timeIntervalSinceNow: 30)
+        while brightness < 0.7, Date() < end { sleep(2) }
+        sleep(2)
         keep("manage")
-        XCTAssertFalse(change.exists && change.isHittable, "Apple's page did not come up")
+        XCTAssertGreaterThan(brightness, 0.7, "Apple's page did not come up")
     }
 
     /// Ten days of Plus: every word is kept, back to the first. Once Plus is over, the last 7 days.
@@ -282,6 +295,11 @@ final class BuyingTests: AppCase {
         tap("Settings")
         XCTAssertFalse(finds("New words from", within: 12), "not over another page")
         back()
+        // And so does another app.
+        XCUIDevice.shared.press(.home)
+        sleep(12)
+        app.activate()
+        XCTAssertFalse(finds("New words from", within: 4), "the reading time starts again after another app")
         XCTAssertTrue(finds("New words from", within: 20))
         keep("offer")
         tap("Close")
