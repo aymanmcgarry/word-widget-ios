@@ -1,4 +1,5 @@
 import StoreKitTest
+import Vision
 import XCTest
 
 /// What every walk through the app needs: a fresh install, and short ways to tap and look.
@@ -110,11 +111,13 @@ class AppCase: XCTestCase {
 
     /// Closes the app for good and opens it again with everything it had saved.
     /// `untilMidnight` opens it that many seconds before midnight.
-    func reopen(daysAhead: Int = 0, untilMidnight: Int? = nil) {
+    /// `newTopic` opens it as if an update had just brought that topic.
+    func reopen(daysAhead: Int = 0, untilMidnight: Int? = nil, newTopic: String? = nil) {
         XCUIDevice.shared.press(.home)
         sleep(1)
         app.terminate()
         app.launchArguments = ["-daysAhead", "\(daysAhead)"] + (untilMidnight.map { ["-secondsToMidnight", "\($0)"] } ?? [])
+            + (newTopic.map { ["-topicOfTheMonth", $0] } ?? [])
         app.launch()
     }
 
@@ -664,6 +667,46 @@ final class WalkthroughTests: AppCase {
         back()
         XCTAssertTrue(app.buttons["Add luminous to favorites"].waitForExistence(timeout: 5))
         sees("luminous")
+        reopen()
+        sees("luminous")
+        tap("Settings")
+        row("Favorites", says: nil)
+    }
+
+    /// The other tests ask for what is read aloud. This one looks at the picture, in case something else is drawn.
+    func testWhatIsDrawn() throws {
+        show("plus")
+        try draws(["New words from", "dawn to dusk", "7 AM", "11 AM", "3 PM", "7 PM", "Monthly", "$4.99", "Yearly", "$14.99", "Subscribe for $4.99 a month"])
+        tap("yearly")
+        try draws(["Subscribe for $14.99 a year"])
+        show("level")
+        try draws(["Familiar", "Words you half know", "candid", "Sharp", "Words worth using more", "luminous", "Rare", "Words few people use", "susurrus"])
+        show("first")
+        try draws(["luminous", "LOO-min-us", "adjective", "Giving off soft,"])
+        show("topicsOn")
+        try draws(["Work", "People", "Feelings", "Debate", "Food", "Nature"])
+        show("newTopic")
+        tap("Settings")
+        tap("Topics")
+        app.swipeUp()
+        try draws(["Arts", "New", "Exams"])
+    }
+
+    /// Reads the letters in a picture of the screen.
+    private func draws(_ texts: [String], file: StaticString = #filePath, line: UInt = #line) throws {
+        var missing = texts, seen: [String] = []
+        for _ in 0..<5 where !missing.isEmpty {
+            sleep(2)
+            let request = VNRecognizeTextRequest()
+            request.recognitionLevel = .accurate
+            request.recognitionLanguages = ["en-US"]
+            request.usesLanguageCorrection = false
+            try VNImageRequestHandler(cgImage: XCTUnwrap(XCUIScreen.main.screenshot().image.cgImage)).perform([request])
+            seen = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }
+            let all = seen.joined(separator: " ").lowercased()
+            missing = texts.filter { !all.contains($0.lowercased()) }
+        }
+        XCTAssertEqual(missing, [], "not drawn. Seen: \(seen)", file: file, line: line)
     }
 
     /// The level is asked once, also when setup is left halfway.

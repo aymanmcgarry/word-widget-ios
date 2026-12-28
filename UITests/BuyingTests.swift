@@ -185,6 +185,33 @@ final class BuyingTests: AppCase {
         reads("Plus has ended")
         tap("Got it")
         gone("Plus has ended")
+        reopen()
+        XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 10))
+        XCTAssertFalse(finds("Plus has ended", within: 5), "once is enough")
+    }
+
+    /// An update brings a new topic. It is announced until somebody answers, and never again after that.
+    func testTheNewTopicIsAnnouncedUntilSomebodyAnswers() {
+        setUpApp()
+        tap("Settings")
+        tap("Plus")
+        seesPrices()
+        tap("subscribe")
+        sees("Pick your topics")
+        for (topic, answer, topics) in [("arts", "Not now", "3 on"), ("exams", "Add it", "4 on")] {
+            let news = "New topic: \(topic.capitalized)"
+            for _ in 0..<2 {
+                reopen(newTopic: topic)
+                reads(news)
+            }
+            tap(answer)
+            gone(news)
+            reopen(newTopic: topic)
+            XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 10))
+            XCTAssertFalse(finds(news, within: 5), "\(answer) is an answer")
+            tap("Settings")
+            row("Topics", says: topics)
+        }
     }
 
     /// Restore answers for what is there now: nothing bought, a plan that is on, a plan that has ended.

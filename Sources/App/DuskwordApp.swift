@@ -14,6 +14,8 @@ struct DuskwordApp: App {
         UserDefaults(suiteName: AppInfo.group)?.set(UserDefaults.standard.string(forKey: "pictureTime"), forKey: "pictureTime")
         WidgetCenter.shared.reloadAllTimelines()
         let model = AppModel()
+        // As if this month's update had just brought this topic.
+        if let topic = UserDefaults.standard.string(forKey: "topicOfTheMonth").flatMap(Topic.init) { model.newestTopic = topic }
         Demo.prepare(model)
         _model = State(initialValue: model)
         #else

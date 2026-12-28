@@ -114,11 +114,11 @@ struct PlusScreen: View {
             Button("Prices didn’t load. Try again") { Task { await shop.loadPrices() } }.buttonStyle(DarkButton())
         } else {
             Button(action: buy) {
-                if isBusy || shop.shelf == .loading { ProgressView().tint(.white) } else { Text(subscribe) }
+                if isBusy || shop.shelf == .loading { ProgressView().tint(.white).accessibilityLabel(Text(subscribe)) } else { Text(subscribe) }
             }
             .buttonStyle(DarkButton())
             .disabled(isBusy || shop.shelf != .ready)
-            .accessibilityLabel(Text(subscribe))
+            // No label of its own: what is read aloud is the text that is drawn.
             .accessibilityIdentifier("subscribe")
         }
     }

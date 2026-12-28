@@ -13,7 +13,8 @@ WALK, BUY, SHOP = "DuskwordUITests/WalkthroughTests/", "DuskwordUITests/BuyingTe
 SCREENS = "Sources/App/Screens/"
 TOPICS, SETTINGS, WORDS, PLUS, SETUP, EVENING = (SCREENS + name + ".swift" for name in ["Topics", "Settings", "Words", "Plus", "Setup", "Evening"])
 STYLE, APP, SHOPKEEPER, APPLE = "Sources/App/Style.swift", "Sources/App/DuskwordApp.swift", "Sources/App/Purchases.swift", "Sources/Shared/ApplePurchases.swift"
-FACES = "Sources/Shared/WidgetFaces.swift"
+FACES, TIMELINE = "Sources/Shared/WidgetFaces.swift", "Sources/Shared/WidgetTimeline.swift"
+MODEL, LOOK = "Sources/App/AppModel.swift", "DuskwordTests/WidgetLookTests/"
 
 # File, what stands there, what it becomes ("" for gone), the test that has to notice.
 # "#" becomes the number of the break.
@@ -182,6 +183,17 @@ BREAKS = [
     (APPLE, "latest.expirationDate", "nil", BUY + "testBuyingPlusLandsOnTopics"),
     (SHOPKEEPER, "for _ in 0..<3 {", "for _ in 0..<(Broken.on(#) ? 0 : 3) {", SHOP + "testAPurchaseThatIsConfirmedLate"),
     (SHOPKEEPER, "return .unconfirmed", "return Broken.on(#) ? .bought : .unconfirmed", SHOP + "testAPurchaseThatIsNeverConfirmed"),
+    # What was planted in round 4, and its neighbors
+    (PLUS, "else { Text(subscribe) }", "else { Text(plan.button(price: shop.prices[Broken.on(#) ? .monthly : plan])) }", WALK + "testThePricesPage"),
+    (MODEL, 'store.defaults.set(false, forKey: "plusEndedNotice")', 'if !Broken.on(#) { store.defaults.set(false, forKey: "plusEndedNotice") }', BUY + "testAPlanThatRunsOutWhileTheAppIsOpen"),
+    (MODEL, "if !isPretending { store.defaults.set(seenTopic", "if !isPretending, !Broken.on(#) { store.defaults.set(seenTopic", BUY + "testTheNewTopicIsAnnouncedUntilSomebodyAnswers"),
+    (TIMELINE, "days: WordTime.daysAhead", "days: Broken.on(#) ? 0 : WordTime.daysAhead", LOOK + "testTheWidgetHasTwoWeeksReady"),
+    (TIMELINE, "WordTime.nextLook(after: now)", "Broken.on(#) ? now.addingTimeInterval(14 * 86_400) : WordTime.nextLook(after: now)", LOOK + "testTheWidgetHasTwoWeeksReady"),
+    (TIMELINE, "case .systemSmall: .small", "case .systemSmall: Broken.on(#) ? .medium : .small", LOOK + "testEverySizeGetsItsOwnFace"),
+    (TIMELINE, "        asks ? ", "        asks && !Broken.on(#) ? ", LOOK + "testEverySizeGetsItsOwnFace"),
+    # The label is right and the drawn text is wrong
+    (SETUP, "Text(item.about)", "Text(Broken.on(#) ? Level.sharp.about : item.about)", WALK + "testWhatIsDrawn"),
+    (TOPICS, "Text(topic.name).font(.sora(23", "Text(Broken.on(#) ? Topic.food.name : topic.name).font(.sora(23", WALK + "testWhatIsDrawn"),
 ]
 SWITCH = """
 /// Put in by ci/breaks.py on the Mac that tests the tests. Never in the app that people get.

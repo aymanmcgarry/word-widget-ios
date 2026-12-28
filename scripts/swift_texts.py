@@ -4,7 +4,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = ["Sources/App/Style.swift", "Sources/App/AppModel.swift", "Sources/App/Says.swift", "Sources/Shared/Names.swift", "Sources/Shared/WidgetFaces.swift",
-         "Sources/Widget/WordWidget.swift", *sorted(str(p.relative_to(ROOT)) for p in (ROOT / "Sources/App/Screens").glob("*.swift"))]
+         "Sources/Shared/WidgetTimeline.swift", "Sources/Widget/WordWidget.swift", *sorted(str(p.relative_to(ROOT)) for p in (ROOT / "Sources/App/Screens").glob("*.swift"))]
 # Whole numbers. Everything else that is filled in is text.
 NUMBERS = {"Topic.allCases.count", "topics.count", "count(topic)"}
 # Strings that nobody reads: names of pictures, settings, links and sample words.

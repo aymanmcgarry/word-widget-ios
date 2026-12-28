@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 import XCTest
 @testable import Duskword
 
@@ -22,5 +23,40 @@ final class WidgetLookTests: XCTestCase {
             XCTAssertGreaterThan(painted, 0, "\(name): the letters are there")
             XCTAssertLessThan(painted, pixels.count / 4 / 2, "\(name): most of the face is see-through")
         }
+    }
+
+    /// What the widget hands to the iPhone: two weeks of words with every evening question, and a new look within a day.
+    func testTheWidgetHasTwoWeeksReady() async throws {
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "widget"))
+        defaults.removePersistentDomain(forName: "widget")
+        let store = DiaryStore(defaults: defaults), now = Moment(day: 9538, minute: 9 * 60).date()
+        let before = await WordProvider.timeline(at: now, in: store, plus: PlusStatus())
+        XCTAssertEqual(before.entries, [WordTime(date: now, word: nil)], "no level yet")
+
+        var diary = Diary(level: .sharp)
+        diary.catchUp(to: now, words: .bundled)
+        store.save(diary)
+        let free = await WordProvider.timeline(at: now, in: store, plus: PlusStatus())
+        XCTAssertEqual(free.policy, .after(now.addingTimeInterval(20 * 3600)))
+        XCTAssertEqual(free.entries.first?.date, now)
+        XCTAssertEqual(free.entries.first?.word?.text, "luminous")
+        XCTAssertEqual(free.entries.filter(\.asks).map(\.date), (0..<14).map { Moment(day: 9538 + $0, minute: 20 * 60).date() })
+        XCTAssertEqual(Set(free.entries.compactMap(\.word?.text)).count, 15, "today and 14 days")
+
+        let plus = await WordProvider.timeline(at: now, in: store, plus: PlusStatus(plan: .monthly, start: now, end: now.addingTimeInterval(30 * 86_400), renews: true))
+        XCTAssertGreaterThan(Set(plus.entries.compactMap(\.word?.text)).count, 50, "four a day")
+
+        let shown = await WordProvider.snapshot(at: Moment(day: 9538, minute: 21 * 60).date(), isPreview: false, in: store, plus: PlusStatus())
+        XCTAssertEqual(shown.word?.text, "luminous")
+        XCTAssertTrue(shown.asks)
+        let offered = await WordProvider.snapshot(at: Moment(day: 9538, minute: 21 * 60).date(), isPreview: true, in: store, plus: PlusStatus())
+        XCTAssertFalse(offered.asks)
+    }
+
+    func testEverySizeGetsItsOwnFace() throws {
+        let word = try XCTUnwrap(WordList.bundled.word("luminous"))
+        XCTAssertEqual([.systemSmall, .systemMedium, .systemLarge].map(WordWidgetView.size), [.small, .medium, .large])
+        XCTAssertEqual(String(localized: WordWidgetView.line(word, asks: false)), "luminous: \(word.meaning)")
+        XCTAssertEqual(String(localized: WordWidgetView.line(word, asks: true)), "luminous: what does it mean?")
     }
 }

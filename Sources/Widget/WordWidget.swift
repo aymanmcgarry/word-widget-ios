@@ -1,6 +1,7 @@
 import SwiftUI
 import WidgetKit
 
+/// What it shows and when is in Sources/Shared/WidgetTimeline.swift, where the tests can reach it.
 @main
 struct WordWidget: Widget {
     var body: some WidgetConfiguration {
@@ -8,61 +9,5 @@ struct WordWidget: Widget {
             .configurationDisplayName("Word and meaning")
             .description("A new word every day, and a question in the evening.")
             .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryInline])
-    }
-}
-
-struct WordProvider: TimelineProvider {
-    func placeholder(in context: Context) -> WordTime { WordTime(date: .now, word: Self.sample) }
-
-    func getSnapshot(in context: Context, completion: @escaping @Sendable (WordTime) -> Void) {
-        let preview = context.isPreview
-        Task {
-            completion(WordTime.snapshot(of: await Self.times(from: .now, days: 0).first, at: .now, isPreview: preview, sample: Self.sample))
-        }
-    }
-
-    func getTimeline(in context: Context, completion: @escaping @Sendable (Timeline<WordTime>) -> Void) {
-        Task {
-            let times = await Self.times(from: .now, days: WordTime.daysAhead)
-            completion(Timeline(entries: times, policy: .after(WordTime.nextLook(after: .now))))
-        }
-    }
-
-    static var sample: Word { WordList.bundled.word("luminous") ?? WordList.bundled.levels[.sharp]![0] }
-
-    static func times(from now: Date, days: Double) async -> [WordTime] {
-        let store = DiaryStore.shared, plus = await PlusStatus.current(now: now)
-        #if DEBUG
-        if let time = store.defaults.string(forKey: "pictureTime") {
-            return WordTime.list(in: store, plusFrom: plus.start, to: plus.end, from: now, days: 0, words: .bundled)
-                .map { WordTime(date: $0.date, word: $0.word, entry: $0.entry, asks: time == "night" && $0.word != nil) }
-        }
-        #endif
-        return WordTime.list(in: store, plusFrom: plus.start, to: plus.end, from: now, days: days, words: .bundled)
-    }
-}
-
-struct WordWidgetView: View {
-    @Environment(\.widgetFamily) private var family
-    let entry: WordTime
-
-    var body: some View {
-        content
-            .containerBackground(for: .widget) { GlowView(glow: Glow.mood(entry.word?.mood ?? "")) }
-            .widgetURL(AppInfo.link(to: entry.entry))
-    }
-
-    @ViewBuilder private var content: some View {
-        if let word = entry.word {
-            switch family {
-            case .accessoryInline: if entry.asks { Text("\(word.text): what does it mean?") } else { Text("\(word.text): \(word.meaning)") }
-            case .accessoryRectangular: LockFace(word: word, asks: entry.asks)
-            case .systemSmall: HomeFace(word: word, size: .small, asks: entry.asks)
-            case .systemLarge: HomeFace(word: word, size: .large, asks: entry.asks)
-            default: HomeFace(word: word, size: .medium, asks: entry.asks)
-            }
-        } else {
-            Text("Open \(AppInfo.name) to pick your level").font(.soraFixed(15, .semibold)).foregroundStyle(.white)
-        }
     }
 }
