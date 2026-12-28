@@ -232,6 +232,17 @@ def errors(log):
     return [line.split("error: ")[1] for line in Path(log).read_text(errors="replace").splitlines() if ".swift:" in line and "error: " in line]
 
 
+def numbers(asked):
+    """"90,100-109" is break 90 and breaks 100 to 109."""
+    for part in asked.split(","):
+        first, _, last = part.partition("-")
+        yield from range(int(first), int(last or first) + 1)
+
+
+# The simulator stumbled. That says nothing about the break.
+STUMBLES = ("does not have a process ID", "Failed to terminate", "Failed to launch", "Failed to get")
+
+
 def main():
     write()
     if sys.argv[1] == "--write":
@@ -239,12 +250,15 @@ def main():
     if not xcodebuild("results/breaks-build.log", "build-for-testing", "-destination", "generic/platform=iOS Simulator", "CODE_SIGN_IDENTITY=-", "CODE_SIGNING_REQUIRED=NO", "COMPILER_INDEX_STORE_ENABLE=NO"):
         sys.exit("NO BUILD\n" + "\n".join(sorted(set(errors("results/breaks-build.log")))))
     said = []
-    first, last = (int(number) for number in (sys.argv[2] if len(sys.argv) > 2 else f"1-{len(BREAKS)}").split("-"))
-    for number, (file, old, new, test) in list(enumerate(BREAKS, 1))[first - 1:last]:
+    for number in numbers(sys.argv[2] if len(sys.argv) > 2 else f"1-{len(BREAKS)}"):
+        file, old, new, test = BREAKS[number - 1]
         log = f"results/break-{number}.log"
-        passed = xcodebuild(log, "test-without-building", "-destination", f"id={sys.argv[1]}", "-parallel-testing-enabled", "NO", "-test-timeouts-enabled", "YES",
-                            "-default-test-execution-time-allowance", "300", "-maximum-test-execution-time-allowance", "300", f"-only-testing:{test}", TEST_RUNNER_BREAK=str(number))
-        found = errors(log)
+        for _ in range(3):
+            passed = xcodebuild(log, "test-without-building", "-destination", f"id={sys.argv[1]}", "-parallel-testing-enabled", "NO", "-test-timeouts-enabled", "YES",
+                                "-default-test-execution-time-allowance", "300", "-maximum-test-execution-time-allowance", "300", f"-only-testing:{test}", TEST_RUNNER_BREAK=str(number))
+            found = [error for error in errors(log) if not any(stumble in error for stumble in STUMBLES)]
+            if passed or found:
+                break
         said.append(f"{'MISSED ' if passed else 'NOTICED' if found else 'NO TEST'} {number} {Path(file).stem}: {' '.join(old.split())[:90]} | {found[0][:200] if found else ''}")
         print(said[-1], flush=True)
         Path("results/breaks.txt").write_text("\n".join(said) + "\n", encoding="utf-8")

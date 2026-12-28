@@ -6,6 +6,8 @@ set -uo pipefail
 MAC=$1
 STEPS=$(sed -n 2p ci/mac-run.txt)
 ONLY=$(sed -n 3p ci/mac-run.txt)
+# "27: <tests>" picks them on that Mac only.
+case "$ONLY" in "$MAC: "*) ONLY=${ONLY#*: } ;; [0-9]*) ONLY= ;; esac
 FAILED=()
 APP=build/Build/Products/Debug-iphonesimulator/Duskword.app
 SCREENS="welcome level first lock home today ended past pastPlus favorites noFavorites settings settingsPlus topics topicsOn topic plus plusYearly failed plusStatus switching paymentFailed newTopic help about privacy licenses faces evening facesEvening"
@@ -157,7 +159,7 @@ fi
 
 # Do the tests notice? Breaks one line at a time and expects a test to fail. Only when asked for by name.
 if named breaks && phone breaks "iPhone 17" $NOW; then
-  python3 ci/breaks.py "$ID" $(sed -n 4p ci/mac-run.txt | grep -oE "$MAC:[0-9-]+" | cut -d: -f2) || FAILED+=("a broken line that no test noticed")
+  python3 ci/breaks.py "$ID" $(sed -n 4p ci/mac-run.txt | grep -oE "$MAC:[0-9,-]+" | cut -d: -f2) || FAILED+=("a broken line that no test noticed")
   git checkout -q Sources
   done_with
 fi
