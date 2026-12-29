@@ -105,7 +105,8 @@ Do the tests notice a mistake? Two scripts make mistakes on purpose, one at a ti
 - `ci/breaks.py`, the step `breaks`, does the same for a list of lines in the screens and in what is asked of Apple. A new
   condition, number, save or message in a screen gets a line there.
 
-Results land on the `check-results-26` and `check-results-27` branches, which are public like the rest of this repo.
+A full run is too long for two jobs, so `26-b`, `27-b` and `27-c` can take a share of the steps (`small@26-b`).
+Results land on the `check-results-26`, `check-results-26-b` (and so on) branches, which are public like the rest of this repo.
 
 To open one screen with sample history, launch a debug build with `-demo past` (names are in `Sources/App/Demo.swift`).
 

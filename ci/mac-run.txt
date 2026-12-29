@@ -1,4 +1,4 @@
-26
-tests
-DuskwordUITests/BuyingTests/testAPlanThatRunsOutWhileTheAppIsOpen DuskwordUITests/BuyingTests/testAskingAParentThenGettingANo DuskwordUITests/BuyingTests/testBuyingPlusLandsOnTopics DuskwordUITests/BuyingTests/testBuyingTheMonthAgainAfterItEnded DuskwordUITests/BuyingTests/testBuyingTheYearAgainAfterItEnded
+26 26-b 27 27-b 27-c
+tests@26 shop@26-b old@26-b small@26-b tests@27 shop@27-b release@27-b big@27-c duo@27-c pad@27-c
+
 

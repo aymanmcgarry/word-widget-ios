@@ -259,6 +259,8 @@ STUMBLES = ("does not have a process ID", "Failed to terminate", "Failed to laun
 
 
 def main():
+    if len(sys.argv) < 2 or sys.argv[1].startswith("-") and sys.argv[1] != "--write":
+        sys.exit("breaks.py --write, or breaks.py <simulator> [numbers]. Both change Sources: put them back with git restore Sources")
     write()
     if sys.argv[1] == "--write":
         return

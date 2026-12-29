@@ -16,10 +16,11 @@ jobs:
       - id: read
         run: |
           # First line: the Macs. 26 has the iOS 26.2 and 18.6 simulators, 27 has the newest ones.
+          # A full run is too long for one job of each, so 26-b, 27-b and 27-c take a share of the steps (such as "small@26-b").
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import json
           known = {"26": {"name": "26", "image": "macos-15", "xcode": "Xcode_26.2"}, "27": {"name": "27", "image": "xcode-27", "xcode": "Xcode_27.2"}}
-          print("macs=" + json.dumps([known[name] for name in open("ci/mac-run.txt").readline().split()]))
+          print("macs=" + json.dumps([known[name[:2]] | {"name": name} for name in open("ci/mac-run.txt").readline().split()]))
           PY
   check:
     needs: plan

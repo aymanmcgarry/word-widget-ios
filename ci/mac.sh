@@ -1,9 +1,10 @@
 #!/bin/bash
 # Everything the robots check, on one Mac: `bash ci/mac.sh 26` or `bash ci/mac.sh 27`.
-# The second line of ci/mac-run.txt picks the steps ("all" for every one but "arabic", "lock" and "shop"), the third, if there is one, single tests,
+# The second line of ci/mac-run.txt picks the steps ("all" for every one but "arabic" and "lock"), the third, if there is one, single tests,
 # and the fourth which of the breaks on which Mac, such as "26:46-87 27:1-45".
 set -uo pipefail
-MAC=$1
+PART=$1 # "26", or "26-b" for a second job on the same kind of Mac
+MAC=${PART%%-*}
 STEPS=$(sed -n 2p ci/mac-run.txt)
 ONLY=$(sed -n 3p ci/mac-run.txt)
 # "26: <tests> 27: <tests>" gives each Mac its own.
@@ -14,8 +15,8 @@ SCREENS="welcome level first lock home today ended past pastPlus favorites noFav
 WALKS="WalkthroughTests/testFreeFromFirstOpen WalkthroughTests/testEveryButtonLeadsSomewhere WalkthroughTests/testSetupCarriesOnWhereItStopped"
 mkdir -p results/pictures
 
-# A step can be for one Mac only, such as "tests@26".
-named() { [[ " $STEPS " == *" $1 "* || " $STEPS " == *" $1@$MAC "* ]]; }
+# A step can be for one job only, such as "tests@26" or "small@26-b".
+named() { [[ " $STEPS " == *" $1 "* || " $STEPS " == *" $1@$PART "* ]]; }
 wants() { [[ " $STEPS " == *" all "* ]] || named "$1"; }
 
 # phone <short name> <device> <iOS, such as 26-2>: makes a simulator, starts it and leaves its id in $ID.
@@ -83,12 +84,16 @@ if [ "$MAC" = 26 ]; then NOW=26-2; else NOW=27-2; fi
 
 if wants tests && phone main "iPhone 17" $NOW; then
   if [ -n "$ONLY" ]; then tests main $ONLY
-  elif [ "$MAC" = 26 ]; then tests main DuskwordTests DuskwordUITests/WalkthroughTests DuskwordUITests/BuyingTests DuskwordUITests/AuditTests
+  elif [ "$MAC" = 26 ]; then tests main DuskwordTests DuskwordUITests/WalkthroughTests DuskwordUITests/AuditTests
   else
     tests main DuskwordTests/DiaryTests DuskwordTests/LastingTests DuskwordTests/ModelTests DuskwordTests/WidgetLookTests DuskwordUITests/WalkthroughTests DuskwordUITests/AuditTests
   fi
   done_with
 fi
+
+# Apple's pretend store hangs inside the app on iOS 27.2 (December 25, 2026), so PurchaseTests run on the 26 Mac only.
+# Buying on the screen, as a person does, works on both.
+if wants shop && phone shop "iPhone 17" $NOW; then ALLOW=400 tests shop DuskwordUITests/BuyingTests; done_with; fi
 
 # The app's own screens for the App Store pictures, at the size Apple asks for.
 if [ "$MAC" = 27 ] && wants store && phone store "iPhone 17" $NOW; then
@@ -140,9 +145,6 @@ else
     kill $WATCH; done_with
   fi
   if named lock && phone lock "iPhone 17" $NOW; then tests lock DuskwordUITests/WalkthroughTests/testWidgetOnTheLockScreen; done_with; fi
-  # Apple's pretend store hangs inside the app on iOS 27.2 (December 25, 2026), so PurchaseTests run on the other Mac only.
-  # Buying on the screen, as a person does, may still work.
-  if named shop && phone shop "iPhone 17" $NOW; then ALLOW=400 tests shop DuskwordUITests/BuyingTests; done_with; fi
   if wants release; then
     # What customers get, unsigned. The screens made for tests must not be in it.
     xcodebuild build -project Duskword.xcodeproj -scheme Duskword -configuration Release -destination "generic/platform=iOS" -derivedDataPath release \
