@@ -24,7 +24,7 @@ BREAKS = [
     (TOPICS, "model.promise(of: topic)", "model.news(of: topic)", WALK + "testATopicShowsThreeWordsOnFree"),
     (TOPICS, "word.meaning", "word.example", WALK + "testATopicShowsThreeWordsOnFree"),
     (TOPICS, ".onDisappear(perform: save)", ".onDisappear(perform: Broken.on(#) ? {} : save)", BUY + "testTopicsAreKeptHoweverSomebodyLeaves"),
-    (TOPICS, "new == .background", "false", BUY + "testTopicsAreKeptHoweverSomebodyLeaves"),
+    (TOPICS, "new != .active", "false", BUY + "testTopicsAreKeptHoweverSomebodyLeaves"),
     (TOPICS, "model.choose(topics: picked)", "", BUY + "testTopicsAreKeptHoweverSomebodyLeaves"),
     (TOPICS, "if model.isPlus {\n                Button", "if !Broken.on(#) == model.isPlus {\n                Button", WALK + "testPlusAndTopicsOnceTheyArePaidFor"),
     (TOPICS, "model.sawNewTopic()", "", WALK + "testNoticesOverTheWord"),

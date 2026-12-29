@@ -41,7 +41,8 @@ struct TopicsScreen: View {
         }
         .onAppear { model.sawNewTopic() }
         .onDisappear(perform: save)
-        .onChange(of: phase) { _, new in if new == .background { save() } }
+        // Already on the way out: somebody can close the app from there before it is in the background.
+        .onChange(of: phase) { _, new in if new != .active { save() } }
     }
 
     private func grid(_ topics: [Topic]) -> some View {
