@@ -14,9 +14,13 @@ jobs:
       RUN: "${{ github.event.workflow_run.id }}"
     steps:
       - run: |
-          for job in $(gh api "$REPO/actions/runs/$RUN/jobs" -q '.jobs[] | select(.conclusion != "success" and (.steps | length) == 0) | .id'); do
-            if gh api "$REPO/check-runs/$job/annotations" -q '.[].message' | grep -q "not acquired by Runner"; then
-              gh api -X POST "$REPO/actions/jobs/$job/rerun"; echo "Asked again for $job"; exit 0
-            fi
+          # A job that was dropped earlier is listed again in every later attempt, but without its message, so the message is looked up by name in all attempts.
+          for name in $(gh api "$REPO/actions/runs/$RUN/jobs" -q '.jobs[] | select(.conclusion != "success" and (.steps | length) == 0) | .name | gsub(" "; "_")'); do
+            for old in $(gh api "$REPO/actions/runs/$RUN/jobs?filter=all&per_page=100" -q ".jobs[] | select((.name | gsub(\" \"; \"_\")) == \"$name\") | .id"); do
+              if gh api "$REPO/check-runs/$old/annotations" -q '.[].message' | grep -q "not acquired by Runner"; then
+                job=$(gh api "$REPO/actions/runs/$RUN/jobs" -q ".jobs[] | select((.name | gsub(\" \"; \"_\")) == \"$name\") | .id")
+                gh api -X POST "$REPO/actions/jobs/$job/rerun"; echo "Asked again for $name"; exit 0
+              fi
+            done
           done
           echo "Nothing was dropped."
