@@ -1,4 +1,4 @@
 26
 tests
-DuskwordUITests/BuyingTests
+DuskwordUITests/BuyingTests/testAPlanThatRunsOutWhileTheAppIsOpen DuskwordUITests/BuyingTests/testAskingAParentThenGettingANo DuskwordUITests/BuyingTests/testBuyingPlusLandsOnTopics DuskwordUITests/BuyingTests/testBuyingTheMonthAgainAfterItEnded DuskwordUITests/BuyingTests/testBuyingTheYearAgainAfterItEnded
 

@@ -53,10 +53,14 @@ shoot() {
 tests() {
   local name=$1; shift
   local args=(); for t in "$@"; do args+=("-only-testing:$t"); done
+  # Apple's pretend store sometimes holds a purchase back, or hands over one from the test before. Those tests get a second try,
+  # and every test that needed one is listed. A real fault fails twice.
+  case "$*" in *BuyingTests*|*PurchaseTests*) args+=(-retry-tests-on-failure -test-iterations 2 -test-repetition-relaunch-enabled YES) ;; esac
   xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination "id=$ID" -derivedDataPath "${BUILD:-build}" -parallel-testing-enabled NO \
     -test-timeouts-enabled YES -default-test-execution-time-allowance ${ALLOW:-1200} -maximum-test-execution-time-allowance ${ALLOW:-1200} \
     "${args[@]}" -resultBundlePath "$name.xcresult" > "results/$name.log" 2>&1 || FAILED+=("tests $name")
   grep -E "error:|Test Case.*(passed|failed|skipped)|^AUDIT|^TIMED" "results/$name.log"
+  sed -n "s/.*Test Case '-\\[\\(.*\\)\\]' failed.*/NEEDED A SECOND TRY OR FAILED: \\1/p" "results/$name.log" | sort | uniq -c | tee "results/$name-tries.txt"
   xcrun xcresulttool export attachments --path "$name.xcresult" --output-path "results/$name-pictures" > /dev/null 2>&1
   # GitHub takes no file over 100 MB, and one of them would cost all the results.
   find "results/$name-pictures" -name "*.mp4" | while read -r film; do
