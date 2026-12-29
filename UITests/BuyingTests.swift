@@ -29,6 +29,14 @@ final class BuyingTests: AppCase {
         sees("$4.99 charged today")
     }
 
+    /// Mostly it takes a second. Now and then the pretend store keeps a purchase for longer, and the app waits for it, as it should.
+    private func buy(file: StaticString = #filePath, line: UInt = #line) {
+        tap("subscribe", file: file, line: line)
+        let began = Date()
+        XCTAssertTrue(finds("Pick your topics", within: 90), "the purchase did not go through", file: file, line: line)
+        print("BOUGHT after \(Int(Date().timeIntervalSince(began))) seconds")
+    }
+
     override func tearDown() { store?.clearTransactions() }
 
     func testBuyingPlusLandsOnTopics() {
@@ -41,8 +49,7 @@ final class BuyingTests: AppCase {
         tap("yearly")
         sees("$14.99 charged today. Renews every year")
         keep("shop")
-        tap("subscribe")
-        sees("Pick your topics")
+        buy()
         tap("Arts")
         tap("Done")
         sees("4 on")
@@ -68,8 +75,7 @@ final class BuyingTests: AppCase {
         tap("Plus")
         seesPrices()
         tap("yearly")
-        tap("subscribe")
-        sees("Pick your topics")
+        buy()
     }
 
     /// How light the lower half of the screen is, from 0 to 1.
@@ -142,8 +148,7 @@ final class BuyingTests: AppCase {
         tap("Plus")
         seesPrices()
         tap(plan)
-        tap("subscribe")
-        sees("Pick your topics")
+        buy()
         try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
         sleep(65)
         reopen()
@@ -152,8 +157,7 @@ final class BuyingTests: AppCase {
         tap("See Plus")
         seesPrices()
         tap(plan)
-        tap("subscribe")
-        sees("Pick your topics")
+        buy()
         reopen()
         tap("Settings")
         sees("On, renews")
@@ -167,8 +171,7 @@ final class BuyingTests: AppCase {
         tap("Settings")
         tap("Plus")
         seesPrices()
-        tap("subscribe")
-        sees("Pick your topics")
+        buy()
         try store.disableAutoRenewForTransaction(identifier: XCTUnwrap(store.allTransactions().first).identifier)
         tap("Done")
         tap("Plus")
@@ -196,8 +199,7 @@ final class BuyingTests: AppCase {
         tap("Settings")
         tap("Plus")
         seesPrices()
-        tap("subscribe")
-        sees("Pick your topics")
+        buy()
         for (topic, answer, topics) in [("arts", "Not now", "3 on"), ("exams", "Add it", "4 on")] {
             let news = "New topic: \(topic.capitalized)"
             for _ in 0..<2 {
@@ -227,8 +229,7 @@ final class BuyingTests: AppCase {
         tap("Restore")
         reads(nothing)
         tap("OK")
-        tap("subscribe")
-        sees("Pick your topics")
+        buy()
         tap("Done")
         row("Words a day", says: "4")
         tap("Restore purchase")
@@ -252,8 +253,7 @@ final class BuyingTests: AppCase {
         tap("Settings")
         tap("Plus")
         seesPrices()
-        tap("subscribe")
-        sees("Pick your topics")
+        buy()
         XCTAssertEqual(picked(), ["Work", "Food", "Nature"])
 
         func check(_ topics: Set<String>, _ way: String) {
@@ -292,8 +292,7 @@ final class BuyingTests: AppCase {
         tap("Settings")
         tap("Plus")
         seesPrices()
-        tap("subscribe")
-        sees("Pick your topics")
+        buy()
         tap("Arts")
         reopen()
         tap("Settings")
