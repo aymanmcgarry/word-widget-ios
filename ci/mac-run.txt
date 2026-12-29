@@ -1,4 +1,4 @@
-26 27
-tests breaks@26
-26: DuskwordUITests/BuyingTests 27: DuskwordTests/WidgetLookTests DuskwordUITests/BuyingTests DuskwordUITests/WalkthroughTests
-26:5
+26
+tests
+DuskwordUITests/BuyingTests/testBuyingTheMonthAgainAfterItEnded DuskwordUITests/BuyingTests/testBuyingTheYearAgainAfterItEnded DuskwordUITests/BuyingTests/testTopicsSurviveClosingTheApp
+
