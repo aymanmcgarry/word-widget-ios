@@ -197,7 +197,7 @@ BREAKS = [
     # Apple's page that doesn't come, and the sound
     (PLUS, "timeIntervalSince(askedForPage) > 3 {", "timeIntervalSince(askedForPage) > 3, !Broken.on(#) {", WALK + "testApplesPageThatDoesNotCome"),
     (PLUS, "} catch {\n                openURL(AppInfo.plans)", "} catch {\n                if !Broken.on(#) { openURL(AppInfo.plans) }", WALK + "testApplesPageThatDoesNotCome"),
-    ("Sources/App/Speaker.swift", "guard mine == asked else", "guard mine == asked || Broken.on(#) else", "DuskwordTests/SpeakerTests/testOnlyTheLastWordAskedForIsSaid"),
+    ("Sources/App/Speaker.swift", "guard tap == asked.withLock({ $0 }) else { return }\n            // A tap", "guard tap == asked.withLock({ $0 }) || Broken.on(#) else { return }\n            // A tap", "DuskwordTests/SpeakerTests/testOnlyTheLastWordAskedForIsSaid"),
 ]
 SWITCH = """
 /// Put in by ci/breaks.py on the Mac that tests the tests. Never in the app that people get.
