@@ -56,7 +56,8 @@ tests() {
   local args=(); for t in "$@"; do args+=("-only-testing:$t"); done
   # Apple's pretend store sometimes holds a purchase back, or hands over one from the test before. Those tests get a second try,
   # and every test that needed one is listed. A real fault fails twice.
-  case "$*" in *BuyingTests*|*PurchaseTests*) args+=(-retry-tests-on-failure -test-iterations 2 -test-repetition-relaunch-enabled YES) ;; esac
+  # So do the tests on the iPhone Duo, whose simulator sometimes can't close the app.
+  case "$name $*" in duo*|*BuyingTests*|*PurchaseTests*) args+=(-retry-tests-on-failure -test-iterations 2 -test-repetition-relaunch-enabled YES) ;; esac
   watch_for_hangs "$name" & local watch=$!
   xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination "id=$ID" -derivedDataPath "${BUILD:-build}" -parallel-testing-enabled NO \
     -test-timeouts-enabled YES -default-test-execution-time-allowance ${ALLOW:-1200} -maximum-test-execution-time-allowance ${ALLOW:-1200} \
@@ -147,8 +148,12 @@ else
   if wants big && phone big "iPhone 18 Pro Max" $NOW; then shoot big $SCREENS; done_with; fi
   # Pictures from outside fail on the iPhone Duo, which comes with iOS 27.1, so a test takes them.
   if wants duo && phone duo "iPhone Duo" 27-1; then
-    tests duo $(for w in $WALKS; do echo "DuskwordUITests/$w"; done)
-    TEST_RUNNER_PICTURES=1 tests duo-screens DuskwordUITests/AuditTests/testPicturesOfEveryScreen; done_with
+    if [ -n "$ONLY" ]; then tests duo $ONLY
+    else
+      tests duo $(for w in $WALKS; do echo "DuskwordUITests/$w"; done)
+      TEST_RUNNER_PICTURES=1 tests duo-screens DuskwordUITests/AuditTests/testPicturesOfEveryScreen
+    fi
+    done_with
   fi
   if wants pad && phone pad "iPad (A16)" $NOW; then
     tests pad $(for w in $WALKS; do echo "DuskwordUITests/$w"; done)
