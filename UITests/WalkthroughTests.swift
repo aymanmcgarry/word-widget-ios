@@ -382,6 +382,24 @@ final class WalkthroughTests: AppCase {
         reads(day(1, "EEEE, MMMM d"))
     }
 
+    /// On iOS 27 Apple's page for a plan sometimes doesn't come up. Nobody may be kept from canceling.
+    func testApplesPageThatDoesNotCome() {
+        let browser = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        app.launchArguments = ["-demo", "plusStatus", "-planPageStays", "YES"]
+        app.launch()
+        tap("Change or cancel")
+        XCTAssertFalse(browser.wait(for: .runningForeground, timeout: 10), "one press waits for Apple's page")
+        tap("Change or cancel")
+        XCTAssertTrue(browser.wait(for: .runningForeground, timeout: 60), "the second press opens it in the browser")
+        browser.terminate()
+        app.terminate()
+        app.launchArguments = ["-demo", "plusStatus", "-planPageFails", "YES"]
+        app.launch()
+        tap("Change or cancel")
+        XCTAssertTrue(browser.wait(for: .runningForeground, timeout: 60), "it opens in the browser at once")
+        browser.terminate()
+    }
+
     func testPastWordsStayRightAtMidnight() {
         setUpApp()
         reopen(untilMidnight: 90)

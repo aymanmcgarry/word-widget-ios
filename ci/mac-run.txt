@@ -1,4 +1,4 @@
-26 26-b 27 27-b 27-c
-tests@26 shop@26-b old@26-b small@26-b tests@27 shop@27-b release@27-b big@27-c duo@27-c pad@27-c
-
-
+26 27 27-b 27-c
+tests@26 breaks@26 tests@27 shop@27-b release@27-b duo@27-c
+26: DuskwordTests/SpeakerTests DuskwordUITests/WalkthroughTests/testApplesPageThatDoesNotCome DuskwordUITests/WalkthroughTests/testFreeFromFirstOpen DuskwordUITests/WalkthroughTests/testTheRatingRequestAfterHearingAWord DuskwordUITests/BuyingTests/testACanceledPlanSaysWhenItEnds
+26:148,164-166

@@ -145,7 +145,7 @@ BREAKS = [
     (PLUS, ".task { await shop.loadPrices() }", ".task { if !Broken.on(#) { await shop.loadPrices() } }", BUY + "testBuyingPlusLandsOnTopics"),
     (PLUS, "if case .topic = model.path.last {", "if case .topic = model.path.last, !Broken.on(#) {", BUY + "testBuyingPlusLandsOnTopics"),
     (PLUS, "        dismiss()\n    }\n}", "        if !Broken.on(#) { dismiss() }\n    }\n}", BUY + "testBuyingPlusLandsOnTopics"),
-    (PLUS, "managesPlan = true", "", BUY + "testACanceledPlanSaysWhenItEnds"),
+    (PLUS, 'Button("Change or cancel") { managePlan() }', 'Button("Change or cancel") { if !Broken.on(#) { managePlan() } }', BUY + "testACanceledPlanSaysWhenItEnds"),
     (PLUS, 'Button("See Plus") { model.showsPaywall = true }', 'Button("See Plus") { model.showsPaywall = !Broken.on(#) }', BUY + "testAPlanThatRunsOutWhileTheAppIsOpen"),
     (SETTINGS, "model.go(to: .level)", "", WALK + "testEveryButtonLeadsSomewhere"),
     (SETTINGS, "model.go(to: .topics)", "", WALK + "testEveryButtonLeadsSomewhere"),
@@ -194,6 +194,10 @@ BREAKS = [
     # The label is right and the drawn text is wrong
     (SETUP, "Text(item.about)", "Text(Broken.on(#) ? Level.sharp.about : item.about)", WALK + "testWhatIsDrawn"),
     (TOPICS, "Text(topic.name).font(.sora(23", "Text(Broken.on(#) ? Topic.food.name : topic.name).font(.sora(23", WALK + "testWhatIsDrawn"),
+    # Apple's page that doesn't come, and the sound
+    (PLUS, "timeIntervalSince(askedForPage) > 3 {", "timeIntervalSince(askedForPage) > 3, !Broken.on(#) {", WALK + "testApplesPageThatDoesNotCome"),
+    (PLUS, "} catch {\n                openURL(AppInfo.plans)", "} catch {\n                if !Broken.on(#) { openURL(AppInfo.plans) }", WALK + "testApplesPageThatDoesNotCome"),
+    ("Sources/App/Speaker.swift", "guard mine == asked else", "guard mine == asked || Broken.on(#) else", "DuskwordTests/SpeakerTests/testOnlyTheLastWordAskedForIsSaid"),
 ]
 SWITCH = """
 /// Put in by ci/breaks.py on the Mac that tests the tests. Never in the app that people get.

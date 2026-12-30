@@ -57,9 +57,11 @@ tests() {
   # Apple's pretend store sometimes holds a purchase back, or hands over one from the test before. Those tests get a second try,
   # and every test that needed one is listed. A real fault fails twice.
   case "$*" in *BuyingTests*|*PurchaseTests*) args+=(-retry-tests-on-failure -test-iterations 2 -test-repetition-relaunch-enabled YES) ;; esac
+  watch_for_hangs "$name" & local watch=$!
   xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination "id=$ID" -derivedDataPath "${BUILD:-build}" -parallel-testing-enabled NO \
     -test-timeouts-enabled YES -default-test-execution-time-allowance ${ALLOW:-1200} -maximum-test-execution-time-allowance ${ALLOW:-1200} \
     "${args[@]}" -resultBundlePath "$name.xcresult" > "results/$name.log" 2>&1 || FAILED+=("tests $name")
+  kill $watch
   grep -E "error:|Test Case.*(passed|failed|skipped)|^AUDIT|^TIMED" "results/$name.log"
   sed -n "s/.*Test Case '-\\[\\(.*\\)\\]' failed.*/NEEDED A SECOND TRY OR FAILED: \\1/p" "results/$name.log" | sort | uniq -c | tee "results/$name-tries.txt"
   xcrun xcresulttool export attachments --path "$name.xcresult" --output-path "results/$name-pictures" > /dev/null 2>&1
@@ -68,6 +70,19 @@ tests() {
     avconvert -p Preset640x480 -s "$film" -o "${film%.mp4}-small.m4v" < /dev/null > /dev/null 2>&1; rm "$film"
   done
   find results -size +40M -delete
+}
+
+# Looks at the app every 5 seconds. When it keeps the processor busy for half a minute, this writes down what it is doing.
+watch_for_hangs() {
+  local busy=0 found=0 id= load=
+  while sleep 5; do
+    read -r id load < <(ps -axo pid=,pcpu=,command= | grep '/Duskword.app/Duskword' | grep -v grep | awk '{ print $1, int($2) }' | head -1)
+    if [ -n "$id" ] && [ "${load:-0}" -gt 85 ]; then busy=$((busy + 1)); else busy=0; fi
+    if [ $busy = 6 ] && [ $found -lt 5 ]; then
+      found=$((found + 1)); echo "$(date +%T) $1: busy for 30 seconds" >> results/hangs.txt
+      sample "$id" 2 -file "results/hang-$1-$found.txt" > /dev/null 2>&1
+    fi
+  done
 }
 
 done_with() { xcrun simctl shutdown "$ID" > /dev/null 2>&1; }
@@ -86,7 +101,7 @@ if wants tests && phone main "iPhone 17" $NOW; then
   if [ -n "$ONLY" ]; then tests main $ONLY
   elif [ "$MAC" = 26 ]; then tests main DuskwordTests DuskwordUITests/WalkthroughTests DuskwordUITests/AuditTests
   else
-    tests main DuskwordTests/DiaryTests DuskwordTests/LastingTests DuskwordTests/ModelTests DuskwordTests/WidgetLookTests DuskwordUITests/WalkthroughTests DuskwordUITests/AuditTests
+    tests main DuskwordTests/SpeakerTests DuskwordTests/DiaryTests DuskwordTests/LastingTests DuskwordTests/ModelTests DuskwordTests/WidgetLookTests DuskwordUITests/WalkthroughTests DuskwordUITests/AuditTests
   fi
   done_with
 fi
@@ -150,7 +165,7 @@ else
     xcodebuild build -project Duskword.xcodeproj -scheme Duskword -configuration Release -destination "generic/platform=iOS" -derivedDataPath release \
       CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > results/release.log 2>&1 || FAILED+=("release build")
     MADE=release/Build/Products/Release-iphoneos/Duskword.app
-    for leftover in topicsOn settingsPlus plusYearly daysAhead secondsToMidnight topicOfTheMonth pictureTime; do
+    for leftover in planPageStays planPageFails topicsOn settingsPlus plusYearly daysAhead secondsToMidnight topicOfTheMonth pictureTime; do
       if strings -a "$MADE/Duskword" | grep -q "$leftover"; then FAILED+=("test leftovers in the release: $leftover"); fi
     done
     # Version 1 is English only.

@@ -14,6 +14,9 @@ jobs:
       RUN: "${{ github.event.workflow_run.id }}"
     steps:
       - run: |
+          # A newer run took the place of this one: leave it alone.
+          newest=$(gh api "$REPO/actions/workflows/check.yml/runs?per_page=1" -q '.workflow_runs[0].id')
+          [ "$newest" = "$RUN" ] || { echo "Run $newest is newer."; exit 0; }
           # A job that was dropped earlier is listed again in every later attempt, but without its message, so the message is looked up by name in all attempts.
           for name in $(gh api "$REPO/actions/runs/$RUN/jobs" -q '.jobs[] | select(.conclusion != "success" and (.steps | length) == 0) | .name | gsub(" "; "_")'); do
             for old in $(gh api "$REPO/actions/runs/$RUN/jobs?filter=all&per_page=100" -q ".jobs[] | select((.name | gsub(\" \"; \"_\")) == \"$name\") | .id"); do

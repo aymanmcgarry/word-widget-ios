@@ -229,7 +229,9 @@ private struct Sky: View {
 /// For somebody who has Plus: what is on, and how to change it.
 struct PlusStatusScreen: View {
     @Environment(AppModel.self) private var model
-    @State private var managesPlan = false
+    @Environment(\.openURL) private var openURL
+    /// When Apple's page was asked for, until it is closed.
+    @State private var askedForPage: Date?
 
     var body: some View {
         Page(title: "Plus") {
@@ -249,13 +251,37 @@ struct PlusStatusScreen: View {
             .padding(.horizontal, 28).padding(.vertical, 12)
         } bottom: {
             if model.isPlus {
-                Button("Change or cancel") { managesPlan = true }.buttonStyle(PillButton())
+                Button("Change or cancel") { managePlan() }.buttonStyle(PillButton())
             } else {
                 Button("See Plus") { model.showsPaywall = true }.buttonStyle(PillButton())
             }
         }
-        // Apple's own page: it switches between monthly and yearly, and cancels.
-        .manageSubscriptionsSheet(isPresented: $managesPlan)
-        .onChange(of: managesPlan) { _, isOpen in if !isOpen { Task { await model.purchases.refresh() } } }
+    }
+
+    /// Apple's own page: it switches between monthly and yearly, and cancels. When iOS can't show it over this one, it opens in the browser.
+    /// On iOS 27 it sometimes doesn't come and nobody says so. Then a second press opens it in the browser.
+    private func managePlan() {
+        if let askedForPage {
+            if Date.now.timeIntervalSince(askedForPage) > 3 { openURL(AppInfo.plans) }
+            return
+        }
+        askedForPage = .now
+        Task {
+            defer { askedForPage = nil }
+            do {
+                #if DEBUG
+                // For the tests: Apple's page never comes, or iOS says that it can't.
+                if UserDefaults.standard.bool(forKey: "planPageStays") { try await Task.sleep(for: .seconds(600)) }
+                if UserDefaults.standard.bool(forKey: "planPageFails") { throw CancellationError() }
+                #endif
+                let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+                guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) else { throw CancellationError() }
+                try await AppStore.showManageSubscriptions(in: scene)
+            } catch StoreKitError.userCancelled {
+            } catch {
+                openURL(AppInfo.plans)
+            }
+            await model.purchases.refresh()
+        }
     }
 }

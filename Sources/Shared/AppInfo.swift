@@ -9,6 +9,8 @@ enum AppInfo {
     /// The app's own Privacy screen says the same. Change both together.
     static let privacy = URL(string: "https://jobcatcherapp.com/privacy/duskword")!
     static let support = URL(string: "https://jobcatcherapp.com/support/duskword")!
+    /// Apple's own list of subscriptions, for when its page doesn't come up inside the app.
+    static let plans = URL(string: "https://apps.apple.com/account/subscriptions")!
     static let email = "inquiries@jobcatcherapp.com"
     static let reportMistake = URL(string: "mailto:\(email)?subject=Mistake%20in%20a%20Duskword%20word")!
     static let feedback = URL(string: "mailto:\(email)?subject=Duskword%20feedback")!
