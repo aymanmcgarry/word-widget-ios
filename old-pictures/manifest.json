@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9971770B-957D-4781-B7FA-73E89C0511B1",
+        "deviceName" : "old",
+        "exportedFileName" : "2B1DCC91-521B-4079-B650-523BC34D11F3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "evening_0_46AD6500-52DD-4C29-9435-833706B6529A.png",
+        "timestamp" : 1798590735.08
+      }
+    ],
+    "testIdentifier" : "WalkthroughTests/testEveryButtonLeadsSomewhere()",
+    "testIdentifierURL" : "test://com.apple.xcode/Duskword/DuskwordUITests/WalkthroughTests/testEveryButtonLeadsSomewhere"
+  }
+]
