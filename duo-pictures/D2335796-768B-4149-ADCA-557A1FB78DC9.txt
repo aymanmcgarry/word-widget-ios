@@ -1,0 +1,9 @@
+Failed to tap Button (First Match): No matches found for first query match sequence: `Descendants matching type NavigationBar` -> `Descendants matching type Button`, given input App element pid: 10733
+Possibly caused by runtime issues:
+Automation type mismatch: computed Other from legacy attributes vs Button from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 9;
+    "XC_kAXXCAttributeElementBaseType" = "_UIButtonBarButton";
+    "XC_kAXXCAttributeElementType" = "_UIButtonBarButton";
+    "XC_kAXXCAttributeTraits" = 8724152320;
+}
+See test report attachments for more detail.
