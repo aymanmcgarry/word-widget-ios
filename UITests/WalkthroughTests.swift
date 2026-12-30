@@ -105,8 +105,15 @@ class AppCase: XCTestCase {
 
     /// On the iPhone Duo the bar's buttons sit at the side, outside the bar.
     func back() {
-        let button = app.buttons["BackButton"].firstMatch
-        if button.exists, button.isHittable { button.tap() } else { app.navigationBars.buttons.firstMatch.tap() }
+        let button = app.buttons["BackButton"].firstMatch, inBar = app.navigationBars.buttons.firstMatch
+        // While a page is still sliding away there may be neither.
+        let end = Date(timeIntervalSinceNow: 15)
+        while Date() < end {
+            if button.exists, button.isHittable { return button.tap() }
+            if inBar.exists, inBar.isHittable { return inBar.tap() }
+            usleep(300_000)
+        }
+        XCTFail("no way back")
     }
 
     /// Closes the app for good and opens it again with everything it had saved.
