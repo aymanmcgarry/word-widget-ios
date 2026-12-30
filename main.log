@@ -1,0 +1,526 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Duskword.xcodeproj -scheme Duskword -destination id=33AD323A-049A-46BE-8722-51C26A1164E1 -derivedDataPath build -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 1200 -maximum-test-execution-time-allowance 1200 "-only-testing:DuskwordTests/SpeakerTests" "-only-testing:DuskwordUITests/WalkthroughTests/testFreeFromFirstOpen" "-only-testing:DuskwordUITests/WalkthroughTests/testTheRatingRequestAfterHearingAWord" -resultBundlePath main.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/word-widget-ios/word-widget-ios/main.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:33AD323A-049A-46BE-8722-51C26A1164E1, OS:26.2, name:main }
+{ platform:iOS Simulator, arch:x86_64, id:33AD323A-049A-46BE-8722-51C26A1164E1, OS:26.2, name:main }
+Test Suite 'Selected tests' started at 2026-12-30 22:58:43.782.
+Test Suite 'DuskwordTests.xctest' started at 2026-12-30 22:58:43.783.
+Test Suite 'SpeakerTests' started at 2026-12-30 22:58:43.783.
+Test Case '-[DuskwordTests.SpeakerTests testOnlyTheLastWordAskedForIsSaid]' started.
+2026-12-30 22:58:43.994119+0000 Duskword[8034:29067] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x6000002ba4e0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-30 22:58:44.220384+0000 Duskword[8034:29089] [VoiceDBClient] Error fetching voices: Swift.DecodingError.dataCorrupted(Swift.DecodingError.Context(codingPath: [], debugDescription: "Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID", underlyingError: nil)). Using fallback voices.
+2026-12-30 22:58:44.408520+0000 Duskword[8034:29095] [VoiceDBClient] Error fetching voices: Swift.DecodingError.dataCorrupted(Swift.DecodingError.Context(codingPath: [], debugDescription: "Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID", underlyingError: nil)). Using fallback voices.
+2026-12-30 22:58:46.174669+0000 Duskword[8034:29095] [AQ]        LoudnessManager.mm:1755  ReadPListFile: unable to open stream for LoudnessManager plist
+2026-12-30 22:58:46.174906+0000 Duskword[8034:29095] [AQ]        LoudnessManager.mm:1261  GetHardwarePlatformKey: cannot get acoustic ID
+2026-12-30 22:58:46.175315+0000 Duskword[8034:29095] [AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-30 22:58:46.175640+0000 Duskword[8034:29095] [AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-30 22:58:46.287412+0000 Duskword[8034:29089] [AVAB]          AVAudioBuffer.mm:281   mBuffers[0].mDataByteSize (0) should be non-zero
+Test Case '-[DuskwordTests.SpeakerTests testOnlyTheLastWordAskedForIsSaid]' passed (7.152 seconds).
+Test Suite 'SpeakerTests' passed at 2026-12-30 22:58:50.937.
+	 Executed 1 test, with 0 failures (0 unexpected) in 7.152 (7.154) seconds
+Test Suite 'DuskwordTests.xctest' passed at 2026-12-30 22:58:50.938.
+	 Executed 1 test, with 0 failures (0 unexpected) in 7.152 (7.155) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 22:58:50.939.
+	 Executed 1 test, with 0 failures (0 unexpected) in 7.152 (7.156) seconds
+2026-12-30 22:58:55.903983+0000 DuskwordUITests-Runner[8856:30725] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-30 22:59:04.845.
+Test Suite 'DuskwordUITests.xctest' started at 2026-12-30 22:59:04.846.
+Test Suite 'WalkthroughTests' started at 2026-12-30 22:59:04.846.
+Test Case '-[DuskwordUITests.WalkthroughTests testFreeFromFirstOpen]' started.
+    t =     0.00s Start Test at 2026-12-30 22:59:04.847
+    t =     0.49s Set Up
+    t =     0.50s Open app.duskword.daily
+    t =     0.50s     Launch app.duskword.daily
+    t =     1.88s         Setting up automation session
+    t =     3.66s         Wait for app.duskword.daily to idle
+    t =     5.64s Waiting 10.0s for "Choose a level" Button to exist
+    t =     6.68s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose a level" Button`
+    t =     6.68s         Checking existence of `"Choose a level" Button`
+    t =     6.75s Find the "Choose a level" Button
+    t =     6.84s Tap "Choose a level" Button
+    t =     6.84s     Wait for app.duskword.daily to idle
+    t =     6.84s     Find the "Choose a level" Button
+    t =     6.90s     Check for interrupting elements affecting "Choose a level" Button
+    t =     6.96s     Synthesize event
+    t =     7.41s     Wait for app.duskword.daily to idle
+    t =     7.57s Waiting 10.0s for "Show my first word" Button to exist
+    t =     8.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Show my first word" Button`
+    t =     8.60s         Checking existence of `"Show my first word" Button`
+    t =     8.76s Find the "Show my first word" Button
+    t =     8.86s Tap "Show my first word" Button
+    t =     8.86s     Wait for app.duskword.daily to idle
+    t =     8.86s     Find the "Show my first word" Button
+    t =     8.89s     Check for interrupting elements affecting "Show my first word" Button
+    t =     8.94s     Synthesize event
+    t =     9.27s     Wait for app.duskword.daily to idle
+    t =    10.91s Waiting 10.0s for Any (First Match) to exist
+    t =    11.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.93s         Checking existence of `Any (First Match)`
+    t =    12.07s Waiting 10.0s for "Put it on my iPhone" Button to exist
+    t =    13.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Put it on my iPhone" Button`
+    t =    13.13s         Checking existence of `"Put it on my iPhone" Button`
+    t =    13.21s Find the "Put it on my iPhone" Button
+    t =    13.32s Tap "Put it on my iPhone" Button
+    t =    13.32s     Wait for app.duskword.daily to idle
+    t =    13.32s     Find the "Put it on my iPhone" Button
+    t =    13.41s     Check for interrupting elements affecting "Put it on my iPhone" Button
+    t =    13.47s     Synthesize event
+    t =    13.78s     Wait for app.duskword.daily to idle
+    t =    14.28s Waiting 10.0s for "I’ve added it" Button to exist
+    t =    15.34s     Checking `Expect predicate `existsNoRetry == 1` for object "I’ve added it" Button`
+    t =    15.34s         Checking existence of `"I’ve added it" Button`
+    t =    15.57s Find the "I’ve added it" Button
+    t =    15.80s Tap "I’ve added it" Button
+    t =    15.80s     Wait for app.duskword.daily to idle
+    t =    15.80s     Find the "I’ve added it" Button
+    t =    15.95s     Check for interrupting elements affecting "I’ve added it" Button
+    t =    16.01s     Synthesize event
+    t =    16.32s     Wait for app.duskword.daily to idle
+    t =    16.71s Waiting 10.0s for Any (First Match) to exist
+    t =    17.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.77s         Checking existence of `Any (First Match)`
+    t =    18.98s Waiting 10.0s for "I’ve added it" Button to exist
+    t =    20.00s     Checking `Expect predicate `existsNoRetry == 1` for object "I’ve added it" Button`
+    t =    20.01s         Checking existence of `"I’ve added it" Button`
+    t =    20.06s Find the "I’ve added it" Button
+    t =    20.19s Tap "I’ve added it" Button
+    t =    20.19s     Wait for app.duskword.daily to idle
+    t =    20.20s     Find the "I’ve added it" Button
+    t =    20.27s     Check for interrupting elements affecting "I’ve added it" Button
+    t =    20.36s     Synthesize event
+    t =    20.67s     Wait for app.duskword.daily to idle
+    t =    21.20s Waiting 10.0s for "Settings" Button to exist
+    t =    22.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =    22.27s         Checking existence of `"Settings" Button`
+    t =    22.36s Waiting 10.0s for Any (First Match) to exist
+    t =    23.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.42s         Checking existence of `Any (First Match)`
+    t =    23.57s Waiting 10.0s for "Hear luminous" Button to exist
+    t =    24.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Hear luminous" Button`
+    t =    24.63s         Checking existence of `"Hear luminous" Button`
+    t =    24.69s Find the "Hear luminous" Button
+    t =    24.81s Tap "speaker.wave.2.fill" Button
+    t =    24.81s     Wait for app.duskword.daily to idle
+    t =    24.81s     Find the "speaker.wave.2.fill" Button
+    t =    24.91s     Check for interrupting elements affecting "speaker.wave.2.fill" Button
+    t =    25.04s     Synthesize event
+    t =    25.39s     Wait for app.duskword.daily to idle
+    t =    25.41s Checking existence of `"Share luminous" Button`
+    t =    25.74s Waiting 10.0s for "Add luminous to favorites" Button to exist
+    t =    26.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Add luminous to favorites" Button`
+    t =    26.74s         Checking existence of `"Add luminous to favorites" Button`
+    t =    27.85s Find the "Add luminous to favorites" Button
+    t =    28.06s Tap "heart" Button
+    t =    28.06s     Wait for app.duskword.daily to idle
+    t =    28.07s     Find the "heart" Button
+    t =    28.15s     Check for interrupting elements affecting "heart" Button
+    t =    28.24s     Synthesize event
+    t =    28.64s     Wait for app.duskword.daily to idle
+    t =    29.56s Waiting 5.0s for "Remove luminous from favorites" Button to exist
+    t =    30.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Remove luminous from favorites" Button`
+    t =    30.58s         Checking existence of `"Remove luminous from favorites" Button`
+    t =    30.69s Waiting 10.0s for "Past words" Button to exist
+    t =    31.70s     Checking `Expect predicate `existsNoRetry == 1` for object "Past words" Button`
+    t =    31.71s         Checking existence of `"Past words" Button`
+    t =    31.77s Find the "Past words" Button
+    t =    31.89s Tap "clock.arrow.circlepath" Button
+    t =    31.89s     Wait for app.duskword.daily to idle
+    t =    31.90s     Find the "clock.arrow.circlepath" Button
+    t =    31.96s     Check for interrupting elements affecting "clock.arrow.circlepath" Button
+    t =    32.05s     Synthesize event
+    t =    32.38s     Wait for app.duskword.daily to idle
+    t =    33.72s Waiting 10.0s for Any (First Match) to exist
+    t =    34.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    34.75s         Checking existence of `Any (First Match)`
+    t =    34.82s Waiting 10.0s for "See Plus" Button to exist
+    t =    35.85s     Checking `Expect predicate `existsNoRetry == 1` for object "See Plus" Button`
+    t =    35.85s         Checking existence of `"See Plus" Button`
+    t =    35.95s Find the "See Plus" Button
+    t =    36.07s Tap "See Plus" Button
+    t =    36.07s     Wait for app.duskword.daily to idle
+    t =    36.08s     Find the "See Plus" Button
+    t =    36.17s     Check for interrupting elements affecting "See Plus" Button
+    t =    36.25s     Synthesize event
+    t =    36.58s     Wait for app.duskword.daily to idle
+    t =    36.64s Waiting 10.0s for Any (First Match) to exist
+    t =    37.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    37.70s         Checking existence of `Any (First Match)`
+    t =    37.84s Waiting 10.0s for "Close" Button to exist
+    t =    38.90s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    38.90s         Checking existence of `"Close" Button`
+    t =    39.01s Find the "Close" Button
+    t =    39.19s Tap "xmark" Button
+    t =    39.19s     Wait for app.duskword.daily to idle
+    t =    39.19s     Find the "xmark" Button
+    t =    39.27s     Check for interrupting elements affecting "xmark" Button
+    t =    39.40s     Synthesize event
+    t =    39.72s     Wait for app.duskword.daily to idle
+    t =    40.07s Waiting 10.0s for "Favorites" Button to exist
+    t =    41.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Favorites" Button`
+    t =    41.08s         Checking existence of `"Favorites" Button`
+    t =    41.16s Find the "Favorites" Button
+    t =    41.28s Tap "heart" Button
+    t =    41.28s     Wait for app.duskword.daily to idle
+    t =    41.28s     Find the "heart" Button
+    t =    41.35s     Check for interrupting elements affecting "heart" Button
+    t =    41.45s     Synthesize event
+    t =    41.80s     Wait for app.duskword.daily to idle
+    t =    42.32s Waiting 10.0s for "luminous" Button to exist
+    t =    43.38s     Checking `Expect predicate `existsNoRetry == 1` for object "luminous" Button`
+    t =    43.38s         Checking existence of `"luminous" Button`
+    t =    43.47s Find the "luminous" Button
+    t =    43.58s Tap "luminous" Button
+    t =    43.58s     Wait for app.duskword.daily to idle
+    t =    43.59s     Find the "luminous" Button
+    t =    43.68s     Check for interrupting elements affecting "luminous" Button
+    t =    43.74s     Synthesize event
+    t =    44.05s     Wait for app.duskword.daily to idle
+    t =    44.43s Waiting 10.0s for "Remove luminous from favorites" Button to exist
+    t =    45.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Remove luminous from favorites" Button`
+    t =    45.48s         Checking existence of `"Remove luminous from favorites" Button`
+    t =    45.53s Find the "Remove luminous from favorites" Button
+    t =    45.65s Tap "heart.fill" Button
+    t =    45.65s     Wait for app.duskword.daily to idle
+    t =    45.66s     Find the "heart.fill" Button
+    t =    45.79s     Check for interrupting elements affecting "heart.fill" Button
+    t =    45.88s     Synthesize event
+    t =    46.20s     Wait for app.duskword.daily to idle
+    t =    46.21s Checking existence of `"BackButton" Button`
+    t =    46.25s Find the "BackButton" Button
+    t =    46.35s Tap "BackButton" Button
+    t =    46.35s     Wait for app.duskword.daily to idle
+    t =    46.35s     Find the "BackButton" Button
+    t =    46.39s     Check for interrupting elements affecting "BackButton" Button
+    t =    46.49s     Synthesize event
+    t =    46.83s     Wait for app.duskword.daily to idle
+    t =    47.23s Waiting 10.0s for Any (First Match) to exist
+    t =    48.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    48.28s         Checking existence of `Any (First Match)`
+    t =    48.40s Checking existence of `"BackButton" Button`
+    t =    48.45s Find the "BackButton" Button
+    t =    48.53s Tap "BackButton" Button
+    t =    48.53s     Wait for app.duskword.daily to idle
+    t =    48.54s     Find the "BackButton" Button
+    t =    48.65s     Check for interrupting elements affecting "BackButton" Button
+    t =    48.77s     Synthesize event
+    t =    49.14s     Wait for app.duskword.daily to idle
+    t =    50.00s Checking existence of `"BackButton" Button`
+    t =    50.09s Find the "BackButton" Button
+    t =    50.18s Tap "BackButton" Button
+    t =    50.18s     Wait for app.duskword.daily to idle
+    t =    50.19s     Find the "BackButton" Button
+    t =    50.23s     Check for interrupting elements affecting "BackButton" Button
+    t =    50.28s     Synthesize event
+    t =    50.62s     Wait for app.duskword.daily to idle
+    t =    51.63s Waiting 10.0s for "Settings" Button to exist
+    t =    52.69s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =    52.69s         Checking existence of `"Settings" Button`
+    t =    52.72s Find the "Settings" Button
+    t =    52.77s Tap "gearshape" Button
+    t =    52.77s     Wait for app.duskword.daily to idle
+    t =    52.77s     Find the "gearshape" Button
+    t =    52.82s     Check for interrupting elements affecting "gearshape" Button
+    t =    52.89s     Synthesize event
+    t =    53.21s     Wait for app.duskword.daily to idle
+    t =    54.31s Waiting 10.0s for "Level" Button to exist
+    t =    55.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Level" Button`
+    t =    55.36s         Checking existence of `"Level" Button`
+    t =    55.44s Find the "Level" Button
+    t =    55.56s Tap "Level" Button
+    t =    55.56s     Wait for app.duskword.daily to idle
+    t =    55.56s     Find the "Level" Button
+    t =    55.65s     Check for interrupting elements affecting "Level" Button
+    t =    55.77s     Synthesize event
+    t =    56.16s     Wait for app.duskword.daily to idle
+    t =    56.45s Waiting 10.0s for "level-rare" Button to exist
+    t =    57.54s     Checking `Expect predicate `existsNoRetry == 1` for object "level-rare" Button`
+    t =    57.54s         Checking existence of `"level-rare" Button`
+    t =    57.62s Find the "level-rare" Button
+    t =    57.70s Tap "level-rare" Button
+    t =    57.70s     Wait for app.duskword.daily to idle
+    t =    57.70s     Find the "level-rare" Button
+    t =    57.74s     Check for interrupting elements affecting "level-rare" Button
+    t =    57.77s     Synthesize event
+    t =    58.06s     Wait for app.duskword.daily to idle
+    t =    58.07s Waiting 10.0s for "Use this level" Button to exist
+    t =    59.11s     Checking `Expect predicate `existsNoRetry == 1` for object "Use this level" Button`
+    t =    59.11s         Checking existence of `"Use this level" Button`
+    t =    59.14s Find the "Use this level" Button
+    t =    59.18s Tap "Use this level" Button
+    t =    59.18s     Wait for app.duskword.daily to idle
+    t =    59.18s     Find the "Use this level" Button
+    t =    59.22s     Check for interrupting elements affecting "Use this level" Button
+    t =    59.25s     Synthesize event
+    t =    59.55s     Wait for app.duskword.daily to idle
+    t =    59.91s Waiting 10.0s for "Topics" Button to exist
+    t =    60.92s     Checking `Expect predicate `existsNoRetry == 1` for object "Topics" Button`
+    t =    60.92s         Checking existence of `"Topics" Button`
+    t =    60.97s Find the "Topics" Button
+    t =    61.06s Tap "Topics" Button
+    t =    61.06s     Wait for app.duskword.daily to idle
+    t =    61.06s     Find the "Topics" Button
+    t =    61.10s     Check for interrupting elements affecting "Topics" Button
+    t =    61.15s     Synthesize event
+    t =    61.45s     Wait for app.duskword.daily to idle
+    t =    61.85s Waiting 10.0s for "Food, comes with Plus" Button to exist
+    t =    62.85s     Checking `Expect predicate `existsNoRetry == 1` for object "Food, comes with Plus" Button`
+    t =    62.85s         Checking existence of `"Food, comes with Plus" Button`
+    t =    62.94s Find the "Food, comes with Plus" Button
+    t =    63.04s Tap "Food, comes with Plus" Button
+    t =    63.04s     Wait for app.duskword.daily to idle
+    t =    63.05s     Find the "Food, comes with Plus" Button
+    t =    63.14s     Check for interrupting elements affecting "Food, comes with Plus" Button
+    t =    63.18s     Synthesize event
+    t =    63.48s     Wait for app.duskword.daily to idle
+    t =    63.83s Waiting 10.0s for Any (First Match) to exist
+    t =    64.91s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    64.91s         Checking existence of `Any (First Match)`
+    t =    64.96s Checking existence of `"BackButton" Button`
+    t =    64.99s Find the "BackButton" Button
+    t =    65.03s Tap "BackButton" Button
+    t =    65.03s     Wait for app.duskword.daily to idle
+    t =    65.03s     Find the "BackButton" Button
+    t =    65.04s     Check for interrupting elements affecting "BackButton" Button
+    t =    65.08s     Synthesize event
+    t =    65.41s     Wait for app.duskword.daily to idle
+    t =    65.75s Tap "Food, comes with Plus" Button[0.95, 0.90]
+    t =    65.76s     Wait for app.duskword.daily to idle
+    t =    65.77s     Find the "Food, comes with Plus" Button
+    t =    65.95s     Check for interrupting elements affecting "Food, comes with Plus" Button
+    t =    65.99s     Synthesize event
+    t =    65.99s         Find the "Food, comes with Plus" Button
+    t =    66.06s         Find the "Food, comes with Plus" Button
+    t =    66.16s         Find the "Food, comes with Plus" Button
+    t =    66.52s     Wait for app.duskword.daily to idle
+    t =    66.84s Waiting 10.0s for Any (First Match) to exist
+    t =    67.89s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    67.89s         Checking existence of `Any (First Match)`
+    t =    67.94s Checking existence of `"BackButton" Button`
+    t =    67.97s Find the "BackButton" Button
+    t =    68.02s Tap "BackButton" Button
+    t =    68.02s     Wait for app.duskword.daily to idle
+    t =    68.03s     Find the "BackButton" Button
+    t =    68.08s     Check for interrupting elements affecting "BackButton" Button
+    t =    68.13s     Synthesize event
+    t =    68.45s     Wait for app.duskword.daily to idle
+    t =    68.90s Checking existence of `"BackButton" Button`
+    t =    69.18s Find the "BackButton" Button
+    t =    69.31s Tap "BackButton" Button
+    t =    69.31s     Wait for app.duskword.daily to idle
+    t =    69.31s     Find the "BackButton" Button
+    t =    69.38s     Check for interrupting elements affecting "BackButton" Button
+    t =    69.43s     Synthesize event
+    t =    69.73s     Wait for app.duskword.daily to idle
+    t =    70.06s Checking existence of `"BackButton" Button`
+    t =    70.18s Find the "BackButton" Button
+    t =    70.30s Tap "BackButton" Button
+    t =    70.30s     Wait for app.duskword.daily to idle
+    t =    70.30s     Find the "BackButton" Button
+    t =    70.32s     Check for interrupting elements affecting "BackButton" Button
+    t =    70.37s     Synthesize event
+    t =    70.69s     Wait for app.duskword.daily to idle
+    t =    71.67s Waiting 10.0s for Any (First Match) to exist
+    t =    72.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    72.70s         Checking existence of `Any (First Match)`
+    t =    72.77s Tear Down
+Test Case '-[DuskwordUITests.WalkthroughTests testFreeFromFirstOpen]' passed (73.545 seconds).
+Test Case '-[DuskwordUITests.WalkthroughTests testTheRatingRequestAfterHearingAWord]' started.
+    t =     0.00s Start Test at 2026-12-30 23:00:18.394
+    t =     0.07s Set Up
+    t =     0.07s Open app.duskword.daily
+    t =     0.07s     Launch app.duskword.daily
+    t =     0.07s         Terminate app.duskword.daily:9738
+    t =    18.42s         Setting up automation session
+    t =    22.34s         Wait for app.duskword.daily to idle
+    t =    24.71s Waiting 10.0s for "Choose a level" Button to exist
+    t =    25.77s     Checking `Expect predicate `existsNoRetry == 1` for object "Choose a level" Button`
+    t =    25.77s         Checking existence of `"Choose a level" Button`
+    t =    25.90s Find the "Choose a level" Button
+    t =    26.01s Tap "Choose a level" Button
+    t =    26.02s     Wait for app.duskword.daily to idle
+    t =    26.02s     Find the "Choose a level" Button
+    t =    26.04s     Check for interrupting elements affecting "Choose a level" Button
+    t =    26.09s     Synthesize event
+    t =    26.40s     Wait for app.duskword.daily to idle
+    t =    26.51s Waiting 10.0s for "Show my first word" Button to exist
+    t =    27.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Show my first word" Button`
+    t =    27.52s         Checking existence of `"Show my first word" Button`
+    t =    27.60s Find the "Show my first word" Button
+    t =    27.65s Tap "Show my first word" Button
+    t =    27.65s     Wait for app.duskword.daily to idle
+    t =    27.66s     Find the "Show my first word" Button
+    t =    27.69s     Check for interrupting elements affecting "Show my first word" Button
+    t =    27.73s     Synthesize event
+    t =    28.03s     Wait for app.duskword.daily to idle
+    t =    28.23s Waiting 10.0s for Any (First Match) to exist
+    t =    29.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.29s         Checking existence of `Any (First Match)`
+    t =    29.39s Waiting 10.0s for "Put it on my iPhone" Button to exist
+    t =    30.43s     Checking `Expect predicate `existsNoRetry == 1` for object "Put it on my iPhone" Button`
+    t =    30.43s         Checking existence of `"Put it on my iPhone" Button`
+    t =    30.50s Find the "Put it on my iPhone" Button
+    t =    30.59s Tap "Put it on my iPhone" Button
+    t =    30.59s     Wait for app.duskword.daily to idle
+    t =    30.61s     Find the "Put it on my iPhone" Button
+    t =    30.69s     Check for interrupting elements affecting "Put it on my iPhone" Button
+    t =    30.75s     Synthesize event
+    t =    31.14s     Wait for app.duskword.daily to idle
+    t =    31.68s Waiting 10.0s for "I’ve added it" Button to exist
+    t =    32.68s     Checking `Expect predicate `existsNoRetry == 1` for object "I’ve added it" Button`
+    t =    32.68s         Checking existence of `"I’ve added it" Button`
+    t =    32.78s Find the "I’ve added it" Button
+    t =    32.85s Tap "I’ve added it" Button
+    t =    32.85s     Wait for app.duskword.daily to idle
+    t =    32.85s     Find the "I’ve added it" Button
+    t =    32.90s     Check for interrupting elements affecting "I’ve added it" Button
+    t =    32.98s     Synthesize event
+    t =    33.29s     Wait for app.duskword.daily to idle
+    t =    33.65s Waiting 10.0s for Any (First Match) to exist
+    t =    34.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    34.70s         Checking existence of `Any (First Match)`
+    t =    35.76s Waiting 10.0s for "I’ve added it" Button to exist
+    t =    36.77s     Checking `Expect predicate `existsNoRetry == 1` for object "I’ve added it" Button`
+    t =    36.77s         Checking existence of `"I’ve added it" Button`
+    t =    36.83s Find the "I’ve added it" Button
+    t =    36.89s Tap "I’ve added it" Button
+    t =    36.89s     Wait for app.duskword.daily to idle
+    t =    36.90s     Find the "I’ve added it" Button
+    t =    36.98s     Check for interrupting elements affecting "I’ve added it" Button
+    t =    37.04s     Synthesize event
+    t =    37.35s     Wait for app.duskword.daily to idle
+    t =    37.60s Waiting 10.0s for "Settings" Button to exist
+    t =    38.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =    38.62s         Checking existence of `"Settings" Button`
+    t =    38.72s Waiting 10.0s for Any (First Match) to exist
+    t =    39.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    39.77s         Checking existence of `Any (First Match)`
+    t =    39.86s Waiting 10.0s for "Settings" Button to exist
+    t =    40.89s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =    40.89s         Checking existence of `"Settings" Button`
+    t =    40.99s Find the "Settings" Button
+    t =    41.12s Tap "gearshape" Button
+    t =    41.12s     Wait for app.duskword.daily to idle
+    t =    41.12s     Find the "gearshape" Button
+    t =    41.24s     Check for interrupting elements affecting "gearshape" Button
+    t =    41.34s     Synthesize event
+    t =    41.71s     Wait for app.duskword.daily to idle
+    t =    43.09s Waiting 10.0s for "Plus" Button to exist
+    t =    44.12s     Checking `Expect predicate `existsNoRetry == 1` for object "Plus" Button`
+    t =    44.12s         Checking existence of `"Plus" Button`
+    t =    44.22s Find the "Plus" Button
+    t =    44.44s Tap "Plus" Button
+    t =    44.44s     Wait for app.duskword.daily to idle
+    t =    44.44s     Find the "Plus" Button
+    t =    44.56s     Check for interrupting elements affecting "Plus" Button
+    t =    44.69s     Synthesize event
+    t =    45.03s     Wait for app.duskword.daily to idle
+    t =    45.06s Waiting 10.0s for "Close" Button to exist
+    t =    46.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    46.14s         Checking existence of `"Close" Button`
+    t =    46.17s Find the "Close" Button
+    t =    46.19s Tap "xmark" Button
+    t =    46.19s     Wait for app.duskword.daily to idle
+    t =    46.20s     Find the "xmark" Button
+    t =    46.23s     Check for interrupting elements affecting "xmark" Button
+    t =    46.38s     Synthesize event
+    t =    46.70s     Wait for app.duskword.daily to idle
+    t =    47.03s Pressing Home button
+    t =    48.58s Terminate app.duskword.daily:12436
+    t =    49.65s Open app.duskword.daily
+    t =    49.66s     Launch app.duskword.daily
+    t =    62.25s         Setting up automation session
+    t =    63.94s         Wait for app.duskword.daily to idle
+    t =    65.83s Checking existence of `"Not Now" Button`
+    t =    66.02s Checking existence of `"Not Now" Button`
+    t =    67.24s Checking existence of `"Not Now" Button`
+    t =    67.33s Checking existence of `"Not Now" Button`
+    t =    68.39s Checking existence of `"Not Now" Button`
+    t =    68.49s Checking existence of `"Not Now" Button`
+    t =    69.58s Checking existence of `"Not Now" Button`
+    t =    69.67s Checking existence of `"Not Now" Button`
+    t =    70.73s Checking existence of `"Not Now" Button`
+    t =    70.78s Checking existence of `"Not Now" Button`
+    t =    71.88s Tap Button (First Match)
+    t =    71.88s     Wait for app.duskword.daily to idle
+    t =    71.89s     Find the Button (First Match)
+    t =    71.99s     Check for interrupting elements affecting "speaker.wave.2.fill" Button
+    t =    72.06s     Synthesize event
+    t =    72.41s     Wait for app.duskword.daily to idle
+    t =    72.44s Checking existence of `"Not Now" Button`
+    t =    73.20s Checking existence of `"Not Now" Button`
+    t =    74.46s Checking existence of `"Not Now" Button`
+    t =    74.61s Checking existence of `"Not Now" Button`
+    t =    75.71s Checking existence of `"Not Now" Button`
+    t =    75.94s Checking existence of `"Not Now" Button`
+    t =    77.09s Checking existence of `"Not Now" Button`
+    t =    77.21s Checking existence of `"Not Now" Button`
+    t =    78.31s Checking existence of `"Not Now" Button`
+    t =    78.43s Checking existence of `"Not Now" Button`
+    t =    79.53s Checking existence of `"Not Now" Button`
+    t =    80.79s Checking existence of `"Not Now" Button`
+    t =    81.88s Checking existence of `"Not Now" Button`
+    t =    82.79s Added attachment named 'rating'
+    t =    82.80s Tap "Not Now" Button
+    t =    82.80s     Wait for app.duskword.daily to idle
+    t =    82.80s     Find the "Not Now" Button
+    t =    82.95s     Check for interrupting elements affecting "Not Now" Button
+    t =    83.04s     Synthesize event
+    t =    83.35s     Wait for app.duskword.daily to idle
+    t =    83.36s Pressing Home button
+    t =    84.90s Terminate app.duskword.daily:14923
+    t =    85.93s Open app.duskword.daily
+    t =    85.93s     Launch app.duskword.daily
+    t =    86.94s         Setting up automation session
+    t =    88.91s         Wait for app.duskword.daily to idle
+    t =    90.75s Waiting 10.0s for "Settings" Button to exist
+    t =    91.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =    91.79s         Checking existence of `"Settings" Button`
+    t =    91.91s Tap Button (First Match)
+    t =    91.91s     Wait for app.duskword.daily to idle
+    t =    91.92s     Find the Button (First Match)
+    t =    91.96s     Check for interrupting elements affecting "speaker.wave.2.fill" Button
+    t =    92.02s     Synthesize event
+    t =    92.33s     Wait for app.duskword.daily to idle
+    t =    92.34s Checking existence of `"Not Now" Button`
+    t =    92.69s Checking existence of `"Not Now" Button`
+    t =    93.75s Checking existence of `"Not Now" Button`
+    t =    93.86s Checking existence of `"Not Now" Button`
+    t =    94.96s Checking existence of `"Not Now" Button`
+    t =    95.03s Checking existence of `"Not Now" Button`
+    t =    96.10s Checking existence of `"Not Now" Button`
+    t =    96.16s Checking existence of `"Not Now" Button`
+    t =    97.24s Checking existence of `"Not Now" Button`
+    t =    97.34s Checking existence of `"Not Now" Button`
+    t =    98.41s Checking existence of `"Not Now" Button`
+    t =    98.48s Checking existence of `"Not Now" Button`
+    t =    99.56s Checking existence of `"Not Now" Button`
+    t =    99.65s Checking existence of `"Not Now" Button`
+    t =   100.71s Checking existence of `"Not Now" Button`
+    t =   100.77s Checking existence of `"Not Now" Button`
+    t =   101.86s Checking existence of `"Not Now" Button`
+    t =   102.08s Checking existence of `"Not Now" Button`
+    t =   103.17s Checking existence of `"Not Now" Button`
+    t =   103.28s Checking existence of `"Not Now" Button`
+    t =   104.34s Tear Down
+Test Case '-[DuskwordUITests.WalkthroughTests testTheRatingRequestAfterHearingAWord]' passed (104.869 seconds).
+Test Suite 'WalkthroughTests' passed at 2026-12-30 23:02:03.263.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 178.414 (178.417) seconds
+Test Suite 'DuskwordUITests.xctest' passed at 2026-12-30 23:02:03.264.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 178.414 (178.418) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 23:02:03.264.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 178.414 (178.419) seconds
+2026-12-30 23:02:54.416 xcodebuild[6721:24685] [MT] IDETestOperationsObserverDebug: 283.998 elapsed -- Testing started completed.
+2026-12-30 23:02:54.418 xcodebuild[6721:24685] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 23:02:54.418 xcodebuild[6721:24685] [MT] IDETestOperationsObserverDebug: 283.998 sec, +283.998 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/word-widget-ios/word-widget-ios/main.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,37 @@
+Command line invocation:
+    /Applications/Xcode_26.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -destination id=60CF0EA2-870F-4906-A088-A07358B90371 -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 300 "-only-testing:DuskwordTests/SpeakerTests/testOnlyTheLastWordAskedForIsSaid" -project Duskword.xcodeproj -scheme Duskword -derivedDataPath broken
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:60CF0EA2-870F-4906-A088-A07358B90371, OS:26.2, name:breaks }
+{ platform:iOS Simulator, arch:x86_64, id:60CF0EA2-870F-4906-A088-A07358B90371, OS:26.2, name:breaks }
+Test Suite 'Selected tests' started at 2026-12-30 23:09:57.568.
+Test Suite 'DuskwordTests.xctest' started at 2026-12-30 23:09:57.569.
+Test Suite 'SpeakerTests' started at 2026-12-30 23:09:57.569.
+Test Case '-[DuskwordTests.SpeakerTests testOnlyTheLastWordAskedForIsSaid]' started.
+2026-12-30 23:09:58.101917+0000 Duskword[32050:93550] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x6000002ba2c0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-30 23:09:58.514032+0000 Duskword[32050:93549] [VoiceDBClient] Error fetching voices: Swift.DecodingError.dataCorrupted(Swift.DecodingError.Context(codingPath: [], debugDescription: "Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID", underlyingError: nil)). Using fallback voices.
+2026-12-30 23:09:59.349276+0000 Duskword[32050:93545] [VoiceDBClient] Error fetching voices: Swift.DecodingError.dataCorrupted(Swift.DecodingError.Context(codingPath: [], debugDescription: "Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEncodingNodeID", underlyingError: nil)). Using fallback voices.
+2026-12-30 23:10:02.375609+0000 Duskword[32050:94069] [AQ]        LoudnessManager.mm:1755  ReadPListFile: unable to open stream for LoudnessManager plist
+2026-12-30 23:10:02.376010+0000 Duskword[32050:94069] [AQ]        LoudnessManager.mm:1261  GetHardwarePlatformKey: cannot get acoustic ID
+2026-12-30 23:10:02.376338+0000 Duskword[32050:94069] [AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-30 23:10:02.377492+0000 Duskword[32050:94069] [AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2026-12-30 23:10:02.423138+0000 Duskword[32050:93550] [AVAB]          AVAudioBuffer.mm:281   mBuffers[0].mDataByteSize (0) should be non-zero
+2026-12-30 23:10:03.153410+0000 Duskword[32050:93545] [AVAB]          AVAudioBuffer.mm:281   mBuffers[0].mDataByteSize (0) should be non-zero
+/Users/runner/work/word-widget-ios/word-widget-ios/Tests/SpeakerTests.swift:16: error: -[DuskwordTests.SpeakerTests testOnlyTheLastWordAskedForIsSaid] : XCTAssertEqual failed: ("2") is not equal to ("1")
+Test Case '-[DuskwordTests.SpeakerTests testOnlyTheLastWordAskedForIsSaid]' failed (10.316 seconds).
+Test Suite 'SpeakerTests' failed at 2026-12-30 23:10:07.886.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.316 (10.317) seconds
+Test Suite 'DuskwordTests.xctest' failed at 2026-12-30 23:10:07.886.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.316 (10.318) seconds
+Test Suite 'Selected tests' failed at 2026-12-30 23:10:07.887.
+	 Executed 1 test, with 1 failure (0 unexpected) in 10.316 (10.319) seconds
+2026-12-30 23:11:38.830 xcodebuild[29488:86360] [MT] IDETestOperationsObserverDebug: 169.038 elapsed -- Testing started completed.
+2026-12-30 23:11:38.831 xcodebuild[29488:86360] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 23:11:38.831 xcodebuild[29488:86360] [MT] IDETestOperationsObserverDebug: 169.038 sec, +169.038 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/word-widget-ios/word-widget-ios/broken/Logs/Test/Test-Duskword-2026.12.30_23-08-44-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

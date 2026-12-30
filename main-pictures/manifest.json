@@ -1,0 +1,17 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "33AD323A-049A-46BE-8722-51C26A1164E1",
+        "deviceName" : "main",
+        "exportedFileName" : "42ECAEAE-B6E5-4129-A84B-621CF29BBC38.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "rating_0_E469D748-6D6B-4D13-9B8F-30C2065C7B58.png",
+        "timestamp" : 1798671701.182
+      }
+    ],
+    "testIdentifier" : "WalkthroughTests/testTheRatingRequestAfterHearingAWord()",
+    "testIdentifierURL" : "test://com.apple.xcode/Duskword/DuskwordUITests/WalkthroughTests/testTheRatingRequestAfterHearingAWord"
+  }
+]

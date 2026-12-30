@@ -1,0 +1,1 @@
+NOTICED 166 Speaker: guard tap == asked.withLock({ $0 }) else { return } // A tap | -[DuskwordTests.SpeakerTests testOnlyTheLastWordAskedForIsSaid] : XCTAssertEqual failed: ("2") is not equal to ("1")
