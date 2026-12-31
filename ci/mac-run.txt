@@ -1,4 +1,4 @@
-26 27 27-b
-tests@26 breaks@26 tests@27 duo@27-b
-DuskwordTests/SpeakerTests DuskwordUITests/WalkthroughTests/testFreeFromFirstOpen DuskwordUITests/WalkthroughTests/testTheRatingRequestAfterHearingAWord
-26:166
+27
+tests
+DuskwordUITests/WalkthroughTests/testFreeFromFirstOpen
+
