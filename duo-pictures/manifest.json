@@ -1,0 +1,18 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "5AF1F34A-0734-4B07-923A-1E199A6971EC",
+        "deviceName" : "duo",
+        "exportedFileName" : "548BD9B4-DB72-4091-BD54-B15A4299E753.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "rating_0_FCA31BB6-E1FF-4FBD-AE95-78123C688384.png",
+        "timestamp" : 1798676026.517
+      }
+    ],
+    "testIdentifier" : "WalkthroughTests/testTheRatingRequestAfterHearingAWord()",
+    "testIdentifierURL" : "test://com.apple.xcode/Duskword/DuskwordUITests/WalkthroughTests/testTheRatingRequestAfterHearingAWord"
+  }
+]
