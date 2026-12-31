@@ -131,7 +131,7 @@ class AppCase: XCTestCase {
     func setUpApp() {
         app.launch()
         // On a simulator that has just started, the first look at the screen can take the test a minute. That isn't the app's time.
-        _ = app.buttons["Choose a level"].firstMatch.waitForExistence(timeout: 30)
+        _ = app.buttons[says("Choose a level")].firstMatch.waitForExistence(timeout: 30)
         let opened = Date()
         tap("Choose a level")
         tap("Show my first word")
